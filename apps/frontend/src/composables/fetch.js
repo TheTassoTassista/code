@@ -27,11 +27,7 @@ export const useBaseFetch = async (url, options = {}, skipAuth = false) => {
 	const config = useRuntimeConfig()
 	let base = import.meta.server ? config.apiBaseUrl : config.public.apiBaseUrl
 
-	if (!options.headers) {
-		options.headers = {}
-	}
-
-	options.headers = withLabrinthCanaryHeader(options.headers)
+	options = { ...options, headers: { ...withLabrinthCanaryHeader(options.headers ?? {}) } }
 
 	if (import.meta.server) {
 		options.headers['x-ratelimit-key'] = await getRateLimitKey(config)

@@ -2205,6 +2205,7 @@ if (!route.name.startsWith('type-project-settings')) {
 }
 
 const onUserCollectProject = useClientTry(userCollectProject)
+const onUserFollowProject = useClientTry(userFollowProject)
 
 function handleProjectHeaderPrimary(event) {
 	if (isServerProject.value) {
@@ -2221,7 +2222,7 @@ function dismissProjectHeaderCreateServerPrompt() {
 
 function followProjectFromHeader() {
 	if (!project.value) return
-	userFollowProject(project.value)
+	onUserFollowProject(project.value)
 }
 
 function reportProjectFromHeader() {

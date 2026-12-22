@@ -107,7 +107,7 @@
 									:placeholder="formatMessage(commonMessages.searchPlaceholder)"
 									autocomplete="off"
 									wrapper-class="w-full"
-									@input="updateSearchProjects"
+									@input="updateSearchProjectsDebounced"
 								/>
 								<div class="sort-by">
 									<DropdownSelect
@@ -469,6 +469,7 @@ import {
 	useRelativeTime,
 	useVIntl,
 } from '@modrinth/ui'
+import { useDebounceFn } from '@vueuse/core'
 import { ref } from 'vue'
 
 import ATLauncherLogo from '~/assets/images/external/atlauncher.svg?component'
@@ -514,9 +515,15 @@ const notifications = (Array.isArray(homePageNotifs) ? homePageNotifs : []).flat
 })
 const searchProjects = ref(homePageSearch?.hits ?? [])
 
+let latestSearch = 0
+
 async function updateSearchProjects() {
-	searchProjects.value = await getSearchProjects()
+	const search = ++latestSearch
+	const hits = await getSearchProjects()
+	if (search === latestSearch) searchProjects.value = hits
 }
+
+const updateSearchProjectsDebounced = useDebounceFn(updateSearchProjects, 200)
 
 async function getSearchProjects() {
 	try {
