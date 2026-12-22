@@ -1507,6 +1507,7 @@ async function onKeyDown(event) {
 	if (rCount.value >= 40) {
 		rCount.value = 0
 		const randomProject = randomProjects.value[0]
+		if (!randomProject) return
 		await router.push(`/project/${randomProject.slug}`)
 		randomProjects.value.splice(0, 1)
 	}
@@ -1527,6 +1528,11 @@ onMounted(() => {
 
 	window.addEventListener('keydown', onKeyDown)
 	window.addEventListener('keyup', onKeyUp)
+})
+
+onUnmounted(() => {
+	window.removeEventListener('keydown', onKeyDown)
+	window.removeEventListener('keyup', onKeyUp)
 })
 
 watch(

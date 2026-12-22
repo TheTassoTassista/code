@@ -19,19 +19,18 @@ export default defineNuxtPlugin((nuxtApp) => {
     the wrong version slugs
   */
 	nuxtApp.provide('computeVersions', (versions, members) => {
-		const visitedVersions = []
+		const visitedVersions = new Set()
 		const returnVersions = []
 
 		const authorMembers = {}
 
 		for (const version of versions.sort(
-			(a, b) => nuxtApp.$dayjs(a.date_published) - nuxtApp.$dayjs(b.date_published),
+			(a, b) => Date.parse(a.date_published) - Date.parse(b.date_published),
 		)) {
-			if (visitedVersions.includes(version.version_number)) {
-				visitedVersions.push(version.version_number)
+			if (visitedVersions.has(version.version_number)) {
 				version.displayUrlEnding = version.id
 			} else {
-				visitedVersions.push(version.version_number)
+				visitedVersions.add(version.version_number)
 				version.displayUrlEnding = version.version_number
 			}
 			version.primaryFile = version.files.find((file) => file.primary) ?? version.files[0]
@@ -69,7 +68,7 @@ export default defineNuxtPlugin((nuxtApp) => {
 					return { duplicate: false, ...version }
 				}
 			})
-			.sort((a, b) => nuxtApp.$dayjs(b.date_published) - nuxtApp.$dayjs(a.date_published))
+			.sort((a, b) => Date.parse(b.date_published) - Date.parse(a.date_published))
 	})
 	nuxtApp.provide('getProjectTypeForDisplay', (type, categories) => {
 		if (type === 'mod') {
@@ -155,6 +154,8 @@ export const formatVersions = (tag, versionArray) => {
 			const intervalBase = intervals[currentInterval]
 
 			if (
+				index !== -1 &&
+				intervalBase[intervalBase.length - 1][1] !== -1 &&
 				(index - intervalBase[intervalBase.length - 1][1] === 1 ||
 					releaseIndex - intervalBase[intervalBase.length - 1][2] === 1) &&
 				(allVersions[intervalBase[0][1]].version_type === 'release' ||
