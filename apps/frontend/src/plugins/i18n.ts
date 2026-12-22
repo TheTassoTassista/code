@@ -227,8 +227,7 @@ export default defineNuxtPlugin({
 		debug('init: detected locale', { detectedLocale, cookieLocale, isServer: import.meta.server })
 
 		// Load locales (hits cache after first request)
-		await loadLocale(DEFAULT_LOCALE)
-		if (detectedLocale !== DEFAULT_LOCALE) await loadLocale(detectedLocale)
+		await Promise.all([loadLocale(DEFAULT_LOCALE), loadLocale(detectedLocale)])
 		locale.value = detectedLocale
 
 		debug('init: complete', { locale: locale.value })

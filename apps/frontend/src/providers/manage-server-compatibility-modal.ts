@@ -7,7 +7,6 @@ import {
 	type MultiStageModal,
 	type StageConfigInput,
 } from '@modrinth/ui'
-import JSZip from 'jszip'
 import type { MaybeRefOrGetter, Ref, ShallowRef } from 'vue'
 import { computed, markRaw, onBeforeUnmount, ref, toRaw, toValue, watch } from 'vue'
 import type { ComponentExposed } from 'vue-component-type-helpers'
@@ -146,6 +145,7 @@ export function createServerCompatibilityContext(
 		let gameVersions: string[] = []
 
 		try {
+			const { default: JSZip } = await import('jszip')
 			const zip = await JSZip.loadAsync(rawFile)
 			const indexFile = zip.file('modrinth.index.json')
 

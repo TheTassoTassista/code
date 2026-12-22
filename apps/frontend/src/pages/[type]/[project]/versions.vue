@@ -330,15 +330,18 @@ import {
 } from '@modrinth/ui'
 import { isStaff } from '@modrinth/utils'
 import { useQueryClient } from '@tanstack/vue-query'
-import { onMounted, useTemplateRef, watch } from 'vue'
+import { defineAsyncComponent, onMounted, useTemplateRef, watch } from 'vue'
 
-import CreateProjectVersionModal from '~/components/ui/create-project-version/CreateProjectVersionModal.vue'
 import ProjectC2paScanModal from '~/components/ui/moderation/ProjectC2paScanModal.vue'
 import { getSignInRouteObj } from '~/composables/auth.ts'
 import { promptAuth } from '~/composables/auth-modal.ts'
 import { versionQueryOptions } from '~/composables/queries/version'
 import { useVersionDownload } from '~/composables/version-download.ts'
 import { reportVersion } from '~/utils/report-helpers.ts'
+
+const CreateProjectVersionModal = defineAsyncComponent(
+	() => import('~/components/ui/create-project-version/CreateProjectVersionModal.vue'),
+)
 
 const route = useRoute()
 

@@ -26,7 +26,7 @@
 
 <script setup lang="ts">
 import { NewspaperIcon } from '@modrinth/assets'
-import { articles as rawArticles } from '@modrinth/blog'
+import { articles as rawArticles } from '@modrinth/blog/compiled'
 import { ButtonLink, defineMessages, NewsArticleCard, useVIntl } from '@modrinth/ui'
 import { computed, ref } from 'vue'
 
