@@ -34,6 +34,15 @@ export async function login() {
 }
 
 /**
+ * Creates an account that plays under a nickname without signing in, and selects it.
+ * @param {string} name
+ * @returns {Promise<Credential>}
+ */
+export async function create_offline_account(name) {
+	return await invoke('plugin:auth|create_offline_account', { name })
+}
+
+/**
  * Retrieves the default user
  * @return {Promise<UUID | undefined>}
  */

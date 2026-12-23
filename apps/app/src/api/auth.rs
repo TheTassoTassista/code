@@ -10,6 +10,7 @@ pub fn init<R: Runtime>() -> TauriPlugin<R> {
         .invoke_handler(tauri::generate_handler![
             check_reachable,
             login,
+            create_offline_account,
             remove_user,
             get_default_user,
             set_default_user,
@@ -88,6 +89,11 @@ async fn sign_in<R: Runtime>(
 
     window.close()?;
     Ok(None)
+}
+
+#[tauri::command]
+pub async fn create_offline_account(name: &str) -> Result<Credentials> {
+    Ok(minecraft_auth::create_offline_account(name).await?)
 }
 
 #[tauri::command]

@@ -41,6 +41,7 @@ indexmap = { workspace = true }
 indicatif = { workspace = true, optional = true }
 infer = { workspace = true }
 itertools = { workspace = true }
+md-5 = { workspace = true }
 json5 = { workspace = true }
 minecraft-meta-manifest = { workspace = true }
 modrinth-content-management = { workspace = true }

@@ -234,6 +234,7 @@ pub fn get_minecraft_arguments(
     arguments: Option<&[Argument]>,
     legacy_arguments: Option<&str>,
     access_token: &str,
+    user_type: &str,
     username: &str,
     uuid: Uuid,
     version: &str,
@@ -256,6 +257,7 @@ pub fn get_minecraft_arguments(
                 parse_minecraft_argument(
                     arg,
                     access_token,
+                    user_type,
                     username,
                     uuid,
                     version,
@@ -275,6 +277,7 @@ pub fn get_minecraft_arguments(
             parsed_arguments.push(parse_minecraft_argument(
                 &x.replace(' ', TEMPORARY_REPLACE_CHAR),
                 access_token,
+                user_type,
                 username,
                 uuid,
                 version,
@@ -307,6 +310,7 @@ pub fn get_minecraft_arguments(
 fn parse_minecraft_argument(
     argument: &str,
     access_token: &str,
+    user_type: &str,
     username: &str,
     uuid: Uuid,
     version: &str,
@@ -328,7 +332,7 @@ fn parse_minecraft_argument(
         .replace("${uuid}", &uuid.simple().to_string())
         .replace("${clientid}", "c4502edb-87c6-40cb-b595-64a280cf8906")
         .replace("${user_properties}", "{}")
-        .replace("${user_type}", "msa")
+        .replace("${user_type}", user_type)
         .replace("${version_name}", version)
         .replace("${assets_index_name}", asset_index_name)
         .replace("${game_directory}", &game_directory.to_string_lossy())

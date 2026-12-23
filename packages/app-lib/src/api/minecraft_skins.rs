@@ -544,9 +544,7 @@ pub async fn add_and_equip_custom_skin(
     }
 
     let state = State::get().await?;
-    let selected_credentials = Credentials::get_default_credential(&state.pool)
-        .await?
-        .ok_or(ErrorKind::NotLoggedIn)?;
+    let selected_credentials = skin_change_credentials(&state.pool).await?;
     let cape_id = cape.map(|cape| cape.id);
     let local_texture_key = local_skin_texture_key(&texture_blob);
 
@@ -700,9 +698,7 @@ async fn add_and_equip_custom_skin_now(
 #[tracing::instrument]
 pub async fn equip_skin(skin: Skin) -> crate::Result<()> {
     let state = State::get().await?;
-    let selected_credentials = Credentials::get_default_credential(&state.pool)
-        .await?
-        .ok_or(ErrorKind::NotLoggedIn)?;
+    let selected_credentials = skin_change_credentials(&state.pool).await?;
 
     set_pending_skin_change(PendingSkinChange::Equip {
         selected_credentials,
@@ -982,9 +978,7 @@ pub async fn save_custom_skin(
 #[tracing::instrument]
 pub async fn unequip_skin() -> crate::Result<()> {
     let state = State::get().await?;
-    let selected_credentials = Credentials::get_default_credential(&state.pool)
-        .await?
-        .ok_or(ErrorKind::NotLoggedIn)?;
+    let selected_credentials = skin_change_credentials(&state.pool).await?;
 
     set_pending_skin_change(PendingSkinChange::Unequip {
         selected_credentials,
@@ -1049,6 +1043,22 @@ pub async fn flush_pending_skin_change_for_profile(
         profile_id,
     )))
     .await
+}
+
+/// Offline accounts have no Mojang profile whose skin could be changed.
+async fn skin_change_credentials(
+    pool: &sqlx::SqlitePool,
+) -> crate::Result<Credentials> {
+    let credentials = Credentials::get_default_credential(pool)
+        .await?
+        .ok_or(ErrorKind::NotLoggedIn)?;
+    if credentials.is_offline() {
+        bail!(ErrorKind::OnlineMinecraftProfileUnavailable {
+            user_name: credentials.offline_profile.name,
+        });
+    }
+
+    Ok(credentials)
 }
 
 async fn set_pending_skin_change(change: PendingSkinChange) {
