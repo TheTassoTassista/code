@@ -11,7 +11,7 @@
 		"test": "turbo run test --continue",
 		"fix": "turbo run fix format fix:ancillary --continue",
 		"fix:ancillary": "prettier --write .github *.*",
-		"ci": "turbo run lint test --filter=!icarus --continue",
+		"ci": "turbo run lint test --filter=!icarus-rust --continue",
 		"prepr": "turbo run prepr --continue",
 		"prepr:frontend": "pnpm prepr:frontend:lib && pnpm prepr:frontend:app",
 		"prepr:frontend:lib": "turbo run prepr --filter=@icarus/ui --filter=@icarus/assets --filter=@icarus/api-client --filter=@icarus/utils --filter=@icarus/tooling-config",

@@ -83,7 +83,7 @@
 			"passThroughEnv": ["SCCACHE_*", "RUSTC_WRAPPER", "AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY"]
 		},
 		"fix": {},
-		"icarus#lint": {
+		"icarus-rust#lint": {
 			"dependsOn": ["@icarus/app-frontend#build"],
 			"command": ["cargo", "clippy", "--all-targets", "--locked"],
 			"env": [
@@ -97,7 +97,7 @@
 			],
 			"passThroughEnv": ["SCCACHE_*", "RUSTC_WRAPPER", "AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY"]
 		},
-		"icarus#test": {
+		"icarus-rust#test": {
 			"dependsOn": ["@icarus/app-frontend#build"],
 			"command": ["cargo", "nextest", "run", "--all-targets", "--no-fail-fast", "--locked"],
 			"env": [
@@ -111,7 +111,7 @@
 			],
 			"passThroughEnv": ["SCCACHE_*", "RUSTC_WRAPPER", "AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY"]
 		},
-		"icarus#fix": {
+		"icarus-rust#fix": {
 			"dependsOn": ["@icarus/app#fix"],
 			"command": [
 				"cargo",
@@ -123,13 +123,13 @@
 				"--locked"
 			]
 		},
-		"icarus#format": {
-			"dependsOn": ["icarus#fix"]
+		"icarus-rust#format": {
+			"dependsOn": ["icarus-rust#fix"]
 		},
-		"icarus#prepr": {
-			"dependsOn": ["icarus#format"]
+		"icarus-rust#prepr": {
+			"dependsOn": ["icarus-rust#format"]
 		},
-		"icarus#lint:ancillary": {
+		"icarus-rust#lint:ancillary": {
 			"command": [
 				"pnpm",
 				"exec",
@@ -139,7 +139,7 @@
 				"packages/minecraft-meta-manifest"
 			]
 		},
-		"icarus#fix:ancillary": {
+		"icarus-rust#fix:ancillary": {
 			"cache": false,
 			"command": [
 				"pnpm",
