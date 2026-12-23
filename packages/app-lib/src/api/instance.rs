@@ -5,7 +5,6 @@ mod content_groups;
 mod content_list;
 mod export_mrpack;
 mod files;
-pub(crate) use files::InstanceFileWriter;
 pub use files::{
     InstanceFileItem, create_instance_directory, delete_instance_file,
     list_instance_files, read_instance_file, rename_instance_file,
@@ -22,7 +21,6 @@ mod projects;
 mod run;
 mod screenshot_groups;
 mod screenshots;
-mod shared;
 mod synced_options;
 pub(crate) mod synced_packs;
 pub(crate) mod synced_servers;
@@ -73,9 +71,7 @@ pub use self::projects::{
     set_project_locked, switch_project_version_with_dependencies,
     toggle_disable_project, update_managed_modrinth_version, update_project,
 };
-pub use self::run::{
-    QuickPlayType, kill, run, try_update_playtime_by_instance_id,
-};
+pub use self::run::{QuickPlayType, kill, run};
 pub use self::screenshot_groups::{
     ScreenshotGroup, ScreenshotGroupImport, ScreenshotGroupMembershipUpdate,
     create_screenshot_group, delete_screenshot_group, import_screenshot_groups,
@@ -88,39 +84,6 @@ pub use self::screenshots::{
     delete_screenshots, export_screenshots, get_screenshot_path,
     list_all_screenshots, list_screenshots, list_synced_screenshots,
     move_screenshots, save_edited_screenshot,
-};
-pub(crate) use self::shared::{
-    CONFIG_BUNDLE_FILE_TYPE, CONFIG_DIRECTORY, CONFIG_FILE_EXTENSIONS,
-    CONFIG_FILE_TYPE, CONFIG_SYNC_ENABLED, MAX_CONFIG_BUNDLE_ENTRIES,
-    is_supported_config_file, read_bounded_config_bundle_entry,
-    shared_instance_update_data, shared_modpack_files,
-};
-pub use self::shared::{
-    SharedInstanceExternalFilePreview, SharedInstanceInstallPreview,
-    SharedInstanceInvite, SharedInstanceInviteCreator,
-    SharedInstanceInviteInstallPreview, SharedInstanceInviteLink,
-    SharedInstanceJoinType, SharedInstanceLockStatus,
-    SharedInstancePublishFile, SharedInstancePublishPreview,
-    SharedInstanceRelinkBlocker, SharedInstanceRelinkPreview,
-    SharedInstanceUpdateDiff, SharedInstanceUpdateDiffType,
-    SharedInstanceUpdatePreview, SharedInstanceUser, SharedInstanceUsers,
-    accept_pending_shared_instance_invite,
-    accept_shared_instance_invite_for_install, cache_shared_instance_library,
-    cache_shared_instance_server_icon, can_active_user_use_shared_instances,
-    create_shared_instance_invite_link, decline_pending_shared_instance_invite,
-    dismiss_shared_instance_restored_notice,
-    get_cached_shared_instance_library, get_shared_instance_install_preview,
-    get_shared_instance_invite_install_preview, get_shared_instance_invites,
-    get_shared_instance_publish_preview,
-    get_shared_instance_publish_support_details,
-    get_shared_instance_relink_preview, get_shared_instance_update_preview,
-    get_shared_instance_users, install_shared_instance,
-    invite_shared_instance_users, leave_remote_shared_instance,
-    publish_shared_instance, refresh_shared_instance_lock,
-    refresh_shared_instance_locks, relink_shared_instance,
-    remove_shared_instance_users, revoke_shared_instance_invite,
-    unlink_shared_instance, unpublish_remote_shared_instance,
-    unpublish_shared_instance, update_shared_instance,
 };
 pub use self::synced_options::game_options::{
     CanonicalValue as GameOptionCanonicalValue, EditableGameSetting,

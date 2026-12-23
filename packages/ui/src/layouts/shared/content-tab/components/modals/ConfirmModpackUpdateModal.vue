@@ -19,14 +19,6 @@
 					})
 				}}
 			</Admonition>
-			<Admonition
-				v-if="managedWarning"
-				class="shadow-none"
-				type="warning"
-				:header="managedWarning.header"
-			>
-				{{ managedWarning.body }}
-			</Admonition>
 			<InlineBackupCreator
 				ref="backupCreator"
 				@update:buttons-disabled="buttonsDisabled = $event"
@@ -70,7 +62,6 @@ import InlineBackupCreator from './InlineBackupCreator.vue'
 
 const props = defineProps<{
 	downgrade?: boolean
-	managedWarning?: { header: string; body: string } | null
 	backupTip?: string
 	actionDisabled?: boolean
 	actionDisabledTooltip?: string

@@ -39,9 +39,6 @@ pub use self::process::*;
 mod java_globals;
 pub use self::java_globals::*;
 
-mod discord;
-pub use self::discord::*;
-
 mod minecraft_auth;
 pub use self::minecraft_auth::*;
 
@@ -53,31 +50,17 @@ pub use self::cache::*;
 pub mod content_store;
 pub(crate) mod runtime_cache;
 
-mod friends;
-pub use self::friends::*;
-
 mod installs;
 pub(crate) use self::installs::Installs;
 
 mod instance_locks;
 pub(crate) use self::instance_locks::InstanceLocks;
 
-mod presence;
-pub use self::presence::Presence;
-
 mod synced_options;
 pub(crate) use self::synced_options::SyncedOptions;
 
-mod tunnel;
-pub use self::tunnel::*;
-
-pub(crate) mod app_analytics;
-
 pub mod db;
 pub(crate) mod db_backup;
-mod mr_auth;
-
-pub use self::mr_auth::*;
 
 mod legacy_converter;
 
@@ -112,12 +95,6 @@ pub struct State {
     pub(crate) instance_locks: InstanceLocks,
     pub(crate) synced_options: SyncedOptions,
 
-    pub presence: Presence,
-
-    /// App analytics client, `None` on platforms analytics don't support or
-    /// when it failed to start.
-    pub analytics: Option<modrinth_app_analytics_sdk::AppAnalytics>,
-
     /// Process manager
     pub process_manager: ProcessManager,
 
@@ -127,8 +104,6 @@ pub struct State {
     //
     // /// App identifier string (like com.modrinth.ModrinthApp)
     // pub app_identifier: String,
-    pub restart_after_pending_update: AtomicBool,
-
     pub(crate) pool: SqlitePool,
 
     pub(crate) file_watcher: FileWatcher,
@@ -243,33 +218,15 @@ impl State {
             });
 
             let res = tokio::try_join!(
-                state.presence.discord_rpc.clear_to_default(
-                    true,
-                    &state.pool,
-                    &state.process_manager,
-                ),
                 refresh_all_instances(state),
                 Settings::migrate(&state.pool),
-                ModrinthCredentials::refresh_all(
-                    &state.pool,
-                    &state.fetch_semaphore,
-                ),
             );
 
             if let Err(e) = res {
-                tracing::error!("Error running discord RPC: {e}");
+                tracing::error!(
+                    "Error refreshing instances during startup: {e}"
+                );
             }
-
-            let _ = state
-                .presence
-                .friends_socket
-                .connect(
-                    &state.pool,
-                    &state.api_semaphore,
-                    &state.process_manager,
-                )
-                .await;
-            let _ = FriendsSocket::socket_loop(Arc::clone(state)).await;
         });
 
         Ok(())
@@ -354,10 +311,6 @@ impl State {
         )
         .await?;
 
-        let presence = Presence::init()?;
-
-        let analytics = app_analytics::init(&pool, settings.telemetry).await;
-
         tracing::info!("Initializing file watcher");
         let file_watcher = instances::watcher::init_watcher().await?;
 
@@ -379,10 +332,7 @@ impl State {
             installs: Installs::new(),
             instance_locks: InstanceLocks::default(),
             synced_options: SyncedOptions::default(),
-            presence,
-            analytics,
             process_manager,
-            restart_after_pending_update: AtomicBool::new(false),
             pool,
             file_watcher,
             sandbox_env,

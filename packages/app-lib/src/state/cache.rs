@@ -1,7 +1,5 @@
 use crate::ErrorKind;
-use crate::state::{
-    EmbeddedContentMetadata, ModLoader, ProjectType, SharedInstanceRole,
-};
+use crate::state::{EmbeddedContentMetadata, ProjectType};
 use crate::util::fetch::{FetchSemaphore, fetch_json};
 use anyhow::{Context, bail};
 use chrono::{DateTime, Utc};
@@ -47,8 +45,6 @@ pub enum CacheValueType {
     EmbeddedContentMetadata,
     /// Cached list of versions for a project (without changelogs for fast loading)
     ProjectVersions,
-    /// Shared instances the user can access, for showing uninstalled ones in the library
-    SharedInstanceLibrary,
 }
 
 impl CacheValueType {
@@ -78,7 +74,6 @@ impl CacheValueType {
                 "embedded_content_metadata"
             }
             CacheValueType::ProjectVersions => "project_versions",
-            CacheValueType::SharedInstanceLibrary => "shared_instance_library",
         }
     }
 
@@ -108,7 +103,6 @@ impl CacheValueType {
                 CacheValueType::EmbeddedContentMetadata
             }
             "project_versions" => CacheValueType::ProjectVersions,
-            "shared_instance_library" => CacheValueType::SharedInstanceLibrary,
             _ => CacheValueType::Project,
         }
     }
@@ -121,8 +115,7 @@ impl CacheValueType {
             // ModpackFiles never expire - version_id is immutable so hashes never change
             // TODO: There has to be a way to exclude this from the "Purge cache" stuff?
             CacheValueType::ModpackFiles
-            | CacheValueType::EmbeddedContentMetadata
-            | CacheValueType::SharedInstanceLibrary => {
+            | CacheValueType::EmbeddedContentMetadata => {
                 100 * 365 * 24 * 60 * 60 // 100 years (effectively never)
             }
             CacheValueType::SearchResults | CacheValueType::SearchResultsV3 => {
@@ -167,8 +160,7 @@ impl CacheValueType {
             | CacheValueType::SearchResultsV3
             | CacheValueType::ModpackFiles
             | CacheValueType::EmbeddedContentMetadata
-            | CacheValueType::ProjectVersions
-            | CacheValueType::SharedInstanceLibrary => None,
+            | CacheValueType::ProjectVersions => None,
         }
     }
 }
@@ -189,23 +181,6 @@ pub struct CachedModpackFiles {
 pub struct CachedProjectVersions {
     pub project_id: String,
     pub versions: Vec<Version>,
-}
-
-#[derive(Serialize, Deserialize, Clone, Debug)]
-pub struct CachedSharedInstanceLibrary {
-    pub user_id: String,
-    pub instances: Vec<CachedSharedInstanceSummary>,
-}
-
-#[derive(Serialize, Deserialize, Clone, Debug)]
-pub struct CachedSharedInstanceSummary {
-    pub shared_instance_id: String,
-    pub role: SharedInstanceRole,
-    pub manager_id: Option<String>,
-    pub name: String,
-    pub icon_url: Option<String>,
-    pub game_version: String,
-    pub loader: ModLoader,
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug)]
@@ -254,7 +229,6 @@ pub enum CacheValue {
     EmbeddedContentMetadata(CachedEmbeddedContentMetadata),
     ProjectVersions(CachedProjectVersions),
     ProjectV3(ProjectV3),
-    SharedInstanceLibrary(CachedSharedInstanceLibrary),
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug)]
@@ -775,9 +749,6 @@ impl CacheValue {
                 CacheValueType::EmbeddedContentMetadata
             }
             CacheValue::ProjectVersions(_) => CacheValueType::ProjectVersions,
-            CacheValue::SharedInstanceLibrary(_) => {
-                CacheValueType::SharedInstanceLibrary
-            }
         }
     }
 
@@ -825,9 +796,6 @@ impl CacheValue {
                 metadata.cache_key.clone()
             }
             CacheValue::ProjectVersions(pv) => pv.project_id.clone(),
-            CacheValue::SharedInstanceLibrary(library) => {
-                library.user_id.clone()
-            }
         }
     }
 
@@ -858,8 +826,7 @@ impl CacheValue {
             | CacheValue::SearchResultsV3(_)
             | CacheValue::ModpackFiles(_)
             | CacheValue::EmbeddedContentMetadata(_)
-            | CacheValue::ProjectVersions(_)
-            | CacheValue::SharedInstanceLibrary(_) => None,
+            | CacheValue::ProjectVersions(_) => None,
         }
     }
 
@@ -899,9 +866,6 @@ impl CacheValue {
                 serde_json::to_value(metadata)
             }
             CacheValue::ProjectVersions(pv) => serde_json::to_value(pv),
-            CacheValue::SharedInstanceLibrary(library) => {
-                serde_json::to_value(library)
-            }
         }
         .context("failed to serialize cache value")?;
 
@@ -2026,7 +1990,6 @@ impl CachedEntry {
                 // Embedded content metadata is populated from local archives.
                 vec![]
             }
-            CacheValueType::SharedInstanceLibrary => vec![],
             CacheValueType::ProjectVersions => {
                 let mut values = vec![];
 
@@ -2196,13 +2159,6 @@ impl CachedEntry {
             CacheValueType::ProjectVersions => CacheValue::ProjectVersions(
                 parse(data, id, "project_versions")?,
             ),
-            CacheValueType::SharedInstanceLibrary => {
-                CacheValue::SharedInstanceLibrary(parse(
-                    data,
-                    id,
-                    "shared_instance_library",
-                )?)
-            }
         };
 
         Ok(value)
@@ -2369,53 +2325,6 @@ impl CachedEntry {
         }
 
         Ok(None)
-    }
-
-    pub async fn cache_shared_instance_library(
-        user_id: &str,
-        instances: Vec<CachedSharedInstanceSummary>,
-        pool: &SqlitePool,
-    ) -> crate::Result<()> {
-        let entry = CachedEntry {
-            id: user_id.to_string(),
-            alias: None,
-            expires: Utc::now().timestamp()
-                + CacheValueType::SharedInstanceLibrary.expiry(),
-            type_: CacheValueType::SharedInstanceLibrary,
-            data: Some(CacheValue::SharedInstanceLibrary(
-                CachedSharedInstanceLibrary {
-                    user_id: user_id.to_string(),
-                    instances,
-                },
-            )),
-        };
-
-        Self::upsert_many(&[entry], pool).await
-    }
-
-    pub async fn get_shared_instance_library(
-        user_id: &str,
-        pool: &SqlitePool,
-        fetch_semaphore: &FetchSemaphore,
-    ) -> crate::Result<Vec<CachedSharedInstanceSummary>> {
-        let entry = Self::get(
-            CacheValueType::SharedInstanceLibrary,
-            user_id,
-            None,
-            pool,
-            fetch_semaphore,
-        )
-        .await?;
-
-        if let Some(CachedEntry {
-            data: Some(CacheValue::SharedInstanceLibrary(library)),
-            ..
-        }) = entry
-        {
-            return Ok(library.instances);
-        }
-
-        Ok(Vec::new())
     }
 
     /// Get versions for a project (without changelogs for fast loading)

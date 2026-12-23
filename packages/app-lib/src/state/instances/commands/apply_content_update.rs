@@ -15,7 +15,6 @@ use crate::state::{
 use crate::util::fetch::DownloadReason;
 use anyhow::bail;
 use futures::stream::{self, StreamExt};
-use sqlx::SqlitePool;
 use std::cmp::Reverse;
 use std::collections::{HashMap, HashSet};
 use std::future::Future;
@@ -377,14 +376,8 @@ pub(crate) async fn plan_bulk_update(
     selections: &[ContentUpdateSelection],
     state: &State,
 ) -> crate::Result<BulkUpdatePlan> {
-    let shared_instance_member =
-        is_shared_instance_member(instance_id, &state.pool).await?;
-    let updateable_paths = bulk_updateable_project_paths(
-        instance_id,
-        shared_instance_member,
-        state,
-    )
-    .await?;
+    let updateable_paths =
+        bulk_updateable_project_paths(instance_id, state).await?;
     let content_set =
         content_rows::get_applied_content_set(instance_id, &state.pool)
             .await?
@@ -393,21 +386,6 @@ pub(crate) async fn plan_bulk_update(
             )))?;
     let installed =
         installed_projects(instance_id, &content_set, state).await?;
-    let updateable_paths = if shared_instance_member {
-        let managed_paths = installed
-            .iter()
-            .filter(|project| project.source_kind.is_shared_instance_managed())
-            .map(|project| project.relative_path.clone())
-            .collect::<HashSet<_>>();
-
-        updateable_paths
-            .into_iter()
-            .filter(|path| !managed_paths.contains(path))
-            .collect::<HashSet<_>>()
-    } else {
-        updateable_paths
-    };
-
     let mut paths = HashSet::new();
     let mut updates = Vec::with_capacity(selections.len());
     for selection in selections {
@@ -624,7 +602,6 @@ fn adopt_current_copy(
 
 async fn bulk_updateable_project_paths(
     instance_id: &str,
-    shared_instance_member: bool,
     state: &State,
 ) -> crate::Result<HashSet<String>> {
     let items = super::list_content::list_content(
@@ -637,13 +614,7 @@ async fn bulk_updateable_project_paths(
 
     Ok(items
         .into_iter()
-        .filter(|item| {
-            !item.locked
-                && (!shared_instance_member
-                    || !item.source_kind.is_some_and(
-                        ContentSourceKind::is_shared_instance_managed,
-                    ))
-        })
+        .filter(|item| !item.locked)
         .map(|item| item.file_path)
         .collect())
 }
@@ -716,21 +687,6 @@ fn installed_project_from_row(
             .map_or(ContentSourceKind::Local, |entry| entry.source_kind),
         enabled: entry.is_none_or(|entry| entry.enabled) && file.enabled,
     })
-}
-
-async fn is_shared_instance_member(
-    instance_id: &str,
-    pool: &SqlitePool,
-) -> crate::Result<bool> {
-    let Some(metadata) =
-        instance_rows::get_instance_metadata_by_id(instance_id, pool).await?
-    else {
-        return Ok(false);
-    };
-
-    Ok(metadata
-        .shared_instance
-        .is_some_and(|attachment| attachment.role.is_member()))
 }
 
 async fn dependency_closure(

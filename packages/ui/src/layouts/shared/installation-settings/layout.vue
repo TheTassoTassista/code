@@ -213,12 +213,6 @@ const isLocalFile = computed(() => {
 	return typeof val === 'boolean' ? val : val.value
 })
 
-const isManagedModpack = computed(() => {
-	const val = ctx.isManagedModpack
-	if (val == null) return false
-	return typeof val === 'boolean' ? val : val.value
-})
-
 const isLinkedModpack = computed(() => showModpackVersionActions.value || isLocalFile.value)
 
 function handleModpackUpdateRequest(version: Labrinth.Versions.v2.Version, event?: MouseEvent) {
@@ -241,13 +235,12 @@ function handleModpackUpdateRequest(version: Labrinth.Versions.v2.Version, event
 		? new Date(version.date_published) < new Date(currentVersion.date_published)
 		: false
 	const shouldShowWarning =
-		isManagedModpack.value ||
 		isUpdateDowngrade.value ||
 		versionChangesGameVersion(version, ctx.updaterModalProps.value.currentGameVersion)
 
 	if (
 		event?.shiftKey ||
-		(skipNonEssentialWarnings.value && !isManagedModpack.value) ||
+		skipNonEssentialWarnings.value ||
 		!shouldShowWarning
 	) {
 		debug('handleModpackUpdateRequest: confirming without warning', {
@@ -411,7 +404,7 @@ function handleShowUnlinkModal(event: MouseEvent) {
 		snapshot: stateSnapshot(),
 		refs: modalRefsSnapshot(),
 	})
-	if (event.shiftKey || (skipNonEssentialWarnings.value && !isManagedModpack.value)) {
+	if (event.shiftKey || skipNonEssentialWarnings.value) {
 		handleUnlink()
 		return
 	}
@@ -713,18 +706,10 @@ const messages = defineMessages({
 							{{ formatMessage(commonMessages.changeVersionButton) }}
 						</Button>
 					</div>
-					<Admonition
-						v-if="isManagedModpack && (showModpackVersionActions || isLocalFile)"
-						:class="{ 'shadow-none': ctx.isApp }"
-						type="warning"
-						:header="ctx.managedModpackWarning?.value.admonitionHeader"
-					>
-						{{ ctx.managedModpackWarning?.value.changeVersionBody }}
-					</Admonition>
 				</div>
 
 				<!-- Unlink -->
-				<div v-if="!isManagedModpack" class="flex flex-col gap-2.5">
+				<div class="flex flex-col gap-2.5">
 					<span class="text-lg font-semibold text-contrast">
 						{{
 							formatMessage(messages.linkedInstanceTitle, {
@@ -1085,14 +1070,6 @@ const messages = defineMessages({
 			<ConfirmModpackUpdateModal
 				ref="modpackUpdateModal"
 				:downgrade="isUpdateDowngrade"
-				:managed-warning="
-					isManagedModpack && ctx.managedModpackWarning
-						? {
-								header: ctx.managedModpackWarning.value.admonitionHeader,
-								body: ctx.managedModpackWarning.value.changeVersionBody,
-							}
-						: null
-				"
 				:backup-tip="
 					[ctx.modpack.value?.title, pendingUpdateVersion?.version_number].filter(Boolean).join(' ')
 				"

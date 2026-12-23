@@ -2,7 +2,6 @@
 import {
 	ArrowLeftRightIcon,
 	ClockIcon,
-	DownloadIcon,
 	LockIcon,
 	SpinnerIcon,
 } from '@modrinth/assets'
@@ -58,17 +57,9 @@ const messages = defineMessages({
 		id: 'content.managed-card.updated',
 		defaultMessage: 'Updated {time}',
 	},
-	synced: {
-		id: 'content.managed-card.synced',
-		defaultMessage: 'Synced {time}',
-	},
 	switchVersion: {
 		id: 'content.managed-card.switch-version',
 		defaultMessage: 'Switch version',
-	},
-	updateAvailable: {
-		id: 'content.managed-card.update-available',
-		defaultMessage: 'Update available',
 	},
 	updating: {
 		id: 'content.managed-card.updating',
@@ -86,16 +77,13 @@ const versionNumber = computed(() =>
 	props.data.kind === 'modpack' ? props.data.versionNumber : undefined,
 )
 
-const timestamp = computed(() => {
-	if (props.data.kind === 'modpack') {
-		return props.data.updatedAt
-	}
-	return props.data.syncedAt
-})
+const timestamp = computed(() =>
+	props.data.kind === 'modpack' ? props.data.updatedAt : undefined,
+)
 
 const timestampLabel = computed(() => {
 	if (!timestamp.value) return null
-	return formatMessage(props.data.kind === 'modpack' ? messages.updated : messages.synced, {
+	return formatMessage(messages.updated, {
 		time: formatTimeAgo(timestamp.value),
 	})
 })
@@ -109,7 +97,7 @@ const showAction = computed(
 		props.showPrimaryAction &&
 		(props.data.kind === 'modpack'
 			? !!props.data.versionNumber && props.data.canSwitchVersion !== false
-			: props.data.updateAvailable || props.disabled),
+			: props.disabled),
 )
 </script>
 
@@ -137,10 +125,9 @@ const showAction = computed(
 							:src="data.manager.iconUrl"
 							:alt="data.manager.name"
 							size="1.5rem"
-							:circle="data.kind === 'shared-instance'"
 							:tint-by="data.manager.name"
 							no-shadow
-							:class="data.kind === 'shared-instance' ? '' : '!rounded-[6px]'"
+							class="!rounded-[6px]"
 						/>
 						<span
 							ref="managerNameRef"
@@ -171,8 +158,7 @@ const showAction = computed(
 					<div
 						v-if="timestampLabel"
 						v-tooltip="timestampTooltip"
-						class="flex items-center whitespace-nowrap"
-						:class="[data.kind === 'modpack' ? 'gap-2' : 'gap-1.5', 'cursor-help']"
+						class="flex cursor-help items-center gap-2 whitespace-nowrap"
 					>
 						<ClockIcon aria-hidden="true" class="size-5 shrink-0" />
 						<span>{{ timestampLabel }}</span>
@@ -192,15 +178,12 @@ const showAction = computed(
 			@focus="emit('prefetch-primary-action')"
 		>
 			<SpinnerIcon v-if="disabled" aria-hidden="true" class="animate-spin" />
-			<ArrowLeftRightIcon v-else-if="data.kind === 'modpack'" aria-hidden="true" />
-			<DownloadIcon v-else aria-hidden="true" />
+			<ArrowLeftRightIcon v-else aria-hidden="true" />
 			<span>
 				{{
 					disabled
 						? (disabledText ?? formatMessage(messages.updating))
-						: data.kind === 'modpack'
-							? formatMessage(messages.switchVersion)
-							: formatMessage(messages.updateAvailable)
+						: formatMessage(messages.switchVersion)
 				}}
 			</span>
 		</Button>

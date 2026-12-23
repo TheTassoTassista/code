@@ -5,17 +5,10 @@ use super::model::{
     InstallJobState, InstallJobStatus, InstallJobSupportDetails,
     InstallPhaseDetails, InstallPhaseId, InstallPostInstallEdit,
     InstallProgress, InstallProgressSecondary, InstallRequest,
-    InstallRollbackState, InstallTarget, SharedInstanceInstallData,
-};
-use super::shared_instance::{
-    apply_shared_instance_content, apply_shared_instance_update,
-    attach_pending_shared_instance, finalize_shared_instance_attachment,
-    fresh_start_removed_paths, linked_server_icon, shared_instance_link,
-    shared_instance_pack_location, shared_instance_update_requires_full_apply,
+    InstallRollbackState, InstallTarget,
 };
 use super::{diagnostics, recovery, store};
 use crate::ErrorKind;
-use crate::analytics::{self, AppEventType};
 use crate::api::pack::install_from::{
     CreatePack, CreatePackLocation, generate_pack_from_file,
     generate_pack_from_version_id_with_reporter, get_instance_from_pack,
@@ -114,21 +107,6 @@ pub async fn create_modpack_instance(
         post_install_edit,
     })
     .await
-}
-
-pub async fn create_shared_instance(
-    data: SharedInstanceInstallData,
-) -> crate::Result<InstallJobSnapshot> {
-    start(InstallRequest::CreateSharedInstance {
-        data: Box::new(data),
-    })
-    .await
-}
-
-pub async fn update_shared_instance(
-    instance_id: String,
-) -> crate::Result<InstallJobSnapshot> {
-    start(InstallRequest::UpdateSharedInstance { instance_id }).await
 }
 
 pub async fn bulk_update_content(
@@ -539,7 +517,7 @@ pub async fn dismiss_job(job_id: Uuid) -> crate::Result<()> {
     store::dismiss(job_id, &state.pool).await
 }
 
-/// Keeps shared setup out of every install command's future.
+/// Keeps common setup out of every install command's future.
 #[inline(never)]
 fn start(
     request: InstallRequest,
@@ -735,82 +713,6 @@ async fn prepare_initial_instance(
             )
             .await?
         }
-        InstallRequest::CreateSharedInstance { data } => {
-            diagnostics::install_step(
-                job_id,
-                "prepare_shared_instance",
-                || async move {
-                    let shared_link =
-                        shared_instance_link(data.modpack.as_ref());
-                    let linked_icon = if data.linked_server.is_some() {
-                        Some(linked_server_icon(&data, state).await?)
-                    } else {
-                        None
-                    };
-                    let icon_config = data
-                        .instance_icon_url
-                        .as_ref()
-                        .filter(|_| linked_icon.is_none())
-                        .and(data.instance_icon_config.clone())
-                        .filter(|config| config.validate().is_ok());
-                    let (game_version, loader, loader_version, icon_path) =
-                        if let Some(modpack) = data.modpack.clone() {
-                            let preview = get_instance_from_pack(
-                                shared_instance_pack_location(modpack),
-                            )
-                            .await?;
-                            (
-                                preview.game_version,
-                                preview.modloader,
-                                preview.loader_version,
-                                linked_icon
-                                    .or_else(|| data.instance_icon_url.clone())
-                                    .or_else(|| {
-                                        preview.icon.as_ref().map(|path| {
-                                            path.to_string_lossy().to_string()
-                                        })
-                                    })
-                                    .or_else(|| preview.icon_url.clone()),
-                            )
-                        } else {
-                            (
-                                data.game_version.clone(),
-                                data.loader,
-                                data.loader_version.clone(),
-                                linked_icon
-                                    .or_else(|| data.instance_icon_url.clone()),
-                            )
-                        };
-                    let metadata = Box::pin(crate::api::instance::create(
-                        data.name.clone(),
-                        game_version,
-                        loader,
-                        loader_version,
-                        icon_path,
-                        icon_config,
-                        shared_link,
-                    ))
-                    .await?;
-                    set_display(
-                        job_state,
-                        metadata.instance.name,
-                        metadata.instance.icon_path,
-                    );
-                    let instance_id = metadata.instance.id;
-                    set_instance_id(job_state, instance_id.clone());
-                    attach_pending_shared_instance(
-                        &instance_id,
-                        &data,
-                        &state.pool,
-                    )
-                    .await?;
-                    emit_instance(&instance_id, InstancePayloadType::Edited)
-                        .await?;
-                    Ok(())
-                },
-            )
-            .await?
-        }
         InstallRequest::ImportInstance {
             instance_folder, ..
         } => {
@@ -892,8 +794,7 @@ async fn prepare_initial_instance(
         | InstallRequest::InstallPackToExistingInstance {
             instance_id, ..
         }
-        | InstallRequest::BulkUpdateContent { instance_id, .. }
-        | InstallRequest::UpdateSharedInstance { instance_id, .. } => {
+        | InstallRequest::BulkUpdateContent { instance_id, .. } => {
             diagnostics::install_step(
                 job_id,
                 "prepare_existing_instance",
@@ -914,39 +815,6 @@ async fn prepare_initial_instance(
     }
 
     Ok(())
-}
-
-/// Queues an `InstanceCreated` analytics event for the instance a
-/// succeeded install job created, using its final loader and game version.
-async fn track_instance_created(
-    request: &InstallRequest,
-    instance_id: &str,
-    state: &State,
-) {
-    let source = match request {
-        InstallRequest::CreateInstance { .. } => "GenericCreate",
-        InstallRequest::CreateModpackInstance { .. } => "GenericModpack",
-        InstallRequest::CreateSharedInstance { .. } => "GenericShared",
-        InstallRequest::ImportInstance { .. } => "GenericImport",
-        InstallRequest::DuplicateInstance { .. } => "GenericDuplicate",
-        InstallRequest::InstallExistingInstance { .. }
-        | InstallRequest::InstallPackToExistingInstance { .. }
-        | InstallRequest::BulkUpdateContent { .. }
-        | InstallRequest::UpdateSharedInstance { .. } => return,
-    };
-
-    match crate::state::get_instance(instance_id, &state.pool).await {
-        Ok(Some(metadata)) => analytics::add_event(
-            source,
-            AppEventType::InstanceCreated {
-                info: metadata.applied_content_set.to_analytics_instance_info(),
-            },
-        ),
-        Ok(None) => {}
-        Err(error) => tracing::warn!(
-            "Failed to load created instance {instance_id} for analytics: {error}"
-        ),
-    }
 }
 
 fn spawn_job(
@@ -1096,7 +964,6 @@ async fn run_job_inner(
                 }
                 recovery::clear_staging_dir(&job_state, &state.content_store)
                     .await;
-                track_instance_created(&request, &instance_id, state).await;
                 if let Err(error) =
                     emit_instance(&instance_id, InstancePayloadType::Edited)
                         .await
@@ -1355,41 +1222,6 @@ async fn run_request(
             )
             .await
         }
-        InstallRequest::CreateSharedInstance { data } => {
-            diagnostics::install_step(
-                job_id,
-                "create_shared_instance",
-                || async move {
-                    let Some(instance_id) = current_instance_id(job_state)
-                    else {
-                        bail!(ErrorKind::InputError(
-                            "install job is missing its instance id"
-                                .to_string(),
-                        ));
-                    };
-                    apply_shared_instance_content(
-                        job_id,
-                        job_state,
-                        state,
-                        &instance_id,
-                        &data,
-                    )
-                    .await?;
-
-                    finalize_shared_instance_attachment(
-                        &instance_id,
-                        &data,
-                        state,
-                    )
-                    .await?;
-                    emit_instance(&instance_id, InstancePayloadType::Edited)
-                        .await?;
-
-                    Ok(Some(instance_id))
-                },
-            )
-            .await
-        }
         InstallRequest::ImportInstance {
             launcher_type,
             base_path,
@@ -1561,10 +1393,8 @@ async fn run_request(
                     )
                     .await?;
                     lock_instance(&instance_id, state).await?;
-                    prepare_update_backup(
-                        job_id, request, None, job_state, state,
-                    )
-                    .await?;
+                    prepare_update_backup(job_id, request, job_state, state)
+                        .await?;
                     crate::api::instance::prepare_instance_update(&instance_id)
                         .await?;
                     let preserve_icon =
@@ -1631,10 +1461,8 @@ async fn run_request(
                         ),
                     )
                     .await?;
-                    prepare_update_backup(
-                        job_id, request, None, job_state, state,
-                    )
-                    .await?;
+                    prepare_update_backup(job_id, request, job_state, state)
+                        .await?;
                     crate::state::instances::commands::apply_bulk_update(
                         &instance_id,
                         plan,
@@ -1646,68 +1474,6 @@ async fn run_request(
                         state,
                     )
                     .await?;
-                    Ok(Some(instance_id))
-                },
-            )
-            .await
-        }
-        InstallRequest::UpdateSharedInstance { instance_id } => {
-            diagnostics::install_step(
-                job_id,
-                "update_shared_instance",
-                || async move {
-                    prepare_existing_rollback(
-                        job_id,
-                        request,
-                        job_state,
-                        &state.pool,
-                        &instance_id,
-                    )
-                    .await?;
-                    lock_instance(&instance_id, state).await?;
-                    let data = diagnostics::install_step(
-                        job_id,
-                        "resolve_shared_instance_update",
-                        || {
-                            crate::api::instance::shared_instance_update_data(
-                                &instance_id,
-                                state,
-                            )
-                        },
-                    )
-                    .await?;
-                    prepare_update_backup(
-                        job_id,
-                        request,
-                        Some(&data),
-                        job_state,
-                        state,
-                    )
-                    .await?;
-                    let disabled_project_ids =
-                        disabled_project_ids(&instance_id, state).await?;
-                    apply_shared_instance_update(
-                        job_id,
-                        job_state,
-                        state,
-                        &instance_id,
-                        &data,
-                    )
-                    .await?;
-                    restore_disabled_projects(
-                        &instance_id,
-                        disabled_project_ids,
-                        state,
-                    )
-                    .await?;
-                    finalize_shared_instance_attachment(
-                        &instance_id,
-                        &data,
-                        state,
-                    )
-                    .await?;
-                    emit_instance(&instance_id, InstancePayloadType::Edited)
-                        .await?;
                     Ok(Some(instance_id))
                 },
             )
@@ -1948,14 +1714,10 @@ fn linked_modpack_project_id(link: &InstanceLink) -> Option<&str> {
             content_project_id: project_id,
             ..
         } => Some(project_id),
-        InstanceLink::ImportedModpack { project_id, .. }
-        | InstanceLink::SharedInstance {
-            modpack_project_id: project_id,
-            ..
-        } => project_id.as_deref(),
-        InstanceLink::Unmanaged
-        | InstanceLink::ServerProject { .. }
-        | InstanceLink::ModrinthHosting { .. } => None,
+        InstanceLink::ImportedModpack { project_id, .. } => {
+            project_id.as_deref()
+        }
+        InstanceLink::Unmanaged | InstanceLink::ServerProject { .. } => None,
     }
 }
 
@@ -2117,14 +1879,12 @@ async fn prepare_existing_rollback(
 async fn prepare_update_backup(
     job_id: Uuid,
     request: &InstallRequest,
-    shared_update: Option<&SharedInstanceInstallData>,
     job_state: &mut InstallJobState,
     state: &State,
 ) -> crate::Result<()> {
     super::control::checkpoint(job_id).await?;
     let scoped_paths =
-        update_backup_scope(job_id, request, shared_update, job_state, state)
-            .await?;
+        update_backup_scope(job_id, request, job_state, state).await?;
     let rollback = job_state
         .rollback
         .as_ref()
@@ -2158,7 +1918,6 @@ async fn prepare_update_backup(
 async fn update_backup_scope(
     job_id: Uuid,
     request: &InstallRequest,
-    shared_update: Option<&SharedInstanceInstallData>,
     job_state: &InstallJobState,
     state: &State,
 ) -> crate::Result<Option<Vec<String>>> {
@@ -2182,38 +1941,6 @@ async fn update_backup_scope(
                 }
             }
             (instance_id, vec![location.clone()])
-        }
-        InstallRequest::UpdateSharedInstance { instance_id } => {
-            let data = shared_update
-                .context("shared instance update data is missing")?;
-            if data.fresh_start {
-                return fresh_start_removed_paths(instance_id, state)
-                    .await
-                    .map(Some);
-            }
-            paths.push(crate::api::instance::CONFIG_DIRECTORY.to_string());
-            paths.extend(
-                data.external_files
-                    .iter()
-                    .filter(|file| {
-                        file.file_type == crate::api::instance::CONFIG_FILE_TYPE
-                    })
-                    .filter_map(|file| file.file_name.split('/').next())
-                    .map(str::to_string),
-            );
-            paths.sort_unstable();
-            paths.dedup();
-            let metadata = instance_metadata(instance_id, state).await?;
-            if !shared_instance_update_requires_full_apply(&metadata, data) {
-                return Ok(Some(paths));
-            }
-            let packs = data
-                .modpack
-                .clone()
-                .map(shared_instance_pack_location)
-                .into_iter()
-                .collect();
-            (instance_id, packs)
         }
         _ => return Ok(None),
     };

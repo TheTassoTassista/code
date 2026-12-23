@@ -602,9 +602,7 @@ pub async fn set_instance_information(
     let link = match existing_link {
         Some(
             link @ (InstanceLink::ServerProject { .. }
-            | InstanceLink::ServerProjectModpack { .. }
-            | InstanceLink::ModrinthHosting { .. }
-            | InstanceLink::SharedInstance { .. }),
+            | InstanceLink::ServerProjectModpack { .. }),
         ) => Some(link),
         _ => pack_link,
     };
@@ -616,14 +614,8 @@ pub async fn set_instance_information(
             InstanceLink::ServerProject { .. }
             | InstanceLink::ServerProjectModpack { .. },
         ) => Some(ContentSourceKind::ServerProject),
-        Some(InstanceLink::ModrinthHosting { .. }) => {
-            Some(ContentSourceKind::ModrinthHosting)
-        }
         Some(InstanceLink::ImportedModpack { .. }) => {
             Some(ContentSourceKind::ImportedModpack)
-        }
-        Some(InstanceLink::SharedInstance { .. }) => {
-            Some(ContentSourceKind::SharedInstance)
         }
         _ => None,
     };
@@ -631,17 +623,12 @@ pub async fn set_instance_information(
         &instance_id,
         EditInstance {
             install_stage: Some(InstanceInstallStage::PackInstalling),
-            name: if matches!(&link, Some(InstanceLink::SharedInstance { .. }))
-            {
-                None
-            } else {
-                Some(
-                    description
-                        .override_title
-                        .clone()
-                        .unwrap_or_else(|| backup_name.to_string()),
-                )
-            },
+            name: Some(
+                description
+                    .override_title
+                    .clone()
+                    .unwrap_or_else(|| backup_name.to_string()),
+            ),
             icon_path: description
                 .icon
                 .as_ref()

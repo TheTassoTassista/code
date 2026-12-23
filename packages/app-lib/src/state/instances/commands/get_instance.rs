@@ -1,7 +1,6 @@
 use crate::state::instances::{
     ContentSet, IconConfig, Instance, InstanceLaunchOverrides, InstanceLink,
-    InstanceSyncedOptions, SharedInstanceAttachment,
-    adapters::sqlite::instance_rows,
+    InstanceSyncedOptions, adapters::sqlite::instance_rows,
 };
 use serde::{Deserialize, Serialize};
 use sqlx::SqlitePool;
@@ -13,7 +12,6 @@ pub struct InstanceMetadata {
     pub icon_config: Option<IconConfig>,
     pub applied_content_set: ContentSet,
     pub link: InstanceLink,
-    pub shared_instance: Option<SharedInstanceAttachment>,
     #[serde(default)]
     pub quarantined: bool,
     #[serde(default)]
@@ -86,20 +84,13 @@ fn instance_metadata(
     record: instance_rows::InstanceMetadataRecord,
     quarantined: bool,
 ) -> InstanceMetadata {
-    let owned = record
-        .shared_instance
-        .as_ref()
-        .is_some_and(|attachment| !attachment.role.is_member());
-    let member_locked = quarantined && !owned;
-
     InstanceMetadata {
-        launch_blocked: member_locked,
-        content_locked: member_locked,
+        launch_blocked: quarantined,
+        content_locked: quarantined,
         instance: record.instance,
         icon_config: record.icon_config,
         applied_content_set: record.applied_content_set,
         link: record.link,
-        shared_instance: record.shared_instance,
         quarantined,
         group_ids: record.group_ids,
         synced_options: record.synced_options,

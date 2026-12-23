@@ -45,20 +45,6 @@ pub struct Settings {
     pub advanced_filters_collapsed: bool,
     #[serde(default)]
     pub dismissed_photosensitivity_filter_warning: bool,
-    #[serde(default)]
-    pub friends_active_collapsed: bool,
-    #[serde(default)]
-    pub friends_online_collapsed: bool,
-    #[serde(default = "default_true")]
-    pub friends_offline_collapsed: bool,
-    #[serde(default = "default_true")]
-    pub friends_pending_collapsed: bool,
-    #[serde(default)]
-    pub friends_requests_collapsed: bool,
-
-    pub telemetry: bool,
-    pub discord_rpc: bool,
-    pub personalized_ads: bool,
 
     pub extra_launch_args: Vec<String>,
     pub custom_env_vars: Vec<(String, String)>,
@@ -134,7 +120,7 @@ impl Settings {
             SELECT
                 max_concurrent_writes, max_concurrent_downloads,
                 theme, locale, app_zoom, default_page, collapsed_navigation, hide_nametag_skins_page, advanced_rendering, native_decorations,
-                discord_rpc, developer_mode, telemetry, personalized_ads,
+                developer_mode,
                 json(extra_launch_args) extra_launch_args, json(custom_env_vars) custom_env_vars,
                 mc_memory_max, mc_force_fullscreen, mc_game_resolution_x, mc_game_resolution_y, hide_on_process_start,
                 hook_pre_launch, hook_wrapper, hook_post_exit, json(sandbox) sandbox,
@@ -149,11 +135,6 @@ impl Settings {
 				hide_installed_modpacks,
 				advanced_filters_collapsed,
 				dismissed_photosensitivity_filter_warning,
-				friends_active_collapsed,
-				friends_online_collapsed,
-				friends_offline_collapsed,
-				friends_pending_collapsed,
-				friends_requests_collapsed,
                 version
             FROM settings
             "
@@ -180,15 +161,7 @@ impl Settings {
             dismissed_photosensitivity_filter_warning: res
                 .dismissed_photosensitivity_filter_warning
                 == 1,
-            friends_active_collapsed: res.friends_active_collapsed == 1,
-            friends_online_collapsed: res.friends_online_collapsed == 1,
-            friends_offline_collapsed: res.friends_offline_collapsed == 1,
-            friends_pending_collapsed: res.friends_pending_collapsed == 1,
-            friends_requests_collapsed: res.friends_requests_collapsed == 1,
-            telemetry: res.telemetry == 1,
-            discord_rpc: res.discord_rpc == 1,
             developer_mode: res.developer_mode == 1,
-            personalized_ads: res.personalized_ads == 1,
             extra_launch_args: res
                 .extra_launch_args
                 .as_ref()
@@ -278,61 +251,53 @@ impl Settings {
                 advanced_rendering = $7,
                 native_decorations = $8,
 
-                discord_rpc = $9,
-                developer_mode = $10,
-                telemetry = $11,
-                personalized_ads = $12,
+                developer_mode = $9,
 
-                extra_launch_args = jsonb($13),
-                custom_env_vars = jsonb($14),
-                mc_memory_max = $15,
-                mc_force_fullscreen = $16,
-                mc_game_resolution_x = $17,
-                mc_game_resolution_y = $18,
-                hide_on_process_start = $19,
+                extra_launch_args = jsonb($10),
+                custom_env_vars = jsonb($11),
+                mc_memory_max = $12,
+                mc_force_fullscreen = $13,
+                mc_game_resolution_x = $14,
+                mc_game_resolution_y = $15,
+                hide_on_process_start = $16,
 
-                hook_pre_launch = $20,
-                hook_wrapper = $21,
-                hook_post_exit = $22,
+                hook_pre_launch = $17,
+                hook_wrapper = $18,
+                hook_post_exit = $19,
 
-                custom_dir = $23,
-                prev_custom_dir = $24,
-                migrated = $25,
+                custom_dir = $20,
+                prev_custom_dir = $21,
+                migrated = $22,
 
-                toggle_sidebar = $26,
-                feature_flags = $27,
-                hide_nametag_skins_page = $28,
+                toggle_sidebar = $23,
+                feature_flags = $24,
+                hide_nametag_skins_page = $25,
 
-                skipped_update = $29,
-                pending_update_toast_for_version = $30,
-                auto_download_updates = $31,
+                skipped_update = $26,
+                pending_update_toast_for_version = $27,
+                auto_download_updates = $28,
 
-                sync_theme_across_devices = $32,
-                sync_behavior_across_devices = $33,
-				sync_features_across_devices = $34,
-				show_files_tab_in_instances = $35,
-				show_worlds_tab_in_instances = $36,
-				show_screenshots_tab_in_instances = $37,
-				show_skin_selector_in_sidebar = $38,
+                sync_theme_across_devices = $29,
+                sync_behavior_across_devices = $30,
+				sync_features_across_devices = $31,
+				show_files_tab_in_instances = $32,
+				show_worlds_tab_in_instances = $33,
+				show_screenshots_tab_in_instances = $34,
+				show_skin_selector_in_sidebar = $35,
 
-				version = $39,
-				refocus_on_game_close = $40,
-				compact_instance_cards = $41,
-				show_play_time = $42,
-				warn_on_unknown_modpacks = $43,
-				skip_non_essential_warnings = $44,
-				show_jump_in = $45,
-				always_show_copy_details = $46,
-				hide_installed_modpacks = $47,
-				advanced_filters_collapsed = $48,
-				dismissed_photosensitivity_filter_warning = $49,
-				friends_active_collapsed = $50,
-				friends_online_collapsed = $51,
-				friends_offline_collapsed = $52,
-				friends_pending_collapsed = $53,
-				sandbox = jsonb($54),
-                app_zoom = $55,
-				friends_requests_collapsed = $56
+				version = $36,
+				refocus_on_game_close = $37,
+				compact_instance_cards = $38,
+				show_play_time = $39,
+				warn_on_unknown_modpacks = $40,
+				skip_non_essential_warnings = $41,
+				show_jump_in = $42,
+				always_show_copy_details = $43,
+				hide_installed_modpacks = $44,
+				advanced_filters_collapsed = $45,
+				dismissed_photosensitivity_filter_warning = $46,
+				sandbox = jsonb($47),
+                app_zoom = $48
             ",
             max_concurrent_writes,
             max_concurrent_downloads,
@@ -342,10 +307,7 @@ impl Settings {
             self.collapsed_navigation,
             self.advanced_rendering,
             self.native_decorations,
-            self.discord_rpc,
             self.developer_mode,
-            self.telemetry,
-            self.personalized_ads,
             extra_launch_args,
             custom_env_vars,
             self.memory.maximum,
@@ -383,13 +345,8 @@ impl Settings {
             self.hide_installed_modpacks,
             self.advanced_filters_collapsed,
             self.dismissed_photosensitivity_filter_warning,
-            self.friends_active_collapsed,
-            self.friends_online_collapsed,
-            self.friends_offline_collapsed,
-            self.friends_pending_collapsed,
             sandbox,
             app_zoom,
-            self.friends_requests_collapsed,
         )
         .execute(exec)
         .await?;

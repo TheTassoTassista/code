@@ -1,12 +1,11 @@
 <script setup lang="ts">
-import { DropdownIcon, EditIcon, TrashIcon, UnknownIcon } from '@modrinth/assets'
+import { DropdownIcon, EditIcon, TrashIcon } from '@modrinth/assets'
 import {
 	Accordion,
 	Button,
 	commonMessages,
 	defineMessages,
 	IconButton,
-	Tooltip,
 	useScrollViewport,
 	useVIntl,
 } from '@modrinth/ui'
@@ -21,7 +20,6 @@ type SkinSectionKind = 'saved' | 'default'
 
 interface DefaultSkinSection {
 	title: string
-	infoTooltip?: string
 	skins: Skin[]
 }
 
@@ -29,7 +27,6 @@ interface SkinSection {
 	key: string
 	title: string
 	kind: SkinSectionKind
-	infoTooltip?: string
 	skins: Skin[]
 }
 
@@ -135,7 +132,6 @@ const sections = computed<SkinSection[]>(() =>
 			key: defaultSkinSectionKey(section.title),
 			title: section.title,
 			kind: 'default' as const,
-			infoTooltip: section.infoTooltip,
 			skins: section.skins,
 		})),
 	]
@@ -385,19 +381,6 @@ function getSectionHeightEstimate(section: SkinSection, index: number) {
 					>
 						{{ section.title }}
 					</span>
-					<Tooltip v-if="section.infoTooltip" theme="dismissable-prompt" placement="top">
-						<span
-							class="inline-flex size-6 shrink-0 items-center justify-center text-secondary transition-colors group-hover:text-primary"
-							@click.stop
-						>
-							<UnknownIcon class="size-5" />
-						</span>
-						<template #popper>
-							<p class="m-0 max-w-96 text-wrap text-sm font-medium leading-tight">
-								{{ section.infoTooltip }}
-							</p>
-						</template>
-					</Tooltip>
 				</template>
 
 				<Draggable

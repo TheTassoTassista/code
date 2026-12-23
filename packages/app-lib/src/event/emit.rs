@@ -1,4 +1,4 @@
-use super::{FriendPayload, LoadingBarId};
+use super::LoadingBarId;
 #[cfg(feature = "tauri")]
 use crate::event::{
     AppEvent, InstanceGroupsChangedPayload, InstancePayload, LoadingPayload,
@@ -246,17 +246,6 @@ pub async fn emit_onboarding_checklist(
         let event_state = crate::EventState::get();
         event_state.send(AppEvent::OnboardingChecklist(checklist))?;
     }
-    Ok(())
-}
-
-#[allow(unused_variables)]
-pub async fn emit_friend(payload: FriendPayload) -> crate::Result<()> {
-    #[cfg(feature = "tauri")]
-    {
-        let event_state = crate::EventState::get();
-        event_state.send(AppEvent::Friend(payload))?;
-    }
-
     Ok(())
 }
 

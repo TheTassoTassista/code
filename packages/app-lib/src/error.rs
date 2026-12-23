@@ -4,7 +4,6 @@ use crate::state::MinecraftAuthenticationError;
 use crate::util;
 use crate::util::io::IOError;
 use crate::util::jre::JREError;
-use async_tungstenite::tungstenite;
 use data_url::DataUrlError;
 use hickory_resolver::net::NetError;
 use serde::{Deserialize, Serialize};
@@ -47,23 +46,6 @@ impl LabrinthError {
     }
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-pub enum SharedInstanceUnavailableReason {
-    Deleted,
-    AccessRevoked,
-    Quarantined,
-}
-
-impl std::fmt::Display for SharedInstanceUnavailableReason {
-    fn fmt(&self, fmt: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        match self {
-            Self::Deleted => write!(fmt, "deleted"),
-            Self::AccessRevoked => write!(fmt, "access_revoked"),
-            Self::Quarantined => write!(fmt, "quarantined"),
-        }
-    }
-}
-
 #[derive(thiserror::Error, Debug)]
 pub enum ErrorKind {
     #[error("pack sync inputs changed during preparation")]
@@ -83,11 +65,6 @@ pub enum ErrorKind {
 
     #[error("NBT data structure error: {0}")]
     NBTReprError(#[from] quartz_nbt::NbtReprError),
-
-    #[error("serialization error (websocket): {0}")]
-    WebsocketSerializationError(
-        #[from] ariadne::networking::serialization::SerializationError,
-    ),
 
     #[error("error parsing UUID: {0}")]
     UUIDError(#[from] uuid::Error),
@@ -119,12 +96,6 @@ pub enum ErrorKind {
     #[error("too many requests, retry in {}", format_duration(*.retry_in))]
     RateLimited { retry_in: Duration },
 
-    #[error("websocket error: {0}")]
-    WSError(#[from] async_tungstenite::tungstenite::Error),
-
-    #[error("websocket closed before {0} could be received")]
-    WSClosedError(String),
-
     #[error("incorrect SHA1 hash for download: {0} != {1}")]
     HashError(String, String),
 
@@ -136,25 +107,6 @@ pub enum ErrorKind {
 
     #[error("invalid input: {0}")]
     InputError(String),
-
-    #[error("shared instance unavailable: {0}")]
-    SharedInstanceUnavailable(SharedInstanceUnavailableReason),
-
-    #[error("shared instances api request failed")]
-    SharedInstancesApiError,
-
-    #[error("you are not allowed to share {0}")]
-    SharedInstanceFileNotAllowed(String),
-
-    #[error(
-        "a newer version of this shared instance was pushed from another Modrinth App installation"
-    )]
-    SharedInstanceOwnerBehind,
-
-    #[error(
-        "you have reached the maximum number of shared instances you can own"
-    )]
-    SharedInstanceLimitReached,
 
     #[error("join handle error: {0}")]
     JoinError(#[from] tokio::task::JoinError),
@@ -235,9 +187,6 @@ pub enum ErrorKind {
     #[error("deserialization error: {0}")]
     DeserializationError(#[from] serde::de::value::Error),
 
-    #[error("Discord IPC error: {0}")]
-    DiscordRichPresenceError(#[from] discord_rich_presence::error::Error),
-
     #[error("login canceled")]
     LoginCanceled,
 
@@ -313,23 +262,6 @@ pub type Error = anyhow::Error;
 impl ErrorKind {
     fn code(&self) -> &'static str {
         match self {
-            Self::SharedInstanceUnavailable(reason) => match reason {
-                SharedInstanceUnavailableReason::Deleted => {
-                    "shared_instance_deleted"
-                }
-                SharedInstanceUnavailableReason::AccessRevoked => {
-                    "shared_instance_access_revoked"
-                }
-                SharedInstanceUnavailableReason::Quarantined => {
-                    "shared_instance_quarantined"
-                }
-            },
-            Self::SharedInstancesApiError => "shared_instances_api_error",
-            Self::SharedInstanceFileNotAllowed(_) => {
-                "shared_instance_file_not_allowed"
-            }
-            Self::SharedInstanceOwnerBehind => "shared_instance_owner_behind",
-            Self::SharedInstanceLimitReached => "shared_instance_limit_reached",
             Self::HashError(_, _) => "hash_error",
             Self::LoginCanceled => "login_canceled",
             Self::NotLoggedIn => "not_logged_in",
@@ -340,8 +272,6 @@ impl ErrorKind {
             Self::NoValueFor(_) | Self::MetadataError(_) => "metadata_error",
             Self::FetchError(_)
             | Self::ApiIsDownError(_)
-            | Self::WSError(_)
-            | Self::WSClosedError(_)
             | Self::DNSError(_)
             | Self::RateLimited { .. } => "network_error",
             Self::ZipError(_) => "archive_error",
@@ -397,10 +327,7 @@ pub fn error_code(error: &Error) -> &'static str {
         error.code()
     } else if error.is::<LabrinthError>() {
         "api_error"
-    } else if error.is::<reqwest::Error>()
-        || error.is::<tungstenite::Error>()
-        || error.is::<NetError>()
-    {
+    } else if error.is::<reqwest::Error>() || error.is::<NetError>() {
         "network_error"
     } else if error.is::<JREError>() {
         "java_error"

@@ -6,8 +6,6 @@
 
 use anyhow::Context;
 use native_dialog::{DialogBuilder, MessageLevel};
-use std::env;
-use std::sync::atomic::{AtomicBool, Ordering};
 use tauri::{Listener, Manager};
 use tauri_plugin_fs::FsExt;
 use theseus::prelude::*;
@@ -16,11 +14,6 @@ mod api;
 
 #[cfg(target_os = "macos")]
 mod macos;
-
-#[cfg(feature = "updater")]
-mod updater_impl;
-#[cfg(not(feature = "updater"))]
-mod updater_impl_noop;
 
 // Should be called in launcher initialization
 #[tracing::instrument(skip_all)]
@@ -82,18 +75,6 @@ fn is_dev() -> bool {
     cfg!(debug_assertions)
 }
 
-#[tauri::command]
-fn are_updates_enabled() -> bool {
-    cfg!(feature = "updater")
-        && env::var("MODRINTH_EXTERNAL_UPDATE_PROVIDER").is_err()
-}
-
-#[cfg(feature = "updater")]
-pub use updater_impl::*;
-
-#[cfg(not(feature = "updater"))]
-pub use updater_impl_noop::*;
-
 // Toggles decorations
 #[tauri::command]
 async fn toggle_decorations(b: bool, window: tauri::Window) -> api::Result<()> {
@@ -106,18 +87,6 @@ async fn toggle_decorations(b: bool, window: tauri::Window) -> api::Result<()> {
 #[tauri::command]
 fn restart_app(app: tauri::AppHandle) {
     app.restart();
-}
-
-#[derive(Default)]
-struct RestartAfterPendingUpdate(AtomicBool);
-
-#[tauri::command]
-async fn set_restart_after_pending_update(
-    should_restart: bool,
-    restart: tauri::State<'_, RestartAfterPendingUpdate>,
-) -> api::Result<()> {
-    restart.0.store(should_restart, Ordering::Relaxed);
-    Ok(())
 }
 
 // if Tauri app is called with arguments, then those arguments will be treated as commands
@@ -177,21 +146,6 @@ fn main() {
             .on_menu_event(macos::menu::handle_event);
     }
 
-    #[cfg(feature = "updater")]
-    {
-        use tauri_plugin_http::reqwest::header::{HeaderValue, USER_AGENT};
-        use theseus::launcher_user_agent;
-        builder = builder.plugin(
-            tauri_plugin_updater::Builder::new()
-                .header(
-                    USER_AGENT,
-                    HeaderValue::from_str(&launcher_user_agent()).unwrap(),
-                )
-                .unwrap()
-                .build(),
-        );
-    }
-
     builder = builder
         .plugin(tauri_plugin_single_instance::init(|app, args, _cwd| {
             if let Some(payload) = args.get(1) {
@@ -206,7 +160,6 @@ fn main() {
                 let _ = win.set_focus();
             }
         }))
-        .plugin(tauri_plugin_http::init())
         .plugin(tauri_plugin_os::init())
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_deep_link::init())
@@ -325,7 +278,6 @@ fn main() {
 
     builder = builder
         .plugin(api::auth::init())
-        .plugin(api::mr_auth::init())
         .plugin(api::onboarding_checklist::init())
         .plugin(api::import::init())
         .plugin(api::install::init())
@@ -335,7 +287,6 @@ fn main() {
         .plugin(api::metadata::init())
         .plugin(api::minecraft_skins::init())
         .plugin(api::process::init())
-        .plugin(api::reports::init())
         .plugin(api::settings::init())
         .plugin(api::shortcuts::init())
         .plugin(api::tags::init())
@@ -343,19 +294,10 @@ fn main() {
         .plugin(api::utils::init())
         .plugin(api::cache::init())
         .plugin(api::files::init())
-        .plugin(api::ads::init())
-        .plugin(api::friends::init())
         .plugin(api::worlds::init())
-        .manage(PendingUpdateData::default())
-        .manage(RestartAfterPendingUpdate::default())
         .invoke_handler(tauri::generate_handler![
             initialize_state,
             is_dev,
-            are_updates_enabled,
-            get_update_size,
-            enqueue_update_for_installation,
-            remove_enqueued_update,
-            set_restart_after_pending_update,
             toggle_decorations,
             show_window,
             restart_app,
@@ -367,7 +309,7 @@ fn main() {
     match app {
         Ok(app) => {
             app.run(|app, event| {
-                #[cfg(not(any(feature = "updater", target_os = "macos")))]
+                #[cfg(not(target_os = "macos"))]
                 let _ = app;
 
                 if matches!(&event, tauri::RunEvent::ExitRequested { .. })
@@ -380,87 +322,6 @@ fn main() {
                     );
                 }
 
-                if matches!(&event, tauri::RunEvent::ExitRequested { .. })
-                    && !tauri::async_runtime::block_on(
-                        theseus::analytics::drain_events(
-                            std::time::Duration::from_secs(2),
-                        ),
-                    )
-                {
-                    tracing::warn!(
-                        "Failed to send queued analytics events before exit"
-                    );
-                }
-
-                #[cfg(feature = "updater")]
-                if matches!(&event, tauri::RunEvent::Exit) {
-                    let update_data = app.state::<PendingUpdateData>().inner();
-                    let should_restart = app
-                        .state::<RestartAfterPendingUpdate>()
-                        .0
-                        .load(Ordering::Relaxed);
-                    if let Some((update, data)) = &*update_data.0.lock().unwrap()
-                    {
-                        fn set_changelog_toast(version: Option<String>) {
-                            let toast_result: theseus::Result<()> = tauri::async_runtime::block_on(async move {
-                                let mut settings = settings::get().await?;
-                                settings.pending_update_toast_for_version = version;
-                                settings::set(settings).await?;
-                                Ok(())
-                            });
-                            if let Err(e) = toast_result {
-                                tracing::warn!(
-                                    "Failed to set pending_update_toast: {e}"
-                                )
-                            }
-                        }
-
-						let current_version = &app.package_info().version;
-						let mut version_parts = update.version.split('.');
-						let major = version_parts.next().and_then(|part| part.parse::<u64>().ok());
-						let minor = version_parts.next().and_then(|part| part.parse::<u64>().ok());
-						let is_major_update = major.zip(minor).is_some_and(|version| {
-							version > (current_version.major, current_version.minor)
-						});
-						set_changelog_toast(is_major_update.then(|| update.version.clone()));
-                        let update = if should_restart {
-                            (**update).clone()
-                        } else {
-                            (**update).clone().restart_after_install(false)
-                        };
-                        match update.install(data) {
-                            Ok(()) => {
-                                if should_restart {
-                                    tracing::info!(
-                                        "Pending update installed successfully (version {}); restarting because user requested reload",
-                                        update.version
-                                    );
-                                    app.restart();
-                                } else {
-                                    tracing::info!(
-                                        "Pending update installed successfully (version {}); exiting without relaunch (user did not request reload)",
-                                        update.version
-                                    );
-                                }
-                            }
-                            Err(e) => {
-                                tracing::error!(
-                                    "Pending update install failed (version {}): {e}",
-                                    update.version
-                                );
-                                set_changelog_toast(None);
-
-                                DialogBuilder::message()
-                                    .set_level(MessageLevel::Error)
-                                    .set_title("Update error")
-                                    .set_text(format!("Failed to install update due to an error:\n{e}"))
-                                    .alert()
-                                    .show()
-                                    .unwrap();
-                            }
-                        }
-                    }
-                }
                 #[cfg(target_os = "macos")]
                 if let tauri::RunEvent::Opened { urls } = event {
                     tracing::info!("Handling webview open {urls:?}");
@@ -526,8 +387,7 @@ fn main() {
 #[cfg(test)]
 mod tests {
     /// Builds a TLS config the way crates relying on rustls's process-level
-    /// provider do (e.g. async-tungstenite for the friends socket), with the
-    /// app's full dependency graph. This only fails here, not in app-lib's
+    /// provider do, with the app's full dependency graph. This only fails here, not in app-lib's
     /// own tests, because a conflicting provider feature can come from
     /// unifying app-lib's dependencies with the Tauri plugins'.
     #[test]

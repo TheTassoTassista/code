@@ -10,12 +10,10 @@ required-features = ["export-ts"]
 
 [dependencies]
 anyhow = { workspace = true }
-ariadne = { workspace = true }
 async-compression = { workspace = true, features = ["tokio", "zstd"] }
 async-minecraft-ping = { workspace = true, features = ["srv"] }
 async-recursion = { workspace = true }
 async-trait = { workspace = true }
-async-tungstenite = { workspace = true, features = ["tokio-runtime", "tokio-rustls-webpki-roots"] }
 async-walkdir = { workspace = true }
 base64 = { workspace = true }
 bon = { workspace = true }
@@ -27,7 +25,6 @@ dashmap = { workspace = true, features = ["serde"] }
 data-url = { workspace = true }
 derive_more = { workspace = true, features = ["display"] }
 dirs = { workspace = true }
-discord-rich-presence = { workspace = true }
 dunce = { workspace = true }
 either = { workspace = true }
 encoding_rs = { workspace = true }
@@ -46,7 +43,6 @@ infer = { workspace = true }
 itertools = { workspace = true }
 json5 = { workspace = true }
 minecraft-meta-manifest = { workspace = true }
-modrinth-app-analytics-sdk = { workspace = true }
 modrinth-content-management = { workspace = true }
 modrinth-sandbox = { workspace = true }
 modrinth-skin-rendering = { workspace = true, features = ["serde"] }

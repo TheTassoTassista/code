@@ -64,9 +64,7 @@
 				type="quiet"
 				:color="
 					buttonColors[type] && buttonColors[type] !== 'standard'
-						? buttonColors[type] === 'medal-promo'
-							? 'medal_promotion'
-							: buttonColors[type]
+						? buttonColors[type]
 						: undefined
 				"
 				:interaction="dismissHoverClasses[type] ? 'none' : undefined"

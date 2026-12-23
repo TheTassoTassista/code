@@ -102,9 +102,7 @@
 									:type="button.color && button.color !== 'standard' ? 'colored' : 'base'"
 									:color="
 										button.color && button.color !== 'standard'
-											? button.color === 'medal-promo'
-												? 'medal_promotion'
-												: button.color
+											? button.color
 											: undefined
 									"
 									@click="handleButtonClick(item, button)"

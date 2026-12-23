@@ -19,50 +19,6 @@
 		"window-state:default",
 		"window-state:allow-restore-state",
 		"window-state:allow-save-window-state",
-		{
-			"identifier": "http:default",
-			"allow": [
-				{
-					"url": "https://modrinth.com/*"
-				},
-				{
-					"url": "https://*.modrinth.com/*"
-				},
-				{
-					"url": "https://*.nodes.modrinth.com/*"
-				},
-				{
-					"url": "https://*.tail029726.ts.net/*"
-				},
-				{
-					"url": "https://api.mclo.gs/*"
-				},
-				{
-					"url": "https://fill.papermc.io/*"
-				},
-				{
-					"url": "https://api.purpurmc.org/*"
-				},
-				{
-					"url": "http://localhost:8000/*"
-				},
-				{
-					"url": "http://127.0.0.1:8000/*"
-				},
-				{
-					"url": "http://localhost:8080/*"
-				},
-				{
-					"url": "http://127.0.0.1:8080/*"
-				},
-				{
-					"url": "http://*.taila228c5.ts.net/*"
-				},
-				{
-					"url": "https://*.taila228c5.ts.net/*"
-				}
-			]
-		},
 		"dialog:allow-save",
 		"fs:allow-read-dir",
 		"fs:allow-read-file",
@@ -98,12 +54,10 @@
 		"logs:default",
 		"metadata:default",
 		"minecraft-skins:default",
-		"mr-auth:default",
 		"onboarding-checklist:default",
 		"instance:default",
 		"install:default",
 		"process:default",
-		"reports:default",
 		"cache:default",
 		"files:default",
 		"settings:default",
@@ -111,8 +65,6 @@
 		"tags:default",
 		"users:default",
 		"utils:default",
-		"ads:default",
-		"friends:default",
 		"worlds:default"
 	]
 }

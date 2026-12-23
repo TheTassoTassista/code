@@ -69,7 +69,6 @@ const colorVariables: Record<ButtonColor, string> = {
 	green: 'var(--color-green)',
 	blue: 'var(--color-blue)',
 	purple: 'var(--color-purple)',
-	medal_promotion: 'var(--medal-promotion-text-orange, var(--color-orange))',
 }
 
 const strokeVariables: Record<ButtonColor, string> = {
@@ -79,7 +78,6 @@ const strokeVariables: Record<ButtonColor, string> = {
 	green: 'var(--color-green-stroke)',
 	blue: 'var(--color-blue-stroke)',
 	purple: 'var(--color-purple-stroke)',
-	medal_promotion: 'var(--color-blue-stroke)',
 }
 
 const props = withDefaults(

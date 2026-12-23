@@ -71,8 +71,6 @@ export { default as InlineEditableText } from './InlineEditableText.vue'
 export type { InputAppearance, InputSize } from './inputs'
 export {
 	ColorPicker,
-	DateInput,
-	DatePicker,
 	Input,
 	InputClearButton,
 	InputFrame,

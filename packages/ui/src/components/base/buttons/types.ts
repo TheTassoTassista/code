@@ -17,7 +17,6 @@ export type ButtonColor =
 	| 'green'
 	| 'blue'
 	| 'purple'
-	| 'medal_promotion'
 
 export type ButtonVisualProps = {
 	size?: ButtonSize

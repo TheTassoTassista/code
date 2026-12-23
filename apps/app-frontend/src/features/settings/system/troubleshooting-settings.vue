@@ -217,7 +217,7 @@ async function handleExportDebugInfo() {
 				:model-value="appSettings.alwaysShowCopyDetails"
 				:disabled="copyDetailsMutation.isPending.value"
 				:aria-label="formatMessage(messages.alwaysShowCopyDetailsTitle)"
-				@update:model-value="copyDetailsMutation.mutate"
+				@update:model-value="(enabled) => copyDetailsMutation.mutate(enabled ?? false)"
 			/>
 		</div>
 	</div>
