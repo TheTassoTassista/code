@@ -1,5 +1,5 @@
 {
-  description = "Labrinth backend development environment";
+  description = "Desktop app development environment";
 
   inputs = {
     nixpkgs.url = "github:cachix/devenv-nixpkgs/rolling";
@@ -37,8 +37,6 @@
             clang
             openssl
             zlib
-            postgresql_15
-            redis
           ];
 
           # Fortify requires optimization, but Cargo debug builds compile native code with -O0.

@@ -7,7 +7,6 @@
 	- [Mutations](#mutations)
 		- [Optimistic updates](#optimistic-updates)
 	- [Query keys](#query-keys)
-	- [Key files](#key-files)
 
 # TanStack Query
 
@@ -19,11 +18,7 @@ A TanStack MCP server is available. Use `tanstack_doc` or `tanstack_search_docs`
 
 ## Setup
 
-`apps/frontend/src/plugins/tanstack.ts` configures TanStack Query as a Nuxt plugin. The plugin supports server-side rendering (SSR) hydration.
-
-The default stale time is 5 seconds. Get the `QueryClient` with `useQueryClient()` or `useAppQueryClient()`.
-
-`useAppQueryClient()` also operates in middleware.
+The default stale time is 5 seconds. Get the `QueryClient` with `useQueryClient()`.
 
 ## App Frontend
 
@@ -169,9 +164,3 @@ TanStack Query uses key prefixes during invalidation:
 // Invalidate all v3 project queries.
 queryClient.invalidateQueries({ queryKey: ['project', 'v3'] })
 ```
-
-## Key Files
-
-- `apps/frontend/src/plugins/tanstack.ts`: Contains the `QueryClient` setup and SSR hydration.
-- `apps/frontend/src/composables/query-client.ts`: Contains the `useAppQueryClient()` helper.
-- `apps/frontend/src/composables/queries/`: Contains reusable query-option factories.

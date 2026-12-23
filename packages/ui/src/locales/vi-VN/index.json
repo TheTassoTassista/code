@@ -275,18 +275,6 @@
   "button.upload-image": {
     "defaultMessage": "Tải ảnh lên"
   },
-  "changelog.justNow": {
-    "defaultMessage": "Vừa xong"
-  },
-  "changelog.product.app": {
-    "defaultMessage": "Ứng dụng"
-  },
-  "changelog.product.hosting": {
-    "defaultMessage": "Hosting"
-  },
-  "changelog.product.web": {
-    "defaultMessage": "Nền tảng"
-  },
   "collection-widget.empty-collection": {
     "defaultMessage": "Bộ sưu tập này đang trống."
   },
@@ -5720,9 +5708,6 @@
   "settings.language.coverage.label": {
     "defaultMessage": "Hỗ trợ {percentage}%"
   },
-  "settings.language.coverage.website-tooltip": {
-    "defaultMessage": "Khoảng {percentage}% trang web đã có sẵn bằng ngôn ngữ này."
-  },
   "settings.language.description": {
     "defaultMessage": "Chọn ngôn ngữ ưa thích của bạn cho {platform}. Các bản dịch được đóng góp bởi những tình nguyện viên trên <crowdin-link>Crowdin</crowdin-link>."
   },
@@ -5737,9 +5722,6 @@
   },
   "settings.language.platform.app": {
     "defaultMessage": "ứng dụng"
-  },
-  "settings.language.platform.site": {
-    "defaultMessage": "trang web"
   },
   "settings.language.title": {
     "defaultMessage": "Ngôn ngữ"
@@ -6834,4 +6816,3 @@
     "defaultMessage": "Loại"
   }
 }
-

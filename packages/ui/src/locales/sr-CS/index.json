@@ -275,18 +275,6 @@
   "button.upload-image": {
     "defaultMessage": "Postavi sliku"
   },
-  "changelog.justNow": {
-    "defaultMessage": "Upravo sada"
-  },
-  "changelog.product.app": {
-    "defaultMessage": "Aplikacija"
-  },
-  "changelog.product.hosting": {
-    "defaultMessage": "Hostiranje"
-  },
-  "changelog.product.web": {
-    "defaultMessage": "Platforma"
-  },
   "collection-widget.empty-collection": {
     "defaultMessage": "Ova kolekcija je prazna."
   },
@@ -5267,9 +5255,6 @@
   "settings.language.platform.app": {
     "defaultMessage": "aplikacija"
   },
-  "settings.language.platform.site": {
-    "defaultMessage": "stranica"
-  },
   "settings.language.title": {
     "defaultMessage": "Jezik"
   },
@@ -6024,4 +6009,3 @@
     "defaultMessage": "Tip"
   }
 }
-

@@ -1413,10 +1413,6 @@ export const languageSelectorMessages = defineMessages({
 		id: 'settings.language.platform.app',
 		defaultMessage: 'app',
 	},
-	platformSite: {
-		id: 'settings.language.platform.site',
-		defaultMessage: 'site',
-	},
 	languagesDescription: {
 		id: 'settings.language.description',
 		defaultMessage:

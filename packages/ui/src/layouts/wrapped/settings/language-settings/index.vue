@@ -22,11 +22,10 @@
 		</p>
 
 		<LanguageSettingsSelector
-			:product="product"
 			:current-locale="locale"
 			:locales="LOCALES"
 			:on-locale-change="onLocaleChange"
-			:coverage-by-locale="languageCoverage[product]"
+			:coverage-by-locale="languageCoverage.app"
 		/>
 	</div>
 </template>
@@ -43,20 +42,13 @@ import { languageCoverage } from './language-settings-coverage.generated'
 import LanguageSettingsSelector from './language-settings-selector.vue'
 
 const props = defineProps<{
-	product: 'app' | 'website'
 	persistLocale?: (locale: string) => void | Promise<void>
 }>()
 
 const { formatMessage } = useVIntl()
 const { locale, setLocale } = injectI18n()
 const { updatePreferences } = injectUserPreferences()
-const platform = computed(() =>
-	formatMessage(
-		props.product === 'app'
-			? languageSelectorMessages.platformApp
-			: languageSelectorMessages.platformSite,
-	),
-)
+const platform = computed(() => formatMessage(languageSelectorMessages.platformApp))
 
 async function onLocaleChange(newLocale: string): Promise<void> {
 	await updatePreferences({ localization: { locale: newLocale } })

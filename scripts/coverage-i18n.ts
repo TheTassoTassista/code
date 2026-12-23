@@ -44,7 +44,7 @@ interface CoverageReport {
 
 type MessageEntry = string | { message?: string; defaultMessage?: string }
 type MessageFile = Record<string, MessageEntry>
-type LanguageProduct = 'app' | 'website'
+type LanguageProduct = 'app'
 
 interface LanguageCoverageStats {
 	percentage: number
@@ -55,10 +55,7 @@ interface LanguageCoverageStats {
 	unlocalizedStrings: number
 }
 
-type LanguageCoverageByProduct = Record<
-	LanguageProduct,
-	Record<string, LanguageCoverageStats>
->
+type LanguageCoverageByProduct = Record<LanguageProduct, Record<string, LanguageCoverageStats>>
 
 const PRODUCT_SCOPES: Record<
 	LanguageProduct,
@@ -67,10 +64,6 @@ const PRODUCT_SCOPES: Record<
 	app: {
 		sourceDirectories: ['apps/app-frontend/src', 'packages/ui/src'],
 		catalogScopes: ['apps/app-frontend', 'packages/ui'],
-	},
-	website: {
-		sourceDirectories: ['apps/frontend/src', 'packages/moderation/src', 'packages/ui/src'],
-		catalogScopes: ['packages/ui', 'packages/moderation', 'apps/frontend'],
 	},
 }
 
@@ -522,8 +515,7 @@ function getLocaleCodes(rootDir: string): string[] {
 		.readdirSync(localesDirectory, { withFileTypes: true })
 		.filter(
 			(entry) =>
-				entry.isDirectory() &&
-				fs.existsSync(path.join(localesDirectory, entry.name, 'index.json')),
+				entry.isDirectory() && fs.existsSync(path.join(localesDirectory, entry.name, 'index.json')),
 		)
 		.map((entry) => entry.name)
 		.sort((left, right) => left.localeCompare(right))
@@ -553,22 +545,19 @@ function generateLanguageCoverage(
 	rootDir: string,
 ): LanguageCoverageByProduct {
 	const localeCodes = getLocaleCodes(rootDir)
-	const coverage: LanguageCoverageByProduct = { app: {}, website: {} }
+	const coverage: LanguageCoverageByProduct = { app: {} }
 
 	for (const [product, definition] of Object.entries(PRODUCT_SCOPES) as [
 		LanguageProduct,
 		(typeof PRODUCT_SCOPES)[LanguageProduct],
 	][]) {
-		const sourceRoots = definition.sourceDirectories.map((directory) =>
-			`${path.join(rootDir, directory)}${path.sep}`,
+		const sourceRoots = definition.sourceDirectories.map(
+			(directory) => `${path.join(rootDir, directory)}${path.sep}`,
 		)
 		const productResults = results.filter((result) =>
 			sourceRoots.some((sourceRoot) => result.path.startsWith(sourceRoot)),
 		)
-		const localizedUsages = productResults.reduce(
-			(total, result) => total + result.i18nUsages,
-			0,
-		)
+		const localizedUsages = productResults.reduce((total, result) => total + result.i18nUsages, 0)
 		const unlocalizedStrings = productResults.reduce(
 			(total, result) => total + result.plainStrings.length,
 			0,
@@ -592,9 +581,7 @@ function generateLanguageCoverage(
 					? Math.round((translatedMessages / sourceEntries.length) * 100)
 					: 100
 			const percentage =
-				locale === 'en-US'
-					? 100
-					: Math.round((interfaceCoverage * translationCoverage) / 100)
+				locale === 'en-US' ? 100 : Math.round((interfaceCoverage * translationCoverage) / 100)
 
 			coverage[product][locale] = {
 				percentage,
@@ -613,7 +600,8 @@ function generateLanguageCoverage(
 function renderLanguageCoverageModule(coverage: LanguageCoverageByProduct): string {
 	const products = (
 		Object.entries(coverage) as [LanguageProduct, Record<string, LanguageCoverageStats>][]
-	).map(([product, locales]) => {
+	)
+		.map(([product, locales]) => {
 			const localeEntries = Object.entries(locales)
 				.map(
 					([locale, stats]) =>
@@ -762,12 +750,7 @@ function main() {
 	const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 
 	// Directories to scan for Vue files
-	const scanDirs = [
-		'apps/frontend/src',
-		'apps/app-frontend/src',
-		'packages/ui/src',
-		'packages/moderation/src',
-	]
+	const scanDirs = ['apps/app-frontend/src', 'packages/ui/src']
 
 	if (!jsonOutput && !quiet) {
 		console.log()

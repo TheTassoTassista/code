@@ -347,18 +347,6 @@
   "button.upload-image": {
     "defaultMessage": "Afbeelding uploaden"
   },
-  "changelog.justNow": {
-    "defaultMessage": "Zojuist"
-  },
-  "changelog.product.app": {
-    "defaultMessage": "App"
-  },
-  "changelog.product.hosting": {
-    "defaultMessage": "Hosten"
-  },
-  "changelog.product.web": {
-    "defaultMessage": "Platform"
-  },
   "collection-widget.empty-collection": {
     "defaultMessage": "Deze collectie is leeg."
   },
@@ -6038,9 +6026,6 @@
   "settings.language.coverage.label": {
     "defaultMessage": "{percentage}% ondersteund"
   },
-  "settings.language.coverage.website-tooltip": {
-    "defaultMessage": "Ongeveer {percentage}% van de Modrinth App is beschikbaar in deze taal."
-  },
   "settings.language.description": {
     "defaultMessage": "Kies de taal van je voorkeur voor het/de {platform}. De vertalingen worden aangeleverd door vrijwilligers <crowdin-link>op Crowdin</crowdin-link>."
   },
@@ -6055,9 +6040,6 @@
   },
   "settings.language.platform.app": {
     "defaultMessage": "app"
-  },
-  "settings.language.platform.site": {
-    "defaultMessage": "site"
   },
   "settings.language.title": {
     "defaultMessage": "Taal"

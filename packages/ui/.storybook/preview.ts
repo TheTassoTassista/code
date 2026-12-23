@@ -1,9 +1,4 @@
 import '../../assets/styles/defaults.css'
-// frontend css imports
-// import '../../../apps/frontend/src/assets/styles/global.css'
-// import '../../../apps/frontend/src/assets/styles/tailwind.css'
-// ---
-// app-frontend css imports
 import '../../../apps/app-frontend/src/assets/stylesheets/global.css'
 import './preview.css'
 

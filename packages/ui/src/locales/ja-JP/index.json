@@ -413,18 +413,6 @@
   "button.upload-image": {
     "defaultMessage": "画像をアップロード"
   },
-  "changelog.justNow": {
-    "defaultMessage": "今"
-  },
-  "changelog.product.app": {
-    "defaultMessage": "アプリ"
-  },
-  "changelog.product.hosting": {
-    "defaultMessage": "ホスティング"
-  },
-  "changelog.product.web": {
-    "defaultMessage": "プラットフォーム"
-  },
   "collection-widget.empty-collection": {
     "defaultMessage": "このコレクションにはまだ何もありません。"
   },
@@ -7640,9 +7628,6 @@
   "settings.language.coverage.label": {
     "defaultMessage": "{percentage}%翻訳済み"
   },
-  "settings.language.coverage.website-tooltip": {
-    "defaultMessage": "ウェブサイトの約{percentage}%がこの言語で利用可能です。"
-  },
   "settings.language.description": {
     "defaultMessage": "{platform}で使用する言語を選択してください。翻訳は<crowdin-link>Crowdin</crowdin-link>のボランティアによって提供されています。"
   },
@@ -7657,9 +7642,6 @@
   },
   "settings.language.platform.app": {
     "defaultMessage": "アプリ"
-  },
-  "settings.language.platform.site": {
-    "defaultMessage": "サイト"
   },
   "settings.language.title": {
     "defaultMessage": "言語"
@@ -8835,4 +8817,3 @@
     "defaultMessage": "タイプ"
   }
 }
-

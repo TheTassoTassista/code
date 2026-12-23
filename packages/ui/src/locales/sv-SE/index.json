@@ -314,18 +314,6 @@
   "button.upload-image": {
     "defaultMessage": "Ladda upp bild"
   },
-  "changelog.justNow": {
-    "defaultMessage": "Just nu"
-  },
-  "changelog.product.app": {
-    "defaultMessage": "App"
-  },
-  "changelog.product.hosting": {
-    "defaultMessage": "Hosting"
-  },
-  "changelog.product.web": {
-    "defaultMessage": "Plattform"
-  },
   "collection-widget.empty-collection": {
     "defaultMessage": "Den här samlingen är tom."
   },
@@ -6092,9 +6080,6 @@
   "settings.language.coverage.label": {
     "defaultMessage": "{percentage} % stött"
   },
-  "settings.language.coverage.website-tooltip": {
-    "defaultMessage": "Runt {percentage} % av webbsidan finns tillgängligt i det här språket."
-  },
   "settings.language.description": {
     "defaultMessage": "Välj språk för {platform}n. Översättningar görs av volontärer <crowdin-link>på Crowdin</crowdin-link>."
   },
@@ -6109,9 +6094,6 @@
   },
   "settings.language.platform.app": {
     "defaultMessage": "app"
-  },
-  "settings.language.platform.site": {
-    "defaultMessage": "webbsida"
   },
   "settings.language.title": {
     "defaultMessage": "Språk"

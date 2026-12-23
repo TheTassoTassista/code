@@ -437,18 +437,6 @@
   "button.upload-image": {
     "defaultMessage": "Загрузить изображение"
   },
-  "changelog.justNow": {
-    "defaultMessage": "Только что"
-  },
-  "changelog.product.app": {
-    "defaultMessage": "App"
-  },
-  "changelog.product.hosting": {
-    "defaultMessage": "Hosting"
-  },
-  "changelog.product.web": {
-    "defaultMessage": "Платформа"
-  },
   "collection-widget.empty-collection": {
     "defaultMessage": "Коллекция пуста."
   },
@@ -7634,9 +7622,6 @@
   "settings.language.coverage.label": {
     "defaultMessage": "Поддерживается {percentage}%"
   },
-  "settings.language.coverage.website-tooltip": {
-    "defaultMessage": "Около {percentage}% сайта переведено на этот язык."
-  },
   "settings.language.description": {
     "defaultMessage": "Выберите язык {platform}. Переводы выполнены сообществом <crowdin-link>на Crowdin</crowdin-link>."
   },
@@ -7651,9 +7636,6 @@
   },
   "settings.language.platform.app": {
     "defaultMessage": "приложения"
-  },
-  "settings.language.platform.site": {
-    "defaultMessage": "сайта"
   },
   "settings.language.title": {
     "defaultMessage": "Язык"

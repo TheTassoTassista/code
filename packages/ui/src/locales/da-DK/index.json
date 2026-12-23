@@ -212,18 +212,6 @@
   "button.upload-image": {
     "defaultMessage": "Upload billede"
   },
-  "changelog.justNow": {
-    "defaultMessage": "Lige nu"
-  },
-  "changelog.product.app": {
-    "defaultMessage": "App"
-  },
-  "changelog.product.hosting": {
-    "defaultMessage": "Hosting"
-  },
-  "changelog.product.web": {
-    "defaultMessage": "Platform"
-  },
   "collection-widget.loading-projects": {
     "defaultMessage": "Indlæser projekter..."
   },
@@ -1982,9 +1970,6 @@
   "settings.language.platform.app": {
     "defaultMessage": "app"
   },
-  "settings.language.platform.site": {
-    "defaultMessage": "hjemmeside"
-  },
   "settings.language.title": {
     "defaultMessage": "Sprog"
   },
@@ -2088,4 +2073,3 @@
     "defaultMessage": "Du har ændringer, der ikke er gemt"
   }
 }
-

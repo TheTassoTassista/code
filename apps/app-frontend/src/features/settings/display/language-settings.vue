@@ -1,5 +1,5 @@
 <template>
-	<SharedLanguageSettings product="app" :persist-locale="persistLocale" />
+	<SharedLanguageSettings :persist-locale="persistLocale" />
 </template>
 
 <script setup lang="ts">
