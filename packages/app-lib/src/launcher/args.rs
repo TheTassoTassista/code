@@ -556,4 +556,42 @@ mod tests {
 
         Ok(())
     }
+
+    #[test]
+    fn account_details_reach_the_game() -> crate::Result<()> {
+        let uuid = Uuid::from_u128(1);
+        let folder = Path::new("game");
+
+        for (token, user_type) in [("secret", "msa"), ("0", "legacy")] {
+            let parsed = get_minecraft_arguments(
+                None,
+                Some(
+                    "${auth_player_name} ${auth_uuid} ${auth_access_token} ${user_type}",
+                ),
+                token,
+                user_type,
+                "Banana_1",
+                uuid,
+                "1.21.1",
+                "17",
+                folder,
+                folder,
+                &VersionType::Release,
+                WindowSize(854, 480),
+                "amd64",
+                &QuickPlayType::None,
+                QuickPlayVersion {
+                    server: QuickPlayServerVersion::Builtin,
+                    singleplayer: QuickPlaySingleplayerVersion::Builtin,
+                },
+            )?;
+
+            assert_eq!(
+                parsed,
+                ["Banana_1", &uuid.simple().to_string(), token, user_type]
+            );
+        }
+
+        Ok(())
+    }
 }

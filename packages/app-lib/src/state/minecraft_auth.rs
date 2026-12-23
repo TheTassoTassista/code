@@ -776,14 +776,8 @@ impl Credentials {
 
                     if auth_error.is_some_and(|error| error.is_invalid_grant())
                     {
-                        Self::remove(creds.offline_profile.id, exec).await?;
-
-                        if let Some((_, mut user)) =
-                            Self::get_all(exec).await?.into_iter().next()
-                        {
-                            user.active = true;
-                            user.upsert(exec).await?;
-                        }
+                        Self::remove_rejected(creds.offline_profile.id, exec)
+                            .await?;
 
                         return Ok(None);
                     }
@@ -794,6 +788,27 @@ impl Credentials {
         } else {
             Ok(None)
         }
+    }
+
+    /// Removes an account whose login was rejected and activates another Microsoft
+    /// account, if any. Offline accounts are never activated here, because playing
+    /// under a different identity must be the player's choice.
+    async fn remove_rejected(
+        uuid: Uuid,
+        exec: impl sqlx::Executor<'_, Database = sqlx::Sqlite> + Copy,
+    ) -> crate::Result<()> {
+        Self::remove(uuid, exec).await?;
+
+        if let Some((_, mut user)) = Self::get_all(exec)
+            .await?
+            .into_iter()
+            .find(|(_, user)| !user.is_offline())
+        {
+            user.active = true;
+            user.upsert(exec).await?;
+        }
+
+        Ok(())
     }
 
     /// Fetches the currently selected credentials from the database without
@@ -2001,6 +2016,13 @@ mod tests {
                 ("Tester".into(), true, "offline".into()),
             ]
         );
+
+        sqlx::query("UPDATE minecraft_users SET active = FALSE")
+            .execute(&pool)
+            .await?;
+        Credentials::remove_rejected(premium.offline_profile.id, &pool).await?;
+        assert!(Credentials::get_active(&pool).await?.is_none());
+        assert_eq!(Credentials::get_all(&pool).await?.len(), 1);
 
         Ok(())
     }
