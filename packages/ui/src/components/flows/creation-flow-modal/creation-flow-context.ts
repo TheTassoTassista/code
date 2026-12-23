@@ -1,34 +1,20 @@
-import type { Archon, Kyros, LauncherMeta, LocalFile, UploadProgress } from '@modrinth/api-client'
+import type { LauncherMeta } from '@modrinth/api-client'
 import { useQueryClient } from '@tanstack/vue-query'
 import { computed, type ComputedRef, nextTick, type Ref, ref, type ShallowRef, watch } from 'vue'
 import type { ComponentExposed } from 'vue-component-type-helpers'
 
 import { useDebugLogger } from '#ui/composables/debug-logger'
-import {
-	defineMessages,
-	type MessageDescriptor,
-	useVIntl,
-	type VIntlFormatters,
-} from '#ui/composables/i18n'
-import { type ServerInviteLink, useServerInviteLink } from '#ui/composables/server-sharing'
+import { defineMessages, useVIntl, type VIntlFormatters } from '#ui/composables/i18n'
 import { formatLoaderLabel } from '#ui/utils/loaders'
 
 import { createContext, injectModrinthClient, injectNotificationManager } from '../../../providers'
 import type { ImportableLauncher } from '../../../providers/instance-import'
 import type { MultiStageModal, StageConfigInput } from '../../base'
 import type { ComboboxOption } from '../../base/Combobox.vue'
-import { installServerContent, prepareServerContent, searchServerContent } from './server-content'
 import { stageConfigs } from './stages'
 
-export type FlowType = 'world' | 'server-onboarding' | 'reset-server' | 'instance'
-export type SetupType = 'modpack' | 'curseforge' | 'custom' | 'vanilla'
-
-/** A CurseForge pack picked in the browser, or dropped from disk in the app. */
-export type CurseForgePackFile = File | LocalFile
-export type Gamemode = 'survival' | 'creative' | 'hardcore'
-export type Difficulty = 'peaceful' | 'easy' | 'normal' | 'hard'
+export type SetupType = 'modpack' | 'custom' | 'vanilla'
 export type LoaderVersionType = 'stable' | 'latest' | 'other'
-export type GeneratorSettingsMode = 'default' | 'flat' | 'custom'
 export type LoaderManifest = LauncherMeta.Manifest.v0.Manifest
 export type LoaderManifestResolver = (loader: string) => Promise<LoaderManifest>
 export interface LoaderVersionEntry {
@@ -38,41 +24,15 @@ export interface LoaderVersionEntry {
 
 const loaderManifestQueryKey = (loader: string) =>
 	['creation-flow', 'loader-manifest', loader] as const
-const paperSupportedVersionsQueryKey = ['creation-flow', 'paper', 'supported-versions'] as const
-const purpurSupportedVersionsQueryKey = ['creation-flow', 'purpur', 'supported-versions'] as const
 
 export const creationFlowMessages = defineMessages({
-	createWorldTitle: {
-		id: 'creation-flow.title.create-world',
-		defaultMessage: 'Create world',
-	},
-	setUpServerTitle: {
-		id: 'creation-flow.title.set-up-server',
-		defaultMessage: 'Set up server',
-	},
-	resetServerTitle: {
-		id: 'creation-flow.title.reset-server',
-		defaultMessage: 'Reset server',
-	},
 	createInstanceTitle: {
 		id: 'creation-flow.title.create-instance',
 		defaultMessage: 'Create instance',
 	},
-	createWorldButton: {
-		id: 'creation-flow.button.create-world',
-		defaultMessage: 'Create world',
-	},
 	createInstanceButton: {
 		id: 'creation-flow.button.create-instance',
 		defaultMessage: 'Create instance',
-	},
-	setupServerButton: {
-		id: 'creation-flow.button.setup-server',
-		defaultMessage: 'Setup server',
-	},
-	finishButton: {
-		id: 'creation-flow.button.finish',
-		defaultMessage: 'Finish',
 	},
 	importInstanceTitle: {
 		id: 'creation-flow.title.import-instance',
@@ -87,13 +47,6 @@ export const creationFlowMessages = defineMessages({
 		defaultMessage: 'Import {count, plural, one {# instance} other {# instances}}',
 	},
 })
-
-export const flowTypeHeadingMessages: Record<FlowType, MessageDescriptor> = {
-	world: creationFlowMessages.createWorldTitle,
-	'server-onboarding': creationFlowMessages.setUpServerTitle,
-	'reset-server': creationFlowMessages.resetServerTitle,
-	instance: creationFlowMessages.createInstanceTitle,
-}
 
 export interface ModpackSelection {
 	projectId: string
@@ -149,43 +102,24 @@ export interface ProjectInstallCreateData {
 	gameVersion: string
 }
 
-/** Where CurseForge modpack links are resolved and installed. */
-export interface CurseForgeTarget {
-	worldId: string
-	auth?: Archon.Servers.v0.JWTAuth
-}
-
 export interface GeneratedInstanceIcon {
 	path: string
 	previewUrl: string
 }
 
 export interface CreationFlowContextValue {
-	// Flow
-	flowType: FlowType
 	formatMessage: VIntlFormatters['formatMessage']
 
 	// Configuration
 	availableLoaders: string[]
 	showSnapshotToggle: boolean
 	disableClose: boolean
-	isInitialSetup: boolean
 
 	// Initial values
-	initialLoader: string | null
-	initialGameVersion: string | null
 
 	// State
 	setupType: Ref<SetupType | null>
 	isImportMode: Ref<boolean>
-	worldName: Ref<string>
-	gamemode: Ref<Gamemode>
-	difficulty: Ref<Difficulty>
-	worldSeed: Ref<string>
-	worldTypeOption: Ref<string>
-	generateStructures: Ref<boolean>
-	generatorSettingsMode: Ref<GeneratorSettingsMode>
-	generatorSettingsCustom: Ref<string>
 
 	// Instance-specific state
 	instanceName: Ref<string>
@@ -205,23 +139,11 @@ export interface CreationFlowContextValue {
 	hideLoaderVersion: ComputedRef<boolean>
 	showSnapshots: Ref<boolean>
 	loaderVersionsCache: Ref<Record<string, LoaderManifest>>
-	paperSupportedVersions: Ref<Set<string> | null>
-	purpurSupportedVersions: Ref<Set<string> | null>
 
 	// Modpack state
 	modpackSelection: Ref<ModpackSelection | null>
 	modpackFile: Ref<File | null>
 	modpackFilePath: Ref<string | null>
-	curseforgeUrl: Ref<string>
-	curseforgeModpackFile: Ref<CurseForgePackFile | null>
-	curseforgeServerPackFile: Ref<CurseForgePackFile | null>
-	/** The modpack resolved from `curseforgeUrl`, for the file it was last queried with. */
-	curseforgeModpack: Ref<Kyros.FlameAnvil.v1.LinkQueryResponse | null>
-	/** The selected file of the resolved modpack. */
-	curseforgeFileId: Ref<number | null>
-	curseforgeFiles: Ref<Kyros.FlameAnvil.v1.LinkQueryFile[]>
-	/** Whether a dropped CurseForge modpack or server pack file is still being read. */
-	curseforgeProcessing: Ref<boolean>
 	projectInstall: Ref<ProjectInstallSelection | null>
 
 	// Project search state (persisted across stage navigation)
@@ -234,24 +156,11 @@ export interface CreationFlowContextValue {
 	importSelectedInstances: Ref<Record<string, Set<string>>>
 	importSearchQuery: Ref<string>
 
-	// Confirm stage
-	hardReset: Ref<boolean>
-
 	// Loading state (set when finish() is called, cleared on reset)
 	loading: Ref<boolean>
-	/** Progress of the upload shown by the uploading stage, `null` when nothing is uploading. */
-	uploadProgress: Ref<UploadProgress | null>
 	finishDisabled: ComputedRef<boolean>
 	finishDisabledTooltip: ComputedRef<string | undefined>
-	/** Invite link shown by the invite-friends stage of the server onboarding flow. */
-	invite: ServerInviteLink
-	inviteSubmitted: Ref<boolean>
-	inviteCompleted: Ref<boolean>
 	navigating: Ref<boolean>
-
-	// Backup state (set by InlineBackupCreator in reset-server flow)
-	isBackingUp: Ref<boolean>
-	cancelBackup: Ref<(() => void) | null>
 
 	// Modal
 	modal: ShallowRef<ComponentExposed<typeof MultiStageModal> | null>
@@ -266,24 +175,8 @@ export interface CreationFlowContextValue {
 	setSetupType: (type: SetupType) => void
 	setImportMode: () => void
 	browseModpacks: () => Promise<void>
-	selectProject: (projectId: string, projectType: string, versionId?: string) => Promise<void>
-	installServerContent: (serverId: string, worldId: string) => Promise<void>
+	selectProject: (projectId: string, projectType: string) => Promise<void>
 	finish: () => void
-	/**
-	 * Shows the uploading stage while `run` uploads, returning to the final stage if it fails.
-	 * The caller moves on from the uploading stage once it succeeds.
-	 */
-	trackUpload: <T>(
-		run: (onProgress: (progress: UploadProgress) => void) => Promise<T>,
-	) => Promise<T>
-	showInvite: (
-		serverId: string,
-		worldId: string,
-		siteUrl: string,
-		onDone: () => void | Promise<void>,
-	) => void
-	completeInvite: () => Promise<void>
-	buildProperties: () => Archon.Content.v1.PropertiesFields
 	fetchLoaderMetadata: (loader?: string | null) => Promise<void>
 	prefetchLoaderMetadata: () => Promise<void>
 
@@ -291,30 +184,19 @@ export interface CreationFlowContextValue {
 	searchProjects: (query: string, limit?: number) => Promise<ProjectSearchResult>
 	getProjectVersions: (projectId: string) => Promise<{ id: string }[]>
 	getLoaderManifest: LoaderManifestResolver | null
-	queryCurseForgeLink: (
-		link: string,
-		fileId?: number,
-	) => Promise<Kyros.FlameAnvil.v1.LinkQueryResponse>
-	listCurseForgeFiles: (projectId: number) => Promise<Kyros.FlameAnvil.v1.ProjectFilesResponse>
 }
 
 export const [injectCreationFlowContext, provideCreationFlowContext] =
 	createContext<CreationFlowContextValue>('CreationFlowModal')
 
-// TODO: replace with actual world count from the world list once available
-let worldCounter = 0
-
 export interface CreationFlowOptions {
 	availableLoaders?: string[]
 	showSnapshotToggle?: boolean
 	disableClose?: boolean
-	isInitialSetup?: boolean
-	initialLoader?: string
-	initialGameVersion?: string
 	fetchExistingInstanceNames?: () => Promise<string[]>
 	onBack?: () => boolean | void
 	browseModpacks?: () => Promise<void>
-	searchProjects?: (query: string, limit?: number) => Promise<ProjectSearchResult>
+	searchProjects: (query: string, limit?: number) => Promise<ProjectSearchResult>
 	prepareProjectInstall?: (
 		projectId: string,
 		projectType: string,
@@ -322,7 +204,6 @@ export interface CreationFlowOptions {
 	createProjectInstall?: (data: ProjectInstallCreateData) => Promise<void>
 	getProjectVersions?: (projectId: string) => Promise<{ id: string }[]>
 	getLoaderManifest?: LoaderManifestResolver
-	getCurseForgeTarget?: () => Promise<CurseForgeTarget>
 	randomizeInstanceIcon?: () => Promise<GeneratedInstanceIcon | null>
 	customizeInstanceIcon?: () => void
 	finishDisabled?: ComputedRef<boolean>
@@ -331,12 +212,11 @@ export interface CreationFlowOptions {
 
 export function createCreationFlowContext(
 	modal: ShallowRef<ComponentExposed<typeof MultiStageModal> | null>,
-	flowType: FlowType,
 	emit: {
 		browseModpacks: () => void
 		create: (config: CreationFlowContextValue) => void
 	},
-	options: CreationFlowOptions = {},
+	options: CreationFlowOptions,
 ): CreationFlowContextValue {
 	const debug = useDebugLogger('CreationFlow')
 	const client = injectModrinthClient()
@@ -346,35 +226,21 @@ export function createCreationFlowContext(
 	const availableLoaders = options.availableLoaders ?? ['fabric', 'neoforge', 'forge', 'quilt']
 	const showSnapshotToggle = options.showSnapshotToggle ?? false
 	const disableClose = options.disableClose ?? false
-	const isInitialSetup = options.isInitialSetup ?? false
-	const initialLoader = options.initialLoader ?? null
-	const initialGameVersion = options.initialGameVersion ?? null
 	const onBack = options.onBack ?? null
 	const randomizeInstanceIcon = options.randomizeInstanceIcon ?? null
 	const customizeInstanceIcon = options.customizeInstanceIcon ?? null
-	const searchProjects =
-		options.searchProjects ??
-		((query: string, limit?: number) => searchServerContent(client, query, limit))
+	const searchProjects = options.searchProjects
 	const prepareProjectInstall = options.prepareProjectInstall
 	const createProjectInstall = options.createProjectInstall
 	const getProjectVersions =
 		options.getProjectVersions ??
 		((projectId: string) => client.labrinth.versions_v3.getProjectVersions(projectId))
 	const getLoaderManifest = options.getLoaderManifest ?? null
-	const getCurseForgeTarget = options.getCurseForgeTarget
 	const finishDisabled = options.finishDisabled ?? computed(() => false)
 	const finishDisabledTooltip = options.finishDisabledTooltip ?? computed(() => undefined)
 
 	const setupType = ref<SetupType | null>(null)
 	const isImportMode = ref(false)
-	const worldName = ref('')
-	const gamemode = ref<Gamemode>('survival')
-	const difficulty = ref<Difficulty>('normal')
-	const worldSeed = ref('')
-	const worldTypeOption = ref('minecraft:normal')
-	const generateStructures = ref(true)
-	const generatorSettingsMode = ref<GeneratorSettingsMode>('default')
-	const generatorSettingsCustom = ref('')
 
 	// Instance-specific state
 	const instanceName = ref('')
@@ -397,8 +263,6 @@ export function createCreationFlowContext(
 	const selectedLoaderVersion = ref<string | null>(null)
 	const showSnapshots = ref(false)
 	const loaderVersionsCache = ref<Record<string, LoaderManifest>>({})
-	const paperSupportedVersions = ref<Set<string> | null>(null)
-	const purpurSupportedVersions = ref<Set<string> | null>(null)
 
 	const autoInstanceName = computed(() => {
 		const loader = selectedLoader.value
@@ -421,13 +285,6 @@ export function createCreationFlowContext(
 	const modpackSelection = ref<ModpackSelection | null>(null)
 	const modpackFile = ref<File | null>(null)
 	const modpackFilePath = ref<string | null>(null)
-	const curseforgeUrl = ref('')
-	const curseforgeModpackFile = ref<CurseForgePackFile | null>(null)
-	const curseforgeServerPackFile = ref<CurseForgePackFile | null>(null)
-	const curseforgeModpack = ref<Kyros.FlameAnvil.v1.LinkQueryResponse | null>(null)
-	const curseforgeFileId = ref<number | null>(null)
-	const curseforgeFiles = ref<Kyros.FlameAnvil.v1.LinkQueryFile[]>([])
-	const curseforgeProcessing = ref(false)
 	const projectInstall = ref<ProjectInstallSelection | null>(null)
 
 	// Project search state (persisted across stage navigation)
@@ -440,18 +297,9 @@ export function createCreationFlowContext(
 	const importSelectedInstances = ref<Record<string, Set<string>>>({})
 	const importSearchQuery = ref('')
 
-	const hardReset = ref(isInitialSetup)
 	const loading = ref(false)
-	const uploadProgress = ref<UploadProgress | null>(null)
-	const invite = useServerInviteLink()
-	const inviteSubmitted = ref(false)
-	const inviteCompleted = ref(false)
 	const navigating = ref(false)
-	let inviteOnDone: (() => void | Promise<void>) | null = null
-	const isBackingUp = ref(false)
-	const cancelBackup = ref<(() => void) | null>(null)
 
-	// hideLoaderChips: hides the entire loader chips section (only for vanilla world type in world/server flows)
 	const hideLoaderChips = computed(() => setupType.value === 'vanilla')
 
 	// hideLoaderVersion: hides the loader version section (vanilla world type OR vanilla selected as loader chip)
@@ -459,7 +307,7 @@ export function createCreationFlowContext(
 		() =>
 			setupType.value === 'vanilla' ||
 			selectedLoader.value === 'vanilla' ||
-			(flowType === 'instance' && projectInstall.value !== null),
+			projectInstall.value !== null,
 	)
 
 	function toApiLoaderName(loader: string): string {
@@ -486,48 +334,8 @@ export function createCreationFlowContext(
 		}
 	}
 
-	async function fetchPaperSupportedVersions() {
-		if (paperSupportedVersions.value) return
-		try {
-			paperSupportedVersions.value = await queryClient.fetchQuery({
-				queryKey: paperSupportedVersionsQueryKey,
-				queryFn: async () => {
-					const project = await client.paper.versions_v3.getProject()
-					return new Set(Object.values(project.versions).flat())
-				},
-				staleTime: Infinity,
-			})
-		} catch {
-			paperSupportedVersions.value = new Set()
-		}
-	}
-
-	async function fetchPurpurSupportedVersions() {
-		if (purpurSupportedVersions.value) return
-		try {
-			purpurSupportedVersions.value = await queryClient.fetchQuery({
-				queryKey: purpurSupportedVersionsQueryKey,
-				queryFn: async () => {
-					const project = await client.purpur.versions_v2.getProject()
-					return new Set(project.versions)
-				},
-				staleTime: Infinity,
-			})
-		} catch {
-			purpurSupportedVersions.value = new Set()
-		}
-	}
-
 	async function fetchLoaderMetadata(loader?: string | null) {
 		if (!loader || loader === 'vanilla') return
-		if (loader === 'paper') {
-			await fetchPaperSupportedVersions()
-			return
-		}
-		if (loader === 'purpur') {
-			await fetchPurpurSupportedVersions()
-			return
-		}
 		await fetchLoaderManifest(loader)
 	}
 
@@ -540,26 +348,12 @@ export function createCreationFlowContext(
 	}
 
 	async function reset() {
-		invite.reset()
-		inviteSubmitted.value = false
-		inviteCompleted.value = false
 		navigating.value = false
-		uploadProgress.value = null
-		inviteOnDone = null
 		if (fetchExistingInstanceNames) {
 			existingInstanceNames.value = await fetchExistingInstanceNames()
 		}
 		setupType.value = null
 		isImportMode.value = false
-		worldCounter++
-		worldName.value = flowType === 'world' ? `World ${worldCounter}` : ''
-		gamemode.value = 'survival'
-		difficulty.value = 'normal'
-		worldSeed.value = ''
-		worldTypeOption.value = 'minecraft:normal'
-		generateStructures.value = true
-		generatorSettingsMode.value = 'default'
-		generatorSettingsCustom.value = ''
 
 		// Instance-specific
 		instanceName.value = ''
@@ -575,13 +369,6 @@ export function createCreationFlowContext(
 		modpackSelection.value = null
 		modpackFile.value = null
 		modpackFilePath.value = null
-		curseforgeUrl.value = ''
-		curseforgeModpackFile.value = null
-		curseforgeServerPackFile.value = null
-		curseforgeModpack.value = null
-		curseforgeFileId.value = null
-		curseforgeFiles.value = []
-		curseforgeProcessing.value = false
 		projectInstall.value = null
 		projectSearchProjectId.value = undefined
 		projectSearchOptions.value = []
@@ -592,10 +379,7 @@ export function createCreationFlowContext(
 		importSelectedInstances.value = {}
 		importSearchQuery.value = ''
 
-		hardReset.value = isInitialSetup
 		loading.value = false
-		isBackingUp.value = false
-		cancelBackup.value = null
 	}
 
 	function setSetupType(type: SetupType) {
@@ -603,16 +387,6 @@ export function createCreationFlowContext(
 		isImportMode.value = false
 		projectInstall.value = null
 		setupType.value = type
-		if (type === 'curseforge') {
-			modpackSelection.value = null
-			modpackFile.value = null
-			modpackFilePath.value = null
-			selectedLoader.value = null
-			selectedLoaderVersion.value = null
-			selectedGameVersion.value = null
-			modal.value?.setStage('curseforge')
-			return
-		}
 		if (type === 'modpack') {
 			selectedLoader.value = null
 			selectedLoaderVersion.value = null
@@ -658,13 +432,11 @@ export function createCreationFlowContext(
 		}
 	}
 
-	async function selectProject(projectId: string, projectType: string, versionId?: string) {
-		if (!prepareProjectInstall && flowType === 'instance') return
+	async function selectProject(projectId: string, projectType: string) {
+		if (!prepareProjectInstall) return
 
 		try {
-			const selection = prepareProjectInstall
-				? await prepareProjectInstall(projectId, projectType)
-				: await prepareServerContent(client, projectId, projectType, availableLoaders, versionId)
+			const selection = await prepareProjectInstall(projectId, projectType)
 			if (selection) {
 				setProjectInstall(selection)
 			} else {
@@ -722,106 +494,17 @@ export function createCreationFlowContext(
 		emit.create(contextValue)
 	}
 
-	async function trackUpload<T>(
-		run: (onProgress: (progress: UploadProgress) => void) => Promise<T>,
-	): Promise<T> {
-		uploadProgress.value = { loaded: 0, total: 0, progress: 0 }
-		modal.value?.setStage('uploading')
-		try {
-			return await run((progress) => (uploadProgress.value = progress))
-		} catch (error) {
-			modal.value?.setStage('final-config')
-			throw error
-		} finally {
-			uploadProgress.value = null
-		}
-	}
-
-	function showInvite(
-		serverId: string,
-		worldId: string,
-		siteUrl: string,
-		onDone: () => void | Promise<void>,
-	) {
-		if (flowType !== 'server-onboarding') return
-		inviteOnDone = onDone
-		inviteSubmitted.value = true
-		modal.value?.setStage('invite-friends')
-		loading.value = false
-		invite.start({ serverId, worldId, siteUrl })
-	}
-
-	async function completeInvite() {
-		if (!inviteSubmitted.value || inviteCompleted.value || loading.value || navigating.value) return
-		const onDone = inviteOnDone
-		inviteCompleted.value = true
-		invite.cancel()
-		modal.value?.hide()
-		try {
-			await onDone?.()
-		} catch (error) {
-			handleError(error as Error)
-		}
-	}
-
-	async function curseforgeTarget(): Promise<CurseForgeTarget> {
-		if (!getCurseForgeTarget) throw new Error('CurseForge modpacks are unavailable in this flow')
-		return getCurseForgeTarget()
-	}
-
-	async function queryCurseForgeLink(link: string, fileId?: number) {
-		const { worldId, auth } = await curseforgeTarget()
-		return client.kyros.flameanvil_v1.queryLink(worldId, { link, file_id: fileId }, { auth })
-	}
-
-	async function listCurseForgeFiles(projectId: number) {
-		const { worldId, auth } = await curseforgeTarget()
-		return client.kyros.flameanvil_v1.listProjectFiles(worldId, projectId, undefined, { auth })
-	}
-
-	function buildProperties(): Archon.Content.v1.PropertiesFields {
-		const isHardcore = gamemode.value === 'hardcore'
-		const known: Archon.Content.v1.KnownPropertiesFields = {
-			gamemode: isHardcore ? 'survival' : gamemode.value,
-			hardcore: isHardcore ? 'true' : 'false',
-			difficulty: difficulty.value,
-			level_seed: worldSeed.value || null,
-			level_type: worldTypeOption.value,
-			generate_structures: String(generateStructures.value),
-		}
-
-		if (generatorSettingsMode.value === 'flat') {
-			known.generator_settings = ''
-		} else if (generatorSettingsMode.value === 'custom' && generatorSettingsCustom.value) {
-			known.generator_settings = generatorSettingsCustom.value
-		}
-
-		return { known }
-	}
-
 	const resolvedStageConfigs = disableClose
 		? stageConfigs.map((stage) => ({ ...stage, disableClose: true }))
 		: stageConfigs
 
 	const contextValue: CreationFlowContextValue = {
-		flowType,
 		formatMessage,
 		availableLoaders,
 		showSnapshotToggle,
 		disableClose,
-		isInitialSetup,
-		initialLoader,
-		initialGameVersion,
 		setupType,
 		isImportMode,
-		worldName,
-		gamemode,
-		difficulty,
-		worldSeed,
-		worldTypeOption,
-		generateStructures,
-		generatorSettingsMode,
-		generatorSettingsCustom,
 		instanceName,
 		autoInstanceName,
 		instanceIcon,
@@ -837,18 +520,9 @@ export function createCreationFlowContext(
 		hideLoaderVersion,
 		showSnapshots,
 		loaderVersionsCache,
-		paperSupportedVersions,
-		purpurSupportedVersions,
 		modpackSelection,
 		modpackFile,
 		modpackFilePath,
-		curseforgeUrl,
-		curseforgeModpackFile,
-		curseforgeServerPackFile,
-		curseforgeModpack,
-		curseforgeFileId,
-		curseforgeFiles,
-		curseforgeProcessing,
 		projectInstall,
 		projectSearchProjectId,
 		projectSearchOptions,
@@ -856,17 +530,10 @@ export function createCreationFlowContext(
 		importLaunchers,
 		importSelectedInstances,
 		importSearchQuery,
-		hardReset,
 		loading,
-		uploadProgress,
 		finishDisabled,
 		finishDisabledTooltip,
-		invite,
-		inviteSubmitted,
-		inviteCompleted,
 		navigating,
-		isBackingUp,
-		cancelBackup,
 		modal,
 		stageConfigs: resolvedStageConfigs,
 		onBack,
@@ -875,20 +542,12 @@ export function createCreationFlowContext(
 		setImportMode,
 		browseModpacks,
 		selectProject,
-		installServerContent: (serverId, worldId) =>
-			installServerContent(client, contextValue, serverId, worldId),
 		finish,
-		trackUpload,
-		showInvite,
-		completeInvite,
-		buildProperties,
 		fetchLoaderMetadata,
 		prefetchLoaderMetadata,
 		searchProjects,
 		getProjectVersions,
 		getLoaderManifest,
-		queryCurseForgeLink,
-		listCurseForgeFiles,
 	}
 
 	return contextValue

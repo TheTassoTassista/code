@@ -1,9 +1,3 @@
-import type { AbstractModrinthClient } from '@modrinth/api-client'
-import {
-	serverDetailQueryOptions,
-	serverDetailV1QueryOptions,
-	serverInstalledContentQueryOptions,
-} from '@modrinth/ui'
 import { useQueryClient } from '@tanstack/vue-query'
 import { onScopeDispose } from 'vue'
 import { type RouteLocationNormalized, useRouter } from 'vue-router'
@@ -13,10 +7,9 @@ import {
 	instanceLinkedProjectQueryOptions,
 } from '@/features/instances/queries'
 
-import { browseTagsQueryOptions, installedProjectIdsQueryOptions } from './queries'
-import { readQueryString } from './server-install-content'
+import { browseTagsQueryOptions, installedProjectIdsQueryOptions, readQueryString } from './queries'
 
-export function useBrowseRoutePrefetch(client: AbstractModrinthClient) {
+export function useBrowseRoutePrefetch() {
 	const router = useRouter()
 	const queryClient = useQueryClient()
 
@@ -37,28 +30,14 @@ export function useBrowseRoutePrefetch(client: AbstractModrinthClient) {
 		}
 	}
 
-	async function prefetchServer(serverId: string, worldIdFromRoute: string | null) {
-		const [, server] = await Promise.all([
-			quietly(ensure(serverDetailQueryOptions(client, serverId))),
-			worldIdFromRoute ? undefined : quietly(ensure(serverDetailV1QueryOptions(client, serverId))),
-		])
-		const worlds = server?.worlds ?? []
-		const worldId =
-			worldIdFromRoute ?? (worlds.find((world) => world.is_active) ?? worlds[0])?.id ?? null
-		if (worldId)
-			await quietly(ensure(serverInstalledContentQueryOptions(client, serverId, worldId)))
-	}
-
 	async function prefetch(to: RouteLocationNormalized) {
 		if (!to.path.startsWith('/browse/')) return
-		const serverId = readQueryString(to.query.sid)
 		await Promise.all([
 			quietly(ensure(browseTagsQueryOptions())),
 			prefetchInstance(
 				readQueryString(to.query.i) ?? '',
 				readQueryString(to.query.from) === 'worlds',
 			),
-			serverId ? prefetchServer(serverId, readQueryString(to.query.wid)) : undefined,
 		])
 	}
 

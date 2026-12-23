@@ -77,7 +77,6 @@ import {
 	ClipboardCopyIcon,
 	DownloadIcon,
 	EditIcon,
-	FolderArchiveIcon,
 	FolderCogIcon,
 	FolderOpenIcon,
 	GlassesIcon,
@@ -95,7 +94,7 @@ import { TeleportOverflowMenu } from '#ui/components/base/buttons'
 import Checkbox from '#ui/components/base/Checkbox.vue'
 import { useFormatBytes } from '#ui/composables'
 import { useFormatDateTime } from '#ui/composables/format-date-time'
-import { defineMessages, useVIntl } from '#ui/composables/i18n'
+import { useVIntl } from '#ui/composables/i18n'
 import { injectNotificationManager } from '#ui/providers/web-notifications'
 import { getFileExtensionIcon } from '#ui/utils/auto-icons'
 import { commonMessages } from '#ui/utils/common-messages'
@@ -116,13 +115,6 @@ const { formatMessage } = useVIntl()
 const { addNotification } = injectNotificationManager()
 const ctx = injectFileManager()
 
-const messages = defineMessages({
-	createZip: {
-		id: 'files.row.create-zip',
-		defaultMessage: 'Create ZIP',
-	},
-})
-
 const props = defineProps<
 	FileItem & {
 		index: number
@@ -135,16 +127,7 @@ const props = defineProps<
 
 const emit = defineEmits<{
 	(
-		e:
-			| 'rename'
-			| 'move'
-			| 'download'
-			| 'zip'
-			| 'delete'
-			| 'edit'
-			| 'extract'
-			| 'hover'
-			| 'navigate',
+		e: 'rename' | 'move' | 'download' | 'delete' | 'edit' | 'extract' | 'hover' | 'navigate',
 		item: Pick<FileItem, 'name' | 'type' | 'path'>,
 	): void
 	(
@@ -238,16 +221,6 @@ const menuOptions = computed<ButtonMenuOption[]>(() => {
 			action: () => emit('extract', item),
 		},
 		{ type: 'divider', shown: canExtract.value },
-		{
-			id: 'zip',
-			label: formatMessage(messages.createZip),
-			icon: FolderArchiveIcon,
-			shown: props.type === 'directory' && !!ctx.zipFolder,
-			disabled: wd,
-			tooltip: wd ? wdTooltip : undefined,
-			action: () => emit('zip', item),
-		},
-		{ type: 'divider', shown: props.type === 'directory' && !!ctx.zipFolder },
 		{
 			id: 'rename',
 			label: formatMessage(commonMessages.renameButton),

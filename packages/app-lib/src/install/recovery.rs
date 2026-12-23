@@ -11,14 +11,11 @@ use crate::event::emit::emit_instance;
 use crate::state::content_store::ContentStore;
 use crate::state::instances::adapters::sqlite::{content_rows, instance_rows};
 use crate::state::{
-    ContentEntry, ContentSetRemoteRef, ContentSetRemoteRefType,
-    ContentSetSyncProvider, ContentSetSyncState, DirectoryInfo, InstanceFile,
-    InstanceMetadata, State,
+    ContentEntry, DirectoryInfo, InstanceFile, InstanceMetadata, State,
 };
 use crate::util::fetch::IoSemaphore;
 use anyhow::{Context, bail};
 use async_walkdir::WalkDir;
-use chrono::Utc;
 use futures::StreamExt;
 use serde::{Deserialize, Serialize};
 use sqlx::SqlitePool;
@@ -26,11 +23,11 @@ use std::future::Future;
 use std::path::{Path, PathBuf};
 use uuid::Uuid;
 
-const SHARED_INSTANCE_ROLLBACK_FILE: &str = "rollback.json";
-const SHARED_INSTANCE_ROLLBACK_INSTANCE_DIR: &str = "instance";
+const INSTANCE_ROLLBACK_FILE: &str = "rollback.json";
+const INSTANCE_ROLLBACK_INSTANCE_DIR: &str = "instance";
 
 #[derive(Deserialize, Serialize)]
-struct SharedInstanceUpdateRollback {
+struct InstanceUpdateRollback {
     files: Vec<InstanceFile>,
     entries: Vec<ContentEntry>,
     #[serde(default)]
@@ -139,8 +136,7 @@ pub(super) async fn prepare_instance_update_backup(
             .directories
             .instances_dir()
             .join(&metadata.instance.path);
-        let backup_path =
-            staging_dir.join(SHARED_INSTANCE_ROLLBACK_INSTANCE_DIR);
+        let backup_path = staging_dir.join(INSTANCE_ROLLBACK_INSTANCE_DIR);
         match &scoped_paths {
             Some(paths) => {
                 for path in paths {
@@ -169,7 +165,7 @@ pub(super) async fn prepare_instance_update_backup(
                 .await?;
             }
         }
-        let snapshot = SharedInstanceUpdateRollback {
+        let snapshot = InstanceUpdateRollback {
             files,
             entries,
             bindings,
@@ -178,7 +174,7 @@ pub(super) async fn prepare_instance_update_backup(
             scoped_paths,
         };
         crate::util::io::write(
-            staging_dir.join(SHARED_INSTANCE_ROLLBACK_FILE),
+            staging_dir.join(INSTANCE_ROLLBACK_FILE),
             serde_json::to_vec(&snapshot)?,
         )
         .await?;
@@ -216,7 +212,6 @@ async fn recover_unrecorded_instance_update_backup(
             request,
             Some(
                 InstallRequest::BulkUpdateContent { .. }
-                    | InstallRequest::UpdateSharedInstance { .. }
                     | InstallRequest::InstallPackToExistingInstance { .. }
             )
         )
@@ -227,17 +222,16 @@ async fn recover_unrecorded_instance_update_backup(
     if !tokio::fs::try_exists(&staging_dir).await? {
         return Ok(());
     }
-    let snapshot = match crate::util::io::read(
-        staging_dir.join(SHARED_INSTANCE_ROLLBACK_FILE),
-    )
-    .await
-    {
-        Ok(bytes) => {
-            serde_json::from_slice::<SharedInstanceUpdateRollback>(&bytes).ok()
-        }
-        Err(error) if error.kind() == std::io::ErrorKind::NotFound => None,
-        Err(error) => return Err(error.into()),
-    };
+    let snapshot =
+        match crate::util::io::read(staging_dir.join(INSTANCE_ROLLBACK_FILE))
+            .await
+        {
+            Ok(bytes) => {
+                serde_json::from_slice::<InstanceUpdateRollback>(&bytes).ok()
+            }
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => None,
+            Err(error) => return Err(error.into()),
+        };
     if snapshot.is_some() {
         job.state.paths.staging_dir = Some(staging_dir);
     } else {
@@ -290,15 +284,15 @@ async fn restore_instance_update(
         ));
     }
     state.content_store.recover(Some(instance_id)).await?;
-    let snapshot = serde_json::from_slice::<SharedInstanceUpdateRollback>(
-        &crate::util::io::read(staging_dir.join(SHARED_INSTANCE_ROLLBACK_FILE))
+    let snapshot = serde_json::from_slice::<InstanceUpdateRollback>(
+        &crate::util::io::read(staging_dir.join(INSTANCE_ROLLBACK_FILE))
             .await?,
     )?;
     let instance_path = state
         .directories
         .instances_dir()
         .join(&rollback.instance.instance.path);
-    let backup_path = staging_dir.join(SHARED_INSTANCE_ROLLBACK_INSTANCE_DIR);
+    let backup_path = staging_dir.join(INSTANCE_ROLLBACK_INSTANCE_DIR);
     if !tokio::fs::symlink_metadata(&backup_path).await?.is_dir() {
         bail!(ErrorKind::InputError(
             "the instance backup is missing or is not a directory".to_string(),
@@ -392,7 +386,6 @@ async fn restore_instance_metadata(
     metadata: &InstanceMetadata,
     pool: &SqlitePool,
 ) -> crate::Result<()> {
-    let content_set_id = metadata.applied_content_set.id.as_str();
     let mut tx = pool.begin_with("BEGIN IMMEDIATE").await?;
     instance_rows::update_instance(&metadata.instance, &mut tx).await?;
     content_rows::update_content_set(&metadata.applied_content_set, &mut tx)
@@ -400,12 +393,6 @@ async fn restore_instance_metadata(
     instance_rows::upsert_instance_link(
         &metadata.instance.id,
         &metadata.link,
-        &mut tx,
-    )
-    .await?;
-    instance_rows::set_shared_instance_attachment(
-        &metadata.instance.id,
-        metadata.shared_instance.as_ref(),
         &mut tx,
     )
     .await?;
@@ -420,44 +407,6 @@ async fn restore_instance_metadata(
         &mut tx,
     )
     .await?;
-    content_rows::delete_content_set_remote_ref(
-        content_set_id,
-        ContentSetRemoteRefType::SharedContentSet,
-        &mut tx,
-    )
-    .await?;
-    content_rows::delete_content_set_sync_state(content_set_id, &mut tx)
-        .await?;
-    if let Some(attachment) = &metadata.shared_instance {
-        content_rows::upsert_content_set_remote_ref(
-            &ContentSetRemoteRef {
-                content_set_id: content_set_id.to_string(),
-                ref_type: ContentSetRemoteRefType::SharedContentSet,
-                ref_id: attachment.id.clone(),
-            },
-            &mut tx,
-        )
-        .await?;
-        content_rows::upsert_content_set_sync_state(
-            &ContentSetSyncState {
-                content_set_id: content_set_id.to_string(),
-                provider: ContentSetSyncProvider::SharedInstance,
-                applied_update_id: attachment
-                    .applied_version
-                    .map(|value| value.to_string()),
-                applied_backtrack_version: attachment
-                    .applied_backtrack_version
-                    .clone(),
-                latest_available_update_id: attachment
-                    .latest_version
-                    .map(|value| value.to_string()),
-                checked_at: Some(Utc::now()),
-                status: attachment.status,
-            },
-            &mut tx,
-        )
-        .await?;
-    }
     tx.commit().await?;
 
     Ok(())
@@ -810,15 +759,6 @@ fn display_from_request(
                 ..
             } => None,
         },
-        InstallRequest::CreateSharedInstance { data } => {
-            Some(InstallJobDisplay {
-                title: data.name.clone(),
-                icon: data
-                    .modpack
-                    .as_ref()
-                    .and_then(|modpack| modpack.icon_url.clone()),
-            })
-        }
         InstallRequest::ImportInstance {
             instance_folder, ..
         } => Some(InstallJobDisplay {
@@ -828,8 +768,7 @@ fn display_from_request(
         InstallRequest::DuplicateInstance { .. }
         | InstallRequest::InstallExistingInstance { .. }
         | InstallRequest::InstallPackToExistingInstance { .. }
-		| InstallRequest::BulkUpdateContent { .. }
-        | InstallRequest::UpdateSharedInstance { .. } => {
+        | InstallRequest::BulkUpdateContent { .. } => {
             state.rollback.as_ref().map(|rollback| InstallJobDisplay {
                 title: rollback.instance.instance.name.clone(),
                 icon: rollback.instance.instance.icon_path.clone(),

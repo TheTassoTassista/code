@@ -10,8 +10,7 @@ use crate::state::{
     DirectoryInfo, EditInstance, InstanceInstallStage, InstanceLink, SideType,
 };
 use crate::util::fetch::{
-    DownloadMeta, DownloadReason, FetchProgressFn, fetch,
-    sha1_file_async_with_progress,
+    FetchProgressFn, fetch, sha1_file_async_with_progress,
 };
 use crate::{ErrorKind, State};
 use anyhow::bail;
@@ -306,7 +305,6 @@ pub(crate) async fn generate_pack_from_version_id_with_reporter(
     title: String,
     icon_url: Option<String>,
     instance_id: String,
-    reason: DownloadReason,
     reporter: InstallProgressReporter,
 ) -> crate::Result<Option<CreatePack>> {
     let state = State::get().await?;
@@ -368,16 +366,9 @@ pub(crate) async fn generate_pack_from_version_id_with_reporter(
             "specified version has no files".to_string(),
         ))?;
 
-    let metadata = crate::api::instance::get(&instance_id).await?.ok_or(
+    crate::api::instance::get(&instance_id).await?.ok_or(
         ErrorKind::InputError(format!("unknown instance {instance_id}")),
     )?;
-
-    let download_meta = DownloadMeta {
-        reason,
-        game_version: metadata.applied_content_set.game_version.clone(),
-        loader: metadata.applied_content_set.loader.as_str().to_string(),
-        dependent_on: Some(version_id.clone()),
-    };
 
     let details = InstallPhaseDetails::Modpack {
         project_id: Some(project_id.clone()),
@@ -437,7 +428,6 @@ pub(crate) async fn generate_pack_from_version_id_with_reporter(
             .iter()
             .find(|file| file.url == url)
             .map(|file| u64::from(file.size)),
-        Some(&download_meta),
         progress,
     )
     .await?;
@@ -457,15 +447,9 @@ pub(crate) async fn generate_pack_from_version_id_with_reporter(
                     .build(),
             )
             .await?;
-        let icon_bytes = fetch(
-            &icon_url,
-            None,
-            None,
-            None,
-            &state.fetch_semaphore,
-            &state.pool,
-        )
-        .await?;
+        let icon_bytes =
+            fetch(&icon_url, None, None, &state.fetch_semaphore, &state.pool)
+                .await?;
 
         Some(crate::api::instance::cache_icon(icon_bytes, &state).await?)
     } else {
@@ -602,9 +586,7 @@ pub async fn set_instance_information(
     let link = match existing_link {
         Some(
             link @ (InstanceLink::ServerProject { .. }
-            | InstanceLink::ServerProjectModpack { .. }
-            | InstanceLink::ModrinthHosting { .. }
-            | InstanceLink::SharedInstance { .. }),
+            | InstanceLink::ServerProjectModpack { .. }),
         ) => Some(link),
         _ => pack_link,
     };
@@ -616,14 +598,8 @@ pub async fn set_instance_information(
             InstanceLink::ServerProject { .. }
             | InstanceLink::ServerProjectModpack { .. },
         ) => Some(ContentSourceKind::ServerProject),
-        Some(InstanceLink::ModrinthHosting { .. }) => {
-            Some(ContentSourceKind::ModrinthHosting)
-        }
         Some(InstanceLink::ImportedModpack { .. }) => {
             Some(ContentSourceKind::ImportedModpack)
-        }
-        Some(InstanceLink::SharedInstance { .. }) => {
-            Some(ContentSourceKind::SharedInstance)
         }
         _ => None,
     };
@@ -631,17 +607,12 @@ pub async fn set_instance_information(
         &instance_id,
         EditInstance {
             install_stage: Some(InstanceInstallStage::PackInstalling),
-            name: if matches!(&link, Some(InstanceLink::SharedInstance { .. }))
-            {
-                None
-            } else {
-                Some(
-                    description
-                        .override_title
-                        .clone()
-                        .unwrap_or_else(|| backup_name.to_string()),
-                )
-            },
+            name: Some(
+                description
+                    .override_title
+                    .clone()
+                    .unwrap_or_else(|| backup_name.to_string()),
+            ),
             icon_path: description
                 .icon
                 .as_ref()

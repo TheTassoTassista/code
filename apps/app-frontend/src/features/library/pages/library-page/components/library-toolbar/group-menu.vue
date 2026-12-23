@@ -9,9 +9,9 @@ import {
 import { computed } from 'vue'
 
 import { injectLibraryView } from '../../library-context'
-import type { LibraryGroupBy } from '../../types'
+import { type LibraryGroupBy, libraryGroupOptions } from '../../types'
 
-const { displayState, groupOptions: availableGroupOptions } = injectLibraryView()
+const { displayState } = injectLibraryView()
 const { formatMessage } = useVIntl()
 
 const messages = defineMessages({
@@ -30,7 +30,7 @@ const groupLabels: Record<LibraryGroupBy, (typeof messages)[keyof typeof message
 }
 
 const groupOptions = computed<GroupOption<LibraryGroupBy>[]>(() =>
-	availableGroupOptions.value.map((option) => ({
+	libraryGroupOptions.map((option) => ({
 		value: option,
 		label: formatMessage(groupLabels[option]),
 	})),

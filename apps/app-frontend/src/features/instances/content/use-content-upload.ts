@@ -123,7 +123,7 @@ export function useContentUpload({
 	let isInstallingFiles = false
 
 	async function upload() {
-		if (!instance.value || instance.value.content_locked) return
+		if (!instance.value) return
 		await installFiles(await pickFiles())
 	}
 
@@ -138,7 +138,7 @@ export function useContentUpload({
 	}
 
 	async function addFilesFromPaths(paths: string[]) {
-		if (!instance.value || instance.value.content_locked || paths.length === 0) return
+		if (!instance.value || paths.length === 0) return
 		const selectedFiles = paths.map((path) => ({
 			path,
 			filename: path.split(/[\\/]/).pop() ?? path,

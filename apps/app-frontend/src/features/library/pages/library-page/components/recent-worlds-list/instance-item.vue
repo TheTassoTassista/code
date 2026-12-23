@@ -65,10 +65,6 @@ const messages = defineMessages({
 		id: 'app.home.jump-back-in.never-played',
 		defaultMessage: 'Never played',
 	},
-	lockedTooltip: {
-		id: 'app.home.jump-back-in.instance-locked',
-		defaultMessage: 'This instance has been locked',
-	},
 	alreadyOpenTooltip: {
 		id: 'app.home.jump-back-in.instance-open',
 		defaultMessage: 'Instance is already open',
@@ -148,9 +144,7 @@ onMounted(() => {
 
 const cardOptions = useTemplateRef('cardOptions')
 const showStop = computed(() => playing.value && !loading.value)
-const playDisabled = computed(
-	() => props.instance.launch_blocked || playing.value || loading.value || installing.value,
-)
+const playDisabled = computed(() => playing.value || loading.value || installing.value)
 
 const seeInstance = async () => {
 	if (installing.value) return
@@ -255,13 +249,7 @@ function handleKeydown(event: KeyboardEvent) {
 					</Button>
 					<Button
 						v-else
-						v-tooltip="
-							instance.launch_blocked
-								? formatMessage(messages.lockedTooltip)
-								: playing
-									? formatMessage(messages.alreadyOpenTooltip)
-									: null
-						"
+						v-tooltip="playing ? formatMessage(messages.alreadyOpenTooltip) : null"
 						:disabled="playDisabled"
 						type="colored"
 						color="green"

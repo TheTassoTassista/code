@@ -5,7 +5,7 @@ use super::operations::{compose_instance, effective, participating};
 use super::storage::{load_local, write_local_rows};
 use super::types::{LocalServer, ServerSource};
 use crate::state::{CachedEntry, InstanceLink, InstanceMetadata};
-use crate::util::fetch::{DownloadMeta, DownloadReason, fetch_mirrors};
+use crate::util::fetch::fetch_mirrors;
 use crate::{ErrorKind, State};
 use quartz_nbt::NbtCompound;
 use std::io::{Cursor, Read};
@@ -168,9 +168,6 @@ pub(super) async fn reconstruct_modpack_servers(
     metadata: &InstanceMetadata,
     state: &State,
 ) -> crate::Result<()> {
-    if is_server_linked_shared_instance(metadata) {
-        return discard_modpack_servers_for_instance(metadata, state).await;
-    }
     let version_id =
         modpack_version_id(&metadata.link).ok_or(ErrorKind::InputError(
             "this modpack does not have a recoverable Modrinth version"
@@ -194,16 +191,9 @@ pub(super) async fn reconstruct_modpack_servers(
         .ok_or(ErrorKind::InputError(format!(
             "modpack version {version_id} has no downloadable file"
         )))?;
-    let download_meta = DownloadMeta {
-        reason: DownloadReason::Modpack,
-        game_version: metadata.applied_content_set.game_version.clone(),
-        loader: metadata.applied_content_set.loader.as_str().to_string(),
-        dependent_on: Some(version_id.to_string()),
-    };
     let mrpack = fetch_mirrors(
         &[&primary_file.url],
         primary_file.hashes.get("sha1").map(String::as_str),
-        Some(&download_meta),
         None,
         &state.api_semaphore,
         &state.pool,
@@ -239,20 +229,11 @@ pub(super) async fn reconstruct_modpack_servers(
     replace_modpack_servers(metadata, servers, state).await
 }
 
-fn is_server_linked_shared_instance(metadata: &InstanceMetadata) -> bool {
-    matches!(&metadata.link, InstanceLink::SharedInstance { .. })
-        && metadata
-            .shared_instance
-            .as_ref()
-            .is_some_and(|attachment| attachment.server_manager_name.is_some())
-}
-
 pub(super) fn is_modpack_link(link: &InstanceLink) -> bool {
     matches!(
         link,
         InstanceLink::ModrinthModpack { .. }
             | InstanceLink::ImportedModpack { .. }
-            | InstanceLink::SharedInstance { .. }
     )
 }
 
@@ -264,10 +245,6 @@ fn modpack_version_id(link: &InstanceLink) -> Option<&str> {
         } => Some(content_version_id),
         InstanceLink::ImportedModpack {
             version_id: Some(version_id),
-            ..
-        } => Some(version_id),
-        InstanceLink::SharedInstance {
-            modpack_version_id: Some(version_id),
             ..
         } => Some(version_id),
         _ => None,

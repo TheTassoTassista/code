@@ -1,6 +1,6 @@
 import type { SortDirection, SortKind } from '@modrinth/ui'
 
-import type { LibraryInstance } from '@/features/library/library-instance'
+import type { GameInstance } from '@/helpers/types'
 
 export const UNGROUPED_GROUP_ID = 'group:none'
 export const NO_GROUPING_GROUP_ID = 'None:None'
@@ -23,19 +23,6 @@ export const libraryGroupOptions = [
 	'Game version',
 ] as const
 
-export const cloudLibrarySortOptions = [
-	'Name',
-	'Last played',
-	'Loader',
-	'Game version',
-] as const satisfies readonly LibrarySort[]
-
-export const cloudLibraryGroupOptions = [
-	'None',
-	'Loader',
-	'Game version',
-] as const satisfies readonly LibraryGroupBy[]
-
 export const librarySortKinds: Record<LibrarySort, SortKind> = {
 	Name: 'alphabetical',
 	'Last played': 'date',
@@ -49,21 +36,15 @@ export const librarySortKinds: Record<LibrarySort, SortKind> = {
 export const getDefaultSortDirection = (kind: SortKind): SortDirection =>
 	kind === 'alphabetical' ? 'asc' : 'desc'
 
-export type LibraryTab = 'installed' | 'available'
 export type LibrarySort = (typeof librarySortOptions)[number]
 export type LibraryGroupBy = (typeof libraryGroupOptions)[number]
 export type LibraryInstanceType = 'custom' | 'modpack' | 'server'
-export type LibraryFilters = Record<
-	'instanceType' | 'gameVersion' | 'loader' | 'sharing' | 'owner',
-	string[]
->
+export type LibraryFilters = Record<'instanceType' | 'gameVersion' | 'loader', string[]>
 
 export const emptyLibraryFilters = (): LibraryFilters => ({
 	instanceType: [],
 	gameVersion: [],
 	loader: [],
-	sharing: [],
-	owner: [],
 })
 
 export type LibraryDisplayState = {
@@ -77,7 +58,7 @@ export type LibraryDisplayState = {
 export type InstanceGroup = {
 	id: string
 	key: string
-	instances: LibraryInstance[]
+	instances: GameInstance[]
 }
 
 export type LibraryInstanceSelection = {

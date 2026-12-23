@@ -136,7 +136,6 @@ impl ContentStore {
             &self.staging,
             &self.pool,
             &mirrors,
-            None,
             &state.fetch_semaphore,
             None,
         )

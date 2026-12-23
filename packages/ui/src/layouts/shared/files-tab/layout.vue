@@ -2,19 +2,7 @@
 	<slot name="modals" />
 	<FileUnsavedChangesModal ref="unsavedChangesModal" />
 	<FileCreateItemModal ref="createItemModal" :type="newItemType" @create="handleCreateNewItem" />
-	<FileCreateZipModal
-		ref="createZipModal"
-		:parent="ctx.currentPath.value"
-		:stat-file="ctx.statFile"
-		@create="handleZipSelection"
-	/>
 	<FileUploadConflictModal ref="uploadConflictModal" @proceed="handleExtractConfirm" />
-	<FileUploadZipUrlModal
-		v-if="ctx.showInstallFromUrl"
-		ref="uploadZipUrlModal"
-		:disabled="isBusy"
-		:disabled-tooltip="busyTooltip"
-	/>
 	<FileRenameItemModal ref="renameItemModal" :item="selectedItem" @rename="handleRenameItem" />
 	<FileMoveItemModal
 		ref="moveItemModal"
@@ -37,7 +25,6 @@
 					:is-editor-find-open="fileEditorRef?.isFindOpen"
 					:search-query="searchQuery"
 					:show-refresh-button="showRefreshButton"
-					:show-install-from-url="ctx.showInstallFromUrl"
 					:disabled="isBusy"
 					:disabled-tooltip="busyTooltip"
 					:browse-only="ctx.browseOnly"
@@ -47,7 +34,6 @@
 					@update:search-query="searchQuery = $event"
 					@create="showCreateModal"
 					@upload="initiateFileUpload"
-					@unzip-from-url="showUnzipFromUrlModal"
 					@refresh="ctx.refresh"
 					@share="() => fileEditorRef?.shareToMclogs()"
 					@find="() => fileEditorRef?.toggleFind()"
@@ -100,7 +86,6 @@
 									@delete="() => showDeleteModal(item)"
 									@rename="() => showRenameModal(item)"
 									@download="() => handleDownload(item)"
-									@zip="() => handleZip(item)"
 									@move="() => showMoveModal(item)"
 									@move-direct-to="handleDirectMove"
 									@edit="() => handleEditFile(item)"
@@ -172,17 +157,6 @@
 		>
 			<div class="ml-auto flex items-center gap-0.5">
 				<Button
-					v-if="ctx.zipPaths"
-					v-tooltip="busyTooltip"
-					type="quiet"
-					:disabled="isBusy"
-					@click="createZipModal?.show()"
-				>
-					<FolderArchiveIcon />
-					<span class="bar-label">{{ formatMessage(messages.createZip) }}</span>
-				</Button>
-				<FloatingActionBarDivider />
-				<Button
 					v-tooltip="busyTooltip"
 					type="quiet"
 					color="red"
@@ -199,13 +173,7 @@
 </template>
 
 <script setup lang="ts">
-import {
-	FolderArchiveIcon,
-	FolderOpenIcon,
-	HistoryIcon,
-	SaveIcon,
-	TrashIcon,
-} from '@modrinth/assets'
+import { FolderOpenIcon, HistoryIcon, SaveIcon, TrashIcon } from '@modrinth/assets'
 import { useElementSize } from '@vueuse/core'
 import type { Component } from 'vue'
 import { computed, onMounted, onUnmounted, ref, shallowRef, watch } from 'vue'
@@ -214,7 +182,6 @@ import { onBeforeRouteUpdate } from 'vue-router'
 import { Button, ContextMenu } from '#ui/components/base/buttons'
 import EmptyState from '#ui/components/base/EmptyState.vue'
 import FloatingActionBar from '#ui/components/base/FloatingActionBar.vue'
-import FloatingActionBarDivider from '#ui/components/base/FloatingActionBarDivider.vue'
 import { defineMessages, useVIntl } from '#ui/composables/i18n'
 import { useStickyObserver } from '#ui/composables/sticky-observer'
 import { useVirtualScroll } from '#ui/composables/virtual-scroll'
@@ -229,13 +196,11 @@ import FileNavbar from './components/FileNavbar.vue'
 import FileTableHeader from './components/FileTableHeader.vue'
 import FileTableRow from './components/FileTableRow.vue'
 import FileCreateItemModal from './components/modals/FileCreateItemModal.vue'
-import FileCreateZipModal from './components/modals/FileCreateZipModal.vue'
 import FileDeleteItemModal from './components/modals/FileDeleteItemModal.vue'
 import FileMoveItemModal from './components/modals/FileMoveItemModal.vue'
 import FileRenameItemModal from './components/modals/FileRenameItemModal.vue'
 import FileUnsavedChangesModal from './components/modals/FileUnsavedChangesModal.vue'
 import FileUploadConflictModal from './components/modals/FileUploadConflictModal.vue'
-import FileUploadZipUrlModal from './components/modals/FileUploadZipUrlModal.vue'
 import FileUploadDragAndDrop from './components/upload/FileUploadDragAndDrop.vue'
 import { useFileSearch } from './composables/file-search'
 import { useFileSelection } from './composables/file-selection'
@@ -278,10 +243,6 @@ const messages = defineMessages({
 	unsavedChanges: {
 		id: 'files.layout.unsaved-changes',
 		defaultMessage: 'You have unsaved changes.',
-	},
-	createZip: {
-		id: 'files.layout.create-zip',
-		defaultMessage: 'Create ZIP',
 	},
 })
 
@@ -378,12 +339,10 @@ const { isStuck: isLabelBarStuck } = useStickyObserver(fileUploadEl)
 // Refs
 const fileEditorRef = ref<InstanceType<typeof FileEditor>>()
 const createItemModal = ref<InstanceType<typeof FileCreateItemModal>>()
-const createZipModal = ref<InstanceType<typeof FileCreateZipModal>>()
 const renameItemModal = ref<InstanceType<typeof FileRenameItemModal>>()
 const moveItemModal = ref<InstanceType<typeof FileMoveItemModal>>()
 const deleteItemModal = ref<InstanceType<typeof FileDeleteItemModal>>()
 const uploadConflictModal = ref<InstanceType<typeof FileUploadConflictModal>>()
-const uploadZipUrlModal = ref<InstanceType<typeof FileUploadZipUrlModal>>()
 const contextMenuRef = ref<InstanceType<typeof ContextMenu>>()
 
 const newItemType = ref<'file' | 'directory'>('file')
@@ -532,20 +491,6 @@ async function handleDownload(item: FileItem) {
 	}
 }
 
-async function handleZip(item: FileItem) {
-	if (isBusy.value || item.type !== 'directory' || !ctx.zipFolder) return
-	await ctx.zipFolder(item.path)
-}
-
-async function handleZipSelection(target: string) {
-	if (isBusy.value || !ctx.zipPaths || selectedItems.value.size === 0) return
-	const include = items.value
-		.filter((item) => selectedItems.value.has(item.path))
-		.map((item) => item.name)
-	deselectAll()
-	await ctx.zipPaths(ctx.currentPath.value, include, target)
-}
-
 // Extract
 async function handleExtractItem(item: { name: string; type: string; path: string }) {
 	if (isBusy.value || !ctx.extractFile || !uploadConflictModal.value) return
@@ -599,11 +544,6 @@ function showCreateModal(type: 'file' | 'directory') {
 	if (isBusy.value) return
 	newItemType.value = type
 	createItemModal.value?.show()
-}
-
-function showUnzipFromUrlModal() {
-	if (isBusy.value) return
-	uploadZipUrlModal.value?.show()
 }
 
 function showRenameModal(item: FileItem) {

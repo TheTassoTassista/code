@@ -353,7 +353,6 @@ pub(crate) async fn sync_instance_content_files(
     }
     tx.commit().await?;
     if changed {
-        super::mark_shared_instance_stale(&instance.id, &state.pool).await?;
         crate::api::instance::queue_game_locale_index();
     }
     Ok(stored)
@@ -512,9 +511,6 @@ pub(crate) async fn reconcile_instance_renames(
         .await?;
         tx.commit().await?;
         changed = true;
-    }
-    if changed {
-        super::mark_shared_instance_stale(&instance.id, &state.pool).await?;
     }
     Ok(changed)
 }

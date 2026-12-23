@@ -1,11 +1,6 @@
 import dayjs from 'dayjs'
 
-import {
-	isOwnedByOthers,
-	isSharedLibraryInstance,
-	isUninstalledSharedInstance,
-	type LibraryInstance,
-} from '@/features/library/library-instance'
+import type { GameInstance } from '@/helpers/types'
 import {
 	FAVORITES_GROUP_ID,
 	type InstanceGroupDefinition,
@@ -17,7 +12,6 @@ import {
 	type LibraryGroupBy,
 	type LibraryInstanceType,
 	type LibrarySort,
-	type LibraryTab,
 	NO_GROUPING_GROUP_ID,
 	UNGROUPED_GROUP_ID,
 } from './types'
@@ -29,17 +23,16 @@ const loaderPriority: Record<string, number> = {
 }
 
 export function getLibraryInstanceType(
-	instance: LibraryInstance,
+	instance: GameInstance,
 	serverProjectIds: Set<string>,
 ): LibraryInstanceType {
-	if (isUninstalledSharedInstance(instance)) return 'modpack'
 	if (!instance.link) return 'custom'
 	if (serverProjectIds.has(instance.link.project_id ?? '')) return 'server'
 	return 'modpack'
 }
 
 export function matchesLibraryFilters(
-	instance: LibraryInstance,
+	instance: GameInstance,
 	filters: LibraryFilters,
 	instanceType: LibraryInstanceType,
 ) {
@@ -47,25 +40,17 @@ export function matchesLibraryFilters(
 		selected.length === 0 || selected.includes(value)
 
 	return (
-		matches(filters.sharing, isSharedLibraryInstance(instance) ? 'shared' : 'not_shared') &&
-		matches(filters.owner, isOwnedByOthers(instance) ? 'others' : 'me') &&
 		matches(filters.instanceType, instanceType) &&
 		matches(filters.gameVersion, instance.game_version) &&
 		matches(filters.loader, instance.loader)
 	)
 }
 
-const getTimestamp = (instance: LibraryInstance, key: 'last_played' | 'created' | 'modified') => {
-	if (isUninstalledSharedInstance(instance)) {
-		return dayjs(key === 'last_played' ? (instance.last_played ?? 0) : 0)
-	}
-	return dayjs(instance[key] ?? 0)
-}
+const getTimestamp = (instance: GameInstance, key: 'last_played' | 'created' | 'modified') =>
+	dayjs(instance[key] ?? 0)
 
-const getTimePlayed = (instance: LibraryInstance) =>
-	isUninstalledSharedInstance(instance)
-		? 0
-		: instance.recent_time_played + instance.submitted_time_played
+const getTimePlayed = (instance: GameInstance) =>
+	instance.recent_time_played + instance.submitted_time_played
 
 export function getOrderedLibraryGroupIds(
 	groups: InstanceGroupDefinition[],
@@ -88,14 +73,13 @@ export function getOrderedLibraryGroupIds(
 }
 
 export type GroupLibraryInstancesOptions = {
-	instances: LibraryInstance[]
+	instances: GameInstance[]
 	search: string
 	sort: { field: LibrarySort; direction: 'asc' | 'desc' }
 	groupBy: LibraryGroupBy
-	tab: LibraryTab
 	groups: InstanceGroupDefinition[]
 	groupOrder: Map<string, number>
-	getInstanceType: (instance: LibraryInstance) => LibraryInstanceType
+	getInstanceType: (instance: GameInstance) => LibraryInstanceType
 	formatLoaderName: (loader: string) => string
 	formatInstanceType: (instanceType: LibraryInstanceType) => string
 }
@@ -105,7 +89,6 @@ export function groupLibraryInstances({
 	search,
 	sort,
 	groupBy,
-	tab,
 	groups,
 	groupOrder,
 	getInstanceType,
@@ -117,23 +100,22 @@ export function groupLibraryInstances({
 		instance.name.toLowerCase().includes(query),
 	)
 
-	const compareInstances: Record<LibrarySort, (a: LibraryInstance, b: LibraryInstance) => number> =
-		{
-			Name: (a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }),
-			Loader: (a, b) => formatLoaderName(a.loader).localeCompare(formatLoaderName(b.loader)),
-			'Game version': (a, b) =>
-				a.game_version.localeCompare(b.game_version, undefined, { numeric: true }),
-			'Last played': (a, b) => getTimestamp(a, 'last_played').diff(getTimestamp(b, 'last_played')),
-			'Hours played': (a, b) => getTimePlayed(a) - getTimePlayed(b),
-			'Date created': (a, b) => getTimestamp(a, 'created').diff(getTimestamp(b, 'created')),
-			'Date modified': (a, b) => getTimestamp(a, 'modified').diff(getTimestamp(b, 'modified')),
-		}
+	const compareInstances: Record<LibrarySort, (a: GameInstance, b: GameInstance) => number> = {
+		Name: (a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }),
+		Loader: (a, b) => formatLoaderName(a.loader).localeCompare(formatLoaderName(b.loader)),
+		'Game version': (a, b) =>
+			a.game_version.localeCompare(b.game_version, undefined, { numeric: true }),
+		'Last played': (a, b) => getTimestamp(a, 'last_played').diff(getTimestamp(b, 'last_played')),
+		'Hours played': (a, b) => getTimePlayed(a) - getTimePlayed(b),
+		'Date created': (a, b) => getTimestamp(a, 'created').diff(getTimestamp(b, 'created')),
+		'Date modified': (a, b) => getTimestamp(a, 'modified').diff(getTimestamp(b, 'modified')),
+	}
 	const compare = compareInstances[sort.field]
 	const sign = sort.direction === 'asc' ? 1 : -1
 	visibleInstances.sort((a, b) => sign * compare(a, b))
 
-	const groupedInstances = new Map<string, { name: string; instances: LibraryInstance[] }>()
-	const addToGroup = (id: string, name: string, instance?: LibraryInstance) => {
+	const groupedInstances = new Map<string, { name: string; instances: GameInstance[] }>()
+	const addToGroup = (id: string, name: string, instance?: GameInstance) => {
 		const group = groupedInstances.get(id) ?? { name, instances: [] }
 		if (instance) group.instances.push(instance)
 		groupedInstances.set(id, group)
@@ -156,11 +138,10 @@ export function groupLibraryInstances({
 				addToGroup(`Game version:${instance.game_version}`, instance.game_version, instance)
 				break
 			case 'Group': {
-				const instanceGroupIds = isUninstalledSharedInstance(instance) ? [] : instance.group_ids
-				if (instanceGroupIds.length === 0) {
+				if (instance.group_ids.length === 0) {
 					addToGroup(UNGROUPED_GROUP_ID, '', instance)
 				}
-				for (const groupId of instanceGroupIds) {
+				for (const groupId of instance.group_ids) {
 					addToGroup(groupId, groupsById.get(groupId)?.name ?? groupId, instance)
 				}
 				break
@@ -171,7 +152,7 @@ export function groupLibraryInstances({
 		}
 	}
 
-	if (groupBy === 'Group' && tab === 'installed') {
+	if (groupBy === 'Group') {
 		addToGroup(UNGROUPED_GROUP_ID, '')
 		for (const group of groups) {
 			addToGroup(group.id, group.name)

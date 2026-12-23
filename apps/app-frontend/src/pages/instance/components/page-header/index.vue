@@ -16,17 +16,12 @@
 			/>
 		</template>
 
-		<template #badges>
-			<InstanceHeaderBadges :instance="instance" />
-		</template>
-
 		<template #metadata>
 			<InstanceHeaderServerMetadata
 				v-if="isServerInstance"
 				:loading-server-ping="loadingServerPing"
 				:players-online="playersOnline"
 				:status-online="statusOnline"
-				:hosting-status="hostingStatus"
 				:ping="ping"
 				:minecraft-server="minecraftServer"
 				:show-instance-play-time="showInstancePlayTime"
@@ -72,18 +67,6 @@
 					disabled
 				>
 					{{ formatMessage(commonMessages.installingLabel) }}
-				</Button>
-				<Button
-					v-else-if="instance.launch_blocked"
-					v-tooltip="formatMessage(messages.lockedPlayTooltip)"
-					type="colored"
-					color="brand"
-					size="xl"
-					native-type="button"
-					disabled
-				>
-					<PlayIcon />
-					{{ formatMessage(commonMessages.playButton) }}
 				</Button>
 				<Button
 					v-else-if="instance.install_stage !== 'installed'"
@@ -147,13 +130,12 @@
 </template>
 
 <script setup lang="ts">
-import type { Labrinth, SharedInstances } from '@modrinth/api-client'
+import type { Labrinth } from '@modrinth/api-client'
 import {
 	DownloadIcon,
 	MoreVerticalIcon,
 	PackageIcon,
 	PlayIcon,
-	ReportIcon,
 	SettingsIcon,
 	StopCircleIcon,
 } from '@modrinth/assets'
@@ -174,7 +156,6 @@ import {
 import { computed } from 'vue'
 
 import { instanceBrowseHeadingMessage } from '@/features/browse/use-instance-browse-target'
-import InstanceHeaderBadges from '@/features/instances/InstanceHeaderBadges.vue'
 import InstanceMetadataItems from '@/features/instances/InstanceMetadataItems.vue'
 import { formatPlaytime, playtimeMessages } from '@/features/instances/playtime'
 import { useInstanceMenu } from '@/features/instances/use-instance-menu'
@@ -203,10 +184,6 @@ const messages = defineMessages({
 		id: 'instance.action.repair',
 		defaultMessage: 'Repair',
 	},
-	lockedPlayTooltip: {
-		id: 'instance.locked.play-tooltip',
-		defaultMessage: 'This instance has been locked',
-	},
 	starting: {
 		id: 'instance.action.starting',
 		defaultMessage: 'Starting...',
@@ -229,7 +206,6 @@ const props = withDefaults(
 		stopping?: boolean
 		loadingServerPing?: boolean
 		playersOnline?: number
-		hostingStatus?: SharedInstances.Instances.v1.OnlineStatus
 		statusOnline?: boolean
 		ping?: number
 		minecraftServer?: Labrinth.Projects.v3.Project['minecraft_server']
@@ -246,7 +222,6 @@ const props = withDefaults(
 		loadingServerPing: false,
 		playersOnline: undefined,
 		statusOnline: false,
-		hostingStatus: undefined,
 		ping: undefined,
 		minecraftServer: undefined,
 	},
@@ -260,7 +235,6 @@ const emit = defineEmits<{
 	settings: []
 	openFolder: []
 	export: []
-	report: [event?: MouseEvent]
 }>()
 
 const installingStages = ['installing', 'pack_installing', 'minecraft_installing']
@@ -287,36 +261,17 @@ const serverPlayOptions = computed<ButtonMenuOption[]>(() => [
 	},
 ])
 const moreActions = computed<ButtonMenuOption[]>(() => {
-	const actions: ButtonMenuOption[] = [
+	return [
 		getOpenFolderOption(props.instance.id, () => emit('openFolder')),
 		getEditIconOption(props.instance),
 		getDuplicateOption(props.instance),
-	]
-
-	if (!props.instance.quarantined) {
-		actions.push({
+		{
 			id: 'export-mrpack',
 			label: formatMessage(messages.exportModpack),
 			icon: PackageIcon,
 			action: () => emit('export'),
-		})
-	}
-
-	actions.push(getCreateShortcutOption(props.instance))
-
-	if (props.instance.shared_instance?.role === 'member') {
-		actions.push(
-			{ type: 'divider' },
-			{
-				id: 'report-shared-instance',
-				label: formatMessage(commonMessages.reportButton),
-				icon: ReportIcon,
-				tone: 'red',
-				action: (event) => emit('report', event),
-			},
-		)
-	}
-
-	return actions
+		},
+		getCreateShortcutOption(props.instance),
+	]
 })
 </script>

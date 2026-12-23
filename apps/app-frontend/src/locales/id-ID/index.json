@@ -2,9 +2,6 @@
   "app.action-bar.downloading-java": {
     "message": "Mengunduh Java {version}"
   },
-  "app.action-bar.downloading-update": {
-    "message": "Mengunduh pembaruan"
-  },
   "app.action-bar.downloads": {
     "message": "Unduhan"
   },
@@ -86,9 +83,6 @@
   "app.action-bar.install.unknown-instance": {
     "message": "Instans tidak dikenal"
   },
-  "app.action-bar.install.updating-shared-content": {
-    "message": "Memperbarui konten yang dibagikan"
-  },
   "app.action-bar.make-primary-instance": {
     "message": "Jadikan sebagai instans utama"
   },
@@ -101,9 +95,6 @@
   "app.action-bar.primary-instance": {
     "message": "Instans utama"
   },
-  "app.action-bar.reload-to-update": {
-    "message": "Muat ulang untuk memperbarui"
-  },
   "app.action-bar.show-downloads": {
     "message": "Lihat pengunduhan berlangsung"
   },
@@ -113,9 +104,6 @@
   "app.action-bar.stop-instance": {
     "message": "Hentikan instans"
   },
-  "app.action-bar.update": {
-    "message": "Perbarui"
-  },
   "app.action-bar.view-active-downloads": {
     "message": "Lihat pengunduhan berlangsung"
   },
@@ -124,18 +112,6 @@
   },
   "app.action-bar.view-logs": {
     "message": "Lihat catatan"
-  },
-  "app.ads-consent.accept": {
-    "message": "Terima semua"
-  },
-  "app.ads-consent.manage": {
-    "message": "Kelola preferensi"
-  },
-  "app.ads-consent.reject": {
-    "message": "Tolak semua"
-  },
-  "app.ads-consent.title": {
-    "message": "Privasi Anda dan bagaimana iklan mendukung Modrinth"
   },
   "app.appearance-settings.compact-mode.description": {
     "message": "Tampilkan instans pustaka dalam tata letak baris ringkas."
@@ -193,12 +169,6 @@
   },
   "app.behavior-settings.content.title": {
     "message": "Beranda dan konten"
-  },
-  "app.behavior-settings.sync-across-devices.signed-out-tooltip": {
-    "message": "Masuk ke akun Modrinth untuk menyinkronkan pengaturan."
-  },
-  "app.behavior-settings.sync-across-devices.title": {
-    "message": "Sinkronkan perilaku antarperangkat"
   },
   "app.browse.add-servers-to-instance": {
     "message": "Menambah server ke instans"
@@ -311,14 +281,8 @@
   "app.export-modal.version-number-placeholder": {
     "message": "1.0.0"
   },
-  "app.file-download.preparing": {
-    "message": "Mempersiapkan unduhan..."
-  },
   "app.home.jump-back-in.never-played": {
     "message": "Belum pernah dimainkan"
-  },
-  "app.hosting.update-required.title": {
-    "message": "Modrinth App membutuhkan pembaruan"
   },
   "app.install.phase.downloading_content": {
     "message": "Mengunduh konten"
@@ -398,12 +362,6 @@
   "app.instance.mods.successfully-uploaded": {
     "message": "Berhasil diunggah"
   },
-  "app.instance.share.invite-modal.heading": {
-    "message": "Bagikan {name}"
-  },
-  "app.instance.shared-instance-already-installed.instance": {
-    "message": "Instans"
-  },
   "app.instance.worlds.add-server": {
     "message": "Tambah server"
   },
@@ -443,9 +401,6 @@
   "app.library.instance.action.stop": {
     "message": "Hentikan"
   },
-  "app.modal.install-to-play.delete-instance": {
-    "message": "Hapus instans"
-  },
   "app.modal.install-to-play.header": {
     "message": "Pasang untuk memainkan"
   },
@@ -454,9 +409,6 @@
   },
   "app.modal.install-to-play.mod-count": {
     "message": "{count, plural, other {# mod}}"
-  },
-  "app.modal.install-to-play.shared-instance": {
-    "message": "Instans terbagi"
   },
   "app.modal.install-to-play.view-contents": {
     "message": "Lihat konten"
@@ -473,9 +425,6 @@
   "app.settings.developer-mode-enabled": {
     "message": "Mode pengembang dihidupkan."
   },
-  "app.settings.downloading": {
-    "message": "Mengunduh v{version}"
-  },
   "app.settings.tabs.appearance": {
     "message": "Tampilan"
   },
@@ -484,9 +433,6 @@
   },
   "app.settings.tabs.language": {
     "message": "Bahasa"
-  },
-  "app.settings.tabs.privacy": {
-    "message": "Privasi"
   },
   "app.skins.apply-button": {
     "message": "Terapkan"
@@ -590,12 +536,6 @@
   "app.skins.section.modrinth": {
     "message": "Modrinth"
   },
-  "app.skins.section.modrinth-pride": {
-    "message": "Modrinth Pride"
-  },
-  "app.skins.section.modrinth-pride.tooltip": {
-    "message": "Anda mendapat rupa ini karena telah berdonasi ke penggalangan dana Modrinth Pride saat Pride Month."
-  },
   "app.skins.section.mounts-of-mayhem": {
     "message": "Mounts of Mayhem"
   },
@@ -617,36 +557,6 @@
   "app.skins.title": {
     "message": "Pemilih rupa"
   },
-  "app.update-popup.body.download-complete": {
-    "message": "Modrinth App v{version} telah selesai mengunduh. Muat ulang untuk memperbarui sekarang, atau secara otomatis saat Anda menutup Modrinth App."
-  },
-  "app.update-popup.body.linux": {
-    "message": "Modrinth App v{version} tersedia. Gunakan pengelola paket Anda untuk memperbarui dan mendapatkan fitur-fitur dan perbaikan terbaru!"
-  },
-  "app.update-popup.body.metered": {
-    "message": "Modrinth App v{version} sudah tersedia! Karena Anda saat ini sedang berada dalam jaringan terukur, kami tidak mengunduhnya secara otomatis."
-  },
-  "app.update-popup.changelog": {
-    "message": "Catatan perubahan"
-  },
-  "app.update-popup.download": {
-    "message": "Unduh ({size})"
-  },
-  "app.update-popup.download-complete": {
-    "message": "Selesai mengunduh"
-  },
-  "app.update-popup.reload": {
-    "message": "Muat ulang untuk memperbarui"
-  },
-  "app.update-popup.title": {
-    "message": "Pembaruan tersedia"
-  },
-  "app.update.complete-toast.text": {
-    "message": "Klik di sini untuk melihat catatan perubahan."
-  },
-  "app.update.complete-toast.title": {
-    "message": "Versi {version} berhasil dipasang!"
-  },
   "app.world.server-modal.placeholder-address": {
     "message": "example.modrinth.gg"
   },
@@ -658,42 +568,6 @@
   },
   "app.world.world-item.offline": {
     "message": "Luring"
-  },
-  "friends.action.add-friend": {
-    "message": "Tambah teman"
-  },
-  "friends.add-friends-to-share": {
-    "message": "<link>Tambah teman</link> untuk melihat apa yang mereka mainkan!"
-  },
-  "friends.friend.cancel-request": {
-    "message": "Batalkan permintaan"
-  },
-  "friends.friend.remove-friend": {
-    "message": "Hapus teman"
-  },
-  "friends.friend.request-sent": {
-    "message": "Permintaan teman dikirim"
-  },
-  "friends.friend.view-profile": {
-    "message": "Lihat profil"
-  },
-  "friends.heading": {
-    "message": "Teman"
-  },
-  "friends.heading.offline": {
-    "message": "Luring"
-  },
-  "friends.heading.online": {
-    "message": "Daring"
-  },
-  "friends.no-friends-match": {
-    "message": "Tidak ada teman dengan nama \"{query}\""
-  },
-  "friends.search-friends-placeholder": {
-    "message": "Cari teman..."
-  },
-  "friends.sign-in-to-add-friends": {
-    "message": "<link>Masuk ke akun Modrinth</link> untuk menambah teman dan melihat apa yang mereka mainkan!"
   },
   "instance.add-server.add-and-play": {
     "message": "Tambah dan mainkan"

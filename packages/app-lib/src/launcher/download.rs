@@ -167,7 +167,6 @@ async fn fetch_minecraft_file(
             url,
             sha1,
             None,
-            None,
             &st.fetch_semaphore,
             &st.pool,
             None,
@@ -194,7 +193,6 @@ async fn fetch_minecraft_file(
     let bytes = match fetch_file(
         url,
         sha1,
-        None,
         None,
         &st.fetch_semaphore,
         &st.pool,
@@ -1037,7 +1035,6 @@ pub async fn download_libraries(
                     // See DEV-479.
                     match fetch_file(
                         &url,
-                        None,
                         None,
                         None,
                         &st.fetch_semaphore,

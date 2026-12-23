@@ -1,7 +1,5 @@
-use crate::analytics::InstanceInfo;
 use crate::state::ModLoader;
 use chrono::{DateTime, Utc};
-use modrinth_app_analytics_sdk::types::enums::AppLoader;
 use serde::{Deserialize, Serialize};
 
 use super::unknown_value;
@@ -12,29 +10,16 @@ pub enum ContentSourceKind {
     Local,
     ModrinthModpack,
     ServerProject,
-    ModrinthHosting,
     ImportedModpack,
-    SharedInstance,
 }
 
 impl ContentSourceKind {
-    pub fn is_shared_instance_managed(self) -> bool {
-        matches!(
-            self,
-            Self::SharedInstance
-                | Self::ModrinthModpack
-                | Self::ImportedModpack
-        )
-    }
-
     pub fn as_str(self) -> &'static str {
         match self {
             Self::Local => "local",
             Self::ModrinthModpack => "modrinth_modpack",
             Self::ServerProject => "server_project",
-            Self::ModrinthHosting => "modrinth_hosting",
             Self::ImportedModpack => "imported_modpack",
-            Self::SharedInstance => "shared_instance",
         }
     }
 
@@ -43,9 +28,7 @@ impl ContentSourceKind {
             "local" => Ok(Self::Local),
             "modrinth_modpack" => Ok(Self::ModrinthModpack),
             "server_project" => Ok(Self::ServerProject),
-            "modrinth_hosting" => Ok(Self::ModrinthHosting),
             "imported_modpack" => Ok(Self::ImportedModpack),
-            "shared_instance" => Ok(Self::SharedInstance),
             other => Err(unknown_value("content source kind", other)),
         }
     }
@@ -95,29 +78,4 @@ pub struct ContentSet {
     pub loader_version: Option<String>,
     pub created: DateTime<Utc>,
     pub modified: DateTime<Utc>,
-}
-
-impl ContentSet {
-    /// Describes this content set's loader and game version for an instance
-    /// analytics event.
-    #[must_use]
-    pub fn to_analytics_instance_info(&self) -> InstanceInfo {
-        let loader = match self.loader {
-            ModLoader::Vanilla => AppLoader::Vanilla,
-            ModLoader::Forge => AppLoader::Forge,
-            ModLoader::Fabric => AppLoader::Fabric,
-            ModLoader::Quilt => AppLoader::Quilt,
-            ModLoader::NeoForge => AppLoader::NeoForge,
-        };
-
-        InstanceInfo {
-            loader,
-            loader_version: self
-                .loader_version
-                .as_deref()
-                .filter(|_| loader != AppLoader::Vanilla)
-                .map(Into::into),
-            game_version: self.game_version.as_str().into(),
-        }
-    }
 }

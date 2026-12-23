@@ -29,7 +29,6 @@ pub use event::{
 };
 pub use logger::start_logger;
 pub use state::State;
-pub use util::fetch::DownloadReason;
 
 /// Installs `ring` as the process-wide rustls crypto provider.
 ///

@@ -8,27 +8,6 @@
   "app.appearance-settings.native-decorations.title": {
     "defaultMessage": "Bordas de janela do sistema"
   },
-  "app.instance.admonitions.shared-instance.changes-header": {
-    "defaultMessage": "As suas alterações ainda não foram partilhadas"
-  },
-  "app.instance.admonitions.shared-instance.publish-button": {
-    "defaultMessage": "Publicar atualização"
-  },
-  "app.instance.admonitions.shared-instance.publishing-button": {
-    "defaultMessage": "A publicar..."
-  },
-  "app.instance.admonitions.shared-instance.reviewing-button": {
-    "defaultMessage": "A rever..."
-  },
-  "app.instance.share.members.empty": {
-    "defaultMessage": "Ainda ninguém se juntou"
-  },
-  "app.instance.share.members.no-filter-results": {
-    "defaultMessage": "Nenhum utilizador corresponde aos seus filtros"
-  },
-  "app.server-settings.failed-to-load-server": {
-    "defaultMessage": "Falha ao carregar configurações do servidor"
-  },
   "badge.alpha": {
     "defaultMessage": "Alpha"
   },
@@ -43,69 +22,6 @@
   },
   "badge.release": {
     "defaultMessage": "Lançamento"
-  },
-  "billing.resubscribe-modal.add-payment-method": {
-    "defaultMessage": "Adicionar um método de pagamento"
-  },
-  "billing.resubscribe-modal.cancel": {
-    "defaultMessage": "Cancelar"
-  },
-  "billing.resubscribe-modal.change-payment-method": {
-    "defaultMessage": "Alterar"
-  },
-  "billing.resubscribe-modal.charged-now": {
-    "defaultMessage": "Será cobrado {total} hoje, e depois a cada {period} até que seja cancelado por si. Pode cancelar a qualquer altura através da sua página de definições."
-  },
-  "billing.resubscribe-modal.charged-on-date": {
-    "defaultMessage": "Será cobrado {total} em <charge-date>{date}</charge-date>, e depois a cada {period} até que seja cancelado por si. Pode cancelar a qualquer altura através da sua página de definições."
-  },
-  "billing.resubscribe-modal.description": {
-    "defaultMessage": "Você está prestes a renovar a assinatura do <server-name>{serverName}</server-name>. Sua assinatura será reativada e o seu servidor continuará rodando sem interrupção."
-  },
-  "billing.resubscribe-modal.error.payment-method": {
-    "defaultMessage": "Erro ao alterar o seu método de pagamento"
-  },
-  "billing.resubscribe-modal.error.text": {
-    "defaultMessage": "Não é possível renovar, falha ao carregar detalhes da assinatura."
-  },
-  "billing.resubscribe-modal.error.title": {
-    "defaultMessage": "Erro"
-  },
-  "billing.resubscribe-modal.failed-load": {
-    "defaultMessage": "Falha ao carregar detalhes da assinatura."
-  },
-  "billing.resubscribe-modal.no-payment-method": {
-    "defaultMessage": "Nenhum método de pagamento selecionado"
-  },
-  "billing.resubscribe-modal.plan-item": {
-    "defaultMessage": "Modrinth Hosting ({plan})"
-  },
-  "billing.resubscribe-modal.plan.custom": {
-    "defaultMessage": "Personalizado"
-  },
-  "billing.resubscribe-modal.plan.large": {
-    "defaultMessage": "Grande"
-  },
-  "billing.resubscribe-modal.plan.medium": {
-    "defaultMessage": "Médio"
-  },
-  "billing.resubscribe-modal.plan.small": {
-    "defaultMessage": "Pequeno"
-  },
-  "billing.resubscribe-modal.preview-error": {
-    "defaultMessage": "Não foi possível calcular o custo de renovação da sua subscrição. Verifique se o método de pagamento tem um endereço de faturação e tente novamente."
-  },
-  "billing.resubscribe-modal.recurring-notice": {
-    "defaultMessage": "Ao clicar em \"Renovar Subscrição\", estará a resumir uma assinatura recorrente."
-  },
-  "billing.resubscribe-modal.resubscribe": {
-    "defaultMessage": "Reativar"
-  },
-  "billing.resubscribe-modal.tax-item": {
-    "defaultMessage": "Imposto"
-  },
-  "billing.resubscribe-modal.title": {
-    "defaultMessage": "Renovar subscrição da Modrinth Hosting"
   },
   "browse.advanced-filters.apply-saved-preferences": {
     "defaultMessage": "Aplicar preferências guardadas"
@@ -181,9 +97,6 @@
   },
   "button.continue": {
     "defaultMessage": "Continuar"
-  },
-  "button.copied-to-clipboard": {
-    "defaultMessage": "Copiado para a área de transferência"
   },
   "button.copy-filename": {
     "defaultMessage": "Copiar nome do ficheiro"
@@ -344,21 +257,6 @@
   "button.upload-image": {
     "defaultMessage": "Carregar imagem"
   },
-  "collection-widget.empty-collection": {
-    "defaultMessage": "Esta coleção está vazia."
-  },
-  "collection-widget.loading-projects": {
-    "defaultMessage": "A carregar projetos..."
-  },
-  "collection-widget.no-search-results": {
-    "defaultMessage": "Nenhum projeto corresponde à tua pesquisa."
-  },
-  "collection-widget.project-count": {
-    "defaultMessage": "{count, plural, one {# projeto} other {# projetos}}"
-  },
-  "collection-widget.search-placeholder": {
-    "defaultMessage": "Procurar projetos"
-  },
   "collections.label.private": {
     "defaultMessage": "Privada"
   },
@@ -407,21 +305,6 @@
   "content.card.uploaded-file": {
     "defaultMessage": "Carregar ficheiro"
   },
-  "content.confirm-bulk-update.admonition-body": {
-    "defaultMessage": "Você tem certeza que deseja atualizar {count, plural, one {# projeto} other {# projetos}} para a última versão compatível? É recomendável atualizar o conteúdo um por um."
-  },
-  "content.confirm-bulk-update.admonition-header": {
-    "defaultMessage": "Aviso de atualização"
-  },
-  "content.confirm-bulk-update.header": {
-    "defaultMessage": "Atualizar projetos"
-  },
-  "content.confirm-bulk-update.shift-click-hint": {
-    "defaultMessage": "Segure Shift enquanto clica em ''Atualizar tudo'' para pular essa confirmação futuramente."
-  },
-  "content.confirm-bulk-update.update-button": {
-    "defaultMessage": "Atualizar {count, plural, one {# projeto} other {# projetos}}"
-  },
   "content.confirm-deletion.admonition-body": {
     "defaultMessage": "Eliminar um mod pode afetar permanentemente o teu mundo e causar conteúdo em falta ou erros inesperados quando for carregado novamente."
   },
@@ -433,45 +316,6 @@
   },
   "content.confirm-deletion.header": {
     "defaultMessage": "Excluir {itemType}"
-  },
-  "content.confirm-environment.admonition-title": {
-    "defaultMessage": "Este conteúdo pode ser incompatível"
-  },
-  "content.confirm-environment.disable-player-body": {
-    "defaultMessage": "{project} é necessário nos clientes dos jogadores. Desativá-lo pode impedir que os jogadores usem este conteúdo corretamente."
-  },
-  "content.confirm-environment.disable-player-title": {
-    "defaultMessage": "Desativar para jogadores?"
-  },
-  "content.confirm-environment.disable-server-body": {
-    "defaultMessage": "{project} é necessário no servidor. Desativá-lo pode impedir que o seu servidor funcione corretamente."
-  },
-  "content.confirm-environment.disable-server-title": {
-    "defaultMessage": "Desativar para o seu servidor?"
-  },
-  "content.confirm-environment.distant-horizons-server-body": {
-    "defaultMessage": "Distant Horizons pode aumentar significativamente o uso da CPU no seu servidor e causar lag. É recomendado mantê-lo ativado apenas no lado do jogador."
-  },
-  "content.confirm-environment.performance-admonition-title": {
-    "defaultMessage": "Aviso de desempenho"
-  },
-  "content.confirm-environment.player-body": {
-    "defaultMessage": "{project} não se destina a ser executado nos clientes dos jogadores. Ativá-lo pode causar erros ou impedir que o jogo deles seja iniciado."
-  },
-  "content.confirm-environment.player-title": {
-    "defaultMessage": "Ativar para jogadores?"
-  },
-  "content.confirm-environment.required-admonition-title": {
-    "defaultMessage": "Este conteúdo é obrigatório aqui"
-  },
-  "content.confirm-environment.server-body": {
-    "defaultMessage": "{project} não se destina a ser executado no servidor. Ativá-lo pode causar erros ou impedir que o seu servidor seja iniciado."
-  },
-  "content.confirm-environment.server-title": {
-    "defaultMessage": "Ativar para o seu servidor?"
-  },
-  "content.confirm-environment.singleplayer-body": {
-    "defaultMessage": "{project} destina-se ao singleplayer. Ativá-lo no seu servidor pode causar erros ou impedir que o seu servidor seja iniciado."
   },
   "content.confirm-modpack-update.admonition-body": {
     "defaultMessage": "{action, select, downgrade {Reverter} other {Atualizar}} pode causar incompatibilidades. Mods ou conteúdo que tu adicionar ao modpack será mantido, mas pode não ser compatível com a nova versão."
@@ -668,26 +512,11 @@
   "content.inline-backup.backup-failed": {
     "defaultMessage": "Criação do backup falhou. Você ainda pode proceder."
   },
-  "content.inline-backup.backup-in-progress": {
-    "defaultMessage": "Um backup está a decorrer, recomenda-se esperar que ele termine antes de realizar esta ação."
-  },
-  "content.inline-backup.backup-takes-a-while": {
-    "defaultMessage": "A criação do backup pode levar vários minutos, dependendo do tamanho do teu servidor."
-  },
   "content.inline-backup.create-backup": {
     "defaultMessage": "Criar cópia de segurança"
   },
-  "content.inline-backup.instance-label": {
-    "defaultMessage": "instância"
-  },
   "content.inline-backup.shift-click-hint": {
     "defaultMessage": "Pressiona Shift enquanto clicas para saltar a confirmação."
-  },
-  "content.inline-backup.warning-body": {
-    "defaultMessage": "Recomendamos criar um backup antes de prosseguir, para poder restaurar {type} se houver alguma pausa."
-  },
-  "content.inline-backup.world-label": {
-    "defaultMessage": "mundo"
   },
   "content.managed-card.modpack-content": {
     "defaultMessage": "Conteúdo do modpack"
@@ -715,9 +544,6 @@
   },
   "content.page-layout.additional-content": {
     "defaultMessage": "Conteúdo adicional"
-  },
-  "content.page-layout.busy-description": {
-    "defaultMessage": "Aguarde essa operação ser finalizada antes de editar o conteúdo."
   },
   "content.page-layout.empty.no-content-installed": {
     "defaultMessage": "Nenhum conteúdo instalado"
@@ -770,74 +596,14 @@
   "content.selection-bar.selected-count-simple": {
     "defaultMessage": "{count, number} selecionado"
   },
-  "creation-flow.curseforge.or-upload": {
-    "defaultMessage": "Ou carregue-o você mesmo"
-  },
-  "creation-flow.curseforge.processing-file": {
-    "defaultMessage": "A processar..."
-  },
-  "creation-flow.curseforge.selected-file-label": {
-    "defaultMessage": "Ficheiro do modpack"
-  },
-  "creation-flow.curseforge.server-pack-available": {
-    "defaultMessage": "Um pacote de servidor está disponível para esta versão. Nós instalaremos {filename} no servidor."
-  },
-  "creation-flow.curseforge.server-pack-closest": {
-    "defaultMessage": "Um pacote de servidor não está disponível para esta versão. A versão mais próxima com um pacote de servidor é <link>{version}</link>."
-  },
-  "creation-flow.curseforge.server-pack-description": {
-    "defaultMessage": "Pode, opcionalmente, adicionar um pacote de servidor para determinar mais facilmente o que precisa ser instalado no servidor."
-  },
-  "creation-flow.curseforge.server-pack-label": {
-    "defaultMessage": "Pacote de servidor <optional>(opcional)</optional>"
-  },
-  "creation-flow.curseforge.server-pack-none": {
-    "defaultMessage": "Não conseguimos encontrar um pacote de servidor para nenhuma versão deste projeto. Recomendamos escolher um pacote diferente ou carregar o pacote do servidor manualmente."
-  },
-  "creation-flow.curseforge.title": {
-    "defaultMessage": "Carregar um modpack do CurseForge"
-  },
-  "creation-flow.curseforge.upload-prompt": {
-    "defaultMessage": "Arraste e solte o ficheiro ou clique para procurar"
-  },
-  "creation-flow.modal.custom-setup.build-number.label": {
-    "defaultMessage": "Número da build"
-  },
   "creation-flow.modal.custom-setup.loader-version-type.other": {
     "defaultMessage": "Outro"
   },
   "creation-flow.modal.custom-setup.name.label": {
     "defaultMessage": "Nome"
   },
-  "creation-flow.modal.final-config.difficulty.easy": {
-    "defaultMessage": "Fácil"
-  },
-  "creation-flow.modal.final-config.difficulty.hard": {
-    "defaultMessage": "Difícil"
-  },
-  "creation-flow.modal.final-config.generator-settings.flat": {
-    "defaultMessage": "Plano"
-  },
   "creation-flow.modal.import-instance.action.add": {
     "defaultMessage": "Adicionar"
-  },
-  "external-files.permissions-card.custom-license-option": {
-    "defaultMessage": "Outra"
-  },
-  "external-files.permissions-card.editor.input-optional": {
-    "defaultMessage": "(opcional)"
-  },
-  "external-files.permissions-card.editor.modrinth-link-to-work": {
-    "defaultMessage": "Parece que se trata de um link do Modrinth. Se este conteúdo estiver disponível no Modrinth, é provável que o teu pacote tenha sido exportado incorretamente. Se o descarregaste de outro site, tenta descarregar a versão do Modrinth; por vezes, não são ficheiros idênticos."
-  },
-  "external-files.permissions-card.editor.notes-label": {
-    "defaultMessage": "Notas"
-  },
-  "external-files.permissions-card.explanation-description": {
-    "defaultMessage": "Uma breve explicação ou imagens prova são necessárias."
-  },
-  "external-files.permissions-card.notes-none": {
-    "defaultMessage": "Nenhuma"
   },
   "external-project-license-status.no": {
     "defaultMessage": "Não"
@@ -941,9 +707,6 @@
   "files.navbar.share-to-mclogs": {
     "defaultMessage": "Partilhar no mclo.gs"
   },
-  "files.operations.modpack-from-url": {
-    "defaultMessage": "modpack a partir de URL"
-  },
   "files.rename-modal.header": {
     "defaultMessage": "Renomear {name}"
   },
@@ -970,27 +733,6 @@
   },
   "files.unsaved-changes-modal.header": {
     "defaultMessage": "Alterações não guardadas"
-  },
-  "files.upload-dropdown.cancelled": {
-    "defaultMessage": "Cancelado"
-  },
-  "files.upload-dropdown.failed-file-exists": {
-    "defaultMessage": "Falhou - Ficheiro já existe"
-  },
-  "files.upload-dropdown.failed-generic": {
-    "defaultMessage": "Falhou - {error}"
-  },
-  "files.upload-dropdown.failed-incorrect-type": {
-    "defaultMessage": "Falhou - Tipo incorreto de ficheiro"
-  },
-  "files.upload-dropdown.failed-to-upload": {
-    "defaultMessage": "Falha ao enviar {fileName}"
-  },
-  "files.upload-dropdown.file": {
-    "defaultMessage": "Ficheiro"
-  },
-  "files.upload-dropdown.uploads-left": {
-    "defaultMessage": " - {count} restantes"
   },
   "files.validation.name-label": {
     "defaultMessage": "Nome"
@@ -1096,39 +838,6 @@
   },
   "header.category.resolutions": {
     "defaultMessage": "Resolução"
-  },
-  "hosting.content.failed-to-bulk-delete": {
-    "defaultMessage": "Falha ao excluir conteúdo"
-  },
-  "hosting.loader.reset-server-description": {
-    "defaultMessage": "Elimina todos os dados do teu servidor, incluindo os teus mundos, mods e ficheiros de configuração. As cópias de segurança permanecerão e poderão ser restauradas. Os jogadores convidados manterão o seu acesso."
-  },
-  "hosting.specs.burst": {
-    "defaultMessage": "Turbo até {cpus} CPUs"
-  },
-  "hosting.specs.burst.tooltip": {
-    "defaultMessage": "Turbo de CPUs permite ao teu servidor usar temporariamente threads adicionais para ajudar a mitigar picos de TPS. Clica para mais informação."
-  },
-  "hosting.specs.gb-ram": {
-    "defaultMessage": "{ram} GB RAM"
-  },
-  "hosting.specs.gb-storage": {
-    "defaultMessage": "{storage} GB Armazenamento"
-  },
-  "hosting.specs.shared-cpus": {
-    "defaultMessage": "{cpus} CPUs Partilhadas"
-  },
-  "icon-select.edit": {
-    "defaultMessage": "Editar ícone"
-  },
-  "icon-select.remove": {
-    "defaultMessage": "Remover ícone"
-  },
-  "icon-select.replace": {
-    "defaultMessage": "Substituir ícone"
-  },
-  "icon-select.select": {
-    "defaultMessage": "Selecionar ícone"
   },
   "input.search.placeholder": {
     "defaultMessage": "Pesquisar..."
@@ -1451,63 +1160,6 @@
   "locale.zh-TW": {
     "defaultMessage": "Chinês (Tradicional)"
   },
-  "markdown-editor.error-label": {
-    "defaultMessage": "Erro"
-  },
-  "markdown-editor.image-modal.upload-mode.link": {
-    "defaultMessage": "Link"
-  },
-  "markdown-editor.link-modal.label-field.title": {
-    "defaultMessage": "Etiqueta"
-  },
-  "markdown-editor.toolbar.bold": {
-    "defaultMessage": "Negrito"
-  },
-  "markdown-editor.toolbar.code": {
-    "defaultMessage": "Código"
-  },
-  "markdown-editor.toolbar.image": {
-    "defaultMessage": "Imagem"
-  },
-  "markdown-editor.toolbar.link": {
-    "defaultMessage": "Link"
-  },
-  "markdown-editor.toolbar.quote": {
-    "defaultMessage": "Citação"
-  },
-  "markdown-editor.toolbar.video": {
-    "defaultMessage": "Vídeo"
-  },
-  "markdown-editor.url-label": {
-    "defaultMessage": "URL"
-  },
-  "modal.add-payment-method.action": {
-    "defaultMessage": "Adicionar método de pagamento"
-  },
-  "modal.add-payment-method.title": {
-    "defaultMessage": "A adicionar método de pagamento"
-  },
-  "modal.open-in-app.benefit.install": {
-    "defaultMessage": "Instala conteúdo necessário automaticamente"
-  },
-  "modal.open-in-app.benefit.launch": {
-    "defaultMessage": "Inicia o jogo diretamente no servidor"
-  },
-  "modal.open-in-app.benefit.update": {
-    "defaultMessage": "Mantém ficheiros atualizados quando o servidor muda"
-  },
-  "modal.open-in-app.get-app": {
-    "defaultMessage": "Obter a Modrinth App"
-  },
-  "modal.open-in-app.opening-automatically": {
-    "defaultMessage": "A Modrinth App vai abrir automaticamente..."
-  },
-  "modal.open-in-app.title": {
-    "defaultMessage": "A abrir a Modrinth App"
-  },
-  "modal.open-in-app.why-use": {
-    "defaultMessage": "Razões para usar a Modrinth App"
-  },
   "notification.error.title": {
     "defaultMessage": "Ocorreu um erro"
   },
@@ -1567,27 +1219,6 @@
   },
   "omorphia.component.badge.label.unsafe": {
     "defaultMessage": "Falhou"
-  },
-  "omorphia.component.copy.action.copy": {
-    "defaultMessage": "Copiar código para a área de transferência"
-  },
-  "omorphia.component.environment-indicator.label.client": {
-    "defaultMessage": "Cliente"
-  },
-  "omorphia.component.environment-indicator.label.client-and-server": {
-    "defaultMessage": "Cliente e servidor"
-  },
-  "omorphia.component.environment-indicator.label.client-or-server": {
-    "defaultMessage": "Cliente ou servidor"
-  },
-  "omorphia.component.environment-indicator.label.server": {
-    "defaultMessage": "Servidor"
-  },
-  "omorphia.component.environment-indicator.label.type": {
-    "defaultMessage": "Um {type}"
-  },
-  "omorphia.component.environment-indicator.label.unsupported": {
-    "defaultMessage": "Incompatível"
   },
   "payment-method.amazon_pay": {
     "defaultMessage": "Amazon Pay"
@@ -1654,12 +1285,6 @@
   },
   "profile.bio.fallback.user": {
     "defaultMessage": "Um utilizador Modrinth."
-  },
-  "profile.button.block": {
-    "defaultMessage": "Bloquear"
-  },
-  "profile.force-password-reset.admonition-body": {
-    "defaultMessage": "A palavra-passe de {username} será removida imediatamente, a sessão será encerrada em todos os dispositivos e será enviado um link para definir uma nova palavra-passe para o endereço de e-mail abaixo. Se alterar o endereço de e-mail, este substituirá o que consta na conta. O link expira ao fim de 24 horas e pode ser utilizado mesmo enquanto a conta estiver bloqueada."
   },
   "profile.label.no-projects": {
     "defaultMessage": "Este utilizador não tem projetos!"
@@ -2183,89 +1808,20 @@
   "project.settings.description.title": {
     "defaultMessage": "Descrição"
   },
-  "project.settings.environment.client_and_server.description": {
-    "defaultMessage": "Tem alguma funcionalidade tanto no cliente como no servidor, mesmo que apenas parcialmente."
-  },
-  "project.settings.environment.client_and_server.optional_both.title": {
-    "defaultMessage": "Opcional em ambos, funciona da mesma forma se instalado num deles"
-  },
-  "project.settings.environment.client_and_server.optional_both_prefers_both.title": {
-    "defaultMessage": "Opcional em ambos, funciona melhor quando instalado em ambos"
-  },
-  "project.settings.environment.client_and_server.optional_client.title": {
-    "defaultMessage": "Opcional no cliente"
-  },
-  "project.settings.environment.client_and_server.optional_server.title": {
-    "defaultMessage": "Opcional no servidor"
-  },
-  "project.settings.environment.client_and_server.required_both.title": {
-    "defaultMessage": "Necessário em ambos"
-  },
   "project.settings.environment.client_and_server.title": {
     "defaultMessage": "Cliente e servidor"
-  },
-  "project.settings.environment.client_only.description": {
-    "defaultMessage": "Toda a funcionalidade é feita no cliente e é compatível com servidores vanilla."
   },
   "project.settings.environment.client_only.title": {
     "defaultMessage": "Apenas no cliente"
   },
-  "project.settings.environment.notice.missing-env.description": {
-    "defaultMessage": "Faltam metadados de ambiente ao teu projeto, por favor, seleciona a opção apropriada abaixo."
-  },
-  "project.settings.environment.notice.missing-env.title": {
-    "defaultMessage": "Por favor, seleciona um ambiente para o teu projeto"
-  },
-  "project.settings.environment.notice.multiple-environments.description": {
-    "defaultMessage": "Diferentes versões do teu projeto têm diferentes ambientes selecionados, portanto, não é possível editá-los globalmente no momento."
-  },
-  "project.settings.environment.notice.multiple-environments.title": {
-    "defaultMessage": "O teu projeto tem múltiplos ambientes"
-  },
-  "project.settings.environment.notice.review-options.description": {
-    "defaultMessage": "Reformulámos o sistema de Ambientes no Modrinth e estão agora disponíveis novas opções. Certifica-te de que a opção correta está selecionada abaixo e clica em \"Verificar\" quando terminares!"
-  },
-  "project.settings.environment.notice.review-options.title": {
-    "defaultMessage": "Por favor, revê as opções abaixo"
-  },
-  "project.settings.environment.notice.wrong-project-type.description": {
-    "defaultMessage": "Apenas projetos de mods ou de modpacks podem ter metadados de ambiente."
-  },
-  "project.settings.environment.notice.wrong-project-type.title": {
-    "defaultMessage": "Este tipo de projeto não suporta metadados de ambiente"
-  },
-  "project.settings.environment.server_only.dedicated_only.title": {
-    "defaultMessage": "Apenas servidores dedicados"
-  },
-  "project.settings.environment.server_only.description": {
-    "defaultMessage": "Toda a funcionalidade é feita no servidor e é compatível com clientes vanilla."
-  },
-  "project.settings.environment.server_only.supports_singleplayer.title": {
-    "defaultMessage": "Também funciona em mundos de um jogador"
-  },
   "project.settings.environment.server_only.title": {
     "defaultMessage": "Apenas no servidor"
-  },
-  "project.settings.environment.singleplayer.description": {
-    "defaultMessage": "Apenas funciona em Um jogador ou quando não conectado a um servidor Multijogador."
   },
   "project.settings.environment.singleplayer.title": {
     "defaultMessage": "Um jogador apenas"
   },
-  "project.settings.environment.suboption.accessibility-option-label": {
-    "defaultMessage": "{title}: {description}"
-  },
-  "project.settings.environment.suboption.accessibility-suboption-group-label": {
-    "defaultMessage": "Subopções de {option}"
-  },
   "project.settings.environment.title": {
     "defaultMessage": "Ambiente"
-  },
-  "project.settings.environment.verification.verify-button": {
-    "defaultMessage": "Verificar"
-  },
-  "project.settings.environment.verification.verify-text": {
-    "defaultMessage": "Verifica se o ambiente deste projeto está definido corretamente."
   },
   "project.settings.gallery.title": {
     "defaultMessage": "Galeria"
@@ -2347,9 +1903,6 @@
   },
   "search.filter.included_content.search_placeholder": {
     "defaultMessage": "Pesquisar conteúdo..."
-  },
-  "search.filter.locked.default": {
-    "defaultMessage": "Filtro trancado"
   },
   "search.filter.locked.default.description": {
     "defaultMessage": "Destrancar este filtro pode permitir-te instalar conteúdo incompatível."
@@ -2453,165 +2006,6 @@
   "search.server_content_type.vanilla": {
     "defaultMessage": "Vanilla"
   },
-  "server.settings.sharing.unpublish-confirmation": {
-    "defaultMessage": "Isto elimina a instância partilhada e desativa os seus links de convite. Os jogadores deixarão de receber atualizações do conteúdo partilhado. O seu servidor e o seu conteúdo permanecerão disponíveis."
-  },
-  "servers.access-page.activity-log-filter.action-types": {
-    "defaultMessage": "Ações"
-  },
-  "servers.access-page.activity-log-filter.users": {
-    "defaultMessage": "Utilizador"
-  },
-  "servers.access-page.notification.load-failed.title": {
-    "defaultMessage": "Acesso não conseguiu ser carregado"
-  },
-  "servers.access-page.notification.member-removed.title": {
-    "defaultMessage": "Acesso revogado"
-  },
-  "servers.access-page.notification.remove-failed.title": {
-    "defaultMessage": "Acesso não conseguiu ser removido"
-  },
-  "servers.access-page.role.owner": {
-    "defaultMessage": "Dono"
-  },
-  "servers.access-role.owner": {
-    "defaultMessage": "Dono"
-  },
-  "servers.access-table.column.actions": {
-    "defaultMessage": "Ações"
-  },
-  "servers.access-table.column.role": {
-    "defaultMessage": "Cargo"
-  },
-  "servers.access-table.column.user": {
-    "defaultMessage": "Utilizador"
-  },
-  "servers.access-table.member-actions-label": {
-    "defaultMessage": "Ações para {username}"
-  },
-  "servers.access-table.unknown-joined-date": {
-    "defaultMessage": "—"
-  },
-  "servers.admonitions.curseforge-files.body": {
-    "defaultMessage": "Não conseguimos determinar onde {count, plural, one {# ficheiro} other {# ficheiros}} do teu modpack deveriam ser instalados, pelo que os ativámos tanto para o servidor como para os jogadores. Verifica-os, pois os ficheiros que não pertencem ao servidor podem impedir que este arranque."
-  },
-  "servers.audit-log.column.event": {
-    "defaultMessage": "Ações"
-  },
-  "servers.audit-log.column.time": {
-    "defaultMessage": "Hora"
-  },
-  "servers.audit-log.column.user": {
-    "defaultMessage": "Utilizador"
-  },
-  "servers.audit-log.event.entity-list.hidden-count": {
-    "defaultMessage": "+{count, number}"
-  },
-  "servers.backups.item.auto": {
-    "defaultMessage": "Automático"
-  },
-  "servers.curseforge-files-review.body": {
-    "defaultMessage": "{count, plural, one {# ficheiro} other {# ficheiros}} neste modpack {count, plural, one {não é} other {não são}} publicado no Modrinth, ou não conseguimos determinar se {count, plural, one {ele} other {eles}} devem ser instalados no servidor, disponibilizados aos jogadores, ou ambos. Revise e preencha {count, plural, one {it} other {these}} na coluna <bold>Ativado para</bold>."
-  },
-  "servers.listing.new-label": {
-    "defaultMessage": "Novo"
-  },
-  "servers.manage.confirm-leave.body": {
-    "defaultMessage": "Um envio de ficheiro está em progresso. Sair desta página cancelará o envio."
-  },
-  "servers.manage.error.queue-notice": {
-    "defaultMessage": "Se adquiriu recentemente o seu servidor Modrinth Hosting, este encontra-se atualmente numa fila e aparecerá aqui assim que estiver pronto. <warning>Não tente adquirir um novo servidor.</warning>"
-  },
-  "servers.medal-listing.countdown.remaining": {
-    "defaultMessage": "<days-count>{days}</days-count> {days, plural,one {dia} other {dias}} <hours-count>{hours}</hours-count> {hours, plural, one {hora} other {horas}} <minutes-count>{minutes}</minutes-count> {minutes, plural, one {minuto} other {minutos}} <seconds-count>{seconds}</seconds-count> {seconds, plural, one {segundo} other {segundos}} restantes..."
-  },
-  "servers.notice.dismiss": {
-    "defaultMessage": "Ignorar"
-  },
-  "servers.notice.dismissable": {
-    "defaultMessage": "Ignorável"
-  },
-  "servers.notice.heading.attention": {
-    "defaultMessage": "Atenção"
-  },
-  "servers.notice.heading.info": {
-    "defaultMessage": "Informação"
-  },
-  "servers.notice.level.critical.name": {
-    "defaultMessage": "Crítico"
-  },
-  "servers.notice.level.info.name": {
-    "defaultMessage": "Informação"
-  },
-  "servers.notice.level.survey.name": {
-    "defaultMessage": "Inquérito"
-  },
-  "servers.notice.level.warn.name": {
-    "defaultMessage": "Aviso"
-  },
-  "servers.notice.undismissable": {
-    "defaultMessage": "Não Ignorável"
-  },
-  "servers.purchase.step.payment.description": {
-    "defaultMessage": "Ainda não vais ser cobrado."
-  },
-  "servers.purchase.step.payment.prompt": {
-    "defaultMessage": "Seleciona um método de pagamento"
-  },
-  "servers.purchase.step.payment.title": {
-    "defaultMessage": "Método de pagamento"
-  },
-  "servers.purchase.step.plan.custom.desc": {
-    "defaultMessage": "Escolhe um plano personalizado apenas com as especificações de que precisas."
-  },
-  "servers.purchase.step.plan.get-started": {
-    "defaultMessage": "Começar"
-  },
-  "servers.purchase.step.plan.large": {
-    "defaultMessage": "Grande"
-  },
-  "servers.purchase.step.plan.large.desc": {
-    "defaultMessage": "Ideal para 15 a 25 jogadores, modpacks ou muitos mods."
-  },
-  "servers.purchase.step.plan.medium.desc": {
-    "defaultMessage": "Ótimo para 6 a 15 jogadores e vários mods."
-  },
-  "servers.purchase.step.plan.most-popular": {
-    "defaultMessage": "Mais Popular"
-  },
-  "servers.purchase.step.plan.select": {
-    "defaultMessage": "Selecionar Plano"
-  },
-  "servers.purchase.step.plan.small": {
-    "defaultMessage": "Pequeno"
-  },
-  "servers.purchase.step.plan.small.desc": {
-    "defaultMessage": "Perfeito para 1 a 5 amigos com alguns mods leves."
-  },
-  "servers.purchase.step.plan.title": {
-    "defaultMessage": "Plano"
-  },
-  "servers.purchase.step.region.title": {
-    "defaultMessage": "Região"
-  },
-  "servers.purchase.step.review.title": {
-    "defaultMessage": "Revisão"
-  },
-  "servers.region.custom.prompt": {
-    "defaultMessage": "Quanta RAM queres que o teu servidor tenha?"
-  },
-  "servers.region.custom.prompt-ram-only": {
-    "defaultMessage": "RAM"
-  },
-  "servers.region.prompt": {
-    "defaultMessage": "Onde queres que o teu servidor esteja localizado?"
-  },
-  "servers.region.region-unsupported": {
-    "defaultMessage": "Região não listada? <link>Deixa-nos saber onde gostarias de ver Modrinth Hosting a seguir!</link>"
-  },
-  "servers.settings.support.hide-support-features.description": {
-    "defaultMessage": "Visualize o painel do servidor como um utilizador normal, ocultando elementos de suporte como cópias de segurança eliminadas e faturação de administrador. Este separador Suporte permanece visível. Aplica-se a todos os servidores neste dispositivo."
-  },
   "settings.account.title": {
     "defaultMessage": "Conta e segurança"
   },
@@ -2633,9 +2027,6 @@
   "settings.display.sidebar.advanced-rendering.title": {
     "defaultMessage": "Renderização avançada"
   },
-  "settings.display.sidebar.external-links-new-tab.description": {
-    "defaultMessage": "Fazer com que os links que levam para fora do Modrinth se abram num novo separador. Independentemente desta configuração, os links no mesmo domínio e nas descrições em Markdown abrir-se-ão no mesmo separador, e os links em anúncios e nas páginas de edição abrir-se-ão num novo separador."
-  },
   "settings.display.theme.dark": {
     "defaultMessage": "Escuro"
   },
@@ -2656,12 +2047,6 @@
   },
   "settings.display.theme.retro": {
     "defaultMessage": "Retro"
-  },
-  "settings.display.theme.sync-across-devices": {
-    "defaultMessage": "Sincronizar o tema entre dispositivos"
-  },
-  "settings.display.theme.sync-across-devices.description": {
-    "defaultMessage": "Utiliza este tema em todos os locais onde estiveres com a tua conta iniciada. Desativa esta opção para manter um tema diferente neste dispositivo."
   },
   "settings.display.theme.system": {
     "defaultMessage": "Sincronizar com o sistema"
@@ -2699,92 +2084,8 @@
   "settings.pats.title": {
     "defaultMessage": "Tokens de acesso pessoal"
   },
-  "settings.profile.bio.description": {
-    "defaultMessage": "Uma breve descrição para que todos possam saber mais sobre ti."
-  },
-  "settings.profile.bio.title": {
-    "defaultMessage": "Bio"
-  },
-  "settings.profile.profile-picture.title": {
-    "defaultMessage": "Foto de perfil"
-  },
-  "settings.profile.public-information.description": {
-    "defaultMessage": "Imagem de perfil: As informações do seu perfil estão publicamente <profile-link>visíveis no Modrinth</profile-link> e através da <docs-link>API do Modrinth</docs-link>."
-  },
-  "settings.profile.refresh": {
-    "defaultMessage": "Atualizar perfil"
-  },
-  "settings.profile.username.change": {
-    "defaultMessage": "Alterar nome de utilizador"
-  },
-  "settings.profile.username.description": {
-    "defaultMessage": "Um nome único sem distinção de maiúsculas ou minúsculas para identificar o teu perfil."
-  },
   "settings.sessions.title": {
     "defaultMessage": "Sessões"
-  },
-  "settings.social.blocked-users.column.actions": {
-    "defaultMessage": "Ações"
-  },
-  "settings.social.blocked-users.column.user": {
-    "defaultMessage": "Utilizador"
-  },
-  "settings.social.blocked-users.description": {
-    "defaultMessage": "Estes são os utilizadores que bloqueaste no Modrinth. Eles não podem:"
-  },
-  "settings.social.blocked-users.empty": {
-    "defaultMessage": "Ainda não bloqueaste ninguém."
-  },
-  "settings.social.blocked-users.restriction.friend-requests": {
-    "defaultMessage": "Enviar-lhe pedidos de amizade"
-  },
-  "settings.social.blocked-users.restriction.shared-instances": {
-    "defaultMessage": "Convidá-lo para instâncias partilhadas"
-  },
-  "settings.social.blocked-users.title": {
-    "defaultMessage": "Utilizadores bloqueados"
-  },
-  "settings.social.friend-requests.description": {
-    "defaultMessage": "Controla quem te pode enviar pedidos de amizade no Modrinth."
-  },
-  "settings.social.friend-requests.title": {
-    "defaultMessage": "Pedidos de amizade"
-  },
-  "settings.social.hosting-access.description": {
-    "defaultMessage": "Controle quem pode convidá-lo para gerir um servidor da Modrinth Alojamento."
-  },
-  "settings.social.hosting-access.title": {
-    "defaultMessage": "Convites para acesso ao alojamento"
-  },
-  "settings.social.interaction-source.everyone": {
-    "defaultMessage": "Todos"
-  },
-  "settings.social.interaction-source.friends": {
-    "defaultMessage": "Amigos"
-  },
-  "settings.social.interaction-source.friends-of-friends": {
-    "defaultMessage": "Amigos de amigos"
-  },
-  "settings.social.interaction-source.no-one": {
-    "defaultMessage": "Ninguém"
-  },
-  "settings.social.shared-instance-invites.description": {
-    "defaultMessage": "Controle quem pode enviar-lhe convites para instâncias partilhadas."
-  },
-  "settings.social.shared-instance-invites.title": {
-    "defaultMessage": "Convites para instâncias partilhadas"
-  },
-  "sharing.invite-players-modal.add": {
-    "defaultMessage": "Adicionar"
-  },
-  "sharing.invite-players-modal.added": {
-    "defaultMessage": "Adicionado"
-  },
-  "sharing.invite-players-modal.apply-button": {
-    "defaultMessage": "Aplicar"
-  },
-  "sharing.invite-players-modal.save-button": {
-    "defaultMessage": "Guardar"
   },
   "tag.category.128x": {
     "defaultMessage": "Unknown"
@@ -3190,30 +2491,6 @@
   },
   "tag.loader.waterfall": {
     "defaultMessage": "Waterfall"
-  },
-  "time-frame-picker.apply": {
-    "defaultMessage": "Aplicar"
-  },
-  "time-frame-picker.clear-range": {
-    "defaultMessage": "Limpar"
-  },
-  "time-frame-picker.last-timeframe": {
-    "defaultMessage": "Nos últimos {amount} {unit, select, hours {{amount, plural, one {hora} other {horas}}} days {{amount, plural, one {dia} other {dias}}} weeks {{amount, plural, one {semana} other {semanas}}} months {{amount, plural, one {mês} other {meses}}} other {dias}}"
-  },
-  "time-frame-picker.option.today": {
-    "defaultMessage": "Hoje"
-  },
-  "time-frame-picker.unit.days": {
-    "defaultMessage": "dias"
-  },
-  "time-frame-picker.unit.hours": {
-    "defaultMessage": "horas"
-  },
-  "time-frame-picker.unit.weeks": {
-    "defaultMessage": "semanas"
-  },
-  "ui.component.unsaved-changes-popup.body": {
-    "defaultMessage": "Tens alterações por guardar."
   },
   "unknown-file-sandbox-notice.description": {
     "defaultMessage": "A sandbox isola o Minecraft, limitando os mods aos ficheiros do sistema, à pasta .minecraft e a tudo o que nós ou tu autorizarmos a seguir. Alguns mods podem não funcionar se a sandbox bloquear o acesso de que necessitam."

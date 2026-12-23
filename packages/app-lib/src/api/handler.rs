@@ -32,41 +32,6 @@ pub async fn handle_url(sublink: &str) -> crate::Result<CommandPayload> {
         Some(("server", id)) => {
             CommandPayload::InstallServer { id: id.to_string() }
         }
-        Some(("hosting", path)) => {
-            let (server_id, world_id) = path.split_once('/').ok_or(
-                ErrorKind::InputError("missing hosting world ID".to_string()),
-            )?;
-            let server_id = uuid::Uuid::parse_str(server_id).context(
-                ErrorKind::InputError("invalid hosting server ID".to_string()),
-            )?;
-            let world_id = uuid::Uuid::parse_str(world_id).context(
-                ErrorKind::InputError("invalid hosting world ID".to_string()),
-            )?;
-            CommandPayload::PlayHostingServer {
-                server_id: server_id.to_string(),
-                world_id: world_id.to_string(),
-            }
-        }
-        // /share/{invite_id}
-        Some(("share", raw)) => {
-            let (raw, _) = raw.split_once('?').unwrap_or((raw, ""));
-
-            match decode(raw) {
-                Ok(decoded) => CommandPayload::InstallSharedInstanceInvite {
-                    invite_id: decoded.to_string(),
-                },
-                Err(e) => {
-                    emit_warning(&format!(
-                        "Invalid UTF-8 in shared instance invite path: {e}"
-                    ))
-                    .await?;
-                    return Err(e).context(ErrorKind::InputError(
-                        "invalid UTF-8 in shared instance invite path"
-                            .to_string(),
-                    ));
-                }
-            }
-        }
         // /launch/instance/{id}   -    Launches an instance
         Some(("launch", rest)) if rest.starts_with("instance/") => {
             let raw = rest.trim_start_matches("instance/");

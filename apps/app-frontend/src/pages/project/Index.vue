@@ -60,10 +60,7 @@
 		<div class="flex flex-col gap-4 p-6">
 			<StickyBrowseHeader v-if="projectInstallTarget">
 				<BrowseInstallHeader :target="projectInstallTarget">
-					<template v-if="!serverInstallContent.target.value && instance" #badges>
-						<InstanceHeaderBadges :instance="instance" />
-					</template>
-					<template v-if="!serverInstallContent.target.value && instance" #metadata>
+					<template v-if="instance" #metadata>
 						<InstanceMetadataItems
 							:instance="instance"
 							:show-instance-play-time="appSettings.showPlayTime"
@@ -155,9 +152,7 @@
 								<Button
 									v-else-if="!showSwitchVersion"
 									key="install"
-									v-tooltip="
-										installButtonInstalled ? formatMessage(messages.alreadyInstalled) : undefined
-									"
+									v-tooltip="installed ? formatMessage(messages.alreadyInstalled) : undefined"
 									type="colored"
 									color="brand"
 									size="xl"
@@ -167,15 +162,11 @@
 								>
 									<component :is="installButtonIcon" :class="installButtonIconClass" />
 									{{
-										installButtonInstalled
+										installed
 											? formatMessage(commonMessages.installedLabel)
-											: installButtonValidating
-												? formatMessage(commonMessages.validatingLabel)
-												: installButtonLoading
-													? formatMessage(commonMessages.installingLabel)
-													: serverProjectSelected
-														? formatMessage(commonMessages.selectedLabel)
-														: formatMessage(commonMessages.installButton)
+											: installing
+												? formatMessage(commonMessages.installingLabel)
+												: formatMessage(commonMessages.installButton)
 									}}
 								</Button>
 							</Transition>
@@ -220,16 +211,12 @@
 					:installed="installed"
 					:installing="installing"
 					:installed-version="installedVersion"
-					:server-install-context="serverProjectInstallContext"
-					:server-installed="serverProjectInstalled"
-					:server-selected-version-id="serverSelectedVersionId"
 					:loader-tags="allLoaders ?? []"
 					:game-version-tags="allGameVersions ?? []"
 				/>
 			</template>
 			<template v-else>{{ formatMessage(messages.loadError) }}</template>
 		</div>
-		<SelectedProjectsFloatingBar v-if="projectInstallTarget" :selection="serverInstall.selection" />
 		<ContentUpdaterModal
 			v-if="data && instance && showSwitchVersion"
 			ref="switchVersionModal"
@@ -249,19 +236,6 @@
 				<GlobeIcon /> {{ option.label }} <ExternalIcon />
 			</template>
 		</ContextMenu>
-		<CreationFlowModal
-			v-if="serverInstallContent.isServerContext.value && serverInstall.from.value !== 'onboarding'"
-			ref="serverSetupModalRef"
-			:type="serverInstall.from.value === 'reset-server' ? 'reset-server' : 'server-onboarding'"
-			:available-loaders="['vanilla', 'fabric', 'neoforge', 'forge', 'quilt', 'paper', 'purpur']"
-			:show-snapshot-toggle="true"
-			:on-back="serverInstall.onFlowBack"
-			:get-project-versions="serverInstallContent.getServerProjectVersions"
-			:get-loader-manifest="getLoaderManifest"
-			@hide="serverInstall.onFlowHide"
-			@browse-modpacks="() => {}"
-			@create="serverInstall.onFlowCreate"
-		/>
 	</div>
 </template>
 
@@ -287,7 +261,6 @@ import {
 	commonMessages,
 	ContentUpdaterModal,
 	ContextMenu,
-	CreationFlowModal,
 	defineMessages,
 	GameAwardsNomineeCard,
 	getGameAwardsNominee,
@@ -301,8 +274,6 @@ import {
 	ProjectSidebarLinks,
 	ProjectSidebarServerInfo,
 	ProjectSidebarTags,
-	requestInstall,
-	SelectedProjectsFloatingBar,
 	TeleportOverflowMenu,
 	useVIntl,
 } from '@modrinth/ui'
@@ -317,9 +288,7 @@ import { SwapIcon } from '@/assets/icons/index.js'
 import InstanceIndicator from '@/components/ui/InstanceIndicator.vue'
 import { useAppEvent } from '@/composables/use-app-event'
 import { useAppSettings } from '@/composables/use-app-settings.ts'
-import { useServerInstallContent } from '@/features/browse/server-install-content'
 import StickyBrowseHeader from '@/features/browse/StickyBrowseHeader.vue'
-import InstanceHeaderBadges from '@/features/instances/InstanceHeaderBadges.vue'
 import InstanceMetadataItems from '@/features/instances/InstanceMetadataItems.vue'
 import ProjectCreators from '@/features/project-creators/index.vue'
 import { getServerAddress } from '@/features/servers/address'
@@ -339,7 +308,6 @@ import {
 	kill,
 	list as listInstances,
 } from '@/helpers/instance'
-import { get_loader_versions as getLoaderManifest } from '@/helpers/metadata'
 import { get_by_instance_id } from '@/helpers/process'
 import { get_categories, get_game_versions, get_loaders } from '@/helpers/tags'
 import { injectContentInstall } from '@/providers/content-install'
@@ -481,15 +449,6 @@ const serverPing = ref(undefined)
 const serverStatusOnline = ref(false)
 const serverInstancePath = ref(null)
 const serverPlaying = ref(false)
-const serverSetupModalRef = ref(null)
-const serverInstallContent = useServerInstallContent({
-	setupModal: serverSetupModalRef,
-	inheritBreadcrumbServer: true,
-})
-const { serverInstall } = serverInstallContent
-
-await serverInstallContent.ready()
-
 const instanceFilters = computed(() => {
 	if (!instance.value) {
 		return {}
@@ -544,7 +503,6 @@ const projectGalleryHref = computed(() => buildProjectHref(`/project/${route.par
 const projectBrowseBackUrl = computed(() => {
 	const browsePath = route.query.b
 	if (typeof browsePath === 'string' && browsePath.startsWith('/browse/')) return browsePath
-	if (serverInstallContent.isServerContext.value) return serverInstall.back.value.to
 	const instanceId = route.query.i
 	if (typeof instanceId === 'string' && instanceId) {
 		return `/instance/${encodeURIComponent(instanceId)}`
@@ -554,7 +512,6 @@ const projectBrowseBackUrl = computed(() => {
 })
 const projectBackLabel = computed(() => {
 	if (typeof route.query.b === 'string') return formatMessage(messages.backToBrowse)
-	if (serverInstallContent.isServerContext.value) return serverInstall.back.value.label
 	return typeof route.query.i === 'string'
 		? formatMessage(messages.backToInstance)
 		: formatMessage(messages.backToBrowse)
@@ -562,9 +519,6 @@ const projectBackLabel = computed(() => {
 
 const projectInstallTarget = computed(() => {
 	const back = { to: projectBrowseBackUrl.value, label: projectBackLabel.value }
-	const serverTarget = serverInstallContent.target.value
-	if (serverTarget) return { ...serverTarget, back }
-
 	if (instance.value) {
 		return {
 			name: instance.value.name,
@@ -580,60 +534,17 @@ const projectInstallTarget = computed(() => {
 	return null
 })
 
-const serverProjectInstallContext = computed(
-	() =>
-		!!serverInstallContent.serverData.value &&
-		['modpack', 'mod', 'plugin', 'datapack', 'resourcepack', 'shader'].includes(
-			data.value?.project_type,
-		),
-)
-const serverProjectSelected = computed(
-	() =>
-		!serverInstall.isSetup.value &&
-		!!data.value &&
-		serverInstall.projectIds.value.has(data.value.id),
-)
-const serverProjectInstalled = computed(
-	() =>
-		!serverInstall.isSetup.value &&
-		!!data.value &&
-		(serverInstallContent.installedProjectIds.value.has(data.value.id) ||
-			serverInstallContent.serverData.value?.upstream?.project_id === data.value.id),
-)
-const serverSelectedVersionId = computed(() =>
-	serverProjectInstallContext.value && serverProjectSelected.value
-		? (serverInstall.plans.value.get(data.value.id)?.versionId ?? null)
-		: null,
-)
-const installButtonLoading = computed(
-	() =>
-		installing.value ||
-		serverInstall.flushing.value ||
-		(!!data.value && serverInstall.installingProjectIds.value.has(data.value.id)),
-)
-const installButtonValidating = computed(
-	() =>
-		serverProjectInstallContext.value &&
-		installing.value &&
-		data.value?.project_type !== 'modpack' &&
-		!serverInstall.flushing.value,
-)
-const installButtonInstalled = computed(() =>
-	serverProjectInstallContext.value ? serverProjectInstalled.value : installed.value,
-)
-const installButtonDisabled = computed(
-	() => installButtonInstalled.value || installButtonLoading.value,
-)
+const installButtonDisabled = computed(() => installed.value || installing.value)
 const serverInstallLoading = computed(
 	() => !!data.value && installingServerProjects.value.includes(data.value.id),
 )
 const installButtonIcon = computed(() => {
-	if (installButtonLoading.value && !installButtonInstalled.value) return SpinnerIcon
-	if (!installButtonInstalled.value && !serverProjectSelected.value) return DownloadIcon
+	if (installing.value && !installed.value) return SpinnerIcon
+	if (!installed.value) return DownloadIcon
 	return CheckIcon
 })
 const installButtonIconClass = computed(() =>
-	installButtonLoading.value && !installButtonInstalled.value ? 'animate-spin' : undefined,
+	installing.value && !installed.value ? 'animate-spin' : undefined,
 )
 const serverProjectHeaderMoreActions = computed(() => [
 	{
@@ -914,42 +825,6 @@ async function refreshVersions() {
 }
 
 async function install(version) {
-	if (serverProjectInstallContext.value && data.value) {
-		if (serverProjectSelected.value) {
-			serverInstall.remove(data.value.id)
-			return
-		}
-		if (installButtonDisabled.value) return
-
-		installing.value = true
-		try {
-			const contentType = data.value.project_type
-			await requestInstall({
-				project: {
-					...data.value,
-					project_id: data.value.id,
-					icon_url: data.value.icon_url,
-				},
-				contentType,
-				mode: contentType === 'modpack' || serverInstall.isSetup.value ? 'immediate' : 'queue',
-				selectedFilters: [],
-				providedFilters: [],
-				overriddenProvidedFilterTypes: [],
-				targetPreferences: serverInstall.targetPreferences(contentType),
-				updateChannel: version ? undefined : await serverInstall.getUpdateChannel(),
-				getProjectVersions: async () =>
-					version ? versions.value.filter((candidate) => candidate.id === version) : versions.value,
-				queue: serverInstall.queue,
-				install: serverInstall.openInstallFlow,
-			})
-		} catch (err) {
-			handleError(err)
-		} finally {
-			installing.value = false
-		}
-		return
-	}
-
 	installing.value = true
 	await installVersion(
 		data.value.id,

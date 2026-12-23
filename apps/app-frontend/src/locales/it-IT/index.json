@@ -2,9 +2,6 @@
   "app.action-bar.downloading-java": {
     "message": "Download di Java {version}"
   },
-  "app.action-bar.downloading-update": {
-    "message": "Download dell'aggiornamento"
-  },
   "app.action-bar.downloads": {
     "message": "Download"
   },
@@ -89,9 +86,6 @@
   "app.action-bar.install.unknown-instance": {
     "message": "Istanza sconosciuta"
   },
-  "app.action-bar.install.updating-shared-content": {
-    "message": "Aggiornamento dei contenuti condivisi"
-  },
   "app.action-bar.make-primary-instance": {
     "message": "Rendi principale"
   },
@@ -104,9 +98,6 @@
   "app.action-bar.primary-instance": {
     "message": "Istanza principale"
   },
-  "app.action-bar.reload-to-update": {
-    "message": "Riavvia"
-  },
   "app.action-bar.show-downloads": {
     "message": "Mostra i download attivi"
   },
@@ -116,9 +107,6 @@
   "app.action-bar.stop-instance": {
     "message": "Arresta istanza"
   },
-  "app.action-bar.update": {
-    "message": "Aggiorna"
-  },
   "app.action-bar.view-active-downloads": {
     "message": "Mostra i download attivi"
   },
@@ -127,21 +115,6 @@
   },
   "app.action-bar.view-logs": {
     "message": "Mostra il registro"
-  },
-  "app.ads-consent.accept": {
-    "message": "Accetta tutto"
-  },
-  "app.ads-consent.body": {
-    "message": "Le pubblicità sostengono Modrinth e finanziano i creatori. I nostri partner potrebbero memorizzare o accedere ai cookie per personalizzare gli annunci e misurarne le prestazioni."
-  },
-  "app.ads-consent.manage": {
-    "message": "Gestisci i consensi"
-  },
-  "app.ads-consent.reject": {
-    "message": "Rifiuta tutto"
-  },
-  "app.ads-consent.title": {
-    "message": "Privacy e pubblicità su Modrinth"
   },
   "app.appearance-settings.compact-mode.description": {
     "message": "Mostra le istanze nella libreria in righe compatte."
@@ -212,9 +185,6 @@
   "app.behavior-settings.hidden-instances.more-options": {
     "message": "Altre opzioni"
   },
-  "app.behavior-settings.hidden-instances.not-installed": {
-    "message": "Non installato"
-  },
   "app.behavior-settings.hidden-instances.title": {
     "message": "Istanze nascoste"
   },
@@ -226,15 +196,6 @@
   },
   "app.behavior-settings.startup-and-navigation.title": {
     "message": "Avvio e navigazione"
-  },
-  "app.behavior-settings.sync-across-devices.description": {
-    "message": "Usa queste impostazioni su tutti i dispositivi. Se disattivata, le impostazioni su questo resteranno separate."
-  },
-  "app.behavior-settings.sync-across-devices.signed-out-tooltip": {
-    "message": "Accedi a Modrinth per sincronizzare le impostazioni."
-  },
-  "app.behavior-settings.sync-across-devices.title": {
-    "message": "Sincronizza tra i dispositivi"
   },
   "app.browse.add-servers-to-instance": {
     "message": "Aggiunta del server all'istanza"
@@ -256,9 +217,6 @@
   },
   "app.browse.back-to-instance": {
     "message": "Torna all'istanza"
-  },
-  "app.browse.breadcrumb.hosting": {
-    "message": "Hosting"
   },
   "app.browse.discover-project-type": {
     "message": "Esplora {projectType}"
@@ -283,9 +241,6 @@
   },
   "app.browse.project-type.mods": {
     "message": "Mod"
-  },
-  "app.browse.project-type.plugins": {
-    "message": "Plugin"
   },
   "app.browse.project-type.resource-packs": {
     "message": "Pacchetti di risorse"
@@ -395,12 +350,6 @@
   "app.download-manager.resume": {
     "message": "Riprendi installazione"
   },
-  "app.download-manager.shared-instance": {
-    "message": "Istanza condivisa"
-  },
-  "app.download-manager.shared-instance-update": {
-    "message": "Aggiornamento istanza condivisa"
-  },
   "app.download-manager.show-tasks": {
     "message": "Mostra attività"
   },
@@ -485,29 +434,8 @@
   "app.features-settings.sidebar.title": {
     "message": "Barra laterale"
   },
-  "app.features-settings.sync-across-devices.description": {
-    "message": "Usa queste impostazioni su tutti i dispositivi. Se disattivata, le impostazioni su questo resteranno separate."
-  },
-  "app.features-settings.sync-across-devices.signed-out-tooltip": {
-    "message": "Accedi a Modrinth per sincronizzare le impostazioni."
-  },
-  "app.features-settings.sync-across-devices.title": {
-    "message": "Sincronizza tra i dispositivi"
-  },
-  "app.file-download.canceling": {
-    "message": "Annullamento del download…"
-  },
-  "app.file-download.preparing": {
-    "message": "Preparazione del download…"
-  },
-  "app.file-download.waiting": {
-    "message": "In attesa del server…"
-  },
   "app.home.jump-back-in.actions.label": {
     "message": "Azioni sull'istanza"
-  },
-  "app.home.jump-back-in.instance-locked": {
-    "message": "L'istanza è stata bloccata"
   },
   "app.home.jump-back-in.instance-open": {
     "message": "L'istanza è già aperta"
@@ -523,18 +451,6 @@
   },
   "app.home.jump-back-in.title": {
     "message": "Recenti"
-  },
-  "app.hosting.update-required.description": {
-    "message": "È necessario aggiornare l'app per usare Modrinth Hosting"
-  },
-  "app.hosting.update-required.download": {
-    "message": "Scarica per aggiornare"
-  },
-  "app.hosting.update-required.rinthbot-alt": {
-    "message": "Modrinth Bot emozionato"
-  },
-  "app.hosting.update-required.title": {
-    "message": "Aggiornamento richiesto"
   },
   "app.install.phase.downloading_content": {
     "message": "Download dei contenuti"
@@ -623,51 +539,6 @@
   "app.instance.add-server.title": {
     "message": "Aggiungi server all'istanza"
   },
-  "app.instance.admonitions.shared-instance.added-label": {
-    "message": "Aggiunto"
-  },
-  "app.instance.admonitions.shared-instance.changes-body": {
-    "message": "L'istanza locale è aggiornata rispetto a quella condivisa."
-  },
-  "app.instance.admonitions.shared-instance.changes-header": {
-    "message": "Modifiche non ancora condivise"
-  },
-  "app.instance.admonitions.shared-instance.owner-update-body": {
-    "message": "Hai inviato un aggiornamento a questa istanza condivisa su un'altra installazione di Modrinth App. Scarica le ultime modifiche per continuare a gestirle da qui."
-  },
-  "app.instance.admonitions.shared-instance.owner-update-button": {
-    "message": "Scarica"
-  },
-  "app.instance.admonitions.shared-instance.owner-update-header": {
-    "message": "Aggiornamento disponibile"
-  },
-  "app.instance.admonitions.shared-instance.publish-button": {
-    "message": "Invia"
-  },
-  "app.instance.admonitions.shared-instance.publishing-button": {
-    "message": "Invio..."
-  },
-  "app.instance.admonitions.shared-instance.removed-label": {
-    "message": "Rimosso"
-  },
-  "app.instance.admonitions.shared-instance.restored-body": {
-    "message": "L'istanza è stata ripristinata dall'ultima versione che hai inviato. Tutto ciò che non lo è stato, come modifiche di configurazione o contenuti sull'altra installazione, non è incluso."
-  },
-  "app.instance.admonitions.shared-instance.restored-header": {
-    "message": "Solo i contenuti inviati sono stati scaricati"
-  },
-  "app.instance.admonitions.shared-instance.review-admonition-header": {
-    "message": "Invia aggiornamento"
-  },
-  "app.instance.admonitions.shared-instance.review-description": {
-    "message": "Rivedi i contenuti modificati che saranno condivisi con l'intera istanza."
-  },
-  "app.instance.admonitions.shared-instance.review-header": {
-    "message": "Revisione modifiche"
-  },
-  "app.instance.admonitions.shared-instance.reviewing-button": {
-    "message": "Revisione..."
-  },
   "app.instance.card.icon-alt": {
     "message": "Icona dell'istanza"
   },
@@ -755,9 +626,6 @@
   "app.instance.mods.freeze-content": {
     "message": "Congela versione"
   },
-  "app.instance.mods.locked-content": {
-    "message": "I contenuti delle istanze bloccate non possono essere modificati."
-  },
   "app.instance.mods.project-was-added": {
     "message": "\"{name}\" è stato aggiunto"
   },
@@ -772,132 +640,6 @@
   },
   "app.instance.navigation.back-to-instance": {
     "message": "Torna all'istanza"
-  },
-  "app.instance.server.offline.description": {
-    "message": "Il server al momento non è in linea. Puoi comunque avviare Minecraft, ma non riuscirai a connetterti."
-  },
-  "app.instance.server.offline.launch-anyway": {
-    "message": "Avvia comunque"
-  },
-  "app.instance.server.offline.title": {
-    "message": "Il server non è in linea"
-  },
-  "app.instance.server.status.unknown": {
-    "message": "Stato sconosciuto"
-  },
-  "app.instance.share.empty.description": {
-    "message": "Invita chi vuoi a questa istanza!"
-  },
-  "app.instance.share.empty.heading": {
-    "message": "Ancora nessun invito"
-  },
-  "app.instance.share.empty.invite-friends-button": {
-    "message": "Invia un invito"
-  },
-  "app.instance.share.invite-friends": {
-    "message": "Invia un invito"
-  },
-  "app.instance.share.invite-modal.heading": {
-    "message": "Condividi {name}"
-  },
-  "app.instance.share.invite-modal.user-limit-reached": {
-    "message": "L'istanza ha raggiunto il limite di {limit} utenti."
-  },
-  "app.instance.share.limit-reached.description": {
-    "message": "Hai già condiviso il massimo di {limit} istanze."
-  },
-  "app.instance.share.limit-reached.heading": {
-    "message": "Limite di condivisione raggiunto"
-  },
-  "app.instance.share.limit-reached.manage-button": {
-    "message": "Gestisci istanze condivise"
-  },
-  "app.instance.share.locked.empty-description-prefix": {
-    "message": "Devi effettuare l'accesso come"
-  },
-  "app.instance.share.locked.empty-description-suffix": {
-    "message": "per gestire questa pagina."
-  },
-  "app.instance.share.locked.linked-account-fallback": {
-    "message": "l'account collegato"
-  },
-  "app.instance.share.locked.signed-out-heading": {
-    "message": "Accesso non effettuato"
-  },
-  "app.instance.share.locked.wrong-account-heading": {
-    "message": "Account errato"
-  },
-  "app.instance.share.remove-user-modal.effect-access": {
-    "message": "Non riceveranno più aggiornamenti"
-  },
-  "app.instance.share.remove-user-modal.effect-installed-copy": {
-    "message": "Eventuali copie locali già presenti non saranno eliminate"
-  },
-  "app.instance.share.remove-user-modal.effect-invite-again": {
-    "message": "Potrai inviare un nuovo invito più tardi"
-  },
-  "app.instance.share.remove-user-modal.effect-last-user": {
-    "message": "Questa istanza non sarà più condivisa e tornerà a essere privata"
-  },
-  "app.instance.share.remove-user-modal.effects-label": {
-    "message": "Cosa accadrà?"
-  },
-  "app.instance.share.remove-user-modal.header": {
-    "message": "Revoca accesso"
-  },
-  "app.instance.share.remove-user-modal.remove-button": {
-    "message": "Revoca accesso"
-  },
-  "app.instance.share.remove-user-modal.user-avatar-alt": {
-    "message": "Foto profilo di {username}"
-  },
-  "app.instance.share.remove-user-modal.warning-body": {
-    "message": "Se revochi l'accesso di {username} a questa istanza condivisa, avrà bisogno di un nuovo invito per ricevere aggiornamenti."
-  },
-  "app.instance.share.sign-in.button": {
-    "message": "Accedi"
-  },
-  "app.instance.share.unable-to-connect.description": {
-    "message": "Il servizio delle istanze condivise non è raggiungibile, riprova più tardi"
-  },
-  "app.instance.share.unable-to-connect.heading": {
-    "message": "Impossibile connettersi"
-  },
-  "app.instance.share.unlink.body": {
-    "message": "Devi scollegare questo pacchetto per condividere l'istanza"
-  },
-  "app.instance.share.unlink.header": {
-    "message": "Scollegamento necessario"
-  },
-  "app.instance.shared-instance-already-installed.body": {
-    "message": "Questa istanza condivisa è già installata come <bold>{instanceName}</bold>. Vuoi davvero installarne un'altra copia?"
-  },
-  "app.instance.shared-instance-already-installed.header": {
-    "message": "Istanza condivisa già installata"
-  },
-  "app.instance.shared-instance-already-installed.install-anyway": {
-    "message": "Installa comunque"
-  },
-  "app.instance.shared-instance-already-installed.instance": {
-    "message": "Istanza"
-  },
-  "app.instance.shared-instance-wrong-account.fallback-username": {
-    "message": "l'account collegato"
-  },
-  "app.instance.shared-instance-wrong-account.owner-admonition-body-v2": {
-    "message": "per gestire l'istanza condivisa. Non potrai inviare gli aggiornamenti agli utenti."
-  },
-  "app.instance.shared-instance-wrong-account.sign-in-as-label": {
-    "message": "Accedi come"
-  },
-  "app.instance.shared-instance-wrong-account.signed-out-header": {
-    "message": "Effettua l'accesso a Modrinth"
-  },
-  "app.instance.shared-instance-wrong-account.user-admonition-body-v2": {
-    "message": "per ricevere gli aggiornamenti dell'istanza condivisa."
-  },
-  "app.instance.shared-instance-wrong-account.warning-header": {
-    "message": "Stai usando l'account Modrinth sbagliato"
   },
   "app.instance.shortcut.created": {
     "message": "Collegamento creato"
@@ -919,9 +661,6 @@
   },
   "app.instance.tab.screenshots": {
     "message": "Schermate"
-  },
-  "app.instance.tab.share": {
-    "message": "Condivisione"
   },
   "app.instance.worlds.add-server": {
     "message": "Aggiungi server"
@@ -1085,12 +824,6 @@
   "app.library.drag.duplicate-to-group": {
     "message": "Duplica nel gruppo"
   },
-  "app.library.empty.available.description": {
-    "message": "Tutte le istanze condivise che non sono installate sul dispositivo appariranno qui."
-  },
-  "app.library.empty.available.heading": {
-    "message": "Nessuna istanza condivisa disponibile"
-  },
   "app.library.empty.description": {
     "message": "Crea un'istanza per iniziare a giocare."
   },
@@ -1114,24 +847,6 @@
   },
   "app.library.filter.loader": {
     "message": "Loader"
-  },
-  "app.library.filter.owner": {
-    "message": "Proprietario"
-  },
-  "app.library.filter.owner.me": {
-    "message": "Tu"
-  },
-  "app.library.filter.owner.others": {
-    "message": "Altri"
-  },
-  "app.library.filter.sharing": {
-    "message": "Condivisione"
-  },
-  "app.library.filter.sharing.not-shared": {
-    "message": "Non condiviso"
-  },
-  "app.library.filter.sharing.shared": {
-    "message": "Condiviso"
   },
   "app.library.group-by.custom-group": {
     "message": "Gruppo personale"
@@ -1244,9 +959,6 @@
   "app.library.instance.action.hide-from-library": {
     "message": "Nascondi dalla libreria"
   },
-  "app.library.instance.action.leave": {
-    "message": "Lascia"
-  },
   "app.library.instance.action.open-folder": {
     "message": "Apri cartella"
   },
@@ -1268,12 +980,6 @@
   "app.library.instance.action.stop": {
     "message": "Arresta"
   },
-  "app.library.instance.action.unpublish": {
-    "message": "Ritira"
-  },
-  "app.library.instance.action.unpublish-and-leave": {
-    "message": "Ritira e lascia"
-  },
   "app.library.instance.actions.label": {
     "message": "Azioni sull'istanza"
   },
@@ -1282,12 +988,6 @@
   },
   "app.library.instance.deselect-with-name": {
     "message": "Deseleziona {name}"
-  },
-  "app.library.instance.install": {
-    "message": "Installa"
-  },
-  "app.library.instance.install-with-name": {
-    "message": "Installa {name}"
   },
   "app.library.instance.installing": {
     "message": "Installazione..."
@@ -1313,26 +1013,8 @@
   "app.library.instance.select-with-name": {
     "message": "Seleziona {name}"
   },
-  "app.library.instance.shared-by": {
-    "message": "Condivisa da {name}"
-  },
-  "app.library.instance.shared-by-owner": {
-    "message": "Condivisa da <owner>{name}</owner>"
-  },
-  "app.library.instance.shared-by-you": {
-    "message": "Condivisa da te"
-  },
   "app.library.instance.stop": {
     "message": "Arresta"
-  },
-  "app.library.leave-shared-instance.modal.admonition-body": {
-    "message": "{count, plural, one {Perderai l'accesso all'istanza condivisa e sarà rimossa dalla libreria. Dovrai riottenere un invito per entrarci.} other {Perderai l'accesso a queste istanze condivise e saranno rimosse dalla libreria. Dovrai riottenere un invito per entrarci.}}"
-  },
-  "app.library.leave-shared-instance.modal.admonition-header": {
-    "message": "{count, plural, one {Lasciare l'istanza condivisa} other {Lasciare # istanze condivise}}"
-  },
-  "app.library.leave-shared-instance.modal.header": {
-    "message": "{count, plural, one {Lacia istanza condivisa} other {Lascia # istanze condivise}}"
   },
   "app.library.search.instances-placeholder": {
     "message": "Cerca tra {count, plural, one {# istanza} other {# istanze}}..."
@@ -1348,9 +1030,6 @@
   },
   "app.library.selection.deleting": {
     "message": "Eliminazione delle Istanze selezionate"
-  },
-  "app.library.selection.removing-shared-instances": {
-    "message": "Rimozione delle istanze condivise selezionate"
   },
   "app.library.sort.date-created": {
     "message": "Creazione"
@@ -1373,47 +1052,8 @@
   "app.library.sort.name": {
     "message": "Nome"
   },
-  "app.library.tabs.cloud": {
-    "message": "Cloud"
-  },
-  "app.library.tabs.label": {
-    "message": "Sezioni libreria"
-  },
   "app.library.title": {
     "message": "Libreria"
-  },
-  "app.library.unpublish-and-leave-shared-instances.modal.admonition-body": {
-    "message": "{unpublishCount, plural, one {La tua istanza condivisa sarà eliminata dai server di Modrinth e gli utenti che la usavano} other {Le tue # istanze condivise saranno eliminate dai server di Modrinth e gli utenti che le usavano}} non riceveranno più aggiornamenti. {leaveCount, plural, one {Perderai l'accesso all'altra istanza condivisa e dovrai riottenere un invito per entrarci.} other {Perderai l'accesso alle altre # istanze condivise e dovrai riottenere un invito per entrarci.}} Tutte queste saranno rimosse dalla tua libreria."
-  },
-  "app.library.unpublish-and-leave-shared-instances.modal.admonition-header": {
-    "message": "Ritirare e lasciare le istanze condivise"
-  },
-  "app.library.unpublish-and-leave-shared-instances.modal.header": {
-    "message": "{count, plural, one {Ritira e lascia # istanza condivisa} other {Ritira e lascia # istanze condivise}}"
-  },
-  "app.library.unpublish-shared-instance.modal.admonition-body": {
-    "message": "{count, plural, one {Ciò eliminerà l'istanza condivisa dai server di Modrinth. Gli utenti che la usavano non riceveranno più aggiornamenti e sarà rimossa dalla tua libreria.} other {Ciò eliminerà le istanze condivise dai server di Modrinth. Gli utenti che le usavano non riceveranno più aggiornamenti e saranno rimosse dalla tua libreria.}}"
-  },
-  "app.library.unpublish-shared-instance.modal.admonition-header": {
-    "message": "{count, plural, one {Ritirare l'istanza condivisa} other {Ritirare # istanze condivise}}"
-  },
-  "app.library.unpublish-shared-instance.modal.header": {
-    "message": "{count, plural, one {Ritira istanza condivisa} other {Ritira # istanze condivise}}"
-  },
-  "app.modal.install-to-play.additional-context": {
-    "message": "Contesto aggiuntivo"
-  },
-  "app.modal.install-to-play.additional-context-placeholder": {
-    "message": "Se possibile, includi link e immagini pertinenti"
-  },
-  "app.modal.install-to-play.block-user": {
-    "message": "Blocca utente"
-  },
-  "app.modal.install-to-play.content-you-are-reporting": {
-    "message": "Istanza da segnalare"
-  },
-  "app.modal.install-to-play.delete-instance": {
-    "message": "Elimina istanza"
   },
   "app.modal.install-to-play.external-files-dont-install": {
     "message": "Non installare"
@@ -1421,20 +1061,11 @@
   "app.modal.install-to-play.header": {
     "message": "Installa per continuare"
   },
-  "app.modal.install-to-play.install-and-review-next": {
-    "message": "Installa e revisiona dopo"
-  },
   "app.modal.install-to-play.install-anyway": {
     "message": "Installa comunque"
   },
   "app.modal.install-to-play.install-button": {
     "message": "Installa"
-  },
-  "app.modal.install-to-play.invite-warning": {
-    "message": "Questo invito è stato creato da un utente, non da Modrinth. Accetta solo gli inviti da persone fidate."
-  },
-  "app.modal.install-to-play.invite-warning-with-creator": {
-    "message": "Questo invito è stato creato da <creator>{username}</creator>, non da Modrinth. Accetta solo gli inviti da persone fidate."
   },
   "app.modal.install-to-play.managed-content.modpack-header": {
     "message": "Contenuti del pacchetto"
@@ -1442,53 +1073,11 @@
   "app.modal.install-to-play.mod-count": {
     "message": "{count} mod"
   },
-  "app.modal.install-to-play.owner-install-note": {
-    "message": "Ciò scarica l'ultima versione inviata. Le modifiche sulle altre installazioni che non hai inviato non saranno incluse."
-  },
-  "app.modal.install-to-play.queue-header": {
-    "message": "Installa per continuare ({current} di {total})"
-  },
-  "app.modal.install-to-play.report-description": {
-    "message": "Usa questo modulo per segnalare le istanze che violano le nostre <rules-link>Regole</rules-link> o <terms-link>Termini d'uso</terms-link>."
-  },
-  "app.modal.install-to-play.report-image-invalid-type": {
-    "message": "Il file non è un'immagine supportata"
-  },
-  "app.modal.install-to-play.report-image-too-large": {
-    "message": "Il file supera il limite di 1 MiB"
-  },
-  "app.modal.install-to-play.report-legal-claims": {
-    "message": "Per DMCA o altri reclami legali, consulta la nostra <copyright-link>Politica sul copyright</copyright-link>."
-  },
-  "app.modal.install-to-play.report-reason": {
-    "message": "Quale regola è violata da quest'istanza?"
-  },
-  "app.modal.install-to-play.report-shared-instance-header": {
-    "message": "Segnala istanza condivisa"
-  },
-  "app.modal.install-to-play.report-submitted": {
-    "message": "Segnalazione inviata"
-  },
-  "app.modal.install-to-play.report-support-and-bugs": {
-    "message": "Per assistenza, contatta il nostro <support-link>team di assistenza</support-link>. Per segnalare bug, apri un <github-link>Issue su GitHub</github-link>."
-  },
   "app.modal.install-to-play.reviewed-files": {
     "message": "I file non provenienti da Modrinth non sono revisionati."
   },
   "app.modal.install-to-play.sandbox-and-install": {
     "message": "Incapsula e installa"
-  },
-  "app.modal.install-to-play.shared-instance": {
-    "message": "Istanza condivisa"
-  },
-  "app.modal.install-to-play.shared-instance-content": {
-    "message": "Contenuti dell'istanza condivisa"
-  },
-  "app.modal.install-to-play.shared-instance-unknown-files-description": {
-    "message": "L'istanza condivisa contiene dei file che non sono su Modrinth. Consigliamo di installare file solo da fonti attendibili."
-  },
-  "app.modal.install-to-play.skip-button": {
-    "message": "Salta"
   },
   "app.modal.install-to-play.unavailable-description": {
     "message": "La versione del pacchetto usata non può essere scaricata al momento. Potrebbe essere stata rimossa o essere sotto revisione. Riprova più tardi o contatta il proprietario del server."
@@ -1505,23 +1094,11 @@
   "app.modal.install-to-play.unrecognized-files": {
     "message": "File non riconosciuti"
   },
-  "app.modal.install-to-play.user-blocked": {
-    "message": "Utente bloccato"
-  },
   "app.modal.install-to-play.view-contents": {
     "message": "Mostra contenuti"
   },
   "app.modal.update-to-play.header": {
     "message": "Aggiorna per continuare"
-  },
-  "app.modal.update-to-play.owner-admonition-header": {
-    "message": "Inviato da un'altra installazione"
-  },
-  "app.modal.update-to-play.owner-description": {
-    "message": "Queste modifiche sono state inviate da un'altra installazione di Modrinth App. Quelle non inviate da questa installazione saranno sostituite."
-  },
-  "app.modal.update-to-play.owner-header": {
-    "message": "Aggiornamento disponibile"
   },
   "app.modal.update-to-play.removed": {
     "message": "Rimosso"
@@ -1529,23 +1106,8 @@
   "app.modal.update-to-play.server-modpack-unknown-files-description": {
     "message": "L'aggiornamento di questo pacchetto contiene dei file che non sono su Modrinth. Consigliamo di installare file solo da fonti attendibili."
   },
-  "app.modal.update-to-play.shared-instance-added-label": {
-    "message": "Aggiunto"
-  },
-  "app.modal.update-to-play.shared-instance-removed-label": {
-    "message": "Rimosso"
-  },
-  "app.modal.update-to-play.shared-instance-unknown-files-description": {
-    "message": "L'aggiornamento di questa istanza condivisa contiene dei file che non sono su Modrinth. Consigliamo di installare file solo da fonti attendibili."
-  },
-  "app.modal.update-to-play.update-required": {
-    "message": "Aggiornamento richiesto"
-  },
   "app.modal.update-to-play.update-required-description": {
     "message": "<name>{name}</name> richiede degli aggiornamenti. Installa l'ultima versione per poter giocare."
-  },
-  "app.nav.add-account": {
-    "message": "Aggiungi account"
   },
   "app.nav.create-new-instance": {
     "message": "Crea nuova istanza"
@@ -1553,29 +1115,8 @@
   "app.nav.home": {
     "message": "Home"
   },
-  "app.nav.loading-profile": {
-    "message": "Caricamento profilo..."
-  },
-  "app.nav.modrinth-account": {
-    "message": "Account Modrinth"
-  },
-  "app.nav.modrinth-hosting": {
-    "message": "Modrinth Hosting"
-  },
-  "app.nav.remove-account": {
-    "message": "Rimuovi account"
-  },
   "app.nav.screenshots": {
     "message": "Schermate"
-  },
-  "app.nav.sign-in-to-modrinth-account": {
-    "message": "Accedi a Modrinth"
-  },
-  "app.nav.upgrade-to-modrinth-plus": {
-    "message": "Abbonati a Modrinth+"
-  },
-  "app.nav.view-profile": {
-    "message": "Mostra profilo"
   },
   "app.navigation.go-back": {
     "message": "Torna indietro"
@@ -1588,12 +1129,6 @@
   },
   "app.navigation.next-image": {
     "message": "Immagine successiva"
-  },
-  "app.news.title": {
-    "message": "Notizie"
-  },
-  "app.news.view-all": {
-    "message": "Leggi altre notizie"
   },
   "app.notification.warning": {
     "message": "Avviso"
@@ -1654,9 +1189,6 @@
   },
   "app.quick-instance-switcher.title": {
     "message": "Istanze recenti"
-  },
-  "app.restarting": {
-    "message": "Riavvio..."
   },
   "app.screenshots.copied": {
     "message": "Copiata"
@@ -1781,21 +1313,6 @@
   "app.screenshots.sort.name": {
     "message": "Nome"
   },
-  "app.server-sharing-update.notification.description": {
-    "message": "Invita chi vuoi a giocare a un'istanza gestita dal server."
-  },
-  "app.server-sharing-update.notification.dismiss": {
-    "message": "Ignora"
-  },
-  "app.server-sharing-update.notification.purchase-description": {
-    "message": "Ottieni un server e invita chi vuoi per giocare a un'istanza autogestita."
-  },
-  "app.server-sharing-update.notification.view-update": {
-    "message": "Scopri di più"
-  },
-  "app.server-sharing-update.title": {
-    "message": "Condividi i server con chi vuoi"
-  },
   "app.settings.app-version": {
     "message": "Modrinth App {version}"
   },
@@ -1879,9 +1396,6 @@
   },
   "app.settings.developer-mode-enabled": {
     "message": "Modalità sviluppatore attiva."
-  },
-  "app.settings.downloading": {
-    "message": "Download della v{version}"
   },
   "app.settings.game-options.category.accessibility.description": {
     "message": "Preferenze di accessibilità"
@@ -2906,36 +2420,6 @@
   "app.settings.operating-system.macos": {
     "message": "macOS"
   },
-  "app.settings.privacy.ads-consent.intro": {
-    "message": "Le pubblicità sostengono Modrinth e finanziano i creatori. I nostri partner potrebbero memorizzare o accedere ai cookie per personalizzare gli annunci e misurarne le prestazioni. Puoi negare il consenso o gestire le tue preferenze qui sotto."
-  },
-  "app.settings.privacy.discord-rich-presence.description": {
-    "message": "Mostra Modrinth App come attività su Discord. Questo non interferisce con le mod che interagiscono con Rich Presence. Richiede un riavvio dell'app."
-  },
-  "app.settings.privacy.discord-rich-presence.title": {
-    "message": "Rich Presence su Discord"
-  },
-  "app.settings.privacy.telemetry.description": {
-    "message": "Modrinth raccoglie dati analitici e di utilizzo per aiutarci a migliorare l'app, come quali funzioni vengono usate. Questi dati non sono collegati al tuo nome, email o account Modrinth. Disabilitando questa opzione, i tuoi dati non saranno più raccolti."
-  },
-  "app.settings.privacy.telemetry.enable.title": {
-    "message": "Abilita telemetria"
-  },
-  "app.settings.privacy.telemetry.installation-id.description": {
-    "message": "L'ID installazione è un identificatore generato casualmente per questa copia di Modrinth App. Non è collegato al tuo nome, email o account."
-  },
-  "app.settings.privacy.telemetry.installation-id.title": {
-    "message": "ID installazione"
-  },
-  "app.settings.privacy.telemetry.reset-installation-id": {
-    "message": "Reimposta ID installazione"
-  },
-  "app.settings.privacy.telemetry.reset-installation-id.success.title": {
-    "message": "ID installazione reimpostato"
-  },
-  "app.settings.privacy.telemetry.title": {
-    "message": "Telemetria"
-  },
   "app.settings.resource-management.always-show-copy-details.description": {
     "message": "Mostra il pulsante Ispeziona info mentre un'installazione è in coda o in esecuzione. Verrà sempre mostrato in caso di errore o di interruzione."
   },
@@ -3437,9 +2921,6 @@
   "app.settings.tabs.launch-hooks": {
     "message": "Hook di avvio"
   },
-  "app.settings.tabs.privacy": {
-    "message": "Privacy"
-  },
   "app.settings.tabs.resources": {
     "message": "Risorse"
   },
@@ -3460,42 +2941,6 @@
   },
   "app.settings.troubleshooting.clear-cache.confirm.title": {
     "message": "Svuotare la cache dell'app?"
-  },
-  "app.settings.troubleshooting.report-ad.copied": {
-    "message": "Copiati"
-  },
-  "app.settings.troubleshooting.report-ad.copy": {
-    "message": "Copia info annuncio"
-  },
-  "app.settings.troubleshooting.report-ad.no-ad.text": {
-    "message": "Attendi che l'annuncio carichi, poi riprova."
-  },
-  "app.settings.troubleshooting.report-ad.no-ad.title": {
-    "message": "Nessun annuncio trovato"
-  },
-  "app.settings.troubleshooting.report-ad.title": {
-    "message": "Segnala un annuncio"
-  },
-  "app.shared-instance-publish.preparing": {
-    "message": "Preparazione…"
-  },
-  "app.shared-instance-publish.pushed": {
-    "message": "Aggiornamento inviato"
-  },
-  "app.shared-instance-publish.uploading": {
-    "message": "Invio aggiornamento…"
-  },
-  "app.shared-instance.lock-notice.delete-instance": {
-    "message": "Elimina istanza"
-  },
-  "app.shared-instance.lock-notice.more-actions": {
-    "message": "Altre azioni sull'istanza"
-  },
-  "app.shared-instance.lock-notice.reason": {
-    "message": "Motivo"
-  },
-  "app.shared-instance.lock-notice.title": {
-    "message": "Istanza condivisa bloccata"
   },
   "app.sidebar.playing-as": {
     "message": "Accesso effettuato come"
@@ -3632,12 +3077,6 @@
   "app.skins.section.modrinth": {
     "message": "Modrinth"
   },
-  "app.skins.section.modrinth-pride": {
-    "message": "Pride Modrinth"
-  },
-  "app.skins.section.modrinth-pride.tooltip": {
-    "message": "Hai ottenuto queste skin per aver donato alla raccolta fondi per il Pride durante il Pride Month."
-  },
   "app.skins.section.mounts-of-mayhem": {
     "message": "Destrieri del caos"
   },
@@ -3673,21 +3112,6 @@
   },
   "app.splash.moving-app-directory": {
     "message": "Spostamento cartella app..."
-  },
-  "app.survey.body": {
-    "message": "Ti dispiacerebbe rispondere ad alcune domande sulla tua esperienza con Modrinth App?"
-  },
-  "app.survey.footer": {
-    "message": "Le tue risposte andranno direttamente al team di Modrinth e aiuteranno a guidare gli aggiornamenti futuri!"
-  },
-  "app.survey.no-thanks": {
-    "message": "No, grazie"
-  },
-  "app.survey.take-survey": {
-    "message": "Vai al sondaggio"
-  },
-  "app.survey.title": {
-    "message": "Ciao, utente di Modrinth!"
   },
   "app.sync-instances-update.choose-source.data-packs": {
     "message": "Scegli da quale istanza copiare i pacchetti di dati. Saranno usati solo per la sincronizzazione iniziale, poi potrai modificarli in qualsiasi istanza."
@@ -3773,39 +3197,6 @@
   "app.synced-packs.resource-packs.title": {
     "message": "Pacchetti di risorse sincronizzati"
   },
-  "app.update-popup.body.download-complete": {
-    "message": "Modrinth App v{version} è stata scaricata. Riavvia per aggiornare ora, o avverrà in automatico alla chiusura dell'app."
-  },
-  "app.update-popup.body.linux": {
-    "message": "Modrinth App v{version} è disponibile. Usa il tuo gestore di pacchetti per aggiornare e ricevere le novità più recenti!"
-  },
-  "app.update-popup.body.metered": {
-    "message": "Modrinth App v{version} è ora disponibile! Poiché sei su una rete a consumo, non l'abbiamo scaricata automaticamente."
-  },
-  "app.update-popup.changelog": {
-    "message": "Novità"
-  },
-  "app.update-popup.download": {
-    "message": "Scarica ({size})"
-  },
-  "app.update-popup.download-complete": {
-    "message": "Download completato"
-  },
-  "app.update-popup.reload": {
-    "message": "Riavvia"
-  },
-  "app.update-popup.title": {
-    "message": "Aggiornamento disponibile"
-  },
-  "app.update.complete-toast.text": {
-    "message": "Consulta qui le ultime novità in inglese."
-  },
-  "app.update.complete-toast.title": {
-    "message": "La versione {version} è stata installata con successo!"
-  },
-  "app.update.download-error.missing-version": {
-    "message": "Impossibile scaricare l'aggiornamento: non sono disponibili"
-  },
   "app.user.project.install-to-instance": {
     "message": "Installa nell'istanza"
   },
@@ -3841,237 +3232,6 @@
   },
   "app.world.world-item.players-online": {
     "message": "{count} in linea"
-  },
-  "content.shared-instance.change-version-body": {
-    "message": "Modificare la versione cambia solo la copia locale. Gli aggiornamenti condivisi futuri potrebbero rimodificarla."
-  },
-  "content.shared-instance.delete-bulk-body": {
-    "message": "Alcuni progetti selezionati fanno parte dell'istanza condivisa. Eliminarli cambia solo la copia locale, e gli aggiornamenti condivisi futuri potrebbero ripristinarli."
-  },
-  "content.shared-instance.delete-button": {
-    "message": "Elimina comunque"
-  },
-  "content.shared-instance.delete-many-button": {
-    "message": "Elimina {count, number} progetti comunque"
-  },
-  "content.shared-instance.delete-single-body": {
-    "message": "Eliminarlo cambia solo la copia locale. Gli aggiornamenti condivisi futuri potrebbero ripristinarlo."
-  },
-  "content.shared-instance.disable-bulk-body": {
-    "message": "Alcuni progetti selezionati fanno parte dell'istanza condivisa. Disabilitarli cambia solo la copia locale, e gli aggiornamenti condivisi futuri potrebbero riabilitarli."
-  },
-  "content.shared-instance.disable-button": {
-    "message": "Disabilita comunque"
-  },
-  "content.shared-instance.disable-many-button": {
-    "message": "Disabilita {count, number} progetti comunque"
-  },
-  "content.shared-instance.disable-single-body": {
-    "message": "Disabilitarlo cambia solo la copia locale. Gli aggiornamenti condivisi futuri potrebbero riabilitarlo."
-  },
-  "content.shared-instance.unlink-body": {
-    "message": "Scollegarlo cambia solo la copia locale. Gli aggiornamenti condivisi futuri potrebbero ricollegarlo."
-  },
-  "content.shared-instance.warning-header": {
-    "message": "Questo fa parte dell'istanza condivisa"
-  },
-  "friends.action.add-friend": {
-    "message": "Stringi un'amicizia"
-  },
-  "friends.add-friend.description": {
-    "message": "Vedi quando i tuoi amici sono in linea e cosa stanno giocando."
-  },
-  "friends.add-friend.heading": {
-    "message": "Tieniti al passo coi tuoi amici"
-  },
-  "friends.add-friend.helper": {
-    "message": "Cerca per il loro nome utente di Modrinth, che può essere diverso da quello di Minecraft."
-  },
-  "friends.add-friend.inline.no-results": {
-    "message": "Nessun utente trovato"
-  },
-  "friends.add-friend.inline.placeholder": {
-    "message": "Nome utente di Modrinth"
-  },
-  "friends.add-friend.inline.remove-user": {
-    "message": "Rimuovi {username}"
-  },
-  "friends.add-friend.inline.send": {
-    "message": "Invia {count, plural, one {richiesta} other {richieste}} di amicizia"
-  },
-  "friends.add-friend.inline.send-short": {
-    "message": "Invia"
-  },
-  "friends.add-friend.title": {
-    "message": "Aggiungi un'amicizia"
-  },
-  "friends.add-friends-to-share": {
-    "message": "<link>Stringi un''amicizia</link> per sapere a cosa stanno giocando!"
-  },
-  "friends.friend.actions.label": {
-    "message": "Azioni sull'amicizia"
-  },
-  "friends.friend.cancel-request": {
-    "message": "Annulla richiesta"
-  },
-  "friends.friend.ignore-request": {
-    "message": "Ignora"
-  },
-  "friends.friend.remove-friend": {
-    "message": "Annulla amicizia"
-  },
-  "friends.friend.request-received": {
-    "message": "Vuole essere amici"
-  },
-  "friends.friend.request-sent": {
-    "message": "Richiesta d'amicizia inviata"
-  },
-  "friends.friend.status.last-online": {
-    "message": "Ultima volta online {time}"
-  },
-  "friends.friend.status.offline": {
-    "message": "Non in linea"
-  },
-  "friends.friend.status.online": {
-    "message": "In linea"
-  },
-  "friends.friend.status.playing": {
-    "message": "Giocando a {instance}"
-  },
-  "friends.friend.view-profile": {
-    "message": "Mostra profilo"
-  },
-  "friends.heading": {
-    "message": "Amicizie"
-  },
-  "friends.heading.active": {
-    "message": "In gioco"
-  },
-  "friends.heading.offline": {
-    "message": "Non in linea"
-  },
-  "friends.heading.online": {
-    "message": "In linea"
-  },
-  "friends.heading.pending": {
-    "message": "Inviate"
-  },
-  "friends.heading.requests": {
-    "message": "Richieste"
-  },
-  "friends.no-friends-match": {
-    "message": "Nessuna amicizia trovata per ''{query}''"
-  },
-  "friends.profile-card.friends-since": {
-    "message": "Amici dal {date}"
-  },
-  "friends.profile-card.joined": {
-    "message": "Iscrizione il {date}"
-  },
-  "friends.profile-card.label": {
-    "message": "Profilo di {username}"
-  },
-  "friends.search-friends-placeholder": {
-    "message": "Cerca amicizie..."
-  },
-  "friends.sign-in-to-add-friends": {
-    "message": "<link>Accedi a un account Modrinth</link> per stringere amicizie e sapere a cosa stanno giocando!"
-  },
-  "hosting.play.account-changed": {
-    "message": "L'account di Modrinth è cambiato. Premi Entra nel server di nuovo per continuare."
-  },
-  "hosting.play.no-address": {
-    "message": "Il server non ha ancora un indirizzo di connessione."
-  },
-  "hosting.play.not-ready": {
-    "message": "L'istanza non è disponibile per l'avvio. Controlla lo stato di installazione dalla libreria."
-  },
-  "hosting.play.update-description": {
-    "message": "Aggiorna l'istanza all'ultima versione condivisa dal server prima di entrare."
-  },
-  "hosting.play.update-to-play": {
-    "message": "Aggiorna per continuare"
-  },
-  "hosting.play.world-changed": {
-    "message": "Il mondo non è più attivo o non è stato condiviso. Apri il pannello del server e riclicca Entra nel server."
-  },
-  "installation-settings.relink-shared-instance.button": {
-    "message": "Ricollega istanza condivisa"
-  },
-  "installation-settings.relink-shared-instance.description": {
-    "message": "Ricollega l'istanza a un'istanza condivisa da cui è stata scollegata, usando un link d'invito o l'ID."
-  },
-  "installation-settings.relink-shared-instance.modal.already-linked": {
-    "message": "\"{name}\" è già collegata all'istanza condivisa."
-  },
-  "installation-settings.relink-shared-instance.modal.blocked-header": {
-    "message": "L'istanza non può essere ricollegata"
-  },
-  "installation-settings.relink-shared-instance.modal.confirm-body": {
-    "message": "Questa ridiventerà la fonte dell'istanza condivisa. I membri otterranno gli aggiornamenti appena li invii."
-  },
-  "installation-settings.relink-shared-instance.modal.description": {
-    "message": "Riconnetti l'istanza a una tua istanza condivisa."
-  },
-  "installation-settings.relink-shared-instance.modal.find-button": {
-    "message": "Trova istanza condivisa"
-  },
-  "installation-settings.relink-shared-instance.modal.header": {
-    "message": "Ricollega istanza condivisa"
-  },
-  "installation-settings.relink-shared-instance.modal.input-label": {
-    "message": "Link d'invito o ID dell'istanza condivisa"
-  },
-  "installation-settings.relink-shared-instance.modal.input-placeholder": {
-    "message": "https://modrinth.com/share/..."
-  },
-  "installation-settings.relink-shared-instance.modal.mismatch-body": {
-    "message": "L'istanza usa {localLoader} {localGameVersion}, ma l'istanza condivisa usa {loader} {gameVersion}. Il prossimo aggiornamento cambierà l'istanza condivisa per corrisponderci."
-  },
-  "installation-settings.relink-shared-instance.modal.mismatch-header": {
-    "message": "Versione del gioco o del loader diversa"
-  },
-  "installation-settings.relink-shared-instance.modal.not-owner": {
-    "message": "Solo il proprietario può ricollegare un'istanza condivisa. Per ricevere i suoi aggiornamenti, reinstallala dalla libreria."
-  },
-  "installation-settings.relink-shared-instance.modal.relink-button": {
-    "message": "Ricollega"
-  },
-  "installation-settings.relink-shared-instance.modal.server-managed": {
-    "message": "L'istanza condivisa non può essere ricollegata in quanto è gestita da un server."
-  },
-  "installation-settings.relink-shared-instance.modal.version-summary": {
-    "message": "{loader} {gameVersion} · Versione {version}"
-  },
-  "installation-settings.relink-shared-instance.title": {
-    "message": "Ricollega istanza condivisa"
-  },
-  "installation-settings.shared-instance.linked-title": {
-    "message": "Istanza condivisa collegata"
-  },
-  "installation-settings.shared-instance.unlink-button": {
-    "message": "Scollega l'istanza condivisa"
-  },
-  "installation-settings.shared-instance.unlink-description": {
-    "message": "Sconnetti l'istanza locale dai prossimi aggiornamenti condivisi."
-  },
-  "installation-settings.shared-instance.unlinking-button": {
-    "message": "Scollegamento..."
-  },
-  "installation-settings.shared-instance.unpublish-description": {
-    "message": "Rimuovi l'istanza condivisa da Modrinth e non inviare più aggiornamenti a chi la usa. L'istanza locale non sarà toccata."
-  },
-  "installation-settings.unlink-shared-instance.modal.admonition-body": {
-    "message": "Ciò influirà solo sull'istanza locale. I contenuti installati rimarranno sul dispositivo e l'istanza condivisa e gli utenti che la usano non saranno toccati."
-  },
-  "installation-settings.unlink-shared-instance.modal.admonition-header": {
-    "message": "Scollegare l'istanza condivisa"
-  },
-  "installation-settings.unlink-shared-instance.modal.header": {
-    "message": "Scollega l'istanza condivisa"
-  },
-  "installation-settings.unpublish-shared-instance.modal.admonition-body": {
-    "message": "Ciò eliminerà l'istanza condivisa dai server di Modrinth. Gli utenti che la usavano non riceveranno più aggiornamenti, ma l'istanza locale e i contenuti rimarranno su questo dispositivo."
   },
   "instance.action.create-shortcut": {
     "message": "Crea collegamento"
@@ -4142,26 +3302,8 @@
   "instance.files.save-as": {
     "message": "Salva come..."
   },
-  "instance.header-badge.locked": {
-    "message": "Bloccata"
-  },
-  "instance.header-badge.locked-label": {
-    "message": "Info dell'istanza bloccata"
-  },
-  "instance.header-badge.shared": {
-    "message": "Condivisa"
-  },
-  "instance.header-badge.shared-label": {
-    "message": "Info dell'istanza condivisa"
-  },
   "instance.last-played": {
     "message": "Avviato"
-  },
-  "instance.locked.delete-button": {
-    "message": "Elimina istanza"
-  },
-  "instance.locked.play-tooltip": {
-    "message": "L'istanza è stata bloccata"
   },
   "instance.metadata.loader-tooltip": {
     "message": "Loader e versione di Minecraft"
@@ -4246,9 +3388,6 @@
   },
   "instance.settings.tabs.general.duplicate-button.tooltip.installing": {
     "message": "Impossibile duplicare durante l'installazione."
-  },
-  "instance.settings.tabs.general.duplicate-button.tooltip.locked": {
-    "message": "Le istanze bloccate non possono essere duplicate."
   },
   "instance.settings.tabs.general.duplicate-instance": {
     "message": "Duplica"
@@ -4361,9 +3500,6 @@
   "instance.settings.tabs.installation.loader-version": {
     "message": "Versione di {loader}"
   },
-  "instance.settings.tabs.installation.locked": {
-    "message": "Le impostazioni non sono disponibili mentre l'istanza è bloccata."
-  },
   "instance.settings.tabs.java.enter-environment-variables": {
     "message": "Inserisci variabili d'ambiente..."
   },
@@ -4402,9 +3538,6 @@
   },
   "instance.settings.tabs.sandbox.settings-heading": {
     "message": "Impostazioni capsula"
-  },
-  "instance.settings.tabs.sharing": {
-    "message": "Condivisione"
   },
   "instance.settings.tabs.synced-options.command-history.disabled-in-app": {
     "message": "La sincronizzazione della cronologia comandi è disabilitata nell'app."
@@ -4574,66 +3707,6 @@
   "instance.settings.tabs.window.width.enter": {
     "message": "Inserisci larghezza..."
   },
-  "instance.shared-instance.error.title": {
-    "message": "Qualcosa è andato storto"
-  },
-  "instance.shared-instance.file-not-allowed.title": {
-    "message": "Tipo di file non consentito"
-  },
-  "instance.shared-instance.limit-reached.text": {
-    "message": "Non puoi condividere altre istanze."
-  },
-  "instance.shared-instance.limit-reached.title": {
-    "message": "Limite di condivisione raggiunto"
-  },
-  "instance.shared-instance.network-error.text": {
-    "message": "Impossibile connettersi all'API delle istanze condivise"
-  },
-  "instance.shared-instance.network-error.title": {
-    "message": "Errore di connessione"
-  },
-  "instance.shared-instance.owner-behind.text": {
-    "message": "Una versione più recente è stata inviata da un'altra installazione di Modrinth App. Scaricala, poi riprova."
-  },
-  "instance.shared-instance.owner-behind.title": {
-    "message": "Impossibile inviare l'aggiornamento"
-  },
-  "instance.shared-instance.owner-tooltip": {
-    "message": "I contenuti dell'istanza stanno venendo condivisi agli utenti."
-  },
-  "instance.shared-instance.tooltip": {
-    "message": "I contenuti dell'istanza stanno venendo gestiti da qualcun altro."
-  },
-  "instance.shared-instance.unavailable.access-revoked-text": {
-    "message": "L'accesso all'istanza condivisa è stato revocato. È ancora disponibile localmente, ma non è più collegata e non riceverà aggiornamenti."
-  },
-  "instance.shared-instance.unavailable.locked-owner-text": {
-    "message": "L'istanza condivisa è stata bloccata dai moderatori dei contenuti. Non puoi più inviare aggiornamenti né ricondividere questa istanza."
-  },
-  "instance.shared-instance.unavailable.locked-owner-title": {
-    "message": "Istanza non più condivisibile"
-  },
-  "instance.shared-instance.unavailable.locked-text": {
-    "message": "L'istanza condivisa è stata bloccata dal team di moderazione dei contenuti. Non riceverà più aggiornamenti dall'istanza principale e non potrà essere avviata."
-  },
-  "instance.shared-instance.unavailable.locked-title": {
-    "message": "Istanza bloccata"
-  },
-  "instance.shared-instance.unavailable.manager-fallback": {
-    "message": "il gestore dell'istanza"
-  },
-  "instance.shared-instance.unavailable.not-found-text": {
-    "message": "Non è stato possibile trovare l'istanza condivisa. I contenuti installati sono rimasti sul dispositivo."
-  },
-  "instance.shared-instance.unavailable.not-found-title": {
-    "message": "Istanza condivisa non disponibile"
-  },
-  "instance.shared-instance.unavailable.text": {
-    "message": "L'istanza locale è ancora disponibile, ma non è più collegata e non riceverà aggiornamenti."
-  },
-  "instance.shared-instance.unavailable.title": {
-    "message": "Istanza condivisa non più disponibile"
-  },
   "instance.worlds.a_minecraft_server": {
     "message": "Un server Minecraft"
   },
@@ -4675,9 +3748,6 @@
   },
   "instance.worlds.incompatible_server": {
     "message": "Server non è compatibile"
-  },
-  "instance.worlds.instance-locked": {
-    "message": "L'istanza è stata bloccata"
   },
   "instance.worlds.linked_server": {
     "message": "Gestito dal server"
@@ -4754,47 +3824,11 @@
   "minecraft-required.sign-in": {
     "message": "Accedi a Microsoft"
   },
-  "modal.modrinth-account-required.browser-description": {
-    "message": "Si è aperta una nuova scheda per effettuare l'accesso. Poi torna all'app."
-  },
-  "modal.modrinth-account-required.continue-in-browser-heading": {
-    "message": "Continua nel browser"
-  },
-  "modal.modrinth-account-required.create-account-button": {
-    "message": "Crea un account"
-  },
-  "modal.modrinth-account-required.description": {
-    "message": "Devi aver effettuato l'accesso a Modrinth per usare questa funzione."
-  },
-  "modal.modrinth-account-required.header": {
-    "message": "Account richiesto"
-  },
-  "modal.modrinth-account-required.open-browser-again-button": {
-    "message": "Riapri il browser"
-  },
-  "modal.modrinth-account-required.sign-in-button": {
-    "message": "Accedi a Modrinth"
-  },
-  "modal.modrinth-account-required.sign-in-heading": {
-    "message": "Accedi a un account Modrinth"
-  },
-  "modal.modrinth-account-required.signing-in-header": {
-    "message": "Accesso"
-  },
-  "modal.modrinth-account-required.support-prompt": {
-    "message": "Hai problemi ad accedere? Scrivi all''<support>assistenza</support>"
-  },
-  "modal.modrinth-account-required.waiting-for-browser": {
-    "message": "In attesa della conferma del browser..."
-  },
   "onboarding-checklist.create-instance": {
     "message": "Crea la prima istanza"
   },
   "onboarding-checklist.login-minecraft": {
     "message": "Accedi a Minecraft"
-  },
-  "onboarding-checklist.login-modrinth": {
-    "message": "Accedi a Modrinth"
   },
   "onboarding-checklist.title": {
     "message": "Per iniziare"
@@ -4807,12 +3841,6 @@
   },
   "project.creators.card.view-organization": {
     "message": "Mostra organizzazione"
-  },
-  "project.server.status.offline": {
-    "message": "Non in linea"
-  },
-  "project.server.status.online": {
-    "message": "In linea"
   },
   "search.filter.locked.instance": {
     "message": "Determinato dall'istanza"
@@ -4828,9 +3856,6 @@
   },
   "search.filter.locked.server-environment.title": {
     "message": "Solo mod lato client possono essere aggiunte all'istanza del server"
-  },
-  "settings.sidebar.label.account": {
-    "message": "Account"
   },
   "settings.sidebar.label.display": {
     "message": "Visualizzazione"

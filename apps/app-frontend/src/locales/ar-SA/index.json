@@ -2,9 +2,6 @@
   "app.action-bar.downloading-java": {
     "message": "جار تنزيل إصدار جافا {version}"
   },
-  "app.action-bar.downloading-update": {
-    "message": "جاري تنزيل التحديث"
-  },
   "app.action-bar.downloads": {
     "message": "التنزيلات"
   },
@@ -86,9 +83,6 @@
   "app.action-bar.install.unknown-instance": {
     "message": "نسخة غير معروفة"
   },
-  "app.action-bar.install.updating-shared-content": {
-    "message": "جارٍ تحديث المحتوى المشترك"
-  },
   "app.action-bar.make-primary-instance": {
     "message": "تعيين النسخة الأساسية"
   },
@@ -101,9 +95,6 @@
   "app.action-bar.primary-instance": {
     "message": "النسخة الأساسية"
   },
-  "app.action-bar.reload-to-update": {
-    "message": "أعد التشغيل للتحديث"
-  },
   "app.action-bar.show-downloads": {
     "message": "عرض التنزيلات النشطة"
   },
@@ -113,9 +104,6 @@
   "app.action-bar.stop-instance": {
     "message": "إيقاف النسخة"
   },
-  "app.action-bar.update": {
-    "message": "تحديث"
-  },
   "app.action-bar.view-active-downloads": {
     "message": "عرض التنزيلات النشطة"
   },
@@ -124,21 +112,6 @@
   },
   "app.action-bar.view-logs": {
     "message": "عرض السجلات"
-  },
-  "app.ads-consent.accept": {
-    "message": "قبول الكل"
-  },
-  "app.ads-consent.body": {
-    "message": "تُتيح الإعلانات استمرارية Modrinth وتُمول مدفوعات المنشئين. قد يقوم شركاؤنا بتخزين أو الوصول إلى ملفات تعريف الارتباط (cookies) في التطبيق لتخصيص الإعلانات وقياس الأداء."
-  },
-  "app.ads-consent.manage": {
-    "message": "إدارة التفضيلات"
-  },
-  "app.ads-consent.reject": {
-    "message": "رفض الكل"
-  },
-  "app.ads-consent.title": {
-    "message": "خصوصيتك وكيف تساهم الإعلانات في دعم Modrinth"
   },
   "app.appearance-settings.compact-mode.description": {
     "message": "عرض مثيلات المكتبة بتنسيق صفّي مضغوط."
@@ -208,15 +181,6 @@
   },
   "app.behavior-settings.startup-and-navigation.title": {
     "message": "بدء التشغيل والتنقل"
-  },
-  "app.behavior-settings.sync-across-devices.description": {
-    "message": "استخدم إعدادات السلوك هذه أينما سجلت الدخول. قم بإغلاق هذا لتبقي الإعدادات منفصلة علي هذا الجهاز."
-  },
-  "app.behavior-settings.sync-across-devices.signed-out-tooltip": {
-    "message": "قم بتسجيل الدخول إلى حساب Mrinth لمزامنة الإعدادات"
-  },
-  "app.behavior-settings.sync-across-devices.title": {
-    "message": "مزامنة السلوك عبر الأجهزة"
   },
   "app.browse.add-servers-to-instance": {
     "message": "إضافة خادم إلى المثيل"
@@ -359,12 +323,6 @@
   "app.download-manager.resume": {
     "message": "استمر تنزيل"
   },
-  "app.download-manager.shared-instance": {
-    "message": "النموذجات المشتركة"
-  },
-  "app.download-manager.shared-instance-update": {
-    "message": "تحديث نموذج مشترك"
-  },
   "app.download-manager.tasks": {
     "message": "المهام"
   },
@@ -437,29 +395,8 @@
   "app.features-settings.sidebar.title": {
     "message": "الشريط الجانبي"
   },
-  "app.features-settings.sync-across-devices.description": {
-    "message": "هذا الخِيار يزامن اعداداتك عبر جميع الأجهزة المسجل الدخول إليها. أطفئه لجعل اعداداتك محفوظة علي هذا الجهاز فقط."
-  },
-  "app.features-settings.sync-across-devices.signed-out-tooltip": {
-    "message": "تسجيل الدخول إلى حساب Modrinth لمزامنة الإعدادات."
-  },
-  "app.features-settings.sync-across-devices.title": {
-    "message": "مزامنة الإعدادات عبر الأجهزة"
-  },
-  "app.file-download.canceling": {
-    "message": "إلغاء التحميل..."
-  },
-  "app.file-download.preparing": {
-    "message": "جاري تجهيز التحميل..."
-  },
-  "app.file-download.waiting": {
-    "message": "بانتظار الخادم..."
-  },
   "app.home.jump-back-in.actions.label": {
     "message": "إجراءات النسخة"
-  },
-  "app.home.jump-back-in.instance-locked": {
-    "message": "تم قفل هذه النسخة"
   },
   "app.home.jump-back-in.instance-open": {
     "message": "النسخة مفتوحة بالفعل"
@@ -475,18 +412,6 @@
   },
   "app.home.jump-back-in.title": {
     "message": "ابدأ اللعب"
-  },
-  "app.hosting.update-required.description": {
-    "message": "يجب عليك التحديث لاستخدام Modrinth Hosting بواسطة تطبيق Modrinth"
-  },
-  "app.hosting.update-required.download": {
-    "message": "نزّل للتحديث"
-  },
-  "app.hosting.update-required.rinthbot-alt": {
-    "message": "بوت Modrinth المتحمّس"
-  },
-  "app.hosting.update-required.title": {
-    "message": "يلزم تحديث تطبيق Modrinth"
   },
   "app.install.phase.downloading_content": {
     "message": "جارٍ تنزيل المحتوى"
@@ -575,36 +500,6 @@
   "app.instance.add-server.title": {
     "message": "أضفة السيرفر للنسخة"
   },
-  "app.instance.admonitions.shared-instance.added-label": {
-    "message": "مضاف"
-  },
-  "app.instance.admonitions.shared-instance.changes-body": {
-    "message": "نسختك المحلية أحدث من النسخة لدى المستخدمين الذين شاركتها معهم."
-  },
-  "app.instance.admonitions.shared-instance.changes-header": {
-    "message": "لم يتم مشاركة تغييراتك بعد"
-  },
-  "app.instance.admonitions.shared-instance.publish-button": {
-    "message": "رفع التحديث"
-  },
-  "app.instance.admonitions.shared-instance.publishing-button": {
-    "message": "جاري الرفع..."
-  },
-  "app.instance.admonitions.shared-instance.removed-label": {
-    "message": "تمت الإزالة"
-  },
-  "app.instance.admonitions.shared-instance.review-admonition-header": {
-    "message": "رفع التحديث"
-  },
-  "app.instance.admonitions.shared-instance.review-description": {
-    "message": "مراجعة تغييرات المحتوى التي سيتم مشاركتها مع جميع مستخدمي هذه النسخة."
-  },
-  "app.instance.admonitions.shared-instance.review-header": {
-    "message": "مراجعة التغييرات "
-  },
-  "app.instance.admonitions.shared-instance.reviewing-button": {
-    "message": "مراجعة..."
-  },
   "app.instance.card.icon-alt": {
     "message": "أيقونة نسخ"
   },
@@ -674,9 +569,6 @@
   "app.instance.mods.freeze-content": {
     "message": "تثبيت الإصدار"
   },
-  "app.instance.mods.locked-content": {
-    "message": "لا يمكن تعديل المحتوى في النسخ المُغلقة."
-  },
   "app.instance.mods.project-was-added": {
     "message": "تمت إضافة \"{name}\""
   },
@@ -688,105 +580,6 @@
   },
   "app.instance.navigation.back-to-instance": {
     "message": "العودة إلى النسخة"
-  },
-  "app.instance.share.empty.description": {
-    "message": "يمكنك مشاركة هذه النسخة مع أصدقائك!"
-  },
-  "app.instance.share.empty.heading": {
-    "message": "لا يوجد أصدقاء مدعوين"
-  },
-  "app.instance.share.empty.invite-friends-button": {
-    "message": "دعوة الأصدقاء"
-  },
-  "app.instance.share.invite-modal.heading": {
-    "message": "شارك {name}"
-  },
-  "app.instance.share.invite-modal.user-limit-reached": {
-    "message": "وصلت هذه النسخة إلى الحد الأقصى المسموح به من المستخدمين ({limit})"
-  },
-  "app.instance.share.locked.empty-description-prefix": {
-    "message": "تحتاج إلى تسجيل الدخول كـ"
-  },
-  "app.instance.share.locked.empty-description-suffix": {
-    "message": "للوصول إلى هذه الصفحة."
-  },
-  "app.instance.share.locked.linked-account-fallback": {
-    "message": "الحساب المرتبط"
-  },
-  "app.instance.share.locked.signed-out-heading": {
-    "message": "لم يتم تسجيل الدخول"
-  },
-  "app.instance.share.locked.wrong-account-heading": {
-    "message": "حساب خاطئ"
-  },
-  "app.instance.share.remove-user-modal.effect-access": {
-    "message": "لن يتلقوا أي تحديثات لهذه النسخة المشتركة بعد الآن."
-  },
-  "app.instance.share.remove-user-modal.effect-installed-copy": {
-    "message": "أي نسخة تم تثبيتها بالفعل ستبقى على جهازهم"
-  },
-  "app.instance.share.remove-user-modal.effect-invite-again": {
-    "message": "يمكنك دعوتهم لاحقاً"
-  },
-  "app.instance.share.remove-user-modal.effect-last-user": {
-    "message": "هذا هو آخر مستخدم، سيتم إيقاف المشاركة لهذه النسخة."
-  },
-  "app.instance.share.remove-user-modal.effects-label": {
-    "message": "ماذا حدث؟"
-  },
-  "app.instance.share.remove-user-modal.header": {
-    "message": "إلغاء الوصول"
-  },
-  "app.instance.share.remove-user-modal.remove-button": {
-    "message": "إلغاء الوصول"
-  },
-  "app.instance.share.remove-user-modal.user-avatar-alt": {
-    "message": "صورة {username}"
-  },
-  "app.instance.share.remove-user-modal.warning-body": {
-    "message": "إذا قمت بإلغاء وصول {username}إلى هذه النسخة المشتركة، سوف تحتاج إلى دعوتهم مرة أخرى قبل أن يتمكنوا من تلقي التحديثات."
-  },
-  "app.instance.share.sign-in.button": {
-    "message": "تسجيل الدخول"
-  },
-  "app.instance.share.unable-to-connect.description": {
-    "message": "تعذر الوصول إلى خدمة النسخ المُشاركة في الوقت الحالي، يُرجى المحاولة مرة أخرى لاحقاً."
-  },
-  "app.instance.share.unable-to-connect.heading": {
-    "message": "تعذر الاتصال "
-  },
-  "app.instance.share.unlink.body": {
-    "message": "يجب إلغاء ربط المودباك هذا لمشاركة نسختك"
-  },
-  "app.instance.share.unlink.header": {
-    "message": "تتطلب المشاركة إلغاء الربط"
-  },
-  "app.instance.shared-instance-already-installed.header": {
-    "message": "النسخة المشتركة مثبّتة بالفعل"
-  },
-  "app.instance.shared-instance-already-installed.install-anyway": {
-    "message": "تثبيت على أي حال"
-  },
-  "app.instance.shared-instance-already-installed.instance": {
-    "message": "النسخة"
-  },
-  "app.instance.shared-instance-wrong-account.fallback-username": {
-    "message": "الحساب المرتبط"
-  },
-  "app.instance.shared-instance-wrong-account.owner-admonition-body-v2": {
-    "message": "لإدارة هذه النسخة المُشاركة. لن تمكن من إرسال التحديثات للمستخدمين."
-  },
-  "app.instance.shared-instance-wrong-account.sign-in-as-label": {
-    "message": "تسجيل الدخول كـ"
-  },
-  "app.instance.shared-instance-wrong-account.signed-out-header": {
-    "message": "تحتاج إلى تسجيل الدخول إلى مودرينث"
-  },
-  "app.instance.shared-instance-wrong-account.user-admonition-body-v2": {
-    "message": "لتلقي التحديثات لهذه النسخة المشتركة."
-  },
-  "app.instance.shared-instance-wrong-account.warning-header": {
-    "message": "أنت تستخدم حساب Modrinth الخاطئ"
   },
   "app.instance.shortcut.created": {
     "message": "تم إنشاء الاختصار"
@@ -805,9 +598,6 @@
   },
   "app.instance.tab.screenshots": {
     "message": "لقطات الشاشة"
-  },
-  "app.instance.tab.share": {
-    "message": "مشاركة"
   },
   "app.instance.worlds.add-server": {
     "message": "أضف خادم"
@@ -1094,21 +884,6 @@
   "app.library.title": {
     "message": "مكتبة"
   },
-  "app.modal.install-to-play.additional-context": {
-    "message": "سياق إضافي"
-  },
-  "app.modal.install-to-play.additional-context-placeholder": {
-    "message": "تضمين الروابط والصور إن أمكن وكانت ذات صلة"
-  },
-  "app.modal.install-to-play.block-user": {
-    "message": "حظر المستخدم"
-  },
-  "app.modal.install-to-play.content-you-are-reporting": {
-    "message": "النسخة التي تُبلغ عنها"
-  },
-  "app.modal.install-to-play.delete-instance": {
-    "message": "حذف النسخة"
-  },
   "app.modal.install-to-play.external-files-dont-install": {
     "message": "لا تقم بالتثبيت"
   },
@@ -1121,53 +896,14 @@
   "app.modal.install-to-play.install-button": {
     "message": "تثبيت"
   },
-  "app.modal.install-to-play.invite-warning": {
-    "message": "تم إنشاء هذه الدعوة بواسطة مستخدم Modrinth آخر، وليس Modrinth. لا تقبل الدعوات إلا من الأشخاص الذين تثق بهم فقط."
-  },
-  "app.modal.install-to-play.invite-warning-with-creator": {
-    "message": "تم إنشاء دعوة الانضمام هذه بواسطة <creator>{username}</creator>، وليس بواسطة Modrinth. لا تقبل الدعوات إلا من أشخاص تثق بهم."
-  },
   "app.modal.install-to-play.managed-content.modpack-header": {
     "message": "محتوى المودباك"
   },
   "app.modal.install-to-play.mod-count": {
     "message": "{count, plural, one {# تعديل} other {# تعديلات}}"
   },
-  "app.modal.install-to-play.report-description": {
-    "message": "استخدم هذا النموذج للإبلاغ عن الحالات التي قد تنتهك <rules-link>القواعد</rules-link> أو <terms-link>شروط الاستخدام</terms-link> الخاصة بنا."
-  },
-  "app.modal.install-to-play.report-image-invalid-type": {
-    "message": "الملف ليس من أنواع الصور المقبولة"
-  },
-  "app.modal.install-to-play.report-image-too-large": {
-    "message": "يتجاوز الملف الحد الأقصى للحجم وهو 1 ميجابايت"
-  },
-  "app.modal.install-to-play.report-legal-claims": {
-    "message": "بالنسبة لإشعارات DMCA أو المطالبات القانونية الأخرى، راجع <copyright-link>سياسة حقوق الطبع والنشر</copyright-link>."
-  },
-  "app.modal.install-to-play.report-reason": {
-    "message": "ما هي القاعدة التي تنتهكها هذه النسخة؟"
-  },
-  "app.modal.install-to-play.report-shared-instance-header": {
-    "message": "الإبلاغ عن نسخة مُشاركة"
-  },
-  "app.modal.install-to-play.report-submitted": {
-    "message": "تم إرسال البلاغ"
-  },
-  "app.modal.install-to-play.report-support-and-bugs": {
-    "message": "لطلبات الدعم، تواصل مع <support-link>فريق الدعم</support-link>. وللإبلاغ عن الأخطاء، أنشئ <github-link>بلاغًا على GitHub</github-link>."
-  },
   "app.modal.install-to-play.reviewed-files": {
     "message": "الملفات التي لم يتم نشرها على Modrinth لا يتم مراجعتها."
-  },
-  "app.modal.install-to-play.shared-instance": {
-    "message": "النماذج المشتركة"
-  },
-  "app.modal.install-to-play.shared-instance-content": {
-    "message": "محتوى النسخة المشتركة"
-  },
-  "app.modal.install-to-play.shared-instance-unknown-files-description": {
-    "message": "تحتوي هذه النسخة المُشاركة على ملفات غير منشور على Modrinth. نوصي بشدة بعدم تثبيت الملفات إلا من مصادر تثق بها فقط."
   },
   "app.modal.install-to-play.unavailable-description": {
     "message": "المودباك المستخدم من قبل هذا الخادم لايمكن تنزيله الان. يمكن ان يكون غير موجود أو لم يتم نشره بعد أو تحت المراجعة يرجي المحاولة لاحقا أو تواصل مع مالك السيرفر."
@@ -1184,9 +920,6 @@
   "app.modal.install-to-play.unrecognized-files": {
     "message": "ملفات غير متعرّف عليها"
   },
-  "app.modal.install-to-play.user-blocked": {
-    "message": "المستخدم محظور"
-  },
   "app.modal.install-to-play.view-contents": {
     "message": "عرض المحتويات"
   },
@@ -1199,50 +932,14 @@
   "app.modal.update-to-play.server-modpack-unknown-files-description": {
     "message": "يحتوي تحديث مودباك السيرفر هذا على ملفات غير منشور على Modrinth. نوصي بشدة بعدم تثبيت الملفات إلا من مصادر تثق بها فقط."
   },
-  "app.modal.update-to-play.shared-instance-added-label": {
-    "message": "تمت الإضافة"
-  },
-  "app.modal.update-to-play.shared-instance-removed-label": {
-    "message": "تمت الإزالة"
-  },
-  "app.modal.update-to-play.shared-instance-unknown-files-description": {
-    "message": "يحتوي تحديث هذه النسخة المُشاركة على ملفات غير منشور على Modrinth. نوصي بشدة بعدم تثبيت الملفات إلا من مصادر تثق بها فقط."
-  },
-  "app.modal.update-to-play.update-required": {
-    "message": "يلزم التحديث"
-  },
-  "app.nav.add-account": {
-    "message": "إضافة حساب"
-  },
   "app.nav.create-new-instance": {
     "message": "إنشاء نسخة جديدة"
   },
   "app.nav.home": {
     "message": "الصفحة الرئيسية"
   },
-  "app.nav.loading-profile": {
-    "message": "جاري تحميل الملف الشخصي..."
-  },
-  "app.nav.modrinth-account": {
-    "message": "حساب Modrinth"
-  },
-  "app.nav.modrinth-hosting": {
-    "message": "استضافة Modrinth"
-  },
-  "app.nav.remove-account": {
-    "message": "إزالة الحساب"
-  },
   "app.nav.screenshots": {
     "message": "لقطات الشاشة"
-  },
-  "app.nav.sign-in-to-modrinth-account": {
-    "message": "تسجيل الدخول إلى مودرنث"
-  },
-  "app.nav.upgrade-to-modrinth-plus": {
-    "message": "الترقية إلى Modrinth+"
-  },
-  "app.nav.view-profile": {
-    "message": "عرض الملف الشخصي"
   },
   "app.navigation.go-back": {
     "message": "العودة"
@@ -1255,12 +952,6 @@
   },
   "app.navigation.next-image": {
     "message": "الصورة التالية"
-  },
-  "app.news.title": {
-    "message": "الأخبار"
-  },
-  "app.news.view-all": {
-    "message": "عرض كل الأخبار"
   },
   "app.notification.warning": {
     "message": "تحذير"
@@ -1321,9 +1012,6 @@
   },
   "app.quick-instance-switcher.title": {
     "message": "النسخ الحديثة"
-  },
-  "app.restarting": {
-    "message": "إعادة التشغيل..."
   },
   "app.screenshots.copied": {
     "message": "تم النسخ"
@@ -1522,9 +1210,6 @@
   },
   "app.settings.developer-mode-enabled": {
     "message": "تم تفعيل وضع المطوّر."
-  },
-  "app.settings.downloading": {
-    "message": "جار تنزيل الإصدار {version}"
   },
   "app.settings.game-options.category.accessibility.description": {
     "message": "تفضيلات سهولة الوصول"
@@ -2540,18 +2225,6 @@
   "app.settings.operating-system.macos": {
     "message": "macOS"
   },
-  "app.settings.privacy.ads-consent.intro": {
-    "message": "الإعلانات تجعل Modrinth ممكناً وتمول مدفوعات المنشئين. قد يقوم شركاؤنا بتخزين أو الوصول إلى ملفات تعريف الارتباط (cookies) في التطبيق لتخصيص الإعلانات وقياس الأداء. يمكنك إلغاء الاشتراك أو إدارة تفضيلاتك أدناه."
-  },
-  "app.settings.privacy.discord-rich-presence.description": {
-    "message": "إظهار تطبيق Modrinth كنشاطك الحالي على Discord. لا يؤثر هذا على الـ Rich Presence المُضاف للنسخ بواسطة المودات. يتطلب إعادة تشغيل التطبيق."
-  },
-  "app.settings.privacy.discord-rich-presence.title": {
-    "message": "Discord Rich Presence"
-  },
-  "app.settings.privacy.telemetry.title": {
-    "message": "بيانات قياس الاستخدام"
-  },
   "app.settings.resource-management.app-cache.confirm.description": {
     "message": "قد يتم تحميل التطبيق بشكل أبطأ حتى يتم إعادة بناء التخزين المؤقت."
   },
@@ -2873,9 +2546,6 @@
   "app.settings.tabs.launch-hooks": {
     "message": "إجراءات تشغيل إضافية"
   },
-  "app.settings.tabs.privacy": {
-    "message": "الخصوصية"
-  },
   "app.settings.tabs.resources": {
     "message": "موارد"
   },
@@ -2893,33 +2563,6 @@
   },
   "app.settings.troubleshooting.clear-cache.confirm.title": {
     "message": "مسح ذاكرة التخزين المؤقت للتطبيق؟"
-  },
-  "app.settings.troubleshooting.report-ad.copied": {
-    "message": "تم النسخ"
-  },
-  "app.settings.troubleshooting.report-ad.copy": {
-    "message": "نسخ تفاصيل الإعلان"
-  },
-  "app.settings.troubleshooting.report-ad.description": {
-    "message": "هل رأيت إعلانا غير مناسب أو هجوميا؟ انسخ تفاصيله أثناء عرضها وإرسالها إلى <support> الدعم المتوسط</support>. سنقوم بمراجعتها وإزالتها."
-  },
-  "app.settings.troubleshooting.report-ad.no-ad.text": {
-    "message": "انتظر لتحميل الإعلان، ثم حاول مرة أخرى."
-  },
-  "app.settings.troubleshooting.report-ad.no-ad.title": {
-    "message": "لا توجد إعلانات"
-  },
-  "app.settings.troubleshooting.report-ad.title": {
-    "message": "الإبلاغ عن إعلان"
-  },
-  "app.shared-instance-publish.preparing": {
-    "message": "جارٍ تحضير التحديث..."
-  },
-  "app.shared-instance-publish.pushed": {
-    "message": "التحديث دفع"
-  },
-  "app.shared-instance-publish.uploading": {
-    "message": "رفع التحديث..."
   },
   "app.sidebar.playing-as": {
     "message": "اللعب كـ"
@@ -3050,12 +2693,6 @@
   "app.skins.section.modrinth": {
     "message": "Modrinth"
   },
-  "app.skins.section.modrinth-pride": {
-    "message": "فخر Modrinth"
-  },
-  "app.skins.section.modrinth-pride.tooltip": {
-    "message": "لقد حصلت على هذه أشكال الشخصيات مقابل تبرعك لحملة جمع التبرعات التي نظمتها Modrinth Pride خلال شهر الفخر."
-  },
   "app.skins.section.mounts-of-mayhem": {
     "message": "جبال الفوضى"
   },
@@ -3088,21 +2725,6 @@
   },
   "app.skins.toggle-ears-features-on": {
     "message": "تشغيل"
-  },
-  "app.survey.body": {
-    "message": "هل تمانع في الإجابة على بضعة أسئلة حول تجربتك مع تطبيق Modrinth؟"
-  },
-  "app.survey.footer": {
-    "message": "ستنتقل هذه الملاحظات مباشرة إلى فريق Modrinth وتساعد في توجيه التحديثات القادمة!أهلاً بك يا مستخدم Modrinth!"
-  },
-  "app.survey.no-thanks": {
-    "message": "لا شكراً"
-  },
-  "app.survey.take-survey": {
-    "message": "شارك في الاستطلاع"
-  },
-  "app.survey.title": {
-    "message": "أهلاً بك يا مستخدم Modrinth!"
   },
   "app.sync-instances-update.choose-source.data-packs": {
     "message": "اختر النسخة التي تود نسخ أشرطة أدوات الإبداع المحفوظة منها. تُستخدم هذه الأشرطة فقط للمزامنة الأولية، ويمكنك تعديلها من أي نسخة بعد ذلك."
@@ -3188,39 +2810,6 @@
   "app.synced-packs.resource-packs.title": {
     "message": "حزم الموارد المتزامنة"
   },
-  "app.update-popup.body.download-complete": {
-    "message": "انتهى تنزيل تطبيق Modrinth v{version}. أعد التحميل للتحديث الآن، أو تلقائيًا عند إغلاق تطبيق Modrinth."
-  },
-  "app.update-popup.body.linux": {
-    "message": "يتوفر الآن Modrinth App v{version}. استخدم مدير الحزم لتحديث التطبيق والحصول على أحدث الميزات والإصلاحات!"
-  },
-  "app.update-popup.body.metered": {
-    "message": "تطبيق Modrinth v{version} متاح الآن! وبما أنك متصل بشبكة مقيّدة، لم نقم بتنزيله تلقائيًا."
-  },
-  "app.update-popup.changelog": {
-    "message": "سجل التغيير"
-  },
-  "app.update-popup.download": {
-    "message": "تنزيل ({size})"
-  },
-  "app.update-popup.download-complete": {
-    "message": "اكتمل التنزيل"
-  },
-  "app.update-popup.reload": {
-    "message": "أعد التحميل للتحديث"
-  },
-  "app.update-popup.title": {
-    "message": "تحديث متاح"
-  },
-  "app.update.complete-toast.text": {
-    "message": "انقر هنا لعرض سجلّ التغييرات."
-  },
-  "app.update.complete-toast.title": {
-    "message": "تم تثبيت الإصدار {version} بنجاح!"
-  },
-  "app.update.download-error.missing-version": {
-    "message": "فشل تنزيل التحديث: لا يوجد إصدار متاح"
-  },
   "app.user.project.install-to-instance": {
     "message": "التثبيت في النسخة"
   },
@@ -3256,105 +2845,6 @@
   },
   "app.world.world-item.players-online": {
     "message": "{count} متصل"
-  },
-  "content.shared-instance.change-version-body": {
-    "message": "تغيير الإصدار يغير نسختك المحلية فقط. قد تقوم التحديثات المستقبلية للنسخة المشتركة باستعادته أو تغييره مرة أخرى."
-  },
-  "content.shared-instance.delete-bulk-body": {
-    "message": "بعض المشاريع المحددة جزء من النسخة المشتركة. حذفها يغير نسختك المحلية فقط، وقد تقوم تحديثات النسخة المشتركة القادمة باستعادتها أو تغييرها مجدداً."
-  },
-  "content.shared-instance.delete-button": {
-    "message": "حذف على أي حال"
-  },
-  "content.shared-instance.delete-many-button": {
-    "message": "حذف {count, number} مشاريع على أي حال"
-  },
-  "content.shared-instance.delete-single-body": {
-    "message": "حذفها يغير نسختك المحلية فقط. قد تقوم تحديثات النسخة المشتركة القادمة باستعادتها أو تغييرها مجدداً."
-  },
-  "content.shared-instance.disable-bulk-body": {
-    "message": "بعض المشاريع المحددة جزء من النسخة المشتركة. تعطيلها يغير نسختك المحلية فقط، وقد تقوم تحديثات النسخة المشتركة القادمة بإعادة تفعيلها، استعادتها، أو تغييرها مجدداً."
-  },
-  "content.shared-instance.disable-button": {
-    "message": "تعطيل على أي حال"
-  },
-  "content.shared-instance.disable-many-button": {
-    "message": "تعطيل {count, number} مشاريع على أي حال"
-  },
-  "content.shared-instance.disable-single-body": {
-    "message": "تعطيلها يغير نسختك المحلية فقط. قد تقوم تحديثات النسخة المشتركة القادمة بإعادة تفعيلها، استعادتها، أو تغييرها مجدداً."
-  },
-  "content.shared-instance.unlink-body": {
-    "message": "إلغاء الربط يغير نسختك المحلية فقط. قد تقوم تحديثات النسخة المشتركة القادمة باستعادتها أو تغييرها مجدداً."
-  },
-  "content.shared-instance.warning-header": {
-    "message": "هذا جزء من النسخة المشتركة"
-  },
-  "friends.action.add-friend": {
-    "message": "إضافة صديق"
-  },
-  "friends.add-friends-to-share": {
-    "message": "<link>أضف أصدقاء</link> لمعرفة ما الذي يلعبونه!"
-  },
-  "friends.friend.actions.label": {
-    "message": "إجراءات الأصدقاء"
-  },
-  "friends.friend.cancel-request": {
-    "message": "إلغاء الطلب"
-  },
-  "friends.friend.remove-friend": {
-    "message": "إزالة صديق"
-  },
-  "friends.friend.request-sent": {
-    "message": "إرسال طلب الصداقة"
-  },
-  "friends.friend.view-profile": {
-    "message": "عرض الملف الشخصي"
-  },
-  "friends.heading": {
-    "message": "أصدقاء"
-  },
-  "friends.heading.offline": {
-    "message": "غير متصل"
-  },
-  "friends.heading.online": {
-    "message": "متصل"
-  },
-  "friends.no-friends-match": {
-    "message": "لا يوجد أصدقاء يطابقون ‎''{query}''‎"
-  },
-  "friends.search-friends-placeholder": {
-    "message": "ابحث عن الأصدقاء..."
-  },
-  "friends.sign-in-to-add-friends": {
-    "message": "<link>سجّل الدخول إلى حساب Modrinth</link> لإضافة الأصدقاء ومعرفة ما الذي يلعبونه!"
-  },
-  "installation-settings.shared-instance.linked-title": {
-    "message": "النسخة المشتركة المرتبطة"
-  },
-  "installation-settings.shared-instance.unlink-button": {
-    "message": "إلغاء ربط النسخة المشتركة"
-  },
-  "installation-settings.shared-instance.unlink-description": {
-    "message": "فصل هذه النسخة المحلية عن التحديثات المشتركة القادمة."
-  },
-  "installation-settings.shared-instance.unlinking-button": {
-    "message": "جاري إلغاء الربط..."
-  },
-  "installation-settings.shared-instance.unpublish-description": {
-    "message": "إزالة هذه النسخة المُشاركة من Modrinth والتوقف عن إرسال التحديثات لأي شخص يستخدمها. لن تتأثر نسختك المحلية."
-  },
-  "installation-settings.unlink-shared-instance.modal.admonition-body": {
-    "message": "هذا يؤثر فقط على نسختك المحلية. سيبقى المحتوى المثبت على هذا الجهاز، ولن تتأثر النسخة المُشاركة أو الأشخاص الآخرون الذين يستخدمونها."
-  },
-  "installation-settings.unlink-shared-instance.modal.admonition-header": {
-    "message": "إلغاء ربط النسخة المُشاركة"
-  },
-  "installation-settings.unlink-shared-instance.modal.header": {
-    "message": "إلغاء ربط النسخة المُشاركة"
-  },
-  "installation-settings.unpublish-shared-instance.modal.admonition-body": {
-    "message": "سيؤدي هذا إلى حذف النسخة المُشاركة من خوادم Modrinth. سيتوقف الأشخاص الذين يستخدمونها على تطبيق Modrinth عن تلقي التحديثات، ولكن ستظل نسختك المحلية ومحتواها على هذا الجهاز."
   },
   "instance.action.create-shortcut": {
     "message": "إنشاء اختصار"
@@ -3427,12 +2917,6 @@
   },
   "instance.last-played": {
     "message": "آخر لعب"
-  },
-  "instance.locked.delete-button": {
-    "message": "حذف النسخة"
-  },
-  "instance.locked.play-tooltip": {
-    "message": "تم قفل هذه النسخة"
   },
   "instance.playtime.never-played": {
     "message": "لم تُلعب من قبل"
@@ -3599,9 +3083,6 @@
   "instance.settings.tabs.installation.loader-version": {
     "message": "إصدار {loader}"
   },
-  "instance.settings.tabs.installation.locked": {
-    "message": "إعدادات التثبيت غير متاحة أثناء قفل هذه النسخة."
-  },
   "instance.settings.tabs.java.enter-environment-variables": {
     "message": "أدخل المتغيرات البيئية..."
   },
@@ -3616,9 +3097,6 @@
   },
   "instance.settings.tabs.java.label": {
     "message": "جافا والذاكرة"
-  },
-  "instance.settings.tabs.sharing": {
-    "message": "مشاركة"
   },
   "instance.settings.tabs.synced-options.command-history.disabled-in-app": {
     "message": "تم إيقاف مزامنة سجل الأوامر في إعدادات التطبيق."
@@ -3668,39 +3146,6 @@
   "instance.settings.tabs.window.width.enter": {
     "message": "أدخل العرض..."
   },
-  "instance.shared-instance.error.title": {
-    "message": "حدث خطأ ما"
-  },
-  "instance.shared-instance.network-error.text": {
-    "message": "تعذر الاتصال بـ API النسخ المشتركة"
-  },
-  "instance.shared-instance.network-error.title": {
-    "message": "خطأ بالشبكة"
-  },
-  "instance.shared-instance.owner-tooltip": {
-    "message": "يتم مشاركة محتوى هذه النسخة مع مستخدمين آخرين."
-  },
-  "instance.shared-instance.tooltip": {
-    "message": "يتم إدارة محتوى هذه النسخة بواسطة شخص آخر."
-  },
-  "instance.shared-instance.unavailable.access-revoked-text": {
-    "message": "تم إلغاء وصولك إلى النسخة المشتركة. هذه النسخة لا تزال متاحة، ولكنها لم تعد مرتبطة ولن تتلقى التحديثات بعد الآن."
-  },
-  "instance.shared-instance.unavailable.locked-text": {
-    "message": "تم قفل هذه النسخة المُشارَكة بواسطة فريق الإشراف على المحتوى. لن تتلقى هذه النسخة أي تحديثات أخرى من النسخة الرئيسية ولا يمكن لعبها."
-  },
-  "instance.shared-instance.unavailable.locked-title": {
-    "message": "النسخة مقفلة"
-  },
-  "instance.shared-instance.unavailable.manager-fallback": {
-    "message": "مدير النسخة"
-  },
-  "instance.shared-instance.unavailable.text": {
-    "message": "نسختك المحلية لا تزال متاحة، ولكنها لم تعد مرتبطة ولن تتلقى التحديثات."
-  },
-  "instance.shared-instance.unavailable.title": {
-    "message": "النسخة المشتركة لم تعد متاحة"
-  },
   "instance.worlds.a_minecraft_server": {
     "message": "خادم ماين كرافت"
   },
@@ -3736,9 +3181,6 @@
   },
   "instance.worlds.incompatible_server": {
     "message": "الخادم غير متوافق"
-  },
-  "instance.worlds.instance-locked": {
-    "message": "تم قفل هذه النسخة"
   },
   "instance.worlds.linked_server": {
     "message": "تدار بواسطة مشروع الخادم"
@@ -3812,47 +3254,11 @@
   "minecraft-required.sign-in": {
     "message": "سجل دخولك لـ ماين كرافت"
   },
-  "modal.modrinth-account-required.browser-description": {
-    "message": "تم فتح علامة تبويب جديدة لتسجيل الدخول. أكمل تسجيل الدخول هناك، ثم أرجع إلى التطبيق."
-  },
-  "modal.modrinth-account-required.continue-in-browser-heading": {
-    "message": "المتابعة في المتصفح الخاص بك"
-  },
-  "modal.modrinth-account-required.create-account-button": {
-    "message": "انشئ حساب"
-  },
-  "modal.modrinth-account-required.description": {
-    "message": "ستحتاج إلى تسجيل الدخول إلى حساب مودرنيث الخاص بك قبل أن تتمكن من استخدام هذه الميزة."
-  },
-  "modal.modrinth-account-required.header": {
-    "message": "الحساب مطلوب"
-  },
-  "modal.modrinth-account-required.open-browser-again-button": {
-    "message": "افتح المتصفح مرة أخرى"
-  },
-  "modal.modrinth-account-required.sign-in-button": {
-    "message": "تسجيل الدخول إلى Modrinth"
-  },
-  "modal.modrinth-account-required.sign-in-heading": {
-    "message": "تسجيل الدخول إلى حساب Modrinth"
-  },
-  "modal.modrinth-account-required.signing-in-header": {
-    "message": "جار تسجيل الدخول"
-  },
-  "modal.modrinth-account-required.support-prompt": {
-    "message": "هل تواجه مشكلة في تسجيل الدخول؟ <support>احصل على الدعم</support>"
-  },
-  "modal.modrinth-account-required.waiting-for-browser": {
-    "message": "في انتظار تأكيد المتصفح..."
-  },
   "onboarding-checklist.create-instance": {
     "message": "انشء اول مثيل"
   },
   "onboarding-checklist.login-minecraft": {
     "message": "تسجيل الدخول إلى ماين كرافت"
-  },
-  "onboarding-checklist.login-modrinth": {
-    "message": "تسجيل الدخول إلى Modrinth"
   },
   "onboarding-checklist.title": {
     "message": "ابدأ ألان"
@@ -3871,9 +3277,6 @@
   },
   "search.filter.locked.server-environment.title": {
     "message": "يمكن إضافة التعديلات **المحليه** فقط إلى نموذج الخادم"
-  },
-  "settings.sidebar.label.account": {
-    "message": "الحساب"
   },
   "settings.sidebar.label.display": {
     "message": "المظهر"

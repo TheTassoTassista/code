@@ -13,7 +13,6 @@ export interface InstancePageContext {
 	readonly serverAddress: ComputedRef<string | null | undefined>
 	readonly serverStatus: ComputedRef<ServerStatus | undefined>
 	readonly serverStatusLoading: ComputedRef<boolean>
-	readonly sharedInstanceUpdateAvailable: ComputedRef<boolean>
 	readonly offline: Readonly<Ref<boolean>>
 	readonly playing: ComputedRef<boolean>
 	readonly loading: Readonly<Ref<boolean>>
@@ -27,7 +26,6 @@ export interface InstancePageContext {
 	openSettings: (tab?: number) => void
 	browseContent: (projectType?: string) => Promise<void>
 	browseServers: () => Promise<void>
-	reviewSharedInstanceUpdate: (event?: MouseEvent) => void
 }
 
 export const [injectInstancePage, provideInstancePage] =

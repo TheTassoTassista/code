@@ -209,7 +209,6 @@ pub(crate) async fn resolve_icon_path(
                 icon,
                 None,
                 None,
-                None,
                 &state.fetch_semaphore,
                 &state.pool,
             )
@@ -249,14 +248,8 @@ fn content_source_kind(link: &InstanceLink) -> ContentSourceKind {
         | InstanceLink::ServerProjectModpack { .. } => {
             ContentSourceKind::ServerProject
         }
-        InstanceLink::ModrinthHosting { .. } => {
-            ContentSourceKind::ModrinthHosting
-        }
         InstanceLink::ImportedModpack { .. } => {
             ContentSourceKind::ImportedModpack
-        }
-        InstanceLink::SharedInstance { .. } => {
-            ContentSourceKind::SharedInstance
         }
     }
 }

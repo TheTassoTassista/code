@@ -2,7 +2,6 @@
 	<div
 		class="vue-notification-group"
 		:class="{
-			'intercom-present': isIntercomPresent,
 			'location-left': notificationLocation === 'left',
 			'location-right': notificationLocation === 'right',
 			'has-sidebar': hasSidebar && !hasModalActive,
@@ -100,13 +99,7 @@
 									v-for="(button, buttonIndex) in item.buttons"
 									:key="buttonIndex"
 									:type="button.color && button.color !== 'standard' ? 'colored' : 'base'"
-									:color="
-										button.color && button.color !== 'standard'
-											? button.color === 'medal-promo'
-												? 'medal_promotion'
-												: button.color
-											: undefined
-									"
+									:color="button.color && button.color !== 'standard' ? button.color : undefined"
 									@click="handleButtonClick(item, button)"
 								>
 									<component :is="button.icon" v-if="button.icon" />
@@ -131,7 +124,7 @@ import {
 	XCircleIcon,
 	XIcon,
 } from '@modrinth/assets'
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, ref } from 'vue'
 
 import { Button, IconButton } from '#ui/components/base/buttons'
 import { useModalStack } from '#ui/composables/modal-stack.ts'
@@ -146,7 +139,6 @@ const notificationManager = injectNotificationManager()
 const notifications = computed<WebNotification[]>(() => notificationManager.getNotifications())
 const notificationLocation = computed(() => notificationManager.getNotificationLocation())
 
-const isIntercomPresent = ref<boolean>(false)
 const copied = ref<Record<string, boolean>>({})
 
 const stopTimer = (n: WebNotification) => notificationManager.stopNotificationTimer(n)
@@ -168,10 +160,6 @@ function getCopyKey(notif: WebNotification): string {
 	return notif.supportData ? `support-${notif.id}` : createNotifText(notif)
 }
 
-function checkIntercomPresence(): void {
-	isIntercomPresent.value = !!document.querySelector('.intercom-lightweight-app')
-}
-
 function copyToClipboard(notif: WebNotification): void {
 	// If supportData is present, copy the full JSON for support; otherwise copy plain text
 	const text = notif.supportData
@@ -187,23 +175,6 @@ function copyToClipboard(notif: WebNotification): void {
 		copied.value = rest
 	}, 2000)
 }
-
-onMounted(() => {
-	checkIntercomPresence()
-
-	const observer = new MutationObserver(() => {
-		checkIntercomPresence()
-	})
-
-	observer.observe(document.body, {
-		childList: true,
-		subtree: true,
-	})
-
-	onBeforeUnmount(() => {
-		observer.disconnect()
-	})
-})
 
 const { hasModal: hasModalActive } = useModalStack()
 
@@ -253,10 +224,6 @@ withDefaults(
 			left: 0.75rem;
 			right: auto;
 		}
-	}
-
-	&.intercom-present {
-		bottom: 5rem;
 	}
 
 	.vue-notification-wrapper {

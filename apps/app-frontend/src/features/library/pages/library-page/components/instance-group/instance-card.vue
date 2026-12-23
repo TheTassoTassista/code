@@ -8,7 +8,6 @@ import { computed, ref, watch } from 'vue'
 
 import { type InstanceCard, useInstanceActions } from '@/features/instances/use-instance-actions'
 import { libraryInstanceMessages } from '@/features/library/messages'
-import InstanceSharedBadge from '@/features/library/shared-instances/InstanceSharedBadge.vue'
 import { install_existing_instance, install_pack_to_existing_instance } from '@/helpers/install'
 import type { GameInstance } from '@/helpers/types'
 
@@ -39,9 +38,8 @@ const messages = defineMessages({
 	repair: { id: 'app.library.instance.repair', defaultMessage: 'Repair' },
 	play: { id: 'app.library.instance.play', defaultMessage: 'Play' },
 })
-const { displayState, getSharedInstanceOwner } = injectLibraryView()
-const { selectedLibraryInstances, isLibraryInstanceSelectionActive, canSelectLibraryInstance } =
-	injectLibrarySelection()
+const { displayState } = injectLibraryView()
+const { selectedLibraryInstances, isLibraryInstanceSelectionActive } = injectLibrarySelection()
 const { activeDraggedInstanceKeys } = injectInstanceGroupDrag()
 const { openInstanceContextMenu } = injectLibraryActions()
 
@@ -85,9 +83,6 @@ const selectionKey = computed(() =>
 	}),
 )
 const selected = computed(() => selectedLibraryInstances.value.has(selectionKey.value))
-const selectable = computed(() => selected.value || canSelectLibraryInstance(props.instance.id))
-const owner = computed(() => getSharedInstanceOwner(props.instance))
-const isOwner = computed(() => props.instance.shared_instance?.role === 'owner')
 const isPartOfActiveDrag = computed(() => activeDraggedInstanceKeys.value.has(selectionKey.value))
 const { isDragging } = useDraggable({
 	id: computed(() => `instance:${props.instanceGroupId}:${props.instance.id}`),
@@ -120,7 +115,7 @@ useEventListener(window, 'blur', resetPrimaryPointer)
 
 const activateCard = (event: MouseEvent) => {
 	if (isLibraryInstanceSelectionActive.value || event.shiftKey) {
-		if (selectable.value) toggleSelection(event)
+		toggleSelection(event)
 	} else {
 		void seeInstance()
 	}
@@ -144,7 +139,7 @@ const handleCardKeydown = (event: KeyboardEvent) => {
 
 const repair = async (event: MouseEvent) => {
 	event.stopPropagation()
-	if (props.instance.content_locked || installing.value || modLoading.value) return
+	if (installing.value || modLoading.value) return
 
 	if (
 		props.instance.install_stage !== 'pack_installed' &&
@@ -187,7 +182,6 @@ const openContextMenu = (event: MouseEvent) =>
 			'!scale-100': isDragging,
 			'opacity-50': isPartOfActiveDrag,
 			'scale-[0.95]': isPrimaryPointerDown && !isLibraryInstanceSelectionActive,
-			'!cursor-default opacity-50': !selectable,
 		}"
 		:instance="instance"
 		:selected="selected"
@@ -215,14 +209,6 @@ const openContextMenu = (event: MouseEvent) =>
 		@mouseenter="checkProcess"
 		@pointerdown="handlePointerDown"
 	>
-		<template #icon-overlay="{ compact }">
-			<InstanceSharedBadge
-				v-if="isOwner || owner"
-				:owner="owner"
-				:is-owner="isOwner"
-				:compact="compact"
-			/>
-		</template>
 		<template #loading="{ compact }">
 			<div
 				v-if="loadingIndicatorVisible"
@@ -259,11 +245,7 @@ const openContextMenu = (event: MouseEvent) =>
 					</IconButton>
 					<IconButton
 						v-else-if="
-							!modLoading &&
-							!installing &&
-							!isLibraryInstanceSelectionActive &&
-							!installed &&
-							!instance.content_locked
+							!modLoading && !installing && !isLibraryInstanceSelectionActive && !installed
 						"
 						v-tooltip="formatMessage(messages.repair)"
 						:label="formatMessage(messages.repair)"
@@ -276,12 +258,7 @@ const openContextMenu = (event: MouseEvent) =>
 						<DownloadIcon aria-hidden="true" />
 					</IconButton>
 					<IconButton
-						v-else-if="
-							!modLoading &&
-							!installing &&
-							!isLibraryInstanceSelectionActive &&
-							!instance.launch_blocked
-						"
+						v-else-if="!modLoading && !installing && !isLibraryInstanceSelectionActive"
 						v-tooltip="formatMessage(messages.play)"
 						:label="formatMessage(messages.play)"
 						type="colored"
@@ -298,7 +275,6 @@ const openContextMenu = (event: MouseEvent) =>
 		</template>
 		<template #overlay="{ compact }">
 			<InstanceSelectionButton
-				v-if="selectable"
 				:selected="selected"
 				:compact="compact"
 				:is-selection-anchor="isSelectionAnchor"

@@ -1,11 +1,5 @@
 <template>
-	<NewModal
-		ref="modal"
-		:header="formatMessage(messages.header)"
-		fade="danger"
-		max-width="500px"
-		:on-hide="() => backupCreator?.cancelBackup()"
-	>
+	<NewModal ref="modal" :header="formatMessage(messages.header)" fade="danger" max-width="500px">
 		<div class="flex flex-col gap-6">
 			<Admonition
 				class="shadow-none"
@@ -16,7 +10,6 @@
 			</Admonition>
 			<InlineBackupCreator
 				ref="backupCreator"
-				:backup-name="backupTip ? `Before reinstall (${backupTip})` : 'Before reinstall'"
 				@update:buttons-disabled="buttonsDisabled = $event"
 			/>
 		</div>
@@ -74,7 +67,6 @@ const messages = defineMessages({
 
 defineProps<{
 	server?: boolean
-	backupTip?: string
 }>()
 
 const emit = defineEmits<{

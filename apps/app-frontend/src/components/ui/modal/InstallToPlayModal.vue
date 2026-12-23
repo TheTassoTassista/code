@@ -10,7 +10,7 @@
 			<div class="flex flex-col gap-2.5">
 				<div class="flex items-center justify-between">
 					<span class="font-semibold text-contrast">
-						{{ formatMessage(messages.sharedInstance) }}
+						{{ formatMessage(messages.requiredModpack) }}
 					</span>
 
 					<Button type="quiet" @click="openViewContents">
@@ -383,9 +383,9 @@ const messages = defineMessages({
 		id: 'app.modal.install-to-play.header',
 		defaultMessage: 'Install to play',
 	},
-	sharedInstance: {
-		id: 'app.modal.install-to-play.shared-instance',
-		defaultMessage: 'Shared instance',
+	requiredModpack: {
+		id: 'app.modal.install-to-play.required-modpack',
+		defaultMessage: 'Required modpack',
 	},
 	modCount: {
 		id: 'app.modal.install-to-play.mod-count',

@@ -75,11 +75,6 @@ export function useUpdateFlow(ctx: ContentManagerContext) {
 	const actionDisabledTooltip = computed(() =>
 		updatingModpack.value ? ctx.managed.value?.disabledReason : ctx.busy.value?.message,
 	)
-	const backupTip = computed(() =>
-		[ctx.managed.value?.card.manager.name, pendingModpackVersion.value?.version_number]
-			.filter(Boolean)
-			.join(' '),
-	)
 
 	function notifyError(title: string, error: unknown) {
 		addNotification({
@@ -262,7 +257,6 @@ export function useUpdateFlow(ctx: ContentManagerContext) {
 		projectIconUrl,
 		actionDisabled,
 		actionDisabledTooltip,
-		backupTip,
 		openUpdate,
 		openSwitch,
 		openModpack,

@@ -21,7 +21,6 @@ import { computed, nextTick, onErrorCaptured, onMounted, onUnmounted, ref, watch
 
 import { useAppSettings } from '@/composables/use-app-settings.ts'
 import { injectInstanceCreation } from '@/features/instances/instance-creation-context'
-import { isUninstalledSharedInstance } from '@/features/library/library-instance'
 import { libraryGroupMessages } from '@/features/library/messages'
 import {
 	FAVORITES_GROUP_ID,
@@ -37,7 +36,6 @@ import {
 import { type InstanceGroup as InstanceGroupType, UNGROUPED_GROUP_ID } from '../../types'
 import GroupActionButtons from './group-action-buttons.vue'
 import InstanceCard from './instance-card.vue'
-import UninstalledSharedInstanceCard from './uninstalled-shared-instance-card.vue'
 
 const INSTANCE_GRID_OBSERVER_ACTIVATION_DELAY = 500
 
@@ -606,17 +604,7 @@ watch([gridHeight, () => props.instanceGroup.instances], () => {
 							@keydown="handleCardTab($event, index)"
 							@keydown.capture="handleInstanceKeyboardContextMenu"
 						>
-							<UninstalledSharedInstanceCard
-								v-if="isUninstalledSharedInstance(instance)"
-								:instance="instance"
-								:instance-group-id="instanceGroup.id"
-								:is-selection-anchor="selectionAnchorInstanceId === instance.id"
-								@toggle-selection="
-									(shiftKey: boolean) => emit('toggle-selection', instance.id, shiftKey)
-								"
-							/>
 							<InstanceCard
-								v-else
 								:instance="instance"
 								:instance-group-id="instanceGroup.id"
 								:is-selection-anchor="selectionAnchorInstanceId === instance.id"

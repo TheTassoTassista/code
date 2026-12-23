@@ -12,10 +12,8 @@ use crate::state::{
     CacheBehaviour, CachedEntry, CachedFile, Dependency, DependencyType, State,
     Version,
 };
-use crate::util::fetch::DownloadReason;
 use anyhow::bail;
 use futures::stream::{self, StreamExt};
-use sqlx::SqlitePool;
 use std::cmp::Reverse;
 use std::collections::{HashMap, HashSet};
 use std::future::Future;
@@ -40,7 +38,6 @@ pub(crate) struct BulkUpdatePlan {
 struct PlannedProjectUpdate {
     project_id: String,
     relative_path: String,
-    current_version_id: String,
     update_version_id: String,
     file_size: u64,
     duplicate_paths: Vec<String>,
@@ -49,7 +46,6 @@ struct PlannedProjectUpdate {
 #[derive(Clone, Debug)]
 struct PlannedDependencyInstall {
     version_id: String,
-    parent_version_id: String,
     file_size: u64,
 }
 
@@ -78,7 +74,6 @@ struct InstalledProject {
     relative_path: String,
     project_id: Option<String>,
     version_id: Option<String>,
-    source_kind: ContentSourceKind,
     enabled: bool,
 }
 
@@ -86,7 +81,6 @@ struct InstalledProject {
 struct ResolvedDependency {
     project_id: String,
     version_id: String,
-    parent_version_id: String,
     file_size: u64,
 }
 
@@ -117,14 +111,9 @@ async fn apply_content_update(
     update: &ContentUpdate,
     state: &State,
 ) -> crate::Result<String> {
-    let downloaded = download_project_version(
-        instance_id,
-        &update.update_version_id,
-        DownloadReason::Update,
-        Some(update.current_version_id.clone()),
-        state,
-    )
-    .await?;
+    let downloaded =
+        download_project_version(instance_id, &update.update_version_id, state)
+            .await?;
 
     validate_update_project(&downloaded, &update.project_id)?;
 
@@ -300,17 +289,13 @@ async fn download_planned_projects(
             let reporter = reporter.clone();
             async move {
                 let size = download.file_size();
-                let (version_id, reason, dependent_on) = match &download {
-                    PlannedDownload::ProjectUpdate(update) => (
-                        &update.update_version_id,
-                        DownloadReason::Update,
-                        update.current_version_id.clone(),
-                    ),
-                    PlannedDownload::DependencyAddition(dependency) => (
-                        &dependency.version_id,
-                        DownloadReason::Dependency,
-                        dependency.parent_version_id.clone(),
-                    ),
+                let version_id = match &download {
+                    PlannedDownload::ProjectUpdate(update) => {
+                        &update.update_version_id
+                    }
+                    PlannedDownload::DependencyAddition(dependency) => {
+                        &dependency.version_id
+                    }
                 };
                 let context =
                     InstallErrorContext::new("download content update")
@@ -335,8 +320,6 @@ async fn download_planned_projects(
                 let result = download_project_version_with_progress(
                     instance_id,
                     version_id,
-                    reason,
-                    Some(dependent_on),
                     state,
                     Some(&mut on_progress),
                 )
@@ -377,14 +360,8 @@ pub(crate) async fn plan_bulk_update(
     selections: &[ContentUpdateSelection],
     state: &State,
 ) -> crate::Result<BulkUpdatePlan> {
-    let shared_instance_member =
-        is_shared_instance_member(instance_id, &state.pool).await?;
-    let updateable_paths = bulk_updateable_project_paths(
-        instance_id,
-        shared_instance_member,
-        state,
-    )
-    .await?;
+    let updateable_paths =
+        bulk_updateable_project_paths(instance_id, state).await?;
     let content_set =
         content_rows::get_applied_content_set(instance_id, &state.pool)
             .await?
@@ -393,21 +370,6 @@ pub(crate) async fn plan_bulk_update(
             )))?;
     let installed =
         installed_projects(instance_id, &content_set, state).await?;
-    let updateable_paths = if shared_instance_member {
-        let managed_paths = installed
-            .iter()
-            .filter(|project| project.source_kind.is_shared_instance_managed())
-            .map(|project| project.relative_path.clone())
-            .collect::<HashSet<_>>();
-
-        updateable_paths
-            .into_iter()
-            .filter(|path| !managed_paths.contains(path))
-            .collect::<HashSet<_>>()
-    } else {
-        updateable_paths
-    };
-
     let mut paths = HashSet::new();
     let mut updates = Vec::with_capacity(selections.len());
     for selection in selections {
@@ -561,7 +523,6 @@ pub(crate) async fn plan_bulk_update(
         })
         .map(|dependency| PlannedDependencyInstall {
             version_id: dependency.version_id.clone(),
-            parent_version_id: dependency.parent_version_id.clone(),
             file_size: dependency.file_size,
         })
         .collect::<Vec<_>>();
@@ -576,7 +537,6 @@ pub(crate) async fn plan_bulk_update(
             Ok(PlannedProjectUpdate {
                 project_id: update.project_id,
                 relative_path: update.relative_path,
-                current_version_id: update.current_version_id,
                 update_version_id: update.update_version_id,
                 file_size: selected_file_size(version)?,
                 duplicate_paths,
@@ -624,7 +584,6 @@ fn adopt_current_copy(
 
 async fn bulk_updateable_project_paths(
     instance_id: &str,
-    shared_instance_member: bool,
     state: &State,
 ) -> crate::Result<HashSet<String>> {
     let items = super::list_content::list_content(
@@ -637,13 +596,7 @@ async fn bulk_updateable_project_paths(
 
     Ok(items
         .into_iter()
-        .filter(|item| {
-            !item.locked
-                && (!shared_instance_member
-                    || !item.source_kind.is_some_and(
-                        ContentSourceKind::is_shared_instance_managed,
-                    ))
-        })
+        .filter(|item| !item.locked)
         .map(|item| item.file_path)
         .collect())
 }
@@ -712,25 +665,8 @@ fn installed_project_from_row(
         relative_path: file.relative_path.clone(),
         project_id,
         version_id,
-        source_kind: entry
-            .map_or(ContentSourceKind::Local, |entry| entry.source_kind),
         enabled: entry.is_none_or(|entry| entry.enabled) && file.enabled,
     })
-}
-
-async fn is_shared_instance_member(
-    instance_id: &str,
-    pool: &SqlitePool,
-) -> crate::Result<bool> {
-    let Some(metadata) =
-        instance_rows::get_instance_metadata_by_id(instance_id, pool).await?
-    else {
-        return Ok(false);
-    };
-
-    Ok(metadata
-        .shared_instance
-        .is_some_and(|attachment| attachment.role.is_member()))
 }
 
 async fn dependency_closure(
@@ -775,7 +711,6 @@ async fn dependency_closure(
                 ResolvedDependency {
                     project_id,
                     version_id: dependency_version.id.clone(),
-                    parent_version_id: version.id.clone(),
                     file_size,
                 }
             });

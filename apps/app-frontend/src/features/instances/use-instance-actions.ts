@@ -51,7 +51,7 @@ export function useInstanceActions(
 
 	const play = async (event: MouseEvent | null) => {
 		event?.stopPropagation()
-		if (instance.value.launch_blocked || installing.value || modLoading.value) return
+		if (installing.value || modLoading.value) return
 		loading.value = true
 		await run(instance.value.id).catch((err) =>
 			handleSevereError(err, { instanceId: instance.value.id }),

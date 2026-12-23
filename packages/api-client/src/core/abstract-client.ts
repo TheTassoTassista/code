@@ -7,15 +7,8 @@ import type { UploadMetadata, UploadProgress, UploadRequestOptions } from '../ty
 import { appendRequestParams } from '../utils/fetch'
 import type { AbstractFeature } from './abstract-feature'
 import type { AbstractModule } from './abstract-module'
-import type { AbstractSyncClient } from './abstract-sync'
 import { AbstractUploadClient } from './abstract-upload-client'
-import type { AbstractWebSocketClient } from './abstract-websocket'
 import { ModrinthApiError, ModrinthServerError } from './errors'
-
-type ArchonClientModules = Omit<InferredClientModules['archon'], 'backups_v1'> & {
-	/** @deprecated Use `backups_queue_v1` for the Backups Queue API. */
-	backups_v1: InferredClientModules['archon']['backups_v1']
-}
 
 /**
  * Abstract base client for Modrinth APIs
@@ -35,26 +28,15 @@ export abstract class AbstractModrinthClient extends AbstractUploadClient {
 	private _moduleNamespaces: Map<string, Record<string, AbstractModule>> = new Map()
 
 	public readonly labrinth!: InferredClientModules['labrinth']
-	public readonly archon!: ArchonClientModules & {
-		sockets: AbstractWebSocketClient
-		sync: AbstractSyncClient
-	}
-	public readonly kyros!: InferredClientModules['kyros']
-	public readonly iso3166!: InferredClientModules['iso3166']
 	public readonly mclogs!: InferredClientModules['mclogs']
 	public readonly launchermeta!: InferredClientModules['launchermeta']
-	public readonly paper!: InferredClientModules['paper']
 	public readonly paste!: InferredClientModules['paste']
-	public readonly purpur!: InferredClientModules['purpur']
-	public readonly sharedinstances!: InferredClientModules['sharedinstances']
 
 	constructor(config: ClientConfig) {
 		super()
 		this.config = {
 			timeout: 10000,
 			labrinthBaseUrl: 'https://api.modrinth.com',
-			archonBaseUrl: 'https://archon.modrinth.com',
-			sharedInstancesBaseUrl: 'https://shared-instances.modrinth.com',
 			...config,
 		}
 		this.features = config.features ?? []
@@ -123,16 +105,8 @@ export abstract class AbstractModrinthClient extends AbstractUploadClient {
 	 * @throws {ModrinthApiError} When the request fails or features throw errors
 	 */
 	async request<T>(path: string, options: RequestOptions): Promise<T> {
-		let baseUrl: string
-		if (options.api === 'labrinth') {
-			baseUrl = this.resolveBaseUrl(this.config.labrinthBaseUrl!)
-		} else if (options.api === 'archon') {
-			baseUrl = this.resolveBaseUrl(this.config.archonBaseUrl!)
-		} else if (options.api === 'sharedinstances') {
-			baseUrl = this.resolveBaseUrl(this.config.sharedInstancesBaseUrl!)
-		} else {
-			baseUrl = options.api
-		}
+		const baseUrl =
+			options.api === 'labrinth' ? this.resolveBaseUrl(this.config.labrinthBaseUrl!) : options.api
 
 		const url = this.buildUrl(path, baseUrl, options.version)
 
@@ -148,7 +122,6 @@ export abstract class AbstractModrinthClient extends AbstractUploadClient {
 				...options.headers,
 			},
 		}
-		this.attachArchonSentryCaptureHeader(mergedOptions)
 
 		const headers = mergedOptions.headers
 		if (headers && 'Content-Type' in headers && headers['Content-Type'] === '') {
@@ -173,16 +146,8 @@ export abstract class AbstractModrinthClient extends AbstractUploadClient {
 	}
 
 	async download(path: string, options: RequestOptions, sink: DownloadSink): Promise<void> {
-		let baseUrl: string
-		if (options.api === 'labrinth') {
-			baseUrl = this.resolveBaseUrl(this.config.labrinthBaseUrl!)
-		} else if (options.api === 'archon') {
-			baseUrl = this.resolveBaseUrl(this.config.archonBaseUrl!)
-		} else if (options.api === 'sharedinstances') {
-			baseUrl = this.resolveBaseUrl(this.config.sharedInstancesBaseUrl!)
-		} else {
-			baseUrl = options.api
-		}
+		const baseUrl =
+			options.api === 'labrinth' ? this.resolveBaseUrl(this.config.labrinthBaseUrl!) : options.api
 
 		const mergedOptions: RequestOptions = {
 			method: 'GET',
@@ -194,7 +159,6 @@ export abstract class AbstractModrinthClient extends AbstractUploadClient {
 				...options.headers,
 			},
 		}
-		this.attachArchonSentryCaptureHeader(mergedOptions)
 		const context = this.buildContext(
 			this.buildUrl(path, baseUrl, options.version),
 			path,
@@ -214,16 +178,8 @@ export abstract class AbstractModrinthClient extends AbstractUploadClient {
 	}
 
 	async stream(path: string, options: RequestOptions): Promise<ReadableStream<Uint8Array>> {
-		let baseUrl: string
-		if (options.api === 'labrinth') {
-			baseUrl = this.resolveBaseUrl(this.config.labrinthBaseUrl!)
-		} else if (options.api === 'archon') {
-			baseUrl = this.resolveBaseUrl(this.config.archonBaseUrl!)
-		} else if (options.api === 'sharedinstances') {
-			baseUrl = this.resolveBaseUrl(this.config.sharedInstancesBaseUrl!)
-		} else {
-			baseUrl = options.api
-		}
+		const baseUrl =
+			options.api === 'labrinth' ? this.resolveBaseUrl(this.config.labrinthBaseUrl!) : options.api
 
 		const url = this.buildUrl(path, baseUrl, options.version)
 		const defaultHeaders = await this.buildDefaultHeaders()
@@ -238,7 +194,6 @@ export abstract class AbstractModrinthClient extends AbstractUploadClient {
 				...options.headers,
 			},
 		}
-		this.attachArchonSentryCaptureHeader(mergedOptions)
 
 		const context = this.buildContext(url, path, mergedOptions)
 
@@ -409,7 +364,6 @@ export abstract class AbstractModrinthClient extends AbstractUploadClient {
 	 * Build default headers for all requests
 	 *
 	 * Subclasses can override this to add platform-specific headers
-	 * (e.g., Nuxt rate limit key)
 	 */
 	protected async buildDefaultHeaders(): Promise<Record<string, string>> {
 		const headers: Record<string, string> = {
@@ -428,21 +382,6 @@ export abstract class AbstractModrinthClient extends AbstractUploadClient {
 	private async resolveUserAgent(): Promise<string | undefined> {
 		const userAgent = this.config.userAgent
 		return typeof userAgent === 'function' ? await userAgent() : userAgent
-	}
-
-	protected attachArchonSentryCaptureHeader(options: RequestOptions): void {
-		if (options.api !== 'archon' || !options.headers || !this.shouldCaptureArchonRequests()) {
-			return
-		}
-
-		options.headers['modrinth-sentry-capture'] = '1'
-	}
-
-	private shouldCaptureArchonRequests(): boolean {
-		const archonSentryCapture = this.config.archonSentryCapture
-		return typeof archonSentryCapture === 'function'
-			? archonSentryCapture()
-			: archonSentryCapture === true
 	}
 
 	/**

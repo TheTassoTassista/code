@@ -8,9 +8,6 @@
   "app.appearance-settings.native-decorations.title": {
     "defaultMessage": "إطار نافذة النظام"
   },
-  "app.server-settings.failed-to-load-server": {
-    "defaultMessage": "عذر تحميل خادم الإعدادات"
-  },
   "badge.alpha": {
     "defaultMessage": "نسخه أوليه"
   },
@@ -25,24 +22,6 @@
   },
   "badge.release": {
     "defaultMessage": "إصدار نهائي"
-  },
-  "billing.resubscribe-modal.cancel": {
-    "defaultMessage": "إلغاء"
-  },
-  "billing.resubscribe-modal.description": {
-    "defaultMessage": "أنت على وشك إعادة الاشتراك في <server-name>{serverName}</server-name>. سيتم إعادة تنشيط اشتراكك وسيستمر الخادم الخاص بك في العمل دون انقطاع."
-  },
-  "billing.resubscribe-modal.error.text": {
-    "defaultMessage": "لا يمكن إعادة الاشتراك، فشل في تحميل تفاصيل الاشتراك."
-  },
-  "billing.resubscribe-modal.error.title": {
-    "defaultMessage": "خطأ"
-  },
-  "billing.resubscribe-modal.failed-load": {
-    "defaultMessage": "فشل تحميل تفاصيل الاشتراك."
-  },
-  "billing.resubscribe-modal.resubscribe": {
-    "defaultMessage": "إعادة الاشتراك"
   },
   "browse.advanced-filters.apply-saved-preferences": {
     "defaultMessage": "تطبيق التفضيلات المحفوظة"
@@ -115,9 +94,6 @@
   },
   "button.continue": {
     "defaultMessage": "استمر"
-  },
-  "button.copied-to-clipboard": {
-    "defaultMessage": "نُسخ إلى الحافظة"
   },
   "button.copy-filename": {
     "defaultMessage": "انسخ اسم الملف"
@@ -275,21 +251,6 @@
   "button.upload-image": {
     "defaultMessage": "رفع صورة"
   },
-  "collection-widget.empty-collection": {
-    "defaultMessage": "هذه المجموعة فارغة."
-  },
-  "collection-widget.loading-projects": {
-    "defaultMessage": "جارٍ تحميل المشاريع..."
-  },
-  "collection-widget.no-search-results": {
-    "defaultMessage": "لا توجد مشاريع تطابق بحثك."
-  },
-  "collection-widget.project-count": {
-    "defaultMessage": "{count, plural, one {مشروع واحد} two {مشروعان} few {# مشاريع} many {# مشروعًا} other {# مشروع}}"
-  },
-  "collection-widget.search-placeholder": {
-    "defaultMessage": "البحث عن المشاريع"
-  },
   "collections.label.private": {
     "defaultMessage": "خاص"
   },
@@ -319,21 +280,6 @@
   },
   "content.card.synced": {
     "defaultMessage": "مزامنة عبر النسخ"
-  },
-  "content.confirm-bulk-update.admonition-body": {
-    "defaultMessage": "هل تؤكد رغبتك بتحديث {count, plural, one {# مشروع} other {# مشاريع}} لاصداراتها المتوافقة الأخيرة؟ ينصح بتحديثها واحدا تلو الاۤخر."
-  },
-  "content.confirm-bulk-update.admonition-header": {
-    "defaultMessage": "تحذير التحديث"
-  },
-  "content.confirm-bulk-update.header": {
-    "defaultMessage": "حدث المشاريع"
-  },
-  "content.confirm-bulk-update.shift-click-hint": {
-    "defaultMessage": "اضغط مع الاستمرار على مفتاح Shift أثناء النقر على «تحديث الكل» لتخطي رسالة التأكيد هذه مستقبلًا."
-  },
-  "content.confirm-bulk-update.update-button": {
-    "defaultMessage": "حدث {count, plural, one {# مشروع} other {# مشاريع}}"
   },
   "content.confirm-deletion.admonition-body": {
     "defaultMessage": "حذف تعديل كليا يمكن أن يؤثر على عالمك و يسبب فقد محتوى أو مشاكل غير متوقعة عند تحميله مرة أخرى."
@@ -497,26 +443,11 @@
   "content.inline-backup.backup-failed": {
     "defaultMessage": "فشلت عملية إنشاء النسخة الاحتياطية. لا يزال بإمكانك المتابعة."
   },
-  "content.inline-backup.backup-in-progress": {
-    "defaultMessage": "تجري حالياً عملية نسخ احتياطي, ويوصى بالانتظار حتى اكتمالها قبل تنفيذ هذا الإجراء."
-  },
-  "content.inline-backup.backup-takes-a-while": {
-    "defaultMessage": "قد تستغرق عملية إنشاء نسخة احتياطية بضع دقائق، وذلك يعتمد على حجم الخادم الخاص بك."
-  },
   "content.inline-backup.create-backup": {
     "defaultMessage": "إنشاء نسخة احتياطية"
   },
-  "content.inline-backup.instance-label": {
-    "defaultMessage": "نسخة"
-  },
   "content.inline-backup.shift-click-hint": {
     "defaultMessage": "اضغط باستمرار على مفتاح Shift أثناء النقر لتخطي التأكيد."
-  },
-  "content.inline-backup.warning-body": {
-    "defaultMessage": "نوصي بإنشاء نسخة احتياطية قبل المتابعة، حتى تتمكن من استعادة {type} في حال حدوث أي خلل."
-  },
-  "content.inline-backup.world-label": {
-    "defaultMessage": "عالم"
   },
   "content.managed-card.modpack-content": {
     "defaultMessage": "محتوي حزمة المودات"
@@ -545,12 +476,6 @@
   "content.managed-card.switch-version": {
     "defaultMessage": "تغيير الإصدار"
   },
-  "content.managed-card.synced": {
-    "defaultMessage": "تم المزامنة منذ {time}"
-  },
-  "content.managed-card.update-available": {
-    "defaultMessage": "تحديث متاح"
-  },
   "content.managed-card.updated": {
     "defaultMessage": "تم التحديث منذ {time}"
   },
@@ -565,9 +490,6 @@
   },
   "content.metadata-filter.open-source": {
     "defaultMessage": "مفتوح المصدر"
-  },
-  "content.metadata-filter.shared-content": {
-    "defaultMessage": "المحتوى المشترك"
   },
   "content.metadata-filter.source.external": {
     "defaultMessage": "خارجي"
@@ -592,9 +514,6 @@
   },
   "content.page-layout.additional-content": {
     "defaultMessage": "محتوى إضافي"
-  },
-  "content.page-layout.busy-description": {
-    "defaultMessage": "يرجى الانتظار حتى تكتمل العملية قبل تعديل المحتوى."
   },
   "content.page-layout.empty.no-content-installed": {
     "defaultMessage": "لا يوجد محتوى مثبت"
@@ -668,32 +587,11 @@
   "creation-flow.button.create-instance": {
     "defaultMessage": "إنشاء نسخة"
   },
-  "creation-flow.button.create-world": {
-    "defaultMessage": "إنشاء عالم"
-  },
-  "creation-flow.button.finish": {
-    "defaultMessage": "إنهاء"
-  },
   "creation-flow.button.import": {
     "defaultMessage": "استيراد"
   },
   "creation-flow.button.import-instances": {
     "defaultMessage": "استيراد {count, plural, one {# نسخة} other {# نسخ}}"
-  },
-  "creation-flow.button.setup-server": {
-    "defaultMessage": "إعداد السيرفر"
-  },
-  "creation-flow.modal.custom-setup.build-number.label": {
-    "defaultMessage": "رقم الإصدار"
-  },
-  "creation-flow.modal.custom-setup.build-number.placeholder": {
-    "defaultMessage": "اختر رَقَم البناء"
-  },
-  "creation-flow.modal.custom-setup.build-number.search-placeholder": {
-    "defaultMessage": "ابحث عن رقم البناء..."
-  },
-  "creation-flow.modal.custom-setup.content-loader.label": {
-    "defaultMessage": "محمل المحتوى"
   },
   "creation-flow.modal.custom-setup.game-version.placeholder": {
     "defaultMessage": "حدد نسخة اللعبة"
@@ -734,105 +632,6 @@
   "creation-flow.modal.custom-setup.name.placeholder": {
     "defaultMessage": "ادخل اسم النسخة"
   },
-  "creation-flow.modal.final-config.additional-settings.title": {
-    "defaultMessage": "اعدادات اضافية"
-  },
-  "creation-flow.modal.final-config.backup.before-reset-server.name": {
-    "defaultMessage": "قبل إعادة تعيين الخادم"
-  },
-  "creation-flow.modal.final-config.difficulty.easy": {
-    "defaultMessage": "سهل"
-  },
-  "creation-flow.modal.final-config.difficulty.hard": {
-    "defaultMessage": "صعب"
-  },
-  "creation-flow.modal.final-config.difficulty.label": {
-    "defaultMessage": "الصعوبة"
-  },
-  "creation-flow.modal.final-config.difficulty.normal": {
-    "defaultMessage": "عادي"
-  },
-  "creation-flow.modal.final-config.difficulty.peaceful": {
-    "defaultMessage": "مسالم"
-  },
-  "creation-flow.modal.final-config.game-version.placeholder": {
-    "defaultMessage": "اختر إصدار اللعبة"
-  },
-  "creation-flow.modal.final-config.gamemode.creative": {
-    "defaultMessage": "إبداع"
-  },
-  "creation-flow.modal.final-config.gamemode.hardcore": {
-    "defaultMessage": "صعوبة شديدة"
-  },
-  "creation-flow.modal.final-config.gamemode.label": {
-    "defaultMessage": "وضع اللعب"
-  },
-  "creation-flow.modal.final-config.gamemode.survival": {
-    "defaultMessage": "البقاء"
-  },
-  "creation-flow.modal.final-config.generate-structures.description": {
-    "defaultMessage": "يتحكم في توليد القرى والحصون وغيرها من الهياكل في القطع الجديدة."
-  },
-  "creation-flow.modal.final-config.generate-structures.label": {
-    "defaultMessage": "إنشاء الهياكل"
-  },
-  "creation-flow.modal.final-config.generator-settings-json.placeholder": {
-    "defaultMessage": "أدخل إعدادات المولّد بتنسيق JSON"
-  },
-  "creation-flow.modal.final-config.generator-settings.custom": {
-    "defaultMessage": "مخصص"
-  },
-  "creation-flow.modal.final-config.generator-settings.default": {
-    "defaultMessage": "افتراضي"
-  },
-  "creation-flow.modal.final-config.generator-settings.description": {
-    "defaultMessage": "يُستخدم لتخصيص العالم بشكل متقدم، مثل تخصيص طبقات العالم المسطح."
-  },
-  "creation-flow.modal.final-config.generator-settings.flat": {
-    "defaultMessage": "مسطح"
-  },
-  "creation-flow.modal.final-config.generator-settings.label": {
-    "defaultMessage": "إعدادات المولد"
-  },
-  "creation-flow.modal.final-config.generator-settings.placeholder": {
-    "defaultMessage": "اختيار نمط العالم"
-  },
-  "creation-flow.modal.final-config.world-name.label": {
-    "defaultMessage": "اسم العالم"
-  },
-  "creation-flow.modal.final-config.world-name.placeholder": {
-    "defaultMessage": "ادخل اسم العالم"
-  },
-  "creation-flow.modal.final-config.world-seed.description": {
-    "defaultMessage": "اتركها فارغة لبذرة عشوائية."
-  },
-  "creation-flow.modal.final-config.world-seed.label-with-optional": {
-    "defaultMessage": "بذرة مولد العالم <optional>(اختياري)</optional>"
-  },
-  "creation-flow.modal.final-config.world-seed.placeholder": {
-    "defaultMessage": "أدخل بذرة العالم"
-  },
-  "creation-flow.modal.final-config.world-type.amplified": {
-    "defaultMessage": "مضخّمة"
-  },
-  "creation-flow.modal.final-config.world-type.default": {
-    "defaultMessage": "الافتراضي"
-  },
-  "creation-flow.modal.final-config.world-type.label": {
-    "defaultMessage": "نمط العالم"
-  },
-  "creation-flow.modal.final-config.world-type.large-biomes": {
-    "defaultMessage": "مناطق أحيائية كبيرة"
-  },
-  "creation-flow.modal.final-config.world-type.placeholder": {
-    "defaultMessage": "اختر نمط العالم"
-  },
-  "creation-flow.modal.final-config.world-type.single-biome": {
-    "defaultMessage": "منطقة أحيائية منفردة"
-  },
-  "creation-flow.modal.final-config.world-type.superflat": {
-    "defaultMessage": "مسطح تمامًا"
-  },
   "creation-flow.modal.import-instance.action.add": {
     "defaultMessage": "إضافة"
   },
@@ -859,18 +658,6 @@
   },
   "creation-flow.modal.import-instance.search.placeholder": {
     "defaultMessage": "البحث عن اسم النسخة"
-  },
-  "creation-flow.modal.modpack.action.browse": {
-    "defaultMessage": "تصفح المودباكات"
-  },
-  "creation-flow.modal.modpack.action.import": {
-    "defaultMessage": "استيراد المودباكات"
-  },
-  "creation-flow.modal.modpack.known-modpack.prompt": {
-    "defaultMessage": "هل تعرف بالفعل المودباك الذي تريد تثبيته؟"
-  },
-  "creation-flow.modal.modpack.search.placeholder": {
-    "defaultMessage": "البحث عن المودباك"
   },
   "creation-flow.modal.project.known-project.prompt": {
     "defaultMessage": "هل تعرف بالفعل ما تريد أن تلعب؟"
@@ -908,215 +695,17 @@
   "creation-flow.modal.setup-type.option.upload-modpack.title": {
     "defaultMessage": "ارفع حزمة مودات"
   },
-  "creation-flow.modal.setup-type.option.vanilla-minecraft.description": {
-    "defaultMessage": "ماينكرافت الكلاسيكية بدون تعديلات أو إضافات."
-  },
-  "creation-flow.modal.setup-type.option.vanilla-minecraft.title": {
-    "defaultMessage": "ماينكرافت الاصلي"
-  },
-  "creation-flow.modal.setup-type.title.installation": {
-    "defaultMessage": "اختر نوع التثبيت"
-  },
   "creation-flow.modal.setup-type.title.instance": {
     "defaultMessage": "اختر نوع النسخة"
-  },
-  "creation-flow.modal.setup-type.title.world": {
-    "defaultMessage": "اختر نمط العالم"
   },
   "creation-flow.title.create-instance": {
     "defaultMessage": "إنشاء نسخة"
   },
-  "creation-flow.title.create-world": {
-    "defaultMessage": "انشاء عالم"
-  },
   "creation-flow.title.import-instance": {
     "defaultMessage": "استيراد نسخة"
   },
-  "creation-flow.title.reset-server": {
-    "defaultMessage": "إعادة ضبط الخادم"
-  },
-  "creation-flow.title.set-up-server": {
-    "defaultMessage": "إعداد السيرفر"
-  },
   "empty-state.upload-versions.description": {
     "defaultMessage": "عد مرة أخرى بمجرد تحميل الإصدارات الخاصة بك."
-  },
-  "external-files.permissions-card.add-files-modal.load-error.title": {
-    "defaultMessage": "لا يمكن تحميل الملفات"
-  },
-  "external-files.permissions-card.add-files-to-group": {
-    "defaultMessage": "أضف ملفات…"
-  },
-  "external-files.permissions-card.attribution.moderation-status.passed": {
-    "defaultMessage": "مقبول"
-  },
-  "external-files.permissions-card.attribution.moderation-status.rejected-proof": {
-    "defaultMessage": "الدليل مرفوض"
-  },
-  "external-files.permissions-card.badge.attributed": {
-    "defaultMessage": "اكتمل"
-  },
-  "external-files.permissions-card.badge.no-permission": {
-    "defaultMessage": "بدون إذن"
-  },
-  "external-files.permissions-card.badge.not-allowed": {
-    "defaultMessage": "غير مسموح"
-  },
-  "external-files.permissions-card.custom-license-option": {
-    "defaultMessage": "الأخرى"
-  },
-  "external-files.permissions-card.editor.notes-label": {
-    "defaultMessage": "ملاحظات"
-  },
-  "external-files.permissions-card.editor.proof-image-remove": {
-    "defaultMessage": "إزالة الصورة"
-  },
-  "external-files.permissions-card.editor.proof-warning.title": {
-    "defaultMessage": "قد يتحقق فريق Modrinth من الإثبات المُقدَّم"
-  },
-  "external-files.permissions-card.editor.save": {
-    "defaultMessage": "حفظ الإسناد"
-  },
-  "external-files.permissions-card.editor.type-label": {
-    "defaultMessage": "سبب طلب الإذن"
-  },
-  "external-files.permissions-card.error.custom-license-required": {
-    "defaultMessage": "يرجى تضمين رابط لترخيصك. إذا لم يكن لديك ترخيص، فمن الأفضل على الأرجح اختيار 'جميع الحقوق محفوظة/بدون ترخيص'"
-  },
-  "external-files.permissions-card.error.explanation-or-images-required": {
-    "defaultMessage": "يرجى تقديم توضيح أو رفع صورة إثبات واحدة على الأقل."
-  },
-  "external-files.permissions-card.error.link-required": {
-    "defaultMessage": "يرجى تقديم رابط."
-  },
-  "external-files.permissions-card.error.notes-or-images-required": {
-    "defaultMessage": "يرجى تقديم ملاحظة أو رفع صورة إثبات واحدة على الأقل."
-  },
-  "external-files.permissions-card.error.proof-image-invalid-type": {
-    "defaultMessage": "يرجى رفع صورة بصيغة PNG أو JPEG أو GIF أو WebP أو BMP."
-  },
-  "external-files.permissions-card.error.proof-images-required": {
-    "defaultMessage": "يرجى رفع صورة إثبات واحدة على الأقل."
-  },
-  "external-files.permissions-card.explanation-description": {
-    "defaultMessage": "يلزم تقديم توضيح مختصر أو صور إثبات."
-  },
-  "external-files.permissions-card.explanation-label": {
-    "defaultMessage": "التوضيح"
-  },
-  "external-files.permissions-card.fallback-group-title": {
-    "defaultMessage": "مجموعة الإسناد {id}"
-  },
-  "external-files.permissions-card.file-count": {
-    "defaultMessage": "{count, plural, one {ملف واحد} two {ملفان} few {# ملفات} many {# ملفًا} other {# ملف}}"
-  },
-  "external-files.permissions-card.included-files": {
-    "defaultMessage": "الملفات المضمّنة:"
-  },
-  "external-files.permissions-card.included-in-versions": {
-    "defaultMessage": "مضمّن في {count, plural, one {إصدار واحد} two {إصدارين} few {# إصدارات} many {# إصدارًا} other {# إصدار}}:"
-  },
-  "external-files.permissions-card.last-updated": {
-    "defaultMessage": "آخر تحديث في {date} بواسطة {user}"
-  },
-  "external-files.permissions-card.license.unknown": {
-    "defaultMessage": "غير معروف"
-  },
-  "external-files.permissions-card.licensed-as": {
-    "defaultMessage": "الترخيص:"
-  },
-  "external-files.permissions-card.link-label": {
-    "defaultMessage": "رابط العمل:"
-  },
-  "external-files.permissions-card.moderation-reason": {
-    "defaultMessage": "السبب"
-  },
-  "external-files.permissions-card.moderation.error.title": {
-    "defaultMessage": "تعذّر حفظ مراجعة الإشراف"
-  },
-  "external-files.permissions-card.not-used-in-versions": {
-    "defaultMessage": "هذه الملفات غير مستخدمة حاليًا في أي إصدار."
-  },
-  "external-files.permissions-card.notes-label": {
-    "defaultMessage": "ملاحظات:"
-  },
-  "external-files.permissions-card.notes-none": {
-    "defaultMessage": "لا يوجد"
-  },
-  "external-files.permissions-card.original-project-page": {
-    "defaultMessage": "المشروع الأصلي"
-  },
-  "external-files.permissions-card.proof-image-alt": {
-    "defaultMessage": "لقطة شاشة للإثبات {n}"
-  },
-  "external-files.permissions-card.proof-images-label": {
-    "defaultMessage": "صور الإثبات:"
-  },
-  "external-files.permissions-card.reason.globally-allowed": {
-    "defaultMessage": "تم الإسناد تلقائيًا"
-  },
-  "external-files.permissions-card.reason.globally-allowed.description": {
-    "defaultMessage": "لقد سبق أن رأينا هذا الملف، وأعددنا لك إسنادًا له. إذا كان هناك شيء غير صحيح، يُرجى التواصل مع دعم Modrinth عبر مركز المساعدة"
-  },
-  "external-files.permissions-card.reason.license": {
-    "defaultMessage": "الترخيص"
-  },
-  "external-files.permissions-card.reason.license.description": {
-    "defaultMessage": "يسمح لك ترخيص هذا العمل بإعادة توزيعه ضمن المودباك الخاصة بك."
-  },
-  "external-files.permissions-card.reason.license.proof-images-description": {
-    "defaultMessage": "ارفع مستندات داعمة متعلقة بهذا الترخيص."
-  },
-  "external-files.permissions-card.reason.my-project": {
-    "defaultMessage": "مشروعي"
-  },
-  "external-files.permissions-card.reason.my-project.description": {
-    "defaultMessage": "عمل أصلي من إنشائك."
-  },
-  "external-files.permissions-card.reason.my-project.proof-images-description": {
-    "defaultMessage": "ارفع ملفات تساعد في التحقق من أنك أنشأت هذا العمل."
-  },
-  "external-files.permissions-card.reason.no-permission": {
-    "defaultMessage": "لا يوجد إذن"
-  },
-  "external-files.permissions-card.reason.no-permission.automatic.description": {
-    "defaultMessage": "لقد سبق أن رأينا هذا الملف، وترخيصه لا يسمح عادةً بإعادة توزيعه."
-  },
-  "external-files.permissions-card.reason.no-permission.description": {
-    "defaultMessage": "ليس لديك إذن لاستخدام هذا العمل."
-  },
-  "external-files.permissions-card.reason.special-permission": {
-    "defaultMessage": "إذن خاص"
-  },
-  "external-files.permissions-card.reason.special-permission.description": {
-    "defaultMessage": "لقد حصلت على إذن خاص لإعادة توزيع هذا العمل ضمن المودباك الخاصة بك."
-  },
-  "external-files.permissions-card.remove-group": {
-    "defaultMessage": "حذف المجموعة"
-  },
-  "external-files.permissions-card.remove-group-confirmation.description": {
-    "defaultMessage": "سيؤدي هذا إلى حذف مجموعة الإسناد هذه وجميع الملفات الموجودة فيها نهائيًا. لا يمكن التراجع عن هذا الإجراء."
-  },
-  "external-files.permissions-card.remove-group-confirmation.title": {
-    "defaultMessage": "هل تريد حذف {title}؟"
-  },
-  "external-files.permissions-card.remove-group-error.title": {
-    "defaultMessage": "تعذّر حذف المجموعة"
-  },
-  "external-files.permissions-card.remove-group-shift-hint": {
-    "defaultMessage": "اضغط باستمرار على Shift أثناء النقر لتخطي التأكيد."
-  },
-  "external-files.permissions-card.split-file": {
-    "defaultMessage": "إزالة من المجموعة"
-  },
-  "external-files.permissions-card.split-file-error.title": {
-    "defaultMessage": "تعذّر تقسيم الملف"
-  },
-  "external-files.permissions-card.unnamed-multi-group-title": {
-    "defaultMessage": "{filename} + {count} أخرى"
-  },
-  "external-files.permissions-card.updated-by-moderator": {
-    "defaultMessage": "مشرف"
   },
   "files.delete-modal.deleting-name": {
     "defaultMessage": "حذف {name}\""
@@ -1153,9 +742,6 @@
   },
   "files.item-type.folders": {
     "defaultMessage": "المجلدات"
-  },
-  "files.layout.busy-warning": {
-    "defaultMessage": "تم تعطيل عمليات الملفات أثناء تنفيذ العملية."
   },
   "files.layout.dry-run-failed-text": {
     "defaultMessage": "حدث خطأ أثناء إجراء المحاكاة"
@@ -1220,27 +806,6 @@
   "files.navbar.share-to-mclogs": {
     "defaultMessage": "مشاركة على mclo.gs"
   },
-  "files.navbar.upload-from-zip-url": {
-    "defaultMessage": "فع من رابط ملف ‎.zip‎"
-  },
-  "files.operations.current-file": {
-    "defaultMessage": "الملف الحالي: {file}"
-  },
-  "files.operations.extracted": {
-    "defaultMessage": "تم استخراج {size}"
-  },
-  "files.operations.extracting": {
-    "defaultMessage": "جارٍ استخراج {source}"
-  },
-  "files.operations.extracting-completed": {
-    "defaultMessage": "اكتمل استخراج {source}"
-  },
-  "files.operations.extracting-failed": {
-    "defaultMessage": "فشل استخراج {source}"
-  },
-  "files.operations.modpack-from-url": {
-    "defaultMessage": "المودباك من الرابط"
-  },
   "files.rename-modal.header": {
     "defaultMessage": "إعادة تسمية {name}"
   },
@@ -1270,12 +835,6 @@
   },
   "files.unsaved-changes-modal.header": {
     "defaultMessage": "تغييرات غير محفوظة"
-  },
-  "files.upload-dropdown.cancelled": {
-    "defaultMessage": "تم الإلغاء"
-  },
-  "files.upload-dropdown.failed-file-exists": {
-    "defaultMessage": "فشل - الملف موجود بالفعل"
   },
   "files.validation.name-label": {
     "defaultMessage": "إسم"
@@ -1366,33 +925,6 @@
   },
   "header.category.performance-impact": {
     "defaultMessage": "زيادة FPS"
-  },
-  "hosting.specs.burst": {
-    "defaultMessage": "تصل سرعة المعالجة إلى {cpus} وحدة معالجة مركزية"
-  },
-  "hosting.specs.burst.tooltip": {
-    "defaultMessage": "تتيح خاصية زيادة سرعة المعالج لخادمك استخدام خيوط معالجة إضافية مؤقتًا للمساعدة في تخفيف ارتفاعات معدل المعاملات في الثانية. انقر هنا لمزيد من المعلومات."
-  },
-  "hosting.specs.gb-ram": {
-    "defaultMessage": "{ram} جيجابايت من ذاكرة الوصول العشوائي"
-  },
-  "hosting.specs.gb-storage": {
-    "defaultMessage": "{storage} GB مساحة تخزين"
-  },
-  "hosting.specs.shared-cpus": {
-    "defaultMessage": "{cpus} وحدات المعالجة المركزية المشتركة"
-  },
-  "icon-select.edit": {
-    "defaultMessage": "تعديل الأيقونة"
-  },
-  "icon-select.remove": {
-    "defaultMessage": "إزالة الأيقونة"
-  },
-  "icon-select.replace": {
-    "defaultMessage": "استبدال الأيقونة"
-  },
-  "icon-select.select": {
-    "defaultMessage": "اختيار الأيقونة"
   },
   "input.search.placeholder": {
     "defaultMessage": "بحث..."
@@ -1580,12 +1112,6 @@
   "label.yes": {
     "defaultMessage": "نعم"
   },
-  "modal.add-payment-method.action": {
-    "defaultMessage": "إضافة طريقة دفع"
-  },
-  "modal.add-payment-method.title": {
-    "defaultMessage": "إضافة طريقة دفع"
-  },
   "notification.error.title": {
     "defaultMessage": "حدث خطأ"
   },
@@ -1645,27 +1171,6 @@
   },
   "omorphia.component.badge.label.unsafe": {
     "defaultMessage": "يفشل"
-  },
-  "omorphia.component.copy.action.copy": {
-    "defaultMessage": "نسخ الكود للحافظة"
-  },
-  "omorphia.component.environment-indicator.label.client": {
-    "defaultMessage": "عميل"
-  },
-  "omorphia.component.environment-indicator.label.client-and-server": {
-    "defaultMessage": "العميل والخادم"
-  },
-  "omorphia.component.environment-indicator.label.client-or-server": {
-    "defaultMessage": "عميل أو خادم"
-  },
-  "omorphia.component.environment-indicator.label.server": {
-    "defaultMessage": "خادم"
-  },
-  "omorphia.component.environment-indicator.label.type": {
-    "defaultMessage": "{type} الـ"
-  },
-  "omorphia.component.environment-indicator.label.unsupported": {
-    "defaultMessage": "غير مدعوم"
   },
   "payment-method.amazon_pay": {
     "defaultMessage": " Amazon Pay"

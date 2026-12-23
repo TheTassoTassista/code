@@ -8,9 +8,6 @@
   "app.appearance-settings.native-decorations.title": {
     "defaultMessage": "Käyttöjärjestelmän tyylinen ikkunakehys"
   },
-  "app.server-settings.failed-to-load-server": {
-    "defaultMessage": "Palvelimen asetuksien lataus epäonnistui"
-  },
   "badge.alpha": {
     "defaultMessage": "Alfa"
   },
@@ -25,33 +22,6 @@
   },
   "badge.release": {
     "defaultMessage": "Julkaisu"
-  },
-  "billing.resubscribe-modal.cancel": {
-    "defaultMessage": "Takaisin"
-  },
-  "billing.resubscribe-modal.description": {
-    "defaultMessage": "Olet aikomassa uudelleentilata palvelimen <server-name>{serverName}</server-name>. Tilauksesi uudelleenaktivoidaan ja palvelimesi jatkaa toimintaa ilman pysäytyksiä."
-  },
-  "billing.resubscribe-modal.error.text": {
-    "defaultMessage": "Uudelleentilaus epäonnistui. Tilaustietojen lataus epäonnistui."
-  },
-  "billing.resubscribe-modal.error.title": {
-    "defaultMessage": "Virhe"
-  },
-  "billing.resubscribe-modal.failed-load": {
-    "defaultMessage": "Tilaustietojen lataus epäonnistui."
-  },
-  "billing.resubscribe-modal.plan.large": {
-    "defaultMessage": "Suuri"
-  },
-  "billing.resubscribe-modal.plan.medium": {
-    "defaultMessage": "Keskikokoinen"
-  },
-  "billing.resubscribe-modal.plan.small": {
-    "defaultMessage": "Pieni"
-  },
-  "billing.resubscribe-modal.resubscribe": {
-    "defaultMessage": "Uudelleentilaa"
   },
   "browse.advanced-filters.apply-saved-preferences": {
     "defaultMessage": "Hyväksy tallennetut valinnat"
@@ -124,9 +94,6 @@
   },
   "button.continue": {
     "defaultMessage": "Jatka"
-  },
-  "button.copied-to-clipboard": {
-    "defaultMessage": "Kopioitu leikepöydälle"
   },
   "button.copy-filename": {
     "defaultMessage": "Kopioi tiedoston nimi"
@@ -284,21 +251,6 @@
   "button.upload-image": {
     "defaultMessage": "Lataa kuva"
   },
-  "collection-widget.empty-collection": {
-    "defaultMessage": "Tämä kokoelma on tyhjä."
-  },
-  "collection-widget.loading-projects": {
-    "defaultMessage": "Ladataan projekteja..."
-  },
-  "collection-widget.no-search-results": {
-    "defaultMessage": "Ei hakutuloksia."
-  },
-  "collection-widget.project-count": {
-    "defaultMessage": "{count, plural, one {# projekti} other {# projekteja}}"
-  },
-  "collection-widget.search-placeholder": {
-    "defaultMessage": "Etsi projekteja"
-  },
   "collections.label.private": {
     "defaultMessage": "Yksityinen"
   },
@@ -328,21 +280,6 @@
   },
   "content.card.synced": {
     "defaultMessage": "Synkronoitu instansseihin"
-  },
-  "content.confirm-bulk-update.admonition-body": {
-    "defaultMessage": "Haluatko varmasti päivittää {count, plural, one {# projekti} other {# projektia}} uusimpaan yhteensopivaan versioon? Suosittelemme päivittämään sisältöä yksitellen."
-  },
-  "content.confirm-bulk-update.admonition-header": {
-    "defaultMessage": "Päivitysvaroitus"
-  },
-  "content.confirm-bulk-update.header": {
-    "defaultMessage": "Päivitä projekteja"
-  },
-  "content.confirm-bulk-update.shift-click-hint": {
-    "defaultMessage": "Pidä Vaihto pohjassa klikatessasi \"Päivitä kaikki\" ohittaaksesi tämän varoituksen."
-  },
-  "content.confirm-bulk-update.update-button": {
-    "defaultMessage": "Päivitä {count, plural, one {# projekti} other {# projektia}}"
   },
   "content.confirm-deletion.admonition-body": {
     "defaultMessage": "Modin poistaminen voi pysyvästi vaikuttaa maailmaasi, ja voi aiheuttaa puuttuvaa sisältöä tai odottamattomia ongelmia, kun se avataan."
@@ -506,26 +443,11 @@
   "content.inline-backup.backup-failed": {
     "defaultMessage": "Varmuuskopion luonti epäonnistui. Voit silti jatkaa."
   },
-  "content.inline-backup.backup-in-progress": {
-    "defaultMessage": "Varmuuskopio on käynnissä. On suositeltavaa odottaa sen valmistumista ennen tämän toiminnon suorittamista."
-  },
-  "content.inline-backup.backup-takes-a-while": {
-    "defaultMessage": "Varmuuskopion luonti voi viedä montakin minuuttia riippuen palvelimesi koosta."
-  },
   "content.inline-backup.create-backup": {
     "defaultMessage": "Luo varmuuskopio"
   },
-  "content.inline-backup.instance-label": {
-    "defaultMessage": "instanssin"
-  },
   "content.inline-backup.shift-click-hint": {
     "defaultMessage": "Paina vaihtonäppäintä klikatessasi ohittaaksesi vahvistuksen."
-  },
-  "content.inline-backup.warning-body": {
-    "defaultMessage": "Suosittelemme luomaan varmuuskopion ennen, kun jatkat, jotta {type} voi palauttaa, jos jotain menee rikki."
-  },
-  "content.inline-backup.world-label": {
-    "defaultMessage": "maailman"
   },
   "content.managed-card.modpack-content": {
     "defaultMessage": "Modipaketin sisältö"
@@ -554,12 +476,6 @@
   "content.managed-card.switch-version": {
     "defaultMessage": "Vaihda versiota"
   },
-  "content.managed-card.synced": {
-    "defaultMessage": "Synkronoitu {time}"
-  },
-  "content.managed-card.update-available": {
-    "defaultMessage": "Päivitys saatavilla"
-  },
   "content.managed-card.updated": {
     "defaultMessage": "Päivitetty {time}"
   },
@@ -574,9 +490,6 @@
   },
   "content.metadata-filter.open-source": {
     "defaultMessage": "Avoin lähde"
-  },
-  "content.metadata-filter.shared-content": {
-    "defaultMessage": "Jaettu sisältö"
   },
   "content.metadata-filter.source.external": {
     "defaultMessage": "Ulkoinen"
@@ -601,9 +514,6 @@
   },
   "content.page-layout.additional-content": {
     "defaultMessage": "Lisäsisältö"
-  },
-  "content.page-layout.busy-description": {
-    "defaultMessage": "Odota toiminnon valmistumista ennen sisällön muokkausta."
   },
   "content.page-layout.empty.no-content-installed": {
     "defaultMessage": "Ei asennettua sisältöä"
@@ -718,24 +628,6 @@
   },
   "header.category.resolutions": {
     "defaultMessage": "Resoluutio"
-  },
-  "hosting.specs.burst.tooltip": {
-    "defaultMessage": "CPU bursting antaa palvelimesi käyttää ylimääräisiä säikeitä välttääkseen TPS piikkejä. Klikkaa saadaksesi lisätietoja."
-  },
-  "hosting.specs.gb-ram": {
-    "defaultMessage": "{ram} Gt RAM"
-  },
-  "icon-select.edit": {
-    "defaultMessage": "Muokkaa kuvaketta"
-  },
-  "icon-select.remove": {
-    "defaultMessage": "Poista kuvake"
-  },
-  "icon-select.replace": {
-    "defaultMessage": "Korvaa kuvake"
-  },
-  "icon-select.select": {
-    "defaultMessage": "Valitse kuvake"
   },
   "input.search.placeholder": {
     "defaultMessage": "Hae..."
@@ -875,9 +767,6 @@
   "label.yes": {
     "defaultMessage": "Kyllä"
   },
-  "modal.add-payment-method.action": {
-    "defaultMessage": "Lisää maksutapa"
-  },
   "notification.error.title": {
     "defaultMessage": "Tapahtui virhe"
   },
@@ -928,15 +817,6 @@
   },
   "omorphia.component.badge.label.unlisted": {
     "defaultMessage": "Piilotettu"
-  },
-  "omorphia.component.copy.action.copy": {
-    "defaultMessage": "Kopioi koodi leikepöydälle"
-  },
-  "omorphia.component.environment-indicator.label.server": {
-    "defaultMessage": "Palvelin"
-  },
-  "omorphia.component.environment-indicator.label.unsupported": {
-    "defaultMessage": "Ei tuettu"
   },
   "project-type.all": {
     "defaultMessage": "Kaikki"
@@ -1019,36 +899,6 @@
   "project.visibility.draft": {
     "defaultMessage": "Luonnos"
   },
-  "servers.notice.level.critical.name": {
-    "defaultMessage": "Kriittinen"
-  },
-  "servers.notice.level.survey.name": {
-    "defaultMessage": "Kysely"
-  },
-  "servers.notice.level.warn.name": {
-    "defaultMessage": "Varoitus"
-  },
-  "servers.purchase.step.payment.description": {
-    "defaultMessage": "Sinua ei vielä veloiteta."
-  },
-  "servers.purchase.step.payment.prompt": {
-    "defaultMessage": "Valitse maksutapa"
-  },
-  "servers.purchase.step.payment.title": {
-    "defaultMessage": "Maksutapa"
-  },
-  "servers.purchase.step.plan.most-popular": {
-    "defaultMessage": "Suosituin"
-  },
-  "servers.purchase.step.plan.small.desc": {
-    "defaultMessage": "Täydellinen 1–5 kaverille muutamalla kevyellä modilla."
-  },
-  "servers.purchase.step.region.title": {
-    "defaultMessage": "Alue"
-  },
-  "servers.region.prompt": {
-    "defaultMessage": "Missä haluaisit palvelimesi sijaitsevan?"
-  },
   "settings.account.title": {
     "defaultMessage": "Tili ja turvallisuus"
   },
@@ -1084,8 +934,5 @@
   },
   "settings.sessions.title": {
     "defaultMessage": "Istunnot"
-  },
-  "ui.component.unsaved-changes-popup.body": {
-    "defaultMessage": "Sinulla on tallentamattomia muutoksia."
   }
 }

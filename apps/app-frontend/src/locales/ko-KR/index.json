@@ -2,9 +2,6 @@
   "app.action-bar.downloading-java": {
     "message": "Java {version} 다운로드 중"
   },
-  "app.action-bar.downloading-update": {
-    "message": "업데이트 다운로드 중"
-  },
   "app.action-bar.downloads": {
     "message": "다운로드"
   },
@@ -89,9 +86,6 @@
   "app.action-bar.install.unknown-instance": {
     "message": "알 수 없는 인스턴스"
   },
-  "app.action-bar.install.updating-shared-content": {
-    "message": "공유 콘텐츠 업데이트 중"
-  },
   "app.action-bar.make-primary-instance": {
     "message": "주요 인스턴스로 지정"
   },
@@ -104,9 +98,6 @@
   "app.action-bar.primary-instance": {
     "message": "주요 인스턴스"
   },
-  "app.action-bar.reload-to-update": {
-    "message": "다시 불러와 업데이트"
-  },
   "app.action-bar.show-downloads": {
     "message": "진행 중인 다운로드 보기"
   },
@@ -116,9 +107,6 @@
   "app.action-bar.stop-instance": {
     "message": "인스턴스 중지"
   },
-  "app.action-bar.update": {
-    "message": "업데이트"
-  },
   "app.action-bar.view-active-downloads": {
     "message": "진행 중인 다운로드 보기"
   },
@@ -127,21 +115,6 @@
   },
   "app.action-bar.view-logs": {
     "message": "로그 보기"
-  },
-  "app.ads-consent.accept": {
-    "message": "모두 수락"
-  },
-  "app.ads-consent.body": {
-    "message": "광고는 Modrinth가 운영될 수 있도록 하며, 크리에이터에게 지급되는 보상을 지원합니다. 저희의 파트너는 개인에 맞는 광고를 제공하고 성과를 측정하기 위해 쿠키를 저장하거나 접근할 수 있습니다."
-  },
-  "app.ads-consent.manage": {
-    "message": "환경설정 관리"
-  },
-  "app.ads-consent.reject": {
-    "message": "모두 거절"
-  },
-  "app.ads-consent.title": {
-    "message": "개인정보 및 광고가 Modrinth를 지원하는 방식"
   },
   "app.appearance-settings.compact-mode.description": {
     "message": "라이브러리 인스턴스를 간결한 행 형태의 레이아웃으로 표시합니다."
@@ -212,9 +185,6 @@
   "app.behavior-settings.hidden-instances.more-options": {
     "message": "더 많은 옵션"
   },
-  "app.behavior-settings.hidden-instances.not-installed": {
-    "message": "설치되지 않음"
-  },
   "app.behavior-settings.hidden-instances.title": {
     "message": "숨겨진 인스턴스"
   },
@@ -226,15 +196,6 @@
   },
   "app.behavior-settings.startup-and-navigation.title": {
     "message": "시작 및 탐색"
-  },
-  "app.behavior-settings.sync-across-devices.description": {
-    "message": "로그인한 모든 기기에서 이 설정을 사용합니다. 이 기기에서 별도의 설정을 사용하려면 이 옵션을 끄세요."
-  },
-  "app.behavior-settings.sync-across-devices.signed-out-tooltip": {
-    "message": "Modrinth 계정에 로그인하여 설정을 동기화하세요."
-  },
-  "app.behavior-settings.sync-across-devices.title": {
-    "message": "기기 간 동기화"
   },
   "app.browse.add-servers-to-instance": {
     "message": "인스턴스에 서버 추가"
@@ -280,9 +241,6 @@
   },
   "app.browse.project-type.mods": {
     "message": "모드"
-  },
-  "app.browse.project-type.plugins": {
-    "message": "플러그인"
   },
   "app.browse.project-type.resource-packs": {
     "message": "리소스 팩"
@@ -386,12 +344,6 @@
   "app.download-manager.resume": {
     "message": "설치 재개"
   },
-  "app.download-manager.shared-instance": {
-    "message": "공유 인스턴스"
-  },
-  "app.download-manager.shared-instance-update": {
-    "message": "공유 인스턴스 업데이트"
-  },
   "app.download-manager.show-tasks": {
     "message": "작업 보이기"
   },
@@ -473,29 +425,8 @@
   "app.features-settings.sidebar.title": {
     "message": "측면 패널"
   },
-  "app.features-settings.sync-across-devices.description": {
-    "message": "로그인한 모든 곳에서 이 기능 설정을 사용합니다. 이를 끄면 이 기기에서 별도의 설정을 유지합니다."
-  },
-  "app.features-settings.sync-across-devices.signed-out-tooltip": {
-    "message": "Modrinth 계정에 로그인하여 설정을 동기화합니다."
-  },
-  "app.features-settings.sync-across-devices.title": {
-    "message": "기기 간 동기화"
-  },
-  "app.file-download.canceling": {
-    "message": "다운로드 취소 중…"
-  },
-  "app.file-download.preparing": {
-    "message": "다운로드 준비 중…"
-  },
-  "app.file-download.waiting": {
-    "message": "서버 응답 대기 중…"
-  },
   "app.home.jump-back-in.actions.label": {
     "message": "인스턴스 동작"
-  },
-  "app.home.jump-back-in.instance-locked": {
-    "message": "이 인스턴스는 잠겨있습니다"
   },
   "app.home.jump-back-in.instance-open": {
     "message": "인스턴스가 이미 열려있습니다"
@@ -511,18 +442,6 @@
   },
   "app.home.jump-back-in.title": {
     "message": "빠른 플레이"
-  },
-  "app.hosting.update-required.description": {
-    "message": "업데이트해야 Modrinth App을 통해 Modrinth Hosting을 사용할 수 있습니다"
-  },
-  "app.hosting.update-required.download": {
-    "message": "다운로드하여 업데이트"
-  },
-  "app.hosting.update-required.rinthbot-alt": {
-    "message": "들뜬 Modrinth Bot"
-  },
-  "app.hosting.update-required.title": {
-    "message": "Modrinth App 업데이트 필요"
   },
   "app.install.phase.downloading_content": {
     "message": "콘텐츠 다운로드 중"
@@ -611,51 +530,6 @@
   "app.instance.add-server.title": {
     "message": "인스턴스에 서버 추가"
   },
-  "app.instance.admonitions.shared-instance.added-label": {
-    "message": "추가됨"
-  },
-  "app.instance.admonitions.shared-instance.changes-body": {
-    "message": "내 인스턴스가 다른 사용자들이 공유받은 것보다 최신 상태예요."
-  },
-  "app.instance.admonitions.shared-instance.changes-header": {
-    "message": "변경 사항이 아직 공유되지 않았습니다"
-  },
-  "app.instance.admonitions.shared-instance.owner-update-body": {
-    "message": "다른 Modrinth App 설치 환경에서 이 공유 인스턴스로 업데이트를 적용했습니다. 여기서 계속 관리하려면 최신 변경 사항을 다운로드하세요."
-  },
-  "app.instance.admonitions.shared-instance.owner-update-button": {
-    "message": "업데이트 다운로드"
-  },
-  "app.instance.admonitions.shared-instance.owner-update-header": {
-    "message": "업데이트 가능"
-  },
-  "app.instance.admonitions.shared-instance.publish-button": {
-    "message": "업데이트 게시"
-  },
-  "app.instance.admonitions.shared-instance.publishing-button": {
-    "message": "게시 중..."
-  },
-  "app.instance.admonitions.shared-instance.removed-label": {
-    "message": "제거됨"
-  },
-  "app.instance.admonitions.shared-instance.restored-body": {
-    "message": "이 인스턴스는 사용자가 마지막으로 업로드한 버전을 기반으로 복원되었습니다. 설정 변경 사항이나 다른 설치 환경에 있는 콘텐츠 등 아직 업로드하지 않은 내용은 포함되어 있지 않습니다."
-  },
-  "app.instance.admonitions.shared-instance.restored-header": {
-    "message": "업로드한 콘텐츠만 다운로드 됨"
-  },
-  "app.instance.admonitions.shared-instance.review-admonition-header": {
-    "message": "업데이트 게시"
-  },
-  "app.instance.admonitions.shared-instance.review-description": {
-    "message": "이 인스턴스를 사용하는 모든 사람과 공유될 콘텐츠 변경 사항을 검토하세요."
-  },
-  "app.instance.admonitions.shared-instance.review-header": {
-    "message": "변경사항 검토"
-  },
-  "app.instance.admonitions.shared-instance.reviewing-button": {
-    "message": "검토 중..."
-  },
   "app.instance.card.icon-alt": {
     "message": "인스턴스 아이콘"
   },
@@ -743,9 +617,6 @@
   "app.instance.mods.freeze-content": {
     "message": "버전 고정"
   },
-  "app.instance.mods.locked-content": {
-    "message": "잠긴 인스턴스의 콘텐츠는 변경할 수 없습니다."
-  },
   "app.instance.mods.project-was-added": {
     "message": "\"{name}\" 추가됨"
   },
@@ -757,132 +628,6 @@
   },
   "app.instance.navigation.back-to-instance": {
     "message": "인스턴스로 돌아가기"
-  },
-  "app.instance.server.offline.description": {
-    "message": "서버가 오프라인입니다. Minecraft를 실행할 순 있지만 연결은 제한됩니다."
-  },
-  "app.instance.server.offline.launch-anyway": {
-    "message": "어쨌든 실행"
-  },
-  "app.instance.server.offline.title": {
-    "message": "서버가 오프라인입니다"
-  },
-  "app.instance.server.status.unknown": {
-    "message": "상태 알 수 없음"
-  },
-  "app.instance.share.empty.description": {
-    "message": "친구들과 이 인스턴스를 공유할 수 있습니다!"
-  },
-  "app.instance.share.empty.heading": {
-    "message": "초대한 친구 없음"
-  },
-  "app.instance.share.empty.invite-friends-button": {
-    "message": "친구 초대"
-  },
-  "app.instance.share.invite-friends": {
-    "message": "친구 초대"
-  },
-  "app.instance.share.invite-modal.heading": {
-    "message": "{name} 공유"
-  },
-  "app.instance.share.invite-modal.user-limit-reached": {
-    "message": "이 인스턴스는 최대 사용자 제한 {limit}명에 도달했어요."
-  },
-  "app.instance.share.limit-reached.description": {
-    "message": "이미 {limit}개까지 공유했습니다."
-  },
-  "app.instance.share.limit-reached.heading": {
-    "message": "공유 인스턴스 한도 도달"
-  },
-  "app.instance.share.limit-reached.manage-button": {
-    "message": "공유 인스턴스 관리"
-  },
-  "app.instance.share.locked.empty-description-prefix": {
-    "message": "이 페이지에 접근하려면"
-  },
-  "app.instance.share.locked.empty-description-suffix": {
-    "message": "계정으로 로그인해야 합니다."
-  },
-  "app.instance.share.locked.linked-account-fallback": {
-    "message": "연동된"
-  },
-  "app.instance.share.locked.signed-out-heading": {
-    "message": "로그인되지 않음"
-  },
-  "app.instance.share.locked.wrong-account-heading": {
-    "message": "잘못된 계정"
-  },
-  "app.instance.share.remove-user-modal.effect-access": {
-    "message": "이들은 더 이상 해당 공유 인스턴스의 업데이트를 받지 않습니다"
-  },
-  "app.instance.share.remove-user-modal.effect-installed-copy": {
-    "message": "이미 설치한 사본은 해당 기기에 그대로 남습니다"
-  },
-  "app.instance.share.remove-user-modal.effect-invite-again": {
-    "message": "나중에 다시 초대할 수 있습니다"
-  },
-  "app.instance.share.remove-user-modal.effect-last-user": {
-    "message": "마지막 남은 사용자이므로 인스턴스의 공유가 비활성화됩니다"
-  },
-  "app.instance.share.remove-user-modal.effects-label": {
-    "message": "어떻게 되나요?"
-  },
-  "app.instance.share.remove-user-modal.header": {
-    "message": "접근 철회"
-  },
-  "app.instance.share.remove-user-modal.remove-button": {
-    "message": "접근 철회"
-  },
-  "app.instance.share.remove-user-modal.user-avatar-alt": {
-    "message": "{username}의 아바타"
-  },
-  "app.instance.share.remove-user-modal.warning-body": {
-    "message": "이 공유 인스턴스에서 {username}의 접근을 철회하면, 다시 초대해야 사용자가 업데이트를 받을 수 있어요."
-  },
-  "app.instance.share.sign-in.button": {
-    "message": "로그인"
-  },
-  "app.instance.share.unable-to-connect.description": {
-    "message": "현재 공유 인스턴스 서비스를 이용할 수 없습니다. 잠시 후 다시 시도해 주세요"
-  },
-  "app.instance.share.unable-to-connect.heading": {
-    "message": "연결할 수 없습니다"
-  },
-  "app.instance.share.unlink.body": {
-    "message": "모드팩의 연동을 해제해야 인스턴스를 공유할 수 있어요"
-  },
-  "app.instance.share.unlink.header": {
-    "message": "공유하려면 연동을 해제해야 합니다"
-  },
-  "app.instance.shared-instance-already-installed.body": {
-    "message": "이 공유 인스턴스는 이미 <bold>{instanceName}</bold> 이름으로 설치되어 있습니다. 사본을 하나 더 설치하시겠습니까?"
-  },
-  "app.instance.shared-instance-already-installed.header": {
-    "message": "공유 인스턴스가 이미 설치됨"
-  },
-  "app.instance.shared-instance-already-installed.install-anyway": {
-    "message": "그래도 설치"
-  },
-  "app.instance.shared-instance-already-installed.instance": {
-    "message": "인스턴스"
-  },
-  "app.instance.shared-instance-wrong-account.fallback-username": {
-    "message": "연동된 계정"
-  },
-  "app.instance.shared-instance-wrong-account.owner-admonition-body-v2": {
-    "message": "이 공유 인스턴스를 관리해야 합니다. 그렇지 않으면 사용자에게 업데이트를 게시할 수 없습니다."
-  },
-  "app.instance.shared-instance-wrong-account.sign-in-as-label": {
-    "message": "계정 로그인:"
-  },
-  "app.instance.shared-instance-wrong-account.signed-out-header": {
-    "message": "Modrinth에 로그인해야 합니다"
-  },
-  "app.instance.shared-instance-wrong-account.user-admonition-body-v2": {
-    "message": "이 공유 인스턴스의 업데이트를 받으려면 로그인하세요."
-  },
-  "app.instance.shared-instance-wrong-account.warning-header": {
-    "message": "잘못된 Modrinth 계정을 사용하고 있습니다"
   },
   "app.instance.shortcut.created": {
     "message": "바로가기 생성됨"
@@ -901,9 +646,6 @@
   },
   "app.instance.tab.screenshots": {
     "message": "스크린샷"
-  },
-  "app.instance.tab.share": {
-    "message": "공유"
   },
   "app.instance.worlds.add-server": {
     "message": "서버 추가"
@@ -1046,24 +788,6 @@
   "app.library.filter.loader": {
     "message": "로더"
   },
-  "app.library.filter.owner": {
-    "message": "소유자"
-  },
-  "app.library.filter.owner.me": {
-    "message": "나"
-  },
-  "app.library.filter.owner.others": {
-    "message": "기타"
-  },
-  "app.library.filter.sharing": {
-    "message": "공유"
-  },
-  "app.library.filter.sharing.not-shared": {
-    "message": "공유되지 않음"
-  },
-  "app.library.filter.sharing.shared": {
-    "message": "공유됨"
-  },
   "app.library.group-by.custom-group": {
     "message": "사용자 지정 그룹"
   },
@@ -1169,9 +893,6 @@
   "app.library.instance.action.hide-from-library": {
     "message": "라이브러리에서 숨기기"
   },
-  "app.library.instance.action.leave": {
-    "message": "나가기"
-  },
   "app.library.instance.action.open-folder": {
     "message": "폴더 열기"
   },
@@ -1193,12 +914,6 @@
   "app.library.instance.action.stop": {
     "message": "중지"
   },
-  "app.library.instance.action.unpublish": {
-    "message": "게시 취소"
-  },
-  "app.library.instance.action.unpublish-and-leave": {
-    "message": "게시 취소 후 나가기"
-  },
   "app.library.instance.actions.label": {
     "message": "인스턴스 동작"
   },
@@ -1207,12 +922,6 @@
   },
   "app.library.instance.deselect-with-name": {
     "message": "{name} 선택 해제"
-  },
-  "app.library.instance.install": {
-    "message": "설치"
-  },
-  "app.library.instance.install-with-name": {
-    "message": "{name} 설치"
   },
   "app.library.instance.installing": {
     "message": "설치 중..."
@@ -1235,26 +944,8 @@
   "app.library.instance.select-with-name": {
     "message": "{name} 선택"
   },
-  "app.library.instance.shared-by": {
-    "message": "{name} 님이 공유함"
-  },
-  "app.library.instance.shared-by-owner": {
-    "message": "<owner>{name}</owner> 님이 공유함"
-  },
-  "app.library.instance.shared-by-you": {
-    "message": "내가 공유함"
-  },
   "app.library.instance.stop": {
     "message": "중지"
-  },
-  "app.library.leave-shared-instance.modal.admonition-body": {
-    "message": "{count, plural, one {해당 공유 인스턴스에 대한 접근 권한이 사라지며, 해당 인스턴스는 라이브러리에서 삭제됩니다. 다시 참여하려면 새로운 초대장이 필요합니다.} other {해당 공유 인스턴스에 대한 접근 권한이 사라지며, 해당 인스턴스는 라이브러리에서 삭제됩니다. 다시 참여하려면 새로운 초대장이 필요합니다.}}"
-  },
-  "app.library.leave-shared-instance.modal.admonition-header": {
-    "message": "{count, plural, one {공유 인스턴스에서 나가기} other {#개의 공유 인스턴스에서 나가기}}"
-  },
-  "app.library.leave-shared-instance.modal.header": {
-    "message": "{count, plural, one {공유 인스턴스에서 나가기} other {#개의 공유 인스턴스에서 나가기}}"
   },
   "app.library.search.no-results.title": {
     "message": "검색과 일치하는 인스턴스가 없어요."
@@ -1264,9 +955,6 @@
   },
   "app.library.selection.deleting": {
     "message": "선택한 인스턴스 삭제 중"
-  },
-  "app.library.selection.removing-shared-instances": {
-    "message": "선택한 공유 인스턴스 제거"
   },
   "app.library.sort.date-created": {
     "message": "생성일"
@@ -1292,36 +980,6 @@
   "app.library.title": {
     "message": "라이브러리"
   },
-  "app.library.unpublish-and-leave-shared-instances.modal.admonition-body": {
-    "message": "{unpublishCount, plural, one {본인이 소유한 #개의 공유 인스턴스는 Modrinth 서버에서 삭제되며,} other {본인이 소유한 #개의 공유 인스턴스는 Modrinth 서버에서 삭제되며,}} 이를 사용 중인 사용자들은 더 이상 업데이트를 받지 못하게 됩니다. {leaveCount, plural, one {다른 공유 인스턴스에 대한 접근 권한이 사라지며, 다시 참여하려면 새로운 초대장이 필요합니다.} other {다른 공유 인스턴스에 대한 접근 권한이 사라지며, 다시 참여하려면 새로운 초대장이 필요합니다.}} 이 모든 항목이 라이브러리에서 삭제됩니다."
-  },
-  "app.library.unpublish-and-leave-shared-instances.modal.admonition-header": {
-    "message": "게시 취소 및 공유 인스턴스 떠나기"
-  },
-  "app.library.unpublish-shared-instance.modal.admonition-body": {
-    "message": "{count, plural, one {이 작업을 수행하면 Modrinth 서버에서 공유 인스턴스가 삭제됩니다. Modrinth App에서 이를 사용 중인 사용자들은 더 이상 업데이트를 받지 못하게 되며, 해당 인스턴스는 라이브러리에서 삭제됩니다.} other {이 작업을 수행하면 Modrinth 서버에서 공유 인스턴스가 삭제됩니다. Modrinth App에서 이를 사용 중인 사용자들은 더 이상 업데이트를 받지 못하게 되며, 해당 인스턴스는 라이브러리에서 삭제됩니다.}}"
-  },
-  "app.library.unpublish-shared-instance.modal.admonition-header": {
-    "message": "{count, plural, one {공유 인스턴스 게시 취소} other {#개의 공유 인스턴스 게시 취소}}"
-  },
-  "app.library.unpublish-shared-instance.modal.header": {
-    "message": "{count, plural, one {공유 인스턴스 게시 취소} other {#개의 공유 인스턴스 게시 취소}}"
-  },
-  "app.modal.install-to-play.additional-context": {
-    "message": "추가 정보"
-  },
-  "app.modal.install-to-play.additional-context-placeholder": {
-    "message": "가능하다면 관련된 링크와 이미지를 포함하세요"
-  },
-  "app.modal.install-to-play.block-user": {
-    "message": "사용자 차단"
-  },
-  "app.modal.install-to-play.content-you-are-reporting": {
-    "message": "신고하려는 인스턴스"
-  },
-  "app.modal.install-to-play.delete-instance": {
-    "message": "인스턴스 삭제"
-  },
   "app.modal.install-to-play.external-files-dont-install": {
     "message": "설치하지 않기"
   },
@@ -1334,59 +992,17 @@
   "app.modal.install-to-play.install-button": {
     "message": "설치"
   },
-  "app.modal.install-to-play.invite-warning": {
-    "message": "이 초대는 Modrinth가 아니라 그 사용자 중 한 명이 생성했어요. 신뢰할 수 있는 사람의 초대만 수락하세요."
-  },
-  "app.modal.install-to-play.invite-warning-with-creator": {
-    "message": "이 초대는 Modrinth가 아니라 <creator>{username}</creator> 사용자가 생성했어요. 신뢰할 수 있는 사람의 초대만 수락하세요."
-  },
   "app.modal.install-to-play.managed-content.modpack-header": {
     "message": "모드팩 콘텐츠"
   },
   "app.modal.install-to-play.mod-count": {
     "message": "{count, plural, one {모드 #개} other {모드 #개}}"
   },
-  "app.modal.install-to-play.owner-install-note": {
-    "message": "사용자가 업로드한 최신 버전이 다운로드됩니다. 사용자가 업로드하지 않은 다른 설치 환경의 변경 사항은 포함되지 않습니다."
-  },
-  "app.modal.install-to-play.report-description": {
-    "message": "본 서식을 사용하여 당사의 <rules-link>규칙</rules-link> 또는 <terms-link>이용약관</terms-link> 위반 가능성이 있는 인스턴스를 신고하세요."
-  },
-  "app.modal.install-to-play.report-image-invalid-type": {
-    "message": "허용되지 않는 이미지 형식의 파일입니다"
-  },
-  "app.modal.install-to-play.report-image-too-large": {
-    "message": "파일이 1MiB 용량 제한을 초과합니다"
-  },
-  "app.modal.install-to-play.report-legal-claims": {
-    "message": "DMCA 통지 또는 기타 법적 청구 관련 내용은 <copyright-link>저작권 정책</copyright-link>을 참조하세요."
-  },
-  "app.modal.install-to-play.report-reason": {
-    "message": "이 인스턴스가 위반한 규칙은 무엇인가요?"
-  },
-  "app.modal.install-to-play.report-shared-instance-header": {
-    "message": "공유 인스턴스 신고"
-  },
-  "app.modal.install-to-play.report-submitted": {
-    "message": "신고 제출됨"
-  },
-  "app.modal.install-to-play.report-support-and-bugs": {
-    "message": "지원 요청은 <support-link>지원 팀</support-link> 문의를 이용해 주세요. 버그 제보는 <github-link>GitHub 이슈</github-link>를 등록하세요."
-  },
   "app.modal.install-to-play.reviewed-files": {
     "message": "Modrinth에 게시되지 않은 파일은 검증되지 않았습니다."
   },
   "app.modal.install-to-play.sandbox-and-install": {
     "message": "샌드박스에서 실행 및 설치"
-  },
-  "app.modal.install-to-play.shared-instance": {
-    "message": "인스턴스 공유됨"
-  },
-  "app.modal.install-to-play.shared-instance-content": {
-    "message": "공유 인스턴스 콘텐츠"
-  },
-  "app.modal.install-to-play.shared-instance-unknown-files-description": {
-    "message": "이 공유 인스턴스에는 Modrinth에 게시되지 않은 파일이 포함되어 있습니다. 신뢰할 수 있는 출처의 파일만 설치하는 것을 강력히 권장합니다."
   },
   "app.modal.install-to-play.unavailable-description": {
     "message": "이 서버에서 사용하는 모드팩 버전을 현재 다운로드할 수 없습니다. 아직 게시되지 않았거나 검토 중일 수 있습니다. 나중에 다시 시도하거나 서버 관리자에게 문의하세요."
@@ -1403,23 +1019,11 @@
   "app.modal.install-to-play.unrecognized-files": {
     "message": "확인되지 않은 파일"
   },
-  "app.modal.install-to-play.user-blocked": {
-    "message": "사용자 차단됨"
-  },
   "app.modal.install-to-play.view-contents": {
     "message": "구성 요소 보기"
   },
   "app.modal.update-to-play.header": {
     "message": "업데이트하고 플레이"
-  },
-  "app.modal.update-to-play.owner-admonition-header": {
-    "message": "다른 설치 환경에서 업로드됨"
-  },
-  "app.modal.update-to-play.owner-description": {
-    "message": "이 변경 사항은 다른 Modrinth App 설치 환경에서 업로드되었습니다. 이 설치 환경의 공유 콘텐츠에 대해 업로드되지 않은 변경 사항은 덮어쓰게 됩니다."
-  },
-  "app.modal.update-to-play.owner-header": {
-    "message": "업데이트 가능"
   },
   "app.modal.update-to-play.removed": {
     "message": "제거됨"
@@ -1427,23 +1031,8 @@
   "app.modal.update-to-play.server-modpack-unknown-files-description": {
     "message": "이 서버 모드팩 업데이트에는 Modrinth에 게시되지 않은 파일이 포함되어 있습니다. 신뢰할 수 있는 출처의 파일만 설치하는 것을 강력히 권장합니다."
   },
-  "app.modal.update-to-play.shared-instance-added-label": {
-    "message": "추가됨"
-  },
-  "app.modal.update-to-play.shared-instance-removed-label": {
-    "message": "제거됨"
-  },
-  "app.modal.update-to-play.shared-instance-unknown-files-description": {
-    "message": "이 공유 인스턴스 업데이트에는 Modrinth에 게시되지 않은 파일이 포함되어 있습니다. 신뢰할 수 있는 출처의 파일만 설치하는 것을 강력히 권장합니다."
-  },
-  "app.modal.update-to-play.update-required": {
-    "message": "업데이트 필요"
-  },
   "app.modal.update-to-play.update-required-description": {
     "message": "<name>{name}</name>을 플레이 하려면 업데이트가 필요합니다. 게임을 실행하려면 최신 버전으로 업데이트 하세요."
-  },
-  "app.nav.add-account": {
-    "message": "계정 추가"
   },
   "app.nav.create-new-instance": {
     "message": "새 인스턴스 만들기"
@@ -1451,29 +1040,8 @@
   "app.nav.home": {
     "message": "홈"
   },
-  "app.nav.loading-profile": {
-    "message": "프로필 불러오는 중..."
-  },
-  "app.nav.modrinth-account": {
-    "message": "Modrinth 계정"
-  },
-  "app.nav.modrinth-hosting": {
-    "message": "Modrinth Hosting"
-  },
-  "app.nav.remove-account": {
-    "message": "계정 제거"
-  },
   "app.nav.screenshots": {
     "message": "스크린샷들"
-  },
-  "app.nav.sign-in-to-modrinth-account": {
-    "message": "Modrinth에 로그인"
-  },
-  "app.nav.upgrade-to-modrinth-plus": {
-    "message": "Modrinth+ 로 업그레이드"
-  },
-  "app.nav.view-profile": {
-    "message": "프로필 보기"
   },
   "app.navigation.go-back": {
     "message": "뒤로 가기"
@@ -1486,12 +1054,6 @@
   },
   "app.navigation.next-image": {
     "message": "다음 이미지"
-  },
-  "app.news.title": {
-    "message": "뉴스"
-  },
-  "app.news.view-all": {
-    "message": "모든 뉴스 보기"
   },
   "app.notification.warning": {
     "message": "경고"
@@ -1552,9 +1114,6 @@
   },
   "app.quick-instance-switcher.title": {
     "message": "최근 인스턴스"
-  },
-  "app.restarting": {
-    "message": "재시작 중..."
   },
   "app.screenshots.copied": {
     "message": "복사됨"
@@ -1670,21 +1229,6 @@
   "app.screenshots.sort.name": {
     "message": "이름"
   },
-  "app.server-sharing-update.notification.description": {
-    "message": "서버로 관리되는 인스턴스에서 함께 플레이할 친구를 초대하세요."
-  },
-  "app.server-sharing-update.notification.dismiss": {
-    "message": "닫기"
-  },
-  "app.server-sharing-update.notification.purchase-description": {
-    "message": "서버를 얻고 이로 관리되는 인스턴스에서 친구를 초대해 플레이하세요."
-  },
-  "app.server-sharing-update.notification.view-update": {
-    "message": "업데이트 보기"
-  },
-  "app.server-sharing-update.title": {
-    "message": "친구에게 서버 공유"
-  },
   "app.settings.app-version": {
     "message": "Modrinth App {version}"
   },
@@ -1768,9 +1312,6 @@
   },
   "app.settings.developer-mode-enabled": {
     "message": "개발자 모드가 활성화되었습니다."
-  },
-  "app.settings.downloading": {
-    "message": "v{version} 다운로드 중"
   },
   "app.settings.game-options.category.accessibility.description": {
     "message": "접근성 환경설정"
@@ -2795,36 +2336,6 @@
   "app.settings.operating-system.macos": {
     "message": "macOS"
   },
-  "app.settings.privacy.ads-consent.intro": {
-    "message": "광고는 Modrinth가 운영될 수 있도록 하며, 크리에이터에게 지급되는 보상을 지원합니다. 우리의 파트너는 앱에서 광고를 개인 맞춤으로 제공하고 성과를 측정하기 위해 쿠키를 저장하거나 접근할 수 있습니다. 아래에서 거부하거나 환경 설정을 관리할 수 있습니다."
-  },
-  "app.settings.privacy.discord-rich-presence.description": {
-    "message": "Discord의 현재 활동 상태에 Modrinth App을 표시합니다. 모드가 인스턴스에 추가한 Rich Presence에는 영향을 미치지 않습니다. 앱 재시작이 필요합니다."
-  },
-  "app.settings.privacy.discord-rich-presence.title": {
-    "message": "Discord 활동 상태"
-  },
-  "app.settings.privacy.telemetry.description": {
-    "message": "Modrinth는 앱 개선을 위해 어떤 기능이 사용되는지와 같은 분석 및 사용 데이터를 수집합니다. 이 데이터는 이름, 이메일 또는 Modrinth 계정과 연결되지 않습니다. 이 옵션을 비활성화하면 수집이 거부되며 데이터가 더 이상 수집되지 않습니다."
-  },
-  "app.settings.privacy.telemetry.enable.title": {
-    "message": "원격 분석 활성화"
-  },
-  "app.settings.privacy.telemetry.installation-id.description": {
-    "message": "설치 ID는 이 Modrinth 앱 사본에 대해 무작위로 생성된 식별자입니다. 이름, 이메일 또는 계정과 연결되지 않습니다."
-  },
-  "app.settings.privacy.telemetry.installation-id.title": {
-    "message": "설치 ID"
-  },
-  "app.settings.privacy.telemetry.reset-installation-id": {
-    "message": "설치 ID 초기화"
-  },
-  "app.settings.privacy.telemetry.reset-installation-id.success.title": {
-    "message": "설치 ID 초기화"
-  },
-  "app.settings.privacy.telemetry.title": {
-    "message": "원격 분석"
-  },
   "app.settings.resource-management.always-show-copy-details.description": {
     "message": "설치가 대기 중이거나 실행 중일 때 세부 정보 검사 작업을 표시합니다. 실패했거나 중단된 설치에서는 항상 사용할 수 있습니다."
   },
@@ -3320,9 +2831,6 @@
   "app.settings.tabs.launch-hooks": {
     "message": "실행 처리"
   },
-  "app.settings.tabs.privacy": {
-    "message": "개인정보"
-  },
   "app.settings.tabs.resources": {
     "message": "리소스"
   },
@@ -3343,45 +2851,6 @@
   },
   "app.settings.troubleshooting.clear-cache.confirm.title": {
     "message": "앱 캐시를 비울까요?"
-  },
-  "app.settings.troubleshooting.report-ad.copied": {
-    "message": "복사됨"
-  },
-  "app.settings.troubleshooting.report-ad.copy": {
-    "message": "광고 정보 복사"
-  },
-  "app.settings.troubleshooting.report-ad.description": {
-    "message": "부적절하거나 불쾌감을 주는 광고를 발견하셨나요? 광고가 표시되는 동안 광고 정보를 복사하여 <support>Modrinth 지원팀</support>에 보내 주세요. 검토 후 해당 광고를 삭제하겠습니다."
-  },
-  "app.settings.troubleshooting.report-ad.no-ad.text": {
-    "message": "광고를 불러올 때까지 기다린 후 다시 시도하세요."
-  },
-  "app.settings.troubleshooting.report-ad.no-ad.title": {
-    "message": "광고를 찾을 수 없음"
-  },
-  "app.settings.troubleshooting.report-ad.title": {
-    "message": "광고 신고"
-  },
-  "app.shared-instance-publish.preparing": {
-    "message": "업데이트 준비 중..."
-  },
-  "app.shared-instance-publish.pushed": {
-    "message": "업데이트 게시됨"
-  },
-  "app.shared-instance-publish.uploading": {
-    "message": "업데이트 게시 중..."
-  },
-  "app.shared-instance.lock-notice.delete-instance": {
-    "message": "인스턴스 삭제"
-  },
-  "app.shared-instance.lock-notice.more-actions": {
-    "message": "더 많은 인스턴스 동작"
-  },
-  "app.shared-instance.lock-notice.reason": {
-    "message": "사유"
-  },
-  "app.shared-instance.lock-notice.title": {
-    "message": "공유 인스턴스 잠김"
   },
   "app.sidebar.playing-as": {
     "message": "플레이 중인 계정은"
@@ -3512,12 +2981,6 @@
   "app.skins.section.modrinth": {
     "message": "Modrinth"
   },
-  "app.skins.section.modrinth-pride": {
-    "message": "Modrinth 프라이드"
-  },
-  "app.skins.section.modrinth-pride.tooltip": {
-    "message": "프라이드 월간 동안 Modrinth 프라이드 모금 행사에 기부하여 이 스킨들을 받았습니다."
-  },
   "app.skins.section.mounts-of-mayhem": {
     "message": "Mounts of Mayhem"
   },
@@ -3553,21 +3016,6 @@
   },
   "app.splash.moving-app-directory": {
     "message": "앱 디렉터리 이동 중..."
-  },
-  "app.survey.body": {
-    "message": "Modrinth App 이용 경험에 대한 몇 가지 질문에 답변해 주시겠어요?"
-  },
-  "app.survey.footer": {
-    "message": "이 피드백은 Modrinth 팀에 직접 전달되어 향후 업데이트에 반영됩니다!"
-  },
-  "app.survey.no-thanks": {
-    "message": "괜찮습니다"
-  },
-  "app.survey.take-survey": {
-    "message": "설문 참여하기"
-  },
-  "app.survey.title": {
-    "message": "안녕하세요, Modrinth 사용자님!"
   },
   "app.sync-instances-update.choose-source.data-packs": {
     "message": "데이터 팩을 복사할 인스턴스를 선택합니다. 팩은 초기 동기화에만 사용되며, 이후에는 아무 인스턴스에서 편집할 수 있습니다."
@@ -3653,39 +3101,6 @@
   "app.synced-packs.resource-packs.title": {
     "message": "동기화된 리소스 팩"
   },
-  "app.update-popup.body.download-complete": {
-    "message": "Modrinth App v{version} 다운로드를 마쳤습니다. 다시 불러와 바로 업데이트하거나 Modrinth App을 종료하면 자동으로 진행됩니다."
-  },
-  "app.update-popup.body.linux": {
-    "message": "Modrinth App v{version} 버전을 사용할 수 있습니다. 최신 기능과 오류 수정을 적용하려면 패키지 관리자를 통해 업데이트하세요!"
-  },
-  "app.update-popup.body.metered": {
-    "message": "Modrinth App v{version} 버전을 지금 사용할 수 있습니다! 데이터 통신 연결을 사용 중이므로, 자동으로 다운로드하지 않았습니다."
-  },
-  "app.update-popup.changelog": {
-    "message": "변경 내역"
-  },
-  "app.update-popup.download": {
-    "message": "다운로드 ({size})"
-  },
-  "app.update-popup.download-complete": {
-    "message": "다운로드 완료"
-  },
-  "app.update-popup.reload": {
-    "message": "새로고침하여 업데이트"
-  },
-  "app.update-popup.title": {
-    "message": "업데이트 가능"
-  },
-  "app.update.complete-toast.text": {
-    "message": "변경 내역을 보려면 클릭하세요."
-  },
-  "app.update.complete-toast.title": {
-    "message": "{version} 버전이 성공적으로 설치되었습니다!"
-  },
-  "app.update.download-error.missing-version": {
-    "message": "업데이트 다운로드 실패: 사용 가능한 버전 없음"
-  },
   "app.user.project.install-to-instance": {
     "message": "인스턴스에 설치"
   },
@@ -3721,174 +3136,6 @@
   },
   "app.world.world-item.players-online": {
     "message": "{count}명 온라인"
-  },
-  "content.shared-instance.change-version-body": {
-    "message": "버전을 변경해도 로컬 사본만 변경됩니다. 향후 공유 인스턴스를 업데이트할 때 다시 복구되거나 변경될 수 있습니다."
-  },
-  "content.shared-instance.delete-bulk-body": {
-    "message": "선택한 프로젝트 중 일부는 공유 인스턴스의 일부입니다. 삭제해도 로컬 사본만 변경되며, 향후 공유 인스턴스를 업데이트할 때 다시 복구되거나 변경될 수 있습니다."
-  },
-  "content.shared-instance.delete-button": {
-    "message": "그래도 삭제"
-  },
-  "content.shared-instance.delete-many-button": {
-    "message": "그래도 project {count, number}개 삭제"
-  },
-  "content.shared-instance.delete-single-body": {
-    "message": "삭제해도 로컬 사본만 변경됩니다. 향후 공유 인스턴스를 업데이트할 때 다시 복구되거나 변경될 수 있습니다."
-  },
-  "content.shared-instance.disable-bulk-body": {
-    "message": "선택한 프로젝트 중 일부는 공유 인스턴스의 일부입니다. 비활성화해도 로컬 사본만 변경되며, 향후 공유 인스턴스를 업데이트할 때 다시 활성화, 복구 또는 변경될 수 있습니다."
-  },
-  "content.shared-instance.disable-button": {
-    "message": "그래도 비활성화"
-  },
-  "content.shared-instance.disable-many-button": {
-    "message": "그래도 프로젝트 {count, number}개 비활성화"
-  },
-  "content.shared-instance.disable-single-body": {
-    "message": "비활성화해도 로컬 사본만 변경됩니다. 향후 공유 인스턴스를 업데이트할 때 다시 활성화, 복구 또는 변경될 수 있습니다."
-  },
-  "content.shared-instance.unlink-body": {
-    "message": "연동 해제 시 로컬 사본만 변경됩니다. 향후 공유 인스턴스 업데이트에서 다시 복구되거나 변경될 수 있습니다."
-  },
-  "content.shared-instance.warning-header": {
-    "message": "공유 인스턴스의 일부입니다"
-  },
-  "friends.action.add-friend": {
-    "message": "친구 추가"
-  },
-  "friends.add-friends-to-share": {
-    "message": "<link>친구 추가</link>를 통해 친구들이 무엇을 하는지 확인해 보세요!"
-  },
-  "friends.friend.actions.label": {
-    "message": "친구 동작"
-  },
-  "friends.friend.cancel-request": {
-    "message": "요청 취소"
-  },
-  "friends.friend.remove-friend": {
-    "message": "친구 삭제"
-  },
-  "friends.friend.request-sent": {
-    "message": "친구 요청 전송됨"
-  },
-  "friends.friend.view-profile": {
-    "message": "프로필 보기"
-  },
-  "friends.heading": {
-    "message": "친구"
-  },
-  "friends.heading.offline": {
-    "message": "오프라인"
-  },
-  "friends.heading.online": {
-    "message": "온라인"
-  },
-  "friends.no-friends-match": {
-    "message": "\"{query}\"과(와) 일치하는 친구 없음"
-  },
-  "friends.search-friends-placeholder": {
-    "message": "친구 검색 중..."
-  },
-  "friends.sign-in-to-add-friends": {
-    "message": "<link>Modrinth 계정으로 로그인</link>하여 친구를 초대하고 무엇을 플레이 중인지 확인하세요!"
-  },
-  "hosting.play.account-changed": {
-    "message": "Modrinth 계정이 변경되었습니다. 서버 플레이를 다시 눌러 계속합니다."
-  },
-  "hosting.play.no-address": {
-    "message": "아직 서버에 연결 주소가 없습니다."
-  },
-  "hosting.play.not-ready": {
-    "message": "인스턴스를 실행할 수 없습니다. 라이브러리에서 설치 상태를 확인해 주세요."
-  },
-  "hosting.play.update-description": {
-    "message": "참여하기 전에 이 인스턴스를 서버의 최신 공유 콘텐츠로 업데이트하세요."
-  },
-  "hosting.play.update-to-play": {
-    "message": "업데이트하여 플레이"
-  },
-  "hosting.play.world-changed": {
-    "message": "세계를 더 이상 사용할 수 없거나 공유되지 않았습니다. 서버 패널을 열고 서버 플레이를 다시 눌러주세요."
-  },
-  "installation-settings.relink-shared-instance.button": {
-    "message": "공유 인스턴스 재연동"
-  },
-  "installation-settings.relink-shared-instance.description": {
-    "message": "이 인스턴스를 연결 해제되었던 공유 인스턴스와 다시 연결합니다. 초대 링크 또는 ID를 사용합니다."
-  },
-  "installation-settings.relink-shared-instance.modal.already-linked": {
-    "message": "\"{name}\" 인스턴스가 이미 해당 공유 인스턴스에 연동되어 있습니다."
-  },
-  "installation-settings.relink-shared-instance.modal.blocked-header": {
-    "message": "이 인스턴스는 재연동할 수 없습니다"
-  },
-  "installation-settings.relink-shared-instance.modal.confirm-body": {
-    "message": "이 인스턴스가 다시 공유 인스턴스의 원본이 됩니다. 업데이트를 게시하면 멤버들이 변경사항을 받습니다."
-  },
-  "installation-settings.relink-shared-instance.modal.description": {
-    "message": "이 인스턴스를 내가 소유한 공유 인스턴스에 재연결합니다."
-  },
-  "installation-settings.relink-shared-instance.modal.find-button": {
-    "message": "공유 인스턴스 찾기"
-  },
-  "installation-settings.relink-shared-instance.modal.header": {
-    "message": "공유 인스턴스 재연동"
-  },
-  "installation-settings.relink-shared-instance.modal.input-label": {
-    "message": "초대 링크 또는 공유 인스턴스 ID"
-  },
-  "installation-settings.relink-shared-instance.modal.input-placeholder": {
-    "message": "https://modrinth.com/share/..."
-  },
-  "installation-settings.relink-shared-instance.modal.mismatch-body": {
-    "message": "이 인스턴스({localLoader} {localGameVersion})와 공유 인스턴스({loader} {gameVersion})의 환경이 다릅니다. 다음 게시 때 공유 인스턴스를 이 인스턴스와 맞춥니다."
-  },
-  "installation-settings.relink-shared-instance.modal.mismatch-header": {
-    "message": "게임 또는 로더 버전이 다름"
-  },
-  "installation-settings.relink-shared-instance.modal.not-owner": {
-    "message": "소유자만 공유 인스턴스를 재연동할 수 있습니다. 멤버로 업데이트를 받으려면 라이브러리에서 다시 설치하세요."
-  },
-  "installation-settings.relink-shared-instance.modal.relink-button": {
-    "message": "재연동"
-  },
-  "installation-settings.relink-shared-instance.modal.server-managed": {
-    "message": "이 공유 인스턴스는 서버에서 관리되므로 재연동할 수 없습니다."
-  },
-  "installation-settings.relink-shared-instance.modal.version-summary": {
-    "message": "{loader} {gameVersion} · 버전 {version}"
-  },
-  "installation-settings.relink-shared-instance.title": {
-    "message": "공유 인스턴스 재연동"
-  },
-  "installation-settings.shared-instance.linked-title": {
-    "message": "연동된 공유 인스턴스"
-  },
-  "installation-settings.shared-instance.unlink-button": {
-    "message": "공유 인스턴스 연동 해제"
-  },
-  "installation-settings.shared-instance.unlink-description": {
-    "message": "이 로컬 인스턴스의 향후 공유 업데이트 연동을 해제합니다."
-  },
-  "installation-settings.shared-instance.unlinking-button": {
-    "message": "연동 해제 중..."
-  },
-  "installation-settings.shared-instance.unpublish-description": {
-    "message": "Modrinth에서 이 공유 인스턴스를 삭제하고 이용자에게 업데이트 전송을 중단합니다. 자신의 로컬 인스턴스는 영향을 받지 않습니다."
-  },
-  "installation-settings.unlink-shared-instance.modal.admonition-body": {
-    "message": "이 작업은 본인의 로컬 인스턴스에만 영향을 미칩니다. 설치된 콘텐츠는 이 기기에 유지되며, 공유 인스턴스 및 이를 이용하는 다른 사용자에게는 영향을 미치지 않습니다."
-  },
-  "installation-settings.unlink-shared-instance.modal.admonition-header": {
-    "message": "공유 인스턴스 연동 해제"
-  },
-  "installation-settings.unlink-shared-instance.modal.header": {
-    "message": "공유 인스턴스 연동 해제"
-  },
-  "installation-settings.unpublish-shared-instance.modal.admonition-body": {
-    "message": "이 작업은 Modrinth 서버에서 공유 인스턴스를 삭제합니다. Modrinth App에서 이를 이용 중인 사용자는 더 이상 업데이트를 받지 않지만, 본인의 로컬 인스턴스 및 콘텐츠는 이 기기에 유지됩니다."
   },
   "instance.action.create-shortcut": {
     "message": "바로가기 만들기"
@@ -3961,12 +3208,6 @@
   },
   "instance.last-played": {
     "message": "마지막 플레이: "
-  },
-  "instance.locked.delete-button": {
-    "message": "인스턴스 삭제"
-  },
-  "instance.locked.play-tooltip": {
-    "message": "이 인스턴스는 잠겼습니다"
   },
   "instance.playtime.never-played": {
     "message": "플레이한 적 없음"
@@ -4042,9 +3283,6 @@
   },
   "instance.settings.tabs.general.duplicate-button.tooltip.installing": {
     "message": "설치 중에는 복제할 수 없습니다."
-  },
-  "instance.settings.tabs.general.duplicate-button.tooltip.locked": {
-    "message": "잠긴 인스턴스는 복제할 수 없습니다."
   },
   "instance.settings.tabs.general.duplicate-instance": {
     "message": "복제"
@@ -4157,9 +3395,6 @@
   "instance.settings.tabs.installation.loader-version": {
     "message": "{loader} 버전"
   },
-  "instance.settings.tabs.installation.locked": {
-    "message": "이 인스턴스가 잠긴 상태에서는 설치 설정을 사용할 수 없습니다."
-  },
   "instance.settings.tabs.java.enter-environment-variables": {
     "message": "환경 변수를 입력하세요..."
   },
@@ -4198,9 +3433,6 @@
   },
   "instance.settings.tabs.sandbox.settings-heading": {
     "message": "샌드박싱 설정"
-  },
-  "instance.settings.tabs.sharing": {
-    "message": "공유"
   },
   "instance.settings.tabs.synced-options.command-history.disabled-in-app": {
     "message": "앱 설정에서 명령어 기록 동기화가 꺼져 있습니다."
@@ -4262,66 +3494,6 @@
   "instance.settings.tabs.window.width.enter": {
     "message": "너비 입력..."
   },
-  "instance.shared-instance.error.title": {
-    "message": "문제가 발생했습니다"
-  },
-  "instance.shared-instance.file-not-allowed.title": {
-    "message": "허용되지 않는 파일 형식"
-  },
-  "instance.shared-instance.limit-reached.text": {
-    "message": "더 이상 인스턴스를 공유할 수 없습니다."
-  },
-  "instance.shared-instance.limit-reached.title": {
-    "message": "공유 인스턴스 한도 도달"
-  },
-  "instance.shared-instance.network-error.text": {
-    "message": "공유 인스턴스 API에 연결할 수 없습니다"
-  },
-  "instance.shared-instance.network-error.title": {
-    "message": "네트워크 오류"
-  },
-  "instance.shared-instance.owner-behind.text": {
-    "message": "다른 Modrinth App 설치 환경에서 최신 버전이 업로드되었습니다. 해당 버전을 다운로드한 후 다시 시도해 주세요."
-  },
-  "instance.shared-instance.owner-behind.title": {
-    "message": "업데이트를 업로드할 수 없음"
-  },
-  "instance.shared-instance.owner-tooltip": {
-    "message": "이 인스턴스의 콘텐츠가 다른 사용자에게 공유되는 중입니다."
-  },
-  "instance.shared-instance.tooltip": {
-    "message": "이 인스턴스의 콘텐츠는 다른 사용자가 관리하고 있습니다."
-  },
-  "instance.shared-instance.unavailable.access-revoked-text": {
-    "message": "공유 인스턴스 접근 권한이 취소되었습니다. 이 인스턴스는 계속 사용 가능하지만, 더 이상 연동되지 않으며 업데이트를 받지 않습니다."
-  },
-  "instance.shared-instance.unavailable.locked-owner-text": {
-    "message": "공유한 인스턴스가 콘텐츠 조정 팀에 의해 잠금 처리되었습니다. 더 이상 해당 인스턴스의 업데이트를 게시하거나 다시 공유할 수 없습니다."
-  },
-  "instance.shared-instance.unavailable.locked-owner-title": {
-    "message": "더 이상 공유할 수 없는 인스턴스"
-  },
-  "instance.shared-instance.unavailable.locked-text": {
-    "message": "이 공유 인스턴스는 콘텐츠 조정 팀에 의해 잠겼습니다. 기본 인스턴스 업데이트를 받지 않으며 플레이할 수 없습니다."
-  },
-  "instance.shared-instance.unavailable.locked-title": {
-    "message": "인스턴스 잠김"
-  },
-  "instance.shared-instance.unavailable.manager-fallback": {
-    "message": "인스턴스 관리자"
-  },
-  "instance.shared-instance.unavailable.not-found-text": {
-    "message": "공유 인스턴스를 찾을 수 없습니다. 설치된 콘텐츠는 기기에 유지됩니다."
-  },
-  "instance.shared-instance.unavailable.not-found-title": {
-    "message": "공유 인스턴스 사용 불가"
-  },
-  "instance.shared-instance.unavailable.text": {
-    "message": "로컬 인스턴스는 계속 사용할 수 있지만, 더 이상 연동되지 않으며 업데이트를 받지 않습니다."
-  },
-  "instance.shared-instance.unavailable.title": {
-    "message": "공유 인스턴스를 더 이상 사용할 수 없음"
-  },
   "instance.worlds.a_minecraft_server": {
     "message": "Minecraft 서버"
   },
@@ -4357,9 +3529,6 @@
   },
   "instance.worlds.incompatible_server": {
     "message": "호환되지 않는 서버"
-  },
-  "instance.worlds.instance-locked": {
-    "message": "이 인스턴스는 잠겨있습니다"
   },
   "instance.worlds.linked_server": {
     "message": "서버 설정에 의해 관리됨"
@@ -4436,56 +3605,14 @@
   "minecraft-required.sign-in": {
     "message": "Microsoft 계정 로그인"
   },
-  "modal.modrinth-account-required.browser-description": {
-    "message": "로그인을 위한 새 탭이 열렸습니다. 해당 탭에서 로그인을 완료한 후 앱 돌아오세요."
-  },
-  "modal.modrinth-account-required.continue-in-browser-heading": {
-    "message": "브라우저에서 계속 진행"
-  },
-  "modal.modrinth-account-required.create-account-button": {
-    "message": "계정 생성"
-  },
-  "modal.modrinth-account-required.description": {
-    "message": "이 기능을 사용하려면 Modrinth 계정에 로그인해야 합니다."
-  },
-  "modal.modrinth-account-required.header": {
-    "message": "계정 필요"
-  },
-  "modal.modrinth-account-required.open-browser-again-button": {
-    "message": "브라우저 다시 열기"
-  },
-  "modal.modrinth-account-required.sign-in-button": {
-    "message": "Modrinth 로그인"
-  },
-  "modal.modrinth-account-required.sign-in-heading": {
-    "message": "Modrinth 계정 로그인"
-  },
-  "modal.modrinth-account-required.signing-in-header": {
-    "message": "로그인 중"
-  },
-  "modal.modrinth-account-required.support-prompt": {
-    "message": "로그인에 문제가 있나요? <support>지원 받기</support>"
-  },
-  "modal.modrinth-account-required.waiting-for-browser": {
-    "message": "브라우저 확인 대기 중..."
-  },
   "onboarding-checklist.create-instance": {
     "message": "첫 인스턴스 생성"
   },
   "onboarding-checklist.login-minecraft": {
     "message": "Minecraft에 로그인"
   },
-  "onboarding-checklist.login-modrinth": {
-    "message": "Modrinth에 로그인"
-  },
   "onboarding-checklist.title": {
     "message": "시작하기"
-  },
-  "project.server.status.offline": {
-    "message": "오프라인"
-  },
-  "project.server.status.online": {
-    "message": "온라인"
   },
   "search.filter.locked.instance": {
     "message": "인스턴스에서 관리"
@@ -4501,9 +3628,6 @@
   },
   "search.filter.locked.server-environment.title": {
     "message": "서버 인스턴스에는 클라이언트 전용 모드만 추가할 수 있습니다"
-  },
-  "settings.sidebar.label.account": {
-    "message": "계정"
   },
   "settings.sidebar.label.display": {
     "message": "디스플레이"

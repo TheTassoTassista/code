@@ -168,7 +168,6 @@ import {
 	ChevronRightIcon,
 	FolderOpenIcon,
 	HomeIcon,
-	LinkIcon,
 	RefreshCwIcon,
 	SearchIcon,
 	ShareIcon,
@@ -217,10 +216,6 @@ const messages = defineMessages({
 		id: 'files.navbar.new-folder',
 		defaultMessage: 'New folder',
 	},
-	uploadFromZipUrl: {
-		id: 'files.navbar.upload-from-zip-url',
-		defaultMessage: 'Upload from .zip URL',
-	},
 	shareToMclogs: {
 		id: 'files.navbar.share-to-mclogs',
 		defaultMessage: 'Share to mclo.gs',
@@ -241,7 +236,6 @@ const props = defineProps<{
 	isEditorFindOpen?: boolean
 	searchQuery: string
 	showRefreshButton?: boolean
-	showInstallFromUrl?: boolean
 	disabled?: boolean
 	disabledTooltip?: string
 	browseOnly?: boolean
@@ -254,7 +248,6 @@ const emit = defineEmits<{
 	'update:searchQuery': [value: string]
 	create: [type: 'file' | 'directory']
 	upload: []
-	unzipFromUrl: []
 	refresh: []
 	share: []
 	find: []
@@ -278,14 +271,6 @@ const createOptions = computed<ButtonMenuOption[]>(() => [
 		label: formatMessage(messages.newFolder),
 		icon: FolderOpenIcon,
 		action: () => emit('create', 'directory'),
-	},
-	{ type: 'divider', shown: props.showInstallFromUrl ?? false },
-	{
-		id: 'install-from-url',
-		label: formatMessage(messages.uploadFromZipUrl),
-		icon: LinkIcon,
-		shown: props.showInstallFromUrl ?? false,
-		action: () => emit('unzipFromUrl'),
 	},
 ])
 

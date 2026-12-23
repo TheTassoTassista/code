@@ -4,7 +4,6 @@
 		:header="props.header ?? formatMessage(messages.header)"
 		fade="warning"
 		max-width="500px"
-		:on-hide="() => backupCreator?.cancelBackup()"
 	>
 		<div class="flex flex-col gap-6">
 			<Admonition class="shadow-none" type="warning" :header="admonitionHeader">
@@ -12,7 +11,6 @@
 			</Admonition>
 			<InlineBackupCreator
 				ref="backupCreator"
-				:backup-name="props.backupTip ? `Before unlink (${props.backupTip})` : 'Before unlink'"
 				@update:buttons-disabled="buttonsDisabled = $event"
 			/>
 		</div>
@@ -55,7 +53,6 @@ const props = defineProps<{
 	header?: string
 	warning?: { header: string; body: string } | null
 	server?: boolean
-	backupTip?: string
 	actionDisabled?: boolean
 	actionDisabledTooltip?: string
 }>()

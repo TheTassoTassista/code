@@ -132,23 +132,6 @@ fn main() {
                     ),
             )
             .plugin(
-                "mr-auth",
-                InlinedPlugin::new()
-                    .commands(&[
-                        "modrinth_login",
-                        "logout",
-                        "get",
-                        "get_all",
-                        "set_active",
-                        "remove_account",
-                        "cancel_modrinth_login",
-                        "report_session_validation",
-                    ])
-                    .default_permission(
-                        DefaultPermissionRule::AllowAllCommands,
-                    ),
-            )
-            .plugin(
                 "onboarding-checklist",
                 InlinedPlugin::new()
                     .commands(&["get_onboarding_checklist"])
@@ -163,13 +146,6 @@ fn main() {
                         "install_get_modpack_preview",
                         "install_create_instance",
                         "install_create_modpack_instance",
-                        "install_get_shared_instance_preview",
-                        "install_accept_shared_instance_invite",
-                        "install_get_shared_instance_invite_preview",
-                        "install_accept_pending_shared_instance_invite",
-                        "install_get_shared_instance_update_preview",
-                        "install_shared_instance",
-                        "install_update_shared_instance",
                         "install_bulk_update_content",
                         "install_import_instance",
                         "install_duplicate_instance",
@@ -199,14 +175,6 @@ fn main() {
                         "process_kill",
                         "process_wait_for",
                     ])
-                    .default_permission(
-                        DefaultPermissionRule::AllowAllCommands,
-                    ),
-            )
-            .plugin(
-                "reports",
-                InlinedPlugin::new()
-                    .commands(&["reports_create"])
                     .default_permission(
                         DefaultPermissionRule::AllowAllCommands,
                     ),
@@ -309,29 +277,8 @@ fn main() {
                         "instance_edit_generated_icon",
                         "instance_cache_generated_icon",
                         "instance_get_recent_icon_configs",
-                        "instance_share_can_current_user_use",
-                        "instance_share_get_users",
-                        "instance_share_invite_users",
-                        "instance_share_create_invite_link",
-                        "instance_share_get_invites",
-                        "instance_share_revoke_invite",
-                        "instance_share_remove_users",
-                        "instance_share_get_publish_preview",
-                        "instance_share_publish",
-                        "instance_share_publish_support_details",
-                        "instance_share_unlink",
-                        "instance_share_get_relink_preview",
-                        "instance_share_relink",
-                        "instance_share_unpublish",
-                        "instance_share_unpublish_remote",
-                        "instance_share_leave_remote",
-                        "instance_share_get_cached_library",
-                        "instance_share_cache_library",
                         "instance_get_hidden_ids",
                         "instance_set_hidden",
-                        "instance_share_dismiss_restored_notice",
-                        "instance_share_refresh_lock",
-                        "instance_share_refresh_locks",
                         "instance_export_mrpack",
                         "instance_get_pack_export_candidates",
                     ])
@@ -351,7 +298,6 @@ fn main() {
                         "cancel_directory_change",
                         "default_app_directory",
                         "settings_sandbox_unavailable_reason",
-                        "reset_analytics_installation_id",
                     ])
                     .default_permission(
                         DefaultPermissionRule::AllowAllCommands,
@@ -362,10 +308,8 @@ fn main() {
                 InlinedPlugin::new()
                     .commands(&[
                         "tags_get_categories",
-                        "tags_get_report_types",
                         "tags_get_loaders",
                         "tags_get_game_versions",
-                        "tags_get_donation_platforms",
                     ])
                     .default_permission(
                         DefaultPermissionRule::AllowAllCommands,
@@ -388,14 +332,6 @@ fn main() {
                         "get_user_projects",
                         "get_user_organizations",
                         "get_user_collections",
-                        "get_user_preferences",
-                        "patch_user_preferences",
-                        "patch_user",
-                        "change_user_avatar",
-                        "delete_user_avatar",
-                        "block_user",
-                        "unblock_user",
-                        "get_blocked_users",
                     ])
                     .default_permission(
                         DefaultPermissionRule::AllowAllCommands,
@@ -424,31 +360,6 @@ fn main() {
                     ),
             )
             .plugin(
-                "ads",
-                InlinedPlugin::new()
-                    .commands(&[
-                        "init_ads_window",
-                        "hide_ads_window",
-                        "update_ads_window_hold",
-                        "show_ads_consent_ui",
-                        "expand_ads_consent_webview",
-                        "open_ads_consent_preferences",
-                        "finish_ads_consent_flow",
-                        "should_show_ads_consent_popup",
-                        "perform_ads_consent_action",
-                        "record_ads_click",
-                        "open_link",
-                        "get_ads_personalization",
-                        "get_ads_debug_state",
-                        "report_ads_debug_state",
-                        "set_ads_filled",
-                        "open_ads_placeholder",
-                    ])
-                    .default_permission(
-                        DefaultPermissionRule::AllowAllCommands,
-                    ),
-            )
-            .plugin(
                 "files",
                 InlinedPlugin::new()
                     .commands(&[
@@ -460,26 +371,8 @@ fn main() {
                         "file_rename",
                         "file_delete",
                         "file_save_as",
-                        "files_select_external",
-                        "files_save_external",
-                        "files_release_external",
                         "file_read_dragged_file",
                         "file_local_info",
-                        "file_upload_local",
-                        "file_cancel_local_upload",
-                    ])
-                    .default_permission(
-                        DefaultPermissionRule::AllowAllCommands,
-                    ),
-            )
-            .plugin(
-                "friends",
-                InlinedPlugin::new()
-                    .commands(&[
-                        "friends",
-                        "friend_statuses",
-                        "add_friend",
-                        "remove_friend",
                     ])
                     .default_permission(
                         DefaultPermissionRule::AllowAllCommands,

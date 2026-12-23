@@ -517,11 +517,6 @@ impl<'a> InstanceContent<'a> {
             ),
             _ => None,
         };
-        let stale_state = super::shared_instance::stale_sync_state(
-            &self.instance.id,
-            &self.state.pool,
-        )
-        .await?;
         let mut tx = self.state.pool.begin_with("BEGIN IMMEDIATE").await?;
         let content_scope = self.content_scope()?;
         let result = match &prepared.change {
@@ -617,10 +612,6 @@ impl<'a> InstanceContent<'a> {
                 ContentChangeResult::Removed
             }
         };
-        if let Some(sync_state) = stale_state {
-            content_rows::upsert_content_set_sync_state(&sync_state, &mut tx)
-                .await?;
-        }
         tx.commit().await?;
         Ok(result)
     }

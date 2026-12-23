@@ -1,236 +1,16 @@
 <template>
 	<template v-if="user">
-		<NewModal
-			ref="blockUserModal"
-			:header="formatMessage(messages.blockUserTitle, { username: user.username })"
-			:closable="!isBlockingUser"
-			fade="danger"
-			max-width="500px"
-		>
-			<Admonition
-				class="shadow-none"
-				type="critical"
-				:header="formatMessage(messages.blockUserAdmonitionTitle)"
-			>
-				{{ formatMessage(messages.blockUserAdmonitionBody, { username: user.username }) }}
-			</Admonition>
-
-			<template #actions>
-				<div class="flex justify-end gap-2">
-					<Button
-						type="outlined"
-						native-type="button"
-						:disabled="isBlockingUser"
-						@click="blockUserModal?.hide()"
-					>
-						<XIcon />
-						{{ formatMessage(commonMessages.cancelButton) }}
-					</Button>
-					<Button
-						type="colored"
-						color="red"
-						native-type="button"
-						:disabled="isBlockingUser"
-						@click="confirmBlockUser"
-					>
-						<SpinnerIcon v-if="isBlockingUser" class="animate-spin" />
-						<BanIcon v-else />
-						{{ formatMessage(messages.blockButton) }}
-					</Button>
-				</div>
-			</template>
-		</NewModal>
-
-		<EditUserModal v-if="variant === 'web'" ref="editUserModal" :user="user" :user-id="userId" />
-		<LockUserModal
-			v-if="variant === 'web' && isAdminViewing"
-			ref="lockUserModal"
-			:user="user"
-			:user-id="userId"
-		/>
-		<ForcePasswordResetModal
-			v-if="variant === 'web' && isAdminViewing"
-			ref="forcePasswordResetModal"
-			:user="user"
-			:user-id="userId"
-		/>
-		<Reset2faModal
-			v-if="variant === 'web' && isAdminViewing"
-			ref="reset2faModal"
-			:user="user"
-			:user-id="userId"
-		/>
-		<RestrictUserModal
-			v-if="variant === 'web' && isStaffViewing"
-			ref="restrictUserModal"
-			:user="user"
-			:user-id="userId"
-		/>
-
-		<RevokeSessionsModal
-			v-if="variant === 'web' && isAdminViewing"
-			ref="revokeSessionsModal"
-			:user="user"
-		/>
-
-		<NewModal
-			v-if="variant === 'web' && isStaffViewing"
-			ref="userDetailsModal"
-			:width="'500px'"
-			:header="formatMessage(messages.userDetailsTitle)"
-		>
-			<div class="flex flex-col gap-3">
-				<div v-if="isAdminViewing" class="flex flex-col gap-1">
-					<span class="text-lg font-bold text-primary">
-						{{ formatMessage(commonMessages.emailLabel) }}
-					</span>
-					<span
-						v-tooltip="
-							user.email_verified
-								? formatMessage(messages.emailVerifiedTooltip)
-								: formatMessage(messages.emailNotVerifiedTooltip)
-						"
-						class="flex w-fit items-center gap-1"
-					>
-						<span>{{ user.email }}</span>
-						<CheckIcon v-if="user.email_verified" class="h-4 w-4 text-brand" />
-						<XIcon v-else class="h-4 w-4 text-red" />
-					</span>
-				</div>
-
-				<div v-else class="flex flex-col gap-1">
-					<span class="text-lg font-bold text-primary">
-						{{ formatMessage(messages.emailVerifiedLabel) }}
-					</span>
-					<span class="flex w-fit items-center gap-1">
-						<CheckIcon v-if="user.email_verified" class="h-4 w-4 text-brand" />
-						<XIcon v-else class="h-4 w-4 text-red" />
-						{{
-							user.email_verified
-								? formatMessage(commonMessages.yesLabel)
-								: formatMessage(commonMessages.noLabel)
-						}}
-					</span>
-				</div>
-
-				<div v-if="isAdminViewing" class="flex flex-col gap-1">
-					<span class="text-lg font-bold text-primary">
-						{{ formatMessage(messages.authProvidersLabel) }}
-					</span>
-					<ul class="flex flex-col gap-1 pl-4 leading-normal m-0">
-						<li v-for="provider in user.auth_providers ?? []" :key="provider">
-							<span>{{ authProviderNames[provider] ?? provider }}</span>
-							<span v-if="provider === 'discord' && user.discord_id" class="ml-1">
-								({{ user.discord_id }})
-							</span>
-							<template v-else-if="provider === 'github' && user.github_id">
-								<span class="ml-1">(</span>
-								<button
-									type="button"
-									class="m-0 appearance-none border-0 bg-transparent p-0 font-[inherit] text-link hover:underline disabled:cursor-wait disabled:opacity-70"
-									:disabled="isLoadingGithubProfile"
-									@click="openGithubProfile"
-								>
-									{{
-										isLoadingGithubProfile
-											? formatMessage(messages.loadingGithubProfileLabel)
-											: formatMessage(messages.viewGithubProfileLabel)
-									}}
-								</button>
-								<span>)</span>
-							</template>
-							<span v-else-if="provider === 'steam' && user.steam_id" class="ml-1">
-								({{ user.steam_id }})
-							</span>
-						</li>
-					</ul>
-				</div>
-
-				<div v-if="isAdminViewing" class="flex flex-col gap-1">
-					<span class="text-lg font-bold text-primary">
-						{{ formatMessage(messages.paymentMethodsLabel) }}
-					</span>
-					<span>
-						<template v-if="user.payout_data?.paypal_address">
-							Paypal ({{ user.payout_data.paypal_address }}
-							<template v-if="user.payout_data.paypal_country">
-								- {{ user.payout_data.paypal_country }}
-							</template>
-							)
-						</template>
-						<template v-if="user.payout_data?.paypal_address && user.payout_data?.venmo_handle">
-							,
-						</template>
-						<template v-if="user.payout_data?.venmo_handle">
-							Venmo ({{ user.payout_data.venmo_handle }})
-						</template>
-						<template v-if="!user.payout_data?.paypal_address && !user.payout_data?.venmo_handle">
-							—
-						</template>
-					</span>
-				</div>
-
-				<div class="flex flex-col gap-1">
-					<span class="text-lg font-bold text-primary">
-						{{ formatMessage(messages.hasPasswordLabel) }}
-					</span>
-					<span>
-						{{
-							user.has_password
-								? formatMessage(commonMessages.yesLabel)
-								: formatMessage(commonMessages.noLabel)
-						}}
-					</span>
-				</div>
-
-				<div class="flex flex-col gap-1">
-					<span class="text-lg font-bold text-primary">
-						{{ formatMessage(messages.hasTotpLabel) }}
-					</span>
-					<span>
-						{{
-							user.has_totp
-								? formatMessage(commonMessages.yesLabel)
-								: formatMessage(commonMessages.noLabel)
-						}}
-					</span>
-				</div>
-			</div>
-		</NewModal>
-
 		<NormalPage :sidebar="sidebarPosition" :full-width="variant === 'app'">
 			<template #header>
 				<UserPageHeader
 					:user="user"
 					:summary="isModrinthUser ? null : profileHeaderSummary"
-					:auth-user="auth.user.value"
-					:edit-profile-link="editProfileLink"
 					:is-modrinth-user="isModrinthUser"
 					:is-official-account="isOfficialAccount"
-					:is-self="isSelf"
-					:is-admin="isAdminViewing"
-					:is-staff="isStaffViewing"
-					:show-staff-actions="variant === 'web'"
-					:is-blocked="isBlocked"
 					:projects-count="projects.length"
 					:downloads="sumDownloads"
-					@manage-projects="openPath('/dashboard/projects')"
-					@report="reportProfile"
-					@block="handleBlockAction"
 					@copy-id="copyId"
 					@copy-permalink="copyPermalink"
-					@open-billing="openPath(`/admin/billing/${user.id}`)"
-					@open-info="openUserDetails"
-					@open-shared-instances="openPath(`/admin/shared-instances/${user.id}`)"
-					@open-analytics="
-						openPath(`/dashboard/analytics?user=${encodeURIComponent(user.username)}`)
-					"
-					@edit-user="editUserModal?.show()"
-					@toggle-lock="toggleLock"
-					@restrict="restrictUserModal?.show()"
-					@revoke-sessions="revokeSessionsModal?.show()"
-					@force-password-reset="forcePasswordResetModal?.show()"
-					@reset2fa="reset2faModal?.show()"
 				>
 					<template v-if="$slots['header-details']" #badges>
 						<slot name="header-details" :user="user" />
@@ -270,7 +50,6 @@
 					:projects="filteredProjects"
 					:layout="displayMode"
 					:link-mode="projectLinkMode"
-					:show-status="canSeeProjectStatus"
 				>
 					<template v-if="$slots['project-actions']" #actions="{ project }">
 						<slot name="project-actions" :project="project" />
@@ -281,16 +60,7 @@
 					v-if="showProjectsEmptyState"
 					:icon="BoxesIcon"
 					:heading="formatMessage(messages.profileNoProjectsLabel)"
-					:description="
-						isSelf ? formatMessage(messages.profileNoProjectsAuthDescription) : undefined
-					"
-				>
-					<template v-if="isSelf" #actions>
-						<Button type="colored" color="brand" native-type="button" @click="createProject">
-							{{ formatMessage(messages.createProjectButton) }}
-						</Button>
-					</template>
-				</EmptyState>
+				/>
 
 				<ProjectCardList
 					v-if="selectedProjectType === null || selectedProjectType === 'collection'"
@@ -336,24 +106,6 @@
 										})
 									}}
 								</div>
-								<div v-if="canSeeCollectionStatus" class="flex items-center gap-1">
-									<template v-if="collection.status === 'listed'">
-										<GlobeIcon />
-										{{ formatMessage(commonMessages.publicLabel) }}
-									</template>
-									<template v-else-if="collection.status === 'unlisted'">
-										<LinkIcon />
-										{{ formatMessage(commonMessages.unlistedLabel) }}
-									</template>
-									<template v-else-if="collection.status === 'private'">
-										<LockIcon />
-										{{ formatMessage(commonMessages.privateLabel) }}
-									</template>
-									<template v-else-if="collection.status === 'rejected'">
-										<XIcon />
-										{{ formatMessage(commonMessages.rejectedLabel) }}
-									</template>
-								</div>
 							</div>
 						</div>
 					</SmartClickable>
@@ -363,16 +115,7 @@
 					v-if="showCollectionsEmptyState"
 					:icon="LibraryIcon"
 					:heading="formatMessage(messages.profileNoCollectionsLabel)"
-					:description="
-						isSelf ? formatMessage(messages.profileNoCollectionsAuthDescription) : undefined
-					"
-				>
-					<template v-if="isSelf" #actions>
-						<Button type="colored" color="brand" native-type="button" @click="createCollection">
-							{{ formatMessage(messages.createCollectionButton) }}
-						</Button>
-					</template>
-				</EmptyState>
+				/>
 			</div>
 
 			<template #sidebar>
@@ -434,20 +177,7 @@
 </template>
 
 <script setup lang="ts">
-import type { Labrinth } from '@modrinth/api-client'
-import {
-	BanIcon,
-	BoxesIcon,
-	BoxIcon,
-	CheckIcon,
-	GlobeIcon,
-	LibraryIcon,
-	LinkIcon,
-	LockIcon,
-	SpinnerIcon,
-	UserXIcon,
-	XIcon,
-} from '@modrinth/assets'
+import { BoxesIcon, BoxIcon, LibraryIcon, UserXIcon } from '@modrinth/assets'
 import {
 	getPrimaryProjectType,
 	isModrinthUser as checkIsModrinthUser,
@@ -455,10 +185,8 @@ import {
 	UserBadge,
 } from '@modrinth/utils'
 import { useQuery, useQueryClient } from '@tanstack/vue-query'
-import { computed, ref, watch } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { computed, watch } from 'vue'
 
-import Admonition from '#ui/components/base/Admonition.vue'
 import AutoLink from '#ui/components/base/AutoLink.vue'
 import Avatar from '#ui/components/base/Avatar.vue'
 import { Button } from '#ui/components/base/buttons'
@@ -466,19 +194,13 @@ import EmptyState from '#ui/components/base/EmptyState.vue'
 import IntlFormatted from '#ui/components/base/IntlFormatted.vue'
 import NavTabs from '#ui/components/base/NavTabs.vue'
 import SmartClickable from '#ui/components/base/SmartClickable.vue'
-import NewModal from '#ui/components/modal/NewModal.vue'
 import NormalPage from '#ui/components/page/NormalPage.vue'
 import ProjectCardList from '#ui/components/project/ProjectCardList.vue'
 import ProjectList from '#ui/components/project/ProjectList.vue'
 import UserBadges from '#ui/components/user/UserBadges.vue'
 import UserPageHeader from '#ui/components/user/UserPageHeader.vue'
 import { defineMessages, useVIntl } from '#ui/composables'
-import {
-	injectAuth,
-	injectModrinthClient,
-	injectNotificationManager,
-	injectPageContext,
-} from '#ui/providers'
+import { injectPageContext } from '#ui/providers'
 import {
 	catalogProjectTypes,
 	commonMessages,
@@ -488,20 +210,10 @@ import {
 	sortProjectTypes,
 } from '#ui/utils'
 
-import EditUserModal from './components/edit-user-modal.vue'
-import ForcePasswordResetModal from './components/force-password-reset-modal.vue'
-import LockUserModal from './components/lock-user-modal.vue'
-import Reset2faModal from './components/reset-2fa-modal.vue'
-import RestrictUserModal from './components/restrict-user-modal.vue'
-import RevokeSessionsModal from './components/revoke-sessions-modal.vue'
-import { blockedUsersQueryKey, injectUserProfile } from './providers'
+import { injectUserProfile } from './providers'
 import { hasActivePride26Midas, hasPride26Badge, projectUserSorting } from './utils'
 
 type DisplayMode = 'list' | 'grid' | 'gallery'
-type ModalRef = {
-	show: () => void
-	hide: () => void
-}
 type EarlyAdopterProjectType =
 	| 'modpack'
 	| 'resourcepack'
@@ -520,9 +232,6 @@ const props = withDefaults(
 		siteUrl?: string
 		externalNavigation?: boolean
 		projectLinkMode?: 'website' | 'app'
-		editProfileLink?: string | (() => void)
-		onCreateProject?: (event?: MouseEvent) => void
-		onCreateCollection?: (event?: MouseEvent) => void
 	}>(),
 	{
 		projectType: undefined,
@@ -532,20 +241,12 @@ const props = withDefaults(
 		siteUrl: 'https://modrinth.com',
 		externalNavigation: false,
 		projectLinkMode: 'website',
-		editProfileLink: undefined,
-		onCreateProject: undefined,
-		onCreateCollection: undefined,
 	},
 )
 
 const userProfile = injectUserProfile()
-const auth = injectAuth()
 const pageContext = injectPageContext()
-const notificationManager = injectNotificationManager()
-const client = injectModrinthClient()
 const queryClient = useQueryClient()
-const route = useRoute()
-const router = useRouter()
 const { formatMessage } = useVIntl()
 const sidebarSectionClass = computed(() =>
 	props.variant === 'app'
@@ -557,58 +258,6 @@ const messages = defineMessages({
 	collectionProjectsCount: {
 		id: 'profile.collection.projects-count',
 		defaultMessage: '{count, plural, one {# project} other {# projects}}',
-	},
-	userDetailsTitle: {
-		id: 'profile.details.title',
-		defaultMessage: 'User details',
-	},
-	emailVerifiedLabel: {
-		id: 'profile.details.label.email-verified',
-		defaultMessage: 'Email verified',
-	},
-	emailVerifiedTooltip: {
-		id: 'profile.details.tooltip.email-verified',
-		defaultMessage: 'Email verified',
-	},
-	emailNotVerifiedTooltip: {
-		id: 'profile.details.tooltip.email-not-verified',
-		defaultMessage: 'Email not verified',
-	},
-	authProvidersLabel: {
-		id: 'profile.details.label.auth-providers',
-		defaultMessage: 'Auth providers',
-	},
-	viewGithubProfileLabel: {
-		id: 'profile.details.label.view-github-profile',
-		defaultMessage: 'View profile',
-	},
-	loadingGithubProfileLabel: {
-		id: 'profile.details.label.loading-github-profile',
-		defaultMessage: 'Loading...',
-	},
-	githubProfileErrorTitle: {
-		id: 'profile.details.error.github-profile-title',
-		defaultMessage: 'Unable to open GitHub profile',
-	},
-	githubProfileErrorMessage: {
-		id: 'profile.details.error.github-profile-message',
-		defaultMessage: 'The GitHub profile could not be retrieved. Please try again.',
-	},
-	githubPopupBlockedMessage: {
-		id: 'profile.details.error.github-popup-blocked',
-		defaultMessage: 'Allow pop-ups for Modrinth, then try again.',
-	},
-	paymentMethodsLabel: {
-		id: 'profile.details.label.payment-methods',
-		defaultMessage: 'Payment methods',
-	},
-	hasPasswordLabel: {
-		id: 'profile.details.label.has-password',
-		defaultMessage: 'Has password',
-	},
-	hasTotpLabel: {
-		id: 'profile.details.label.has-totp',
-		defaultMessage: 'Has TOTP',
 	},
 	bioFallbackUser: {
 		id: 'profile.bio.fallback.user',
@@ -634,25 +283,9 @@ const messages = defineMessages({
 		id: 'profile.label.no-projects',
 		defaultMessage: 'This user has no projects!',
 	},
-	profileNoProjectsAuthDescription: {
-		id: 'profile.label.no-projects-auth-description',
-		defaultMessage: "You don't have any projects yet.",
-	},
-	createProjectButton: {
-		id: 'profile.button.create-project',
-		defaultMessage: 'Create a project',
-	},
 	profileNoCollectionsLabel: {
 		id: 'profile.label.no-collections',
 		defaultMessage: 'This user has no collections!',
-	},
-	profileNoCollectionsAuthDescription: {
-		id: 'profile.label.no-collections-auth-description',
-		defaultMessage: "You don't have any collections yet.",
-	},
-	createCollectionButton: {
-		id: 'profile.button.create-collection',
-		defaultMessage: 'Create a collection',
 	},
 	userNotFoundError: {
 		id: 'profile.error.not-found',
@@ -666,71 +299,6 @@ const messages = defineMessages({
 		id: 'profile.official-account.bio',
 		defaultMessage:
 			'The official user account of Modrinth. Get support at <support-link></support-link> or via email at <email></email>',
-	},
-	blockButton: {
-		id: 'profile.button.block',
-		defaultMessage: 'Block',
-	},
-	unblockUserSuccessTitle: {
-		id: 'profile.unblock-user.success-title',
-		defaultMessage: 'User unblocked',
-	},
-	unblockUserSuccessDescription: {
-		id: 'profile.unblock-user.success-description',
-		defaultMessage: '{username} has been unblocked.',
-	},
-	unblockUserErrorTitle: {
-		id: 'profile.unblock-user.error-title',
-		defaultMessage: 'Failed to unblock user',
-	},
-	unblockUserErrorDescription: {
-		id: 'profile.unblock-user.error-description',
-		defaultMessage: 'An error occurred while unblocking this user. Please try again.',
-	},
-	blockUserTitle: {
-		id: 'profile.block-user.title',
-		defaultMessage: 'Block {username}',
-	},
-	blockUserAdmonitionTitle: {
-		id: 'profile.block-user.admonition-title',
-		defaultMessage: 'Are you sure you want to block this user?',
-	},
-	blockUserAdmonitionBody: {
-		id: 'profile.block-user.admonition-body',
-		defaultMessage:
-			'{username} will not be able to send you friend requests, invite you to shared instances or invite you to Modrinth Hosting servers.',
-	},
-	blockUserSuccessTitle: {
-		id: 'profile.block-user.success-title',
-		defaultMessage: 'User blocked',
-	},
-	blockUserSuccessDescription: {
-		id: 'profile.block-user.success-description',
-		defaultMessage: '{username} has been blocked.',
-	},
-	blockUserErrorTitle: {
-		id: 'profile.block-user.error-title',
-		defaultMessage: 'Failed to block user',
-	},
-	blockUserErrorDescription: {
-		id: 'profile.block-user.error-description',
-		defaultMessage: 'An error occurred while blocking this user. Please try again.',
-	},
-	unlockUserSuccessTitle: {
-		id: 'profile.unlock-user.success-title',
-		defaultMessage: 'Account unlocked',
-	},
-	unlockUserSuccessDescription: {
-		id: 'profile.unlock-user.success-description',
-		defaultMessage: "{username}'s account has been unlocked.",
-	},
-	unlockUserErrorTitle: {
-		id: 'profile.unlock-user.error-title',
-		defaultMessage: 'Failed to unlock account',
-	},
-	unlockUserErrorDescription: {
-		id: 'profile.unlock-user.error-description',
-		defaultMessage: 'An error occurred while unlocking this account. Please try again.',
 	},
 })
 
@@ -763,26 +331,6 @@ const collectionsQuery = useQuery({
 	placeholderData: (previousData) => previousData,
 	staleTime: 30_000,
 })
-const blockedUsersQuery = useQuery({
-	queryKey: computed(() => blockedUsersQueryKey(auth.user.value?.id)),
-	queryFn: userProfile.getBlockedUsers,
-	enabled: computed(() => Boolean(auth.user.value)),
-	staleTime: 30_000,
-})
-const viewerProjectsQuery = useQuery({
-	queryKey: computed(() => ['user', auth.user.value?.id, 'projects']),
-	queryFn: () => userProfile.getProjects(auth.user.value!.id),
-	enabled: computed(
-		() =>
-			Boolean(auth.user.value?.id) &&
-			Boolean(userQuery.data.value?.id) &&
-			auth.user.value?.id !== userQuery.data.value?.id &&
-			auth.user.value?.role !== 'admin' &&
-			auth.user.value?.role !== 'moderator',
-	),
-	staleTime: 30_000,
-})
-
 const user = computed(() => userQuery.data.value)
 const projects = computed(() => projectsQuery.data.value ?? [])
 watch(
@@ -802,10 +350,6 @@ watch(
 )
 const organizations = computed(() => organizationsQuery.data.value ?? [])
 const collections = computed(() => collectionsQuery.data.value ?? [])
-const isBlocked = computed(() =>
-	user.value ? (blockedUsersQuery.data.value ?? []).includes(user.value.id) : false,
-)
-
 const selectedProjectType = computed(() => parseProjectTypeRouteParam(props.projectType))
 
 const filteredProjects = computed(() =>
@@ -871,21 +415,6 @@ const earliestProjectByType = computed(() => {
 
 const isModrinthUser = computed(() => checkIsModrinthUser(user.value?.id))
 const isOfficialAccount = computed(() => checkIsOfficialAccount(user.value?.id))
-const isSelf = computed(() => auth.user.value?.id === user.value?.id)
-const isAdminViewing = computed(() => auth.user.value?.role === 'admin')
-const isStaffViewing = computed(
-	() => auth.user.value?.role === 'admin' || auth.user.value?.role === 'moderator',
-)
-const viewerMemberProjectIds = computed(
-	() => new Set((viewerProjectsQuery.data.value ?? []).map((project) => project.id)),
-)
-
-function canSeeProjectStatus(project: Labrinth.Projects.v3.Project) {
-	if (isSelf.value || isStaffViewing.value) return true
-	return viewerMemberProjectIds.value.has(project.id)
-}
-
-const canSeeCollectionStatus = computed(() => isSelf.value || isStaffViewing.value)
 const hasMidas = computed(
 	() => Boolean((user.value?.badges ?? 0) & UserBadge.MIDAS) || hasActivePride26Midas(user.value),
 )
@@ -900,18 +429,6 @@ const showCollectionsEmptyState = computed(
 )
 
 const normalizedSiteUrl = computed(() => props.siteUrl.replace(/\/$/, ''))
-const editProfileLink = computed(() => props.editProfileLink ?? linkTarget('/settings/profile'))
-
-const authProviderNames = {
-	github: 'GitHub',
-	discord: 'Discord',
-	microsoft: 'Microsoft',
-	gitlab: 'GitLab',
-	google: 'Google',
-	steam: 'Steam',
-	paypal: 'PayPal',
-}
-const isLoadingGithubProfile = ref(false)
 
 function externalUrl(path: string): string {
 	return `${normalizedSiteUrl.value}${path.startsWith('/') ? path : `/${path}`}`
@@ -920,15 +437,6 @@ function externalUrl(path: string): string {
 function linkTarget(path: string): string | (() => void) {
 	if (!props.externalNavigation) return path
 	return () => pageContext.openExternalUrl(externalUrl(path))
-}
-
-function openPath(path: string): void {
-	const target = linkTarget(path)
-	if (typeof target === 'function') {
-		target()
-	} else {
-		void router.push(target)
-	}
 }
 
 function organizationLink(slug: string): string | (() => void) {
@@ -949,78 +457,6 @@ async function copyPermalink(): Promise<void> {
 	}
 }
 
-async function openGithubProfile() {
-	const githubId = user.value?.github_id
-	if (!githubId || isLoadingGithubProfile.value) return
-
-	const profileWindow = window.open('about:blank', '_blank')
-	if (!profileWindow) {
-		notificationManager.addNotification({
-			type: 'error',
-			title: formatMessage(messages.githubProfileErrorTitle),
-			text: formatMessage(messages.githubPopupBlockedMessage),
-		})
-		return
-	}
-
-	profileWindow.opener = null
-	isLoadingGithubProfile.value = true
-
-	try {
-		const githubUser = await client.request<{ login?: string }>(`/${githubId}`, {
-			api: 'https://api.github.com',
-			version: 'user',
-			method: 'GET',
-			headers: { 'Content-Type': '' },
-			skipAuth: true,
-		})
-
-		if (!githubUser?.login) {
-			throw new Error('GitHub user response did not include a login')
-		}
-
-		profileWindow.location.replace(`https://github.com/${encodeURIComponent(githubUser.login)}`)
-	} catch (error) {
-		profileWindow.close()
-		console.error('Failed to retrieve GitHub profile:', error)
-		notificationManager.addNotification({
-			type: 'error',
-			title: formatMessage(messages.githubProfileErrorTitle),
-			text: formatMessage(messages.githubProfileErrorMessage),
-		})
-	} finally {
-		isLoadingGithubProfile.value = false
-	}
-}
-
-function reportProfile(): void {
-	if (!user.value) return
-	const reportPath = `/report?item=user&itemID=${encodeURIComponent(user.value.id)}`
-	if (props.externalNavigation) {
-		pageContext.openExternalUrl(externalUrl(reportPath))
-	} else if (auth.user.value) {
-		void router.push(reportPath)
-	} else {
-		void auth.requestSignIn(route.fullPath)
-	}
-}
-
-function createProject(event?: MouseEvent): void {
-	if (props.onCreateProject) {
-		props.onCreateProject(event)
-	} else {
-		openPath('/dashboard/projects')
-	}
-}
-
-function createCollection(event?: MouseEvent): void {
-	if (props.onCreateCollection) {
-		props.onCreateCollection(event)
-	} else {
-		openPath('/dashboard/collections')
-	}
-}
-
 async function retryQueries(): Promise<void> {
 	await Promise.allSettled([
 		userQuery.refetch(),
@@ -1028,128 +464,5 @@ async function retryQueries(): Promise<void> {
 		organizationsQuery.refetch(),
 		collectionsQuery.refetch(),
 	])
-}
-
-const userDetailsModal = ref<ModalRef | null>(null)
-const editUserModal = ref<InstanceType<typeof EditUserModal> | null>(null)
-const lockUserModal = ref<InstanceType<typeof LockUserModal> | null>(null)
-const forcePasswordResetModal = ref<InstanceType<typeof ForcePasswordResetModal> | null>(null)
-const reset2faModal = ref<InstanceType<typeof Reset2faModal> | null>(null)
-const restrictUserModal = ref<InstanceType<typeof RestrictUserModal> | null>(null)
-const blockUserModal = ref<ModalRef | null>(null)
-const revokeSessionsModal = ref<InstanceType<typeof RevokeSessionsModal> | null>(null)
-const isBlockingUser = ref(false)
-const isUnblockingUser = ref(false)
-
-function openUserDetails(): void {
-	userDetailsModal.value?.show()
-}
-
-async function handleBlockAction(): Promise<void> {
-	if (!auth.user.value) {
-		await auth.requestSignIn(route.fullPath)
-		return
-	}
-
-	if (isBlocked.value) {
-		await unblockCurrentUser()
-		return
-	}
-
-	blockUserModal.value?.show()
-}
-
-async function confirmBlockUser(): Promise<void> {
-	if (!user.value || isBlockingUser.value) return
-
-	const blockedUser = user.value
-	const authUserId = auth.user.value?.id
-	isBlockingUser.value = true
-	try {
-		await userProfile.blockUser(blockedUser.id)
-		queryClient.setQueryData<Labrinth.BlockedUsers.v3.BlockedUserId[]>(
-			blockedUsersQueryKey(authUserId),
-			(blockedUsers = []) =>
-				blockedUsers.includes(blockedUser.id) ? blockedUsers : [...blockedUsers, blockedUser.id],
-		)
-		blockUserModal.value?.hide()
-		notificationManager.addNotification({
-			type: 'success',
-			title: formatMessage(messages.blockUserSuccessTitle),
-			text: formatMessage(messages.blockUserSuccessDescription, {
-				username: blockedUser.username,
-			}),
-		})
-	} catch {
-		notificationManager.addNotification({
-			type: 'error',
-			title: formatMessage(messages.blockUserErrorTitle),
-			text: formatMessage(messages.blockUserErrorDescription),
-		})
-	} finally {
-		isBlockingUser.value = false
-	}
-}
-
-async function unblockCurrentUser(): Promise<void> {
-	if (!user.value || isUnblockingUser.value) return
-
-	const blockedUser = user.value
-	const authUserId = auth.user.value?.id
-	isUnblockingUser.value = true
-	try {
-		await userProfile.unblockUser(blockedUser.id)
-		queryClient.setQueryData<Labrinth.BlockedUsers.v3.BlockedUserId[]>(
-			blockedUsersQueryKey(authUserId),
-			(blockedUsers = []) => blockedUsers.filter((userId) => userId !== blockedUser.id),
-		)
-		notificationManager.addNotification({
-			type: 'success',
-			title: formatMessage(messages.unblockUserSuccessTitle),
-			text: formatMessage(messages.unblockUserSuccessDescription, {
-				username: blockedUser.username,
-			}),
-		})
-	} catch {
-		notificationManager.addNotification({
-			type: 'error',
-			title: formatMessage(messages.unblockUserErrorTitle),
-			text: formatMessage(messages.unblockUserErrorDescription),
-		})
-	} finally {
-		isUnblockingUser.value = false
-	}
-}
-
-async function toggleLock(): Promise<void> {
-	if (!user.value) return
-
-	if (!user.value.lock) {
-		lockUserModal.value?.show()
-		return
-	}
-
-	const lockedUser = user.value
-	try {
-		await client.labrinth.moderation_internal.unlockUser(lockedUser.id)
-		await Promise.all(
-			[...new Set([props.userId, lockedUser.id])].map((id) =>
-				queryClient.invalidateQueries({ queryKey: ['user', id] }),
-			),
-		)
-		notificationManager.addNotification({
-			type: 'success',
-			title: formatMessage(messages.unlockUserSuccessTitle),
-			text: formatMessage(messages.unlockUserSuccessDescription, {
-				username: lockedUser.username,
-			}),
-		})
-	} catch {
-		notificationManager.addNotification({
-			type: 'error',
-			title: formatMessage(messages.unlockUserErrorTitle),
-			text: formatMessage(messages.unlockUserErrorDescription),
-		})
-	}
 }
 </script>

@@ -15,7 +15,7 @@ use crate::state::{
     ProjectType, ReleaseChannel, TeamMember, Version, VersionEnvironment,
     VersionV3,
 };
-use crate::util::fetch::{DownloadMeta, DownloadReason, FetchSemaphore};
+use crate::util::fetch::FetchSemaphore;
 use crate::{ErrorKind, State};
 use anyhow::{Context, bail};
 use dashmap::DashMap;
@@ -476,7 +476,6 @@ async fn linked_modpack_selection(
     };
     match get_modpack_identifiers(
         &version_id,
-        &resolved.content_set,
         state,
         &state.pool,
         &state.api_semaphore,
@@ -1397,10 +1396,6 @@ fn linked_modpack_ids(link: &InstanceLink) -> Option<(String, String)> {
             version_id: Some(version_id),
             ..
         } => Some((project_id.clone(), version_id.clone())),
-        InstanceLink::SharedInstance {
-            modpack_project_id: Some(project_id),
-            modpack_version_id: Some(version_id),
-        } => Some((project_id.clone(), version_id.clone())),
         _ => None,
     }
 }
@@ -1415,10 +1410,6 @@ fn linked_modpack_source_kind(
         InstanceLink::ServerProjectModpack { .. } => {
             Some(ContentSourceKind::ServerProject)
         }
-        InstanceLink::SharedInstance {
-            modpack_project_id: Some(_),
-            modpack_version_id: Some(_),
-        } => Some(ContentSourceKind::ModrinthModpack),
         _ => None,
     }
 }
@@ -1544,7 +1535,6 @@ async fn get_cached_modpack_identifiers(
 
 async fn get_modpack_identifiers(
     version_id: &str,
-    content_set: &ContentSet,
     state: &State,
     pool: &SqlitePool,
     fetch_semaphore: &FetchSemaphore,
@@ -1603,18 +1593,11 @@ async fn get_modpack_identifiers(
         .ok_or(ErrorKind::InputError(format!(
             "no files found for modpack version {version_id}"
         )))?;
-    let download_meta = DownloadMeta {
-        reason: DownloadReason::Modpack,
-        game_version: content_set.game_version.clone(),
-        loader: content_set.loader.as_str().to_string(),
-        dependent_on: Some(version_id.to_string()),
-    };
     let mrpack_file = crate::util::fetch::fetch_content_file(
         state,
         &[&primary_file.url],
         primary_file.hashes.get("sha512").map(String::as_str),
         Some(u64::from(primary_file.size)),
-        Some(&download_meta),
         None,
     )
     .await?;

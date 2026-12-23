@@ -12,7 +12,6 @@ import {
 	injectNotificationManager,
 	type ManagedContentModal,
 	type UpdateAllSelection,
-	useDebugLogger,
 	useVIntl,
 } from '@modrinth/ui'
 import { useIsMutating, useMutation, useQuery, useQueryClient } from '@tanstack/vue-query'
@@ -20,16 +19,13 @@ import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 
 import type SyncedContentModal from '@/components/ui/instance/SyncedContentModal.vue'
-import { useManagedContentPolicy } from '@/composables/instances/use-managed-content-policy'
 import { useSyncedPackActions } from '@/composables/instances/use-synced-pack-actions'
 import { useAppEvent } from '@/composables/use-app-event'
 import { useAppSettings } from '@/composables/use-app-settings.ts'
 import { injectInstancePage } from '@/features/instances/instance-context'
 import { instanceContentQueryOptions, instanceKeys } from '@/features/instances/queries'
-import { injectSharedInstance } from '@/features/instances/shared-instance-context'
 import { get_version_many } from '@/helpers/cache.js'
 import { install_bulk_update_content } from '@/helpers/install'
-import { get_shared_instance_publish_preview } from '@/helpers/instance'
 import { loadInstanceContentData } from '@/helpers/instance-content'
 import type { CacheBehaviour } from '@/helpers/types'
 import { highlightModInInstance } from '@/helpers/utils.js'
@@ -45,10 +41,6 @@ import { useContentUpload } from './use-content-upload'
 import { useManagedContent } from './use-managed-content'
 
 const messages = defineMessages({
-	lockedContent: {
-		id: 'app.instance.mods.locked-content',
-		defaultMessage: 'Content in locked instances cannot be changed.',
-	},
 	freezeContent: {
 		id: 'app.instance.mods.freeze-content',
 		defaultMessage: 'Freeze version',
@@ -73,23 +65,12 @@ export function useInstanceContentManager() {
 		injectContentInstall()
 	const route = useRoute()
 	const queryClient = useQueryClient()
-	const debug = useDebugLogger('Mods:ContentUpdate')
 	const appSettings = useAppSettings()
 	const skipNonEssentialWarnings = computed(() => appSettings.skipNonEssentialWarnings)
 
 	const instancePage = injectInstancePage()
-	const sharedInstanceState = injectSharedInstance()
 	const instance = instancePage.instance
-	const policy = useManagedContentPolicy(computed(() => instance.value))
-	const {
-		isManagedModpack: isSharedMember,
-		isContentLocked,
-		canMutateContent,
-		canUpdateContent: canUpdateProject,
-	} = policy
-
 	const isInstanceBusy = computed(() => instance.value?.install_stage !== 'installed')
-	const showSharedContentFilter = computed(() => instance.value.shared_instance?.role === 'member')
 
 	const syncedContentModal = ref<InstanceType<typeof SyncedContentModal>>()
 	const managedContentModal = ref<InstanceType<typeof ManagedContentModal> | null>()
@@ -123,33 +104,28 @@ export function useInstanceContentManager() {
 		await managedState.refreshManagedContentItems(cacheBehaviour)
 	}
 
-	async function reconcileSharedInstancePublishState() {
-		if (instance.value.shared_instance?.role !== 'owner') return
-		await get_shared_instance_publish_preview(instance.value.id).catch((error) => {
-			debug('Failed to reconcile shared instance publish state', { error })
-		})
-	}
-
 	const operations = useContentOperations((fileName, state) =>
 		managedContentModal.value?.updateItem(fileName, state),
 	)
 
-	const packActions = useSyncedPackActions(instance, syncedContentModal, canMutateContent, () =>
+	const packActions = useSyncedPackActions(instance, syncedContentModal, () =>
 		refreshContentState('must_revalidate'),
 	)
 
 	const mutations = useContentMutations({
 		instance,
 		operations,
-		canMutateContent,
 		managedContentModal,
 		deleteSyncedItem: packActions.deleteSyncedItem,
 		refreshContentState,
-		reconcileSharedInstancePublishState,
 	})
 
+	function canUpdateProject(item: ContentItem) {
+		return !!item.file_path && !!item.has_update && !!item.update_version_id
+	}
+
 	function canChangeContentVersion(item: ContentItem) {
-		return canMutateContent(item) && !item.locked
+		return !item.locked
 	}
 
 	const updater = useContentUpdater({
@@ -171,14 +147,10 @@ export function useInstanceContentManager() {
 	const managedState = useManagedContent({
 		instance,
 		instancePage,
-		sharedInstanceState,
-		policy,
 		contentData,
 		installedItems,
 		isInstanceBusy,
 		isModpackUpdating: updater.isModpackUpdating,
-		setEnabled: mutations.setEnabled,
-		reconcileSharedInstancePublishState,
 		refetchContent,
 		fetchProjectVersions: updater.fetchProjectVersions,
 		installModpackVersion: updater.installModpackVersion,
@@ -319,17 +291,15 @@ export function useInstanceContentManager() {
 				},
 			})
 		}
-		if (canMutateContent(item)) {
-			options.push(
-				{ type: 'divider' },
-				{
-					id: item.locked ? 'unfreeze-content' : 'freeze-content',
-					label: formatMessage(item.locked ? messages.unfreezeContent : messages.freezeContent),
-					icon: item.locked ? LockOpenIcon : LockIcon,
-					action: () => mutations.setFrozen(item, !item.locked),
-				},
-			)
-		}
+		options.push(
+			{ type: 'divider' },
+			{
+				id: item.locked ? 'unfreeze-content' : 'freeze-content',
+				label: formatMessage(item.locked ? messages.unfreezeContent : messages.freezeContent),
+				icon: item.locked ? LockOpenIcon : LockIcon,
+				action: () => mutations.setFrozen(item, !item.locked),
+			},
+		)
 		return options
 	}
 
@@ -352,14 +322,11 @@ export function useInstanceContentManager() {
 		})),
 		busy: computed(() => (isInstanceBusy.value || packActions.isPending.value ? {} : null)),
 		permissions: (item) => ({
-			toggle: canMutateContent(item),
-			remove: canMutateContent(item),
+			toggle: true,
+			remove: true,
 			changeVersion: canChangeContentVersion(item),
 		}),
-		canAdd: computed(() => !isContentLocked.value),
-		addDeniedReason: formatMessage(messages.lockedContent),
-		warn: (action, targets) =>
-			action === 'remove' ? policy.deleteWarning(targets) : policy.disableWarning(targets),
+		canAdd: ref(true),
 		confirm,
 		skipOptionalConfirms: skipNonEssentialWarnings,
 		setEnabled: (targets, enabled) => mutations.setEnabled(targets, enabled),
@@ -371,7 +338,7 @@ export function useInstanceContentManager() {
 		applyUpdates,
 		updatesRunInBackground: true,
 		browse: (type) => {
-			if (!instance.value || instance.value.content_locked) return
+			if (!instance.value) return
 			void instancePage.browseContent(type ?? contentTypes.value[0])
 		},
 		upload: () => void upload.upload(),
@@ -394,7 +361,6 @@ export function useInstanceContentManager() {
 		groups: useInstanceContentGroups(() => instance.value.id),
 		persistKey: instance.value.id,
 		searchQueryParam: 'q',
-		showSharedContentFilter,
 	}
 
 	const handledInstallRevision = ref(0)
@@ -466,15 +432,13 @@ export function useInstanceContentManager() {
 		loading,
 		highlightedItemId,
 		isInstanceBusy,
-		isContentLocked,
-		isSharedMember,
 		isServerInstance: instancePage.isServerInstance,
 		isBlocking: operations.isBlocking,
-		policy,
 		syncedContentModal,
 		managedContentModal,
 		canChangeContentVersion,
 		managedState,
+		setEnabled: mutations.setEnabled,
 		upload,
 		menu,
 	}

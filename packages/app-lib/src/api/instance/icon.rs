@@ -200,21 +200,6 @@ pub async fn edit_generated_icon_if_empty(
         return Ok(None);
     }
 
-    if let Err(error) = super::shared::sync_shared_instance_icon(
-        instance_id,
-        Some(&icon_path),
-        Some(&config),
-        &state,
-    )
-    .await
-    {
-        tracing::warn!(
-            instance_id,
-            error = %error,
-            "Failed to sync shared instance icon"
-        );
-    }
-
     emit_instance(&instance.id, InstancePayloadType::Edited).await?;
 
     Ok(Some(icon_path))
@@ -382,21 +367,6 @@ async fn apply_instance_icon(
         state,
     )
     .await?;
-
-    if let Err(error) = super::shared::sync_shared_instance_icon(
-        instance_id,
-        icon_path.as_deref(),
-        icon_config.as_ref(),
-        state,
-    )
-    .await
-    {
-        tracing::warn!(
-            instance_id,
-            error = %error,
-            "Failed to sync shared instance icon"
-        );
-    }
 
     emit_instance(&instance.id, InstancePayloadType::Edited).await?;
 

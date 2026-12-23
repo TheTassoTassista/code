@@ -5,18 +5,9 @@ import { createContext } from '.'
 export interface PageContext {
 	// pages may render sidebar content in #sidebar-teleport-target instead of in the main layout when true
 	hierarchicalSidebarAvailable: Ref<boolean>
-	showAds: Ref<boolean>
-	adConsentAvailable: Ref<boolean>
 	floatingActionBarOffsets?: {
 		left: Ref<string> | ComputedRef<string>
 		right: Ref<string> | ComputedRef<string>
-	}
-	intercomBubble?: {
-		width: Ref<number> | ComputedRef<number>
-		horizontalPadding: Ref<number> | ComputedRef<number>
-		requestHorizontalPadding?: (id: symbol, padding: number | null) => void
-		requestVerticalClearance: (id: symbol, clearance: number | null) => void
-		requestHidden?: (id: symbol, hidden: boolean) => void
 	}
 	featureFlags?: {
 		serverRamAsBytesAlwaysOn?: Ref<boolean>

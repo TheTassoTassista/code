@@ -73,18 +73,6 @@ export class LabrinthVersionsV2Module extends AbstractModule {
 		})
 	}
 
-	public async getVersionFromFileHash(
-		hash: string,
-		algorithm: keyof Labrinth.Versions.v2.VersionFileHash,
-	): Promise<Labrinth.Versions.v2.Version> {
-		return this.client.request<Labrinth.Versions.v2.Version>(`/version_file/${hash}`, {
-			api: 'labrinth',
-			version: 2,
-			method: 'GET',
-			params: { algorithm },
-		})
-	}
-
 	/**
 	 * Get multiple versions by IDs (v2)
 	 *
@@ -109,51 +97,6 @@ export class LabrinthVersionsV2Module extends AbstractModule {
 				ids: JSON.stringify(ids),
 				...(options?.include_changelog === false ? { include_changelog: 'false' } : {}),
 			},
-		})
-	}
-
-	/**
-	 * Get a version from a project by version ID or number (v2)
-	 *
-	 * @param projectId - Project ID or slug
-	 * @param versionId - Version ID or version number
-	 * @returns Promise resolving to the v2 version data
-	 *
-	 * @example
-	 * ```typescript
-	 * const version = await client.labrinth.versions_v2.getVersionFromIdOrNumber('sodium', 'DXtmvS8i')
-	 * const versionByNumber = await client.labrinth.versions_v2.getVersionFromIdOrNumber('sodium', '0.4.12')
-	 * ```
-	 */
-	public async getVersionFromIdOrNumber(
-		projectId: string,
-		versionId: string,
-	): Promise<Labrinth.Versions.v2.Version> {
-		return this.client.request<Labrinth.Versions.v2.Version>(
-			`/project/${projectId}/version/${versionId}`,
-			{
-				api: 'labrinth',
-				version: 2,
-				method: 'GET',
-			},
-		)
-	}
-
-	/**
-	 * Delete a version by ID (v2)
-	 *
-	 * @param versionId - Version ID
-	 *
-	 * @example
-	 * ```typescript
-	 * await client.labrinth.versions_v2.deleteVersion('DXtmvS8i')
-	 * ```
-	 */
-	public async deleteVersion(versionId: string): Promise<void> {
-		return this.client.request(`/version/${versionId}`, {
-			api: 'labrinth',
-			version: 2,
-			method: 'DELETE',
 		})
 	}
 }

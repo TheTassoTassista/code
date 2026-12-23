@@ -2,9 +2,6 @@
   "app.action-bar.downloading-java": {
     "message": "Laddar ner Java {version}"
   },
-  "app.action-bar.downloading-update": {
-    "message": "Laddar ner uppdatering"
-  },
   "app.action-bar.downloads": {
     "message": "Nedladdningar"
   },
@@ -89,9 +86,6 @@
   "app.action-bar.install.unknown-instance": {
     "message": "Okänd instans"
   },
-  "app.action-bar.install.updating-shared-content": {
-    "message": "Uppdaterar delat innehåll"
-  },
   "app.action-bar.make-primary-instance": {
     "message": "Gör till primärinstans"
   },
@@ -104,9 +98,6 @@
   "app.action-bar.primary-instance": {
     "message": "Primärinstans"
   },
-  "app.action-bar.reload-to-update": {
-    "message": "Uppdatera (ladda om)"
-  },
   "app.action-bar.show-downloads": {
     "message": "Visa aktiva nedladdningar"
   },
@@ -116,9 +107,6 @@
   "app.action-bar.stop-instance": {
     "message": "Avsluta instans"
   },
-  "app.action-bar.update": {
-    "message": "Uppdatera"
-  },
   "app.action-bar.view-active-downloads": {
     "message": "Visa aktiva nedladdningar"
   },
@@ -127,21 +115,6 @@
   },
   "app.action-bar.view-logs": {
     "message": "Visa loggar"
-  },
-  "app.ads-consent.accept": {
-    "message": "Godkänn alla"
-  },
-  "app.ads-consent.body": {
-    "message": "Annonser gör Modrinth möjligt och finansierar utbetalningar till skapare. Våra partner kan lagra eller komma åt kakor i appen för att rikta annonser och mäta statistik."
-  },
-  "app.ads-consent.manage": {
-    "message": "Hantera inställningar"
-  },
-  "app.ads-consent.reject": {
-    "message": "Avvisa alla"
-  },
-  "app.ads-consent.title": {
-    "message": "Din integritet och hur annonser stödjer Modrinth"
   },
   "app.appearance-settings.compact-mode.description": {
     "message": "Visa biblioteksinstanser i en kompakt radlayout."
@@ -209,9 +182,6 @@
   "app.behavior-settings.hidden-instances.more-options": {
     "message": "Fler alternativ"
   },
-  "app.behavior-settings.hidden-instances.not-installed": {
-    "message": "Inte installerad"
-  },
   "app.behavior-settings.hidden-instances.title": {
     "message": "Dolda instanser"
   },
@@ -223,15 +193,6 @@
   },
   "app.behavior-settings.startup-and-navigation.title": {
     "message": "Uppstart och navigering"
-  },
-  "app.behavior-settings.sync-across-devices.description": {
-    "message": "Använd de här beteendeinställningarna överallt där du är inloggad. Stäng av det här för att ha andra inställningar på den här enheten."
-  },
-  "app.behavior-settings.sync-across-devices.signed-out-tooltip": {
-    "message": "Logga in på ett Modrinth-konto för att synkronisera inställningar."
-  },
-  "app.behavior-settings.sync-across-devices.title": {
-    "message": "Synkronisera beteende mellan enheter"
   },
   "app.browse.add-servers-to-instance": {
     "message": "Lägger till server till instans"
@@ -277,9 +238,6 @@
   },
   "app.browse.project-type.mods": {
     "message": "Moddar"
-  },
-  "app.browse.project-type.plugins": {
-    "message": "Plugins"
   },
   "app.browse.project-type.resource-packs": {
     "message": "Resurspaket"
@@ -383,12 +341,6 @@
   "app.download-manager.resume": {
     "message": "Fortsätt installation"
   },
-  "app.download-manager.shared-instance": {
-    "message": "Delad instans"
-  },
-  "app.download-manager.shared-instance-update": {
-    "message": "Delad instansuppdatering"
-  },
   "app.download-manager.show-tasks": {
     "message": "Visa arbetsuppgifter"
   },
@@ -467,29 +419,8 @@
   "app.features-settings.sidebar.title": {
     "message": "Sidofält"
   },
-  "app.features-settings.sync-across-devices.description": {
-    "message": "Använd dessa funktions inställningar överallt du är inloggad. Stäng av detta för att hålla inställningar separerade för denna enhet."
-  },
-  "app.features-settings.sync-across-devices.signed-out-tooltip": {
-    "message": "Signera in till ett Modrinth konto för att synka inställningar."
-  },
-  "app.features-settings.sync-across-devices.title": {
-    "message": "Synka funktioner mellan enheter"
-  },
-  "app.file-download.canceling": {
-    "message": "Avbryter nedladdning…"
-  },
-  "app.file-download.preparing": {
-    "message": "Förbereder nedladdning…"
-  },
-  "app.file-download.waiting": {
-    "message": "Väntar på servern…"
-  },
   "app.home.jump-back-in.actions.label": {
     "message": "Instansåtgärder"
-  },
-  "app.home.jump-back-in.instance-locked": {
-    "message": "Den här instansen har låsts"
   },
   "app.home.jump-back-in.instance-open": {
     "message": "Instansen är redan öppen"
@@ -505,18 +436,6 @@
   },
   "app.home.jump-back-in.title": {
     "message": "Hoppa in"
-  },
-  "app.hosting.update-required.description": {
-    "message": "Du behöver uppdatera för att använda Modrinth Hosting genom Modrinth App"
-  },
-  "app.hosting.update-required.download": {
-    "message": "Ladda ner för att uppdatera"
-  },
-  "app.hosting.update-required.rinthbot-alt": {
-    "message": "Exalterad Modrinth-bot"
-  },
-  "app.hosting.update-required.title": {
-    "message": "Modrinth App-uppdatering krävs"
   },
   "app.install.phase.downloading_content": {
     "message": "Laddar ner innehåll"
@@ -605,42 +524,6 @@
   "app.instance.add-server.title": {
     "message": "Lägg till server till instansen"
   },
-  "app.instance.admonitions.shared-instance.added-label": {
-    "message": "Tillagd"
-  },
-  "app.instance.admonitions.shared-instance.changes-body": {
-    "message": "Din lokala instans ligger före användarna du delar den med."
-  },
-  "app.instance.admonitions.shared-instance.changes-header": {
-    "message": "Dina ändringar har inte delats än"
-  },
-  "app.instance.admonitions.shared-instance.owner-update-button": {
-    "message": "Ladda ner uppdatering"
-  },
-  "app.instance.admonitions.shared-instance.owner-update-header": {
-    "message": "Uppdatering tillgänglig"
-  },
-  "app.instance.admonitions.shared-instance.publish-button": {
-    "message": "Ge ut en uppdatering"
-  },
-  "app.instance.admonitions.shared-instance.publishing-button": {
-    "message": "Ger ut..."
-  },
-  "app.instance.admonitions.shared-instance.removed-label": {
-    "message": "Borttagen"
-  },
-  "app.instance.admonitions.shared-instance.review-admonition-header": {
-    "message": "Ge ut en uppdatering"
-  },
-  "app.instance.admonitions.shared-instance.review-description": {
-    "message": "Granska innehållsändringarna som kommer delas med alla som använder den här instansen."
-  },
-  "app.instance.admonitions.shared-instance.review-header": {
-    "message": "Granskar ändringar"
-  },
-  "app.instance.admonitions.shared-instance.reviewing-button": {
-    "message": "Granskar..."
-  },
   "app.instance.card.icon-alt": {
     "message": "Instans ikon"
   },
@@ -710,9 +593,6 @@
   "app.instance.mods.freeze-content": {
     "message": "Frys version"
   },
-  "app.instance.mods.locked-content": {
-    "message": "Innehåll i låsta instanser kan inte ändras."
-  },
   "app.instance.mods.project-was-added": {
     "message": "\"{name}\" lades till"
   },
@@ -724,126 +604,6 @@
   },
   "app.instance.navigation.back-to-instance": {
     "message": "Tillbaka till instans"
-  },
-  "app.instance.server.offline.launch-anyway": {
-    "message": "Kör ändå"
-  },
-  "app.instance.server.offline.title": {
-    "message": "Servern är offline"
-  },
-  "app.instance.server.status.unknown": {
-    "message": "Status okänd"
-  },
-  "app.instance.share.empty.description": {
-    "message": "Du kan dela denna instansen med dina vänner!"
-  },
-  "app.instance.share.empty.heading": {
-    "message": "Inga inbjudna vänner"
-  },
-  "app.instance.share.empty.invite-friends-button": {
-    "message": "Bjud in vänner"
-  },
-  "app.instance.share.invite-friends": {
-    "message": "Bjud in vänner"
-  },
-  "app.instance.share.invite-modal.heading": {
-    "message": "Dela {name}"
-  },
-  "app.instance.share.invite-modal.user-limit-reached": {
-    "message": "Instansen har nått gränsen på {limit} användare."
-  },
-  "app.instance.share.limit-reached.description": {
-    "message": "Du har redan delat upp till gränsen, {limit} av instanser."
-  },
-  "app.instance.share.limit-reached.manage-button": {
-    "message": "Hantera delade instanser"
-  },
-  "app.instance.share.locked.empty-description-prefix": {
-    "message": "Du behöver logga in som"
-  },
-  "app.instance.share.locked.empty-description-suffix": {
-    "message": "för att komma åt den här sidan."
-  },
-  "app.instance.share.locked.linked-account-fallback": {
-    "message": "det länkade kontot"
-  },
-  "app.instance.share.locked.signed-out-heading": {
-    "message": "Inte inloggad"
-  },
-  "app.instance.share.locked.wrong-account-heading": {
-    "message": "Fel konto"
-  },
-  "app.instance.share.remove-user-modal.effect-access": {
-    "message": "De kommer inte längre att få uppdateringar för den här delade instansen"
-  },
-  "app.instance.share.remove-user-modal.effect-installed-copy": {
-    "message": "Alla kopior de redan har installerat kommer vara kvar på deras enhet"
-  },
-  "app.instance.share.remove-user-modal.effect-invite-again": {
-    "message": "Du kan bjuda in dem igen senare"
-  },
-  "app.instance.share.remove-user-modal.effect-last-user": {
-    "message": "Detta är den sista användaren, delning kommer avaktiveras för den här instansen"
-  },
-  "app.instance.share.remove-user-modal.effects-label": {
-    "message": "Vad händer?"
-  },
-  "app.instance.share.remove-user-modal.header": {
-    "message": "Återkalla åtkomst"
-  },
-  "app.instance.share.remove-user-modal.remove-button": {
-    "message": "Återkalla åtkomst"
-  },
-  "app.instance.share.remove-user-modal.user-avatar-alt": {
-    "message": "{username}s avatar"
-  },
-  "app.instance.share.remove-user-modal.warning-body": {
-    "message": "Återkallar du {username}s åtkomst till den här delade instansen kommer du behöva bjuda in hen igen innan hen kan få uppdateringar."
-  },
-  "app.instance.share.sign-in.button": {
-    "message": "Logga in"
-  },
-  "app.instance.share.unable-to-connect.description": {
-    "message": "Delade instanser-tjänsten är inte tillgänglig för tillfället, vänligen försök igen senare"
-  },
-  "app.instance.share.unable-to-connect.heading": {
-    "message": "Kunde inte ansluta"
-  },
-  "app.instance.share.unlink.body": {
-    "message": "Du måste avlänka detta modpaket för att dela din instans"
-  },
-  "app.instance.share.unlink.header": {
-    "message": "Delning kräver avlänkning"
-  },
-  "app.instance.shared-instance-already-installed.body": {
-    "message": "Denna delade instansen är redan installerad som <bold>{instanceName}</bold>. Är du säker på att du vill installera en till kopia?"
-  },
-  "app.instance.shared-instance-already-installed.header": {
-    "message": "Delad instans redan installerad"
-  },
-  "app.instance.shared-instance-already-installed.install-anyway": {
-    "message": "Installera ändå"
-  },
-  "app.instance.shared-instance-already-installed.instance": {
-    "message": "Instans"
-  },
-  "app.instance.shared-instance-wrong-account.fallback-username": {
-    "message": "det länkade kontot"
-  },
-  "app.instance.shared-instance-wrong-account.owner-admonition-body-v2": {
-    "message": "för att hantera denna delade instans. Du kommer inte ge ut uppdateringar till användare."
-  },
-  "app.instance.shared-instance-wrong-account.sign-in-as-label": {
-    "message": "Logga in som"
-  },
-  "app.instance.shared-instance-wrong-account.signed-out-header": {
-    "message": "Du behöver logga in på Modrinth"
-  },
-  "app.instance.shared-instance-wrong-account.user-admonition-body-v2": {
-    "message": "för att få uppdateringar till den här delade instansen."
-  },
-  "app.instance.shared-instance-wrong-account.warning-header": {
-    "message": "Du använder fel Modrinth-konto"
   },
   "app.instance.shortcut.created": {
     "message": "Genväg skapad"
@@ -862,9 +622,6 @@
   },
   "app.instance.tab.screenshots": {
     "message": "Skärmdumpar"
-  },
-  "app.instance.tab.share": {
-    "message": "Dela"
   },
   "app.instance.worlds.add-server": {
     "message": "Lägg till server"
@@ -1007,24 +764,6 @@
   "app.library.filter.loader": {
     "message": "Läsare"
   },
-  "app.library.filter.owner": {
-    "message": "Ägare"
-  },
-  "app.library.filter.owner.me": {
-    "message": "Du"
-  },
-  "app.library.filter.owner.others": {
-    "message": "Andra"
-  },
-  "app.library.filter.sharing": {
-    "message": "Delning"
-  },
-  "app.library.filter.sharing.not-shared": {
-    "message": "Inte delad"
-  },
-  "app.library.filter.sharing.shared": {
-    "message": "Delad"
-  },
   "app.library.group-by.custom-group": {
     "message": "Anpassad grupp"
   },
@@ -1127,9 +866,6 @@
   "app.library.instance.action.hide-from-library": {
     "message": "Göm från bibliotek"
   },
-  "app.library.instance.action.leave": {
-    "message": "Lämna"
-  },
   "app.library.instance.action.open-folder": {
     "message": "Öppna mapp"
   },
@@ -1148,12 +884,6 @@
   "app.library.instance.action.stop": {
     "message": "Stoppa"
   },
-  "app.library.instance.action.unpublish": {
-    "message": "Avpublicera"
-  },
-  "app.library.instance.action.unpublish-and-leave": {
-    "message": "Avpublicera och lämna"
-  },
   "app.library.instance.actions.label": {
     "message": "Instansåtgärder"
   },
@@ -1162,12 +892,6 @@
   },
   "app.library.instance.deselect-with-name": {
     "message": "Avmarkera {name}"
-  },
-  "app.library.instance.install": {
-    "message": "Installera"
-  },
-  "app.library.instance.install-with-name": {
-    "message": "Installera {name}"
   },
   "app.library.instance.installing": {
     "message": "Installerar..."
@@ -1190,23 +914,8 @@
   "app.library.instance.select-with-name": {
     "message": "Markera {name}"
   },
-  "app.library.instance.shared-by": {
-    "message": "Delad av {name}"
-  },
-  "app.library.instance.shared-by-owner": {
-    "message": "Delad av <owner>{name}</owner>"
-  },
-  "app.library.instance.shared-by-you": {
-    "message": "Delad av dig"
-  },
   "app.library.instance.stop": {
     "message": "Stoppa"
-  },
-  "app.library.leave-shared-instance.modal.admonition-header": {
-    "message": "{count, plural, one {Lämnar delad instans} other {Lämnar # delade instanser}}"
-  },
-  "app.library.leave-shared-instance.modal.header": {
-    "message": "{count, plural, one {Lämna delad instans} other {Lämna # delade instanser}}"
   },
   "app.library.search.no-results.title": {
     "message": "Inga instanser matchar din sökning."
@@ -1216,9 +925,6 @@
   },
   "app.library.selection.deleting": {
     "message": "Radera markerade instanser"
-  },
-  "app.library.selection.removing-shared-instances": {
-    "message": "Tar bort valda delade instanser"
   },
   "app.library.sort.date-created": {
     "message": "Datum skapad"
@@ -1244,24 +950,6 @@
   "app.library.title": {
     "message": "Bibliotek"
   },
-  "app.library.unpublish-and-leave-shared-instances.modal.admonition-header": {
-    "message": "Avpublicerar och lämnar delade instanser"
-  },
-  "app.modal.install-to-play.additional-context": {
-    "message": "Ytterligare sammanhang"
-  },
-  "app.modal.install-to-play.additional-context-placeholder": {
-    "message": "Inkludera länkar och bilder om möjligt och relevant"
-  },
-  "app.modal.install-to-play.block-user": {
-    "message": "Blockera användare"
-  },
-  "app.modal.install-to-play.content-you-are-reporting": {
-    "message": "Instans du anmäler"
-  },
-  "app.modal.install-to-play.delete-instance": {
-    "message": "Radera instans"
-  },
   "app.modal.install-to-play.external-files-dont-install": {
     "message": "Installera inte"
   },
@@ -1274,53 +962,14 @@
   "app.modal.install-to-play.install-button": {
     "message": "Installera"
   },
-  "app.modal.install-to-play.invite-warning": {
-    "message": "Denna inbjudan skapades av en annan Modrinth-användare, inte Modrinth. Acceptera endast inbjudningar från personer du litar på."
-  },
-  "app.modal.install-to-play.invite-warning-with-creator": {
-    "message": "Denna inbjudan skapades av <creator>{username}</creator>, inte Modrinth. Acceptera endast inbjudningar från personer du litar på."
-  },
   "app.modal.install-to-play.managed-content.modpack-header": {
     "message": "Modpaketsinnehåll"
   },
   "app.modal.install-to-play.mod-count": {
     "message": "{count, plural, one {# mod} other {# moddar}}"
   },
-  "app.modal.install-to-play.report-description": {
-    "message": "Använd denna formulär för att anmäla instanser som kan bryta mot våra <rules-link>Regler</rules-link> eller <terms-link>Användarvillkor</terms-link>."
-  },
-  "app.modal.install-to-play.report-image-invalid-type": {
-    "message": "Filen är inte en godkänd bildtyp"
-  },
-  "app.modal.install-to-play.report-image-too-large": {
-    "message": "Fil överskrider storleksgränsen på 1 MiB"
-  },
-  "app.modal.install-to-play.report-legal-claims": {
-    "message": "För DMCA-meddelanden eller andra juridiska anspråk, se våran <copyright-link>Copyright Policy</copyright-link>."
-  },
-  "app.modal.install-to-play.report-reason": {
-    "message": "Vilken regel bryter instansen mot?"
-  },
-  "app.modal.install-to-play.report-shared-instance-header": {
-    "message": "Rapportera delad instans"
-  },
-  "app.modal.install-to-play.report-submitted": {
-    "message": "Rapport skickad"
-  },
-  "app.modal.install-to-play.report-support-and-bugs": {
-    "message": "För supportärenden, kontakta vårt <support-link>supportteam</support-link>. För buggrapporter, öppna ett <github-link>GitHub issue</github-link>."
-  },
   "app.modal.install-to-play.reviewed-files": {
     "message": "Filer som inte publiceras på Modrinth granskas inte."
-  },
-  "app.modal.install-to-play.shared-instance": {
-    "message": "Delad instans"
-  },
-  "app.modal.install-to-play.shared-instance-content": {
-    "message": "Delat instansinnehåll"
-  },
-  "app.modal.install-to-play.shared-instance-unknown-files-description": {
-    "message": "Denna delad instans innehåller filer som inte är publicerade på Modrinth. Vi rekommenderar stark att du endast installerar filer från källor du litar på."
   },
   "app.modal.install-to-play.unavailable-header": {
     "message": "Den här serverns modpaket är inte tillgängligt"
@@ -1334,17 +983,11 @@
   "app.modal.install-to-play.unrecognized-files": {
     "message": "Okända filer"
   },
-  "app.modal.install-to-play.user-blocked": {
-    "message": "Användare blockerad"
-  },
   "app.modal.install-to-play.view-contents": {
     "message": "Visa innehåll"
   },
   "app.modal.update-to-play.header": {
     "message": "Uppdatera för att spela"
-  },
-  "app.modal.update-to-play.owner-header": {
-    "message": "Uppdatering tillgänglig"
   },
   "app.modal.update-to-play.removed": {
     "message": "Tog bort"
@@ -1352,50 +995,14 @@
   "app.modal.update-to-play.server-modpack-unknown-files-description": {
     "message": "Uppdateringen för detta server-modpaket innehåller filer som inte är utgivna på Modrinth. Vi rekommenderar att endast installera filer från källor du litar på."
   },
-  "app.modal.update-to-play.shared-instance-added-label": {
-    "message": "Lade till"
-  },
-  "app.modal.update-to-play.shared-instance-removed-label": {
-    "message": "Tog bort"
-  },
-  "app.modal.update-to-play.shared-instance-unknown-files-description": {
-    "message": "Uppdateringen för denna delad instans innehåller filer som inte är publicerade på Modrinth. Vi rekommenderar stark att du endast installerar filer från källor du litar på."
-  },
-  "app.modal.update-to-play.update-required": {
-    "message": "Uppdatering krävs"
-  },
-  "app.nav.add-account": {
-    "message": "Lägg till konto"
-  },
   "app.nav.create-new-instance": {
     "message": "Skapa ny instans"
   },
   "app.nav.home": {
     "message": "Hem"
   },
-  "app.nav.loading-profile": {
-    "message": "Läser in profil..."
-  },
-  "app.nav.modrinth-account": {
-    "message": "Modrinth-konto"
-  },
-  "app.nav.modrinth-hosting": {
-    "message": "Modrinth Hosting"
-  },
-  "app.nav.remove-account": {
-    "message": "Ta bort konto"
-  },
   "app.nav.screenshots": {
     "message": "Skärmdumpar"
-  },
-  "app.nav.sign-in-to-modrinth-account": {
-    "message": "Logga in på Modrinth"
-  },
-  "app.nav.upgrade-to-modrinth-plus": {
-    "message": "Uppgradera till Modrinth+"
-  },
-  "app.nav.view-profile": {
-    "message": "Visa profil"
   },
   "app.navigation.go-back": {
     "message": "Gå tillbaka"
@@ -1408,12 +1015,6 @@
   },
   "app.navigation.next-image": {
     "message": "Nästa bild"
-  },
-  "app.news.title": {
-    "message": "Nyheter"
-  },
-  "app.news.view-all": {
-    "message": "Se alla nyheter"
   },
   "app.notification.warning": {
     "message": "Varning"
@@ -1474,9 +1075,6 @@
   },
   "app.quick-instance-switcher.title": {
     "message": "Senaste instanser"
-  },
-  "app.restarting": {
-    "message": "Startar om..."
   },
   "app.screenshots.copied": {
     "message": "Kopierad"
@@ -1592,18 +1190,6 @@
   "app.screenshots.sort.name": {
     "message": "Namn"
   },
-  "app.server-sharing-update.notification.description": {
-    "message": "Bjud in vänner för att spela med en instans hanterad av din server."
-  },
-  "app.server-sharing-update.notification.dismiss": {
-    "message": "Avfärda"
-  },
-  "app.server-sharing-update.notification.view-update": {
-    "message": "Visa uppdatering"
-  },
-  "app.server-sharing-update.title": {
-    "message": "Dela servrar med vänner"
-  },
   "app.settings.app-version": {
     "message": "Modrinth App {version}"
   },
@@ -1687,9 +1273,6 @@
   },
   "app.settings.developer-mode-enabled": {
     "message": "Utvecklarläge aktiverat."
-  },
-  "app.settings.downloading": {
-    "message": "Ladda ner v{version}"
   },
   "app.settings.game-options.category.accessibility.description": {
     "message": "Tillgänglighetsinställningar"
@@ -2609,15 +2192,6 @@
   "app.settings.operating-system.macos": {
     "message": "macOS"
   },
-  "app.settings.privacy.ads-consent.intro": {
-    "message": "Annonser gör Modrinth möjligt och finansierar utbetalningar till skapare. Våra partner kan lagra eller komma åt kakor i appen för att rikta annonser och mäta statistik. Du kan välja bort eller hantera dina inställningar nedan."
-  },
-  "app.settings.privacy.discord-rich-presence.description": {
-    "message": "Visa Modrinth App som din nuvarande aktivitet på Discord. Detta påverkar inte Rich Presence som lagts till i instanser av moddar. Kräver en app omstart."
-  },
-  "app.settings.privacy.telemetry.title": {
-    "message": "Telemetri"
-  },
   "app.settings.resource-management.app-cache.confirm.description": {
     "message": "Appen kan laddas in långsammare tills cachen är återuppbyggd."
   },
@@ -2876,9 +2450,6 @@
   "app.settings.tabs.language": {
     "message": "Språk"
   },
-  "app.settings.tabs.privacy": {
-    "message": "Integritet"
-  },
   "app.settings.tabs.resources": {
     "message": "Resurser"
   },
@@ -2893,39 +2464,6 @@
   },
   "app.settings.troubleshooting.clear-cache.confirm.title": {
     "message": "Rensa appens cache?"
-  },
-  "app.settings.troubleshooting.report-ad.copied": {
-    "message": "Kopierat"
-  },
-  "app.settings.troubleshooting.report-ad.copy": {
-    "message": "Kopiera annonsdetaljer"
-  },
-  "app.settings.troubleshooting.report-ad.description": {
-    "message": "Har du sett en opassande eller kränkande annons? Kopiera dess detaljer medan den visas och skicka dem till <support>Modrinth Support</support>. Vi kommer att granska och ta bort den."
-  },
-  "app.settings.troubleshooting.report-ad.no-ad.text": {
-    "message": "Vänta på att annonsen läser in, försök sedan igen."
-  },
-  "app.settings.troubleshooting.report-ad.no-ad.title": {
-    "message": "Ingen annons hittades"
-  },
-  "app.settings.troubleshooting.report-ad.title": {
-    "message": "Rapportera en annons"
-  },
-  "app.shared-instance-publish.preparing": {
-    "message": "Förbereder uppdatering…"
-  },
-  "app.shared-instance-publish.pushed": {
-    "message": "Uppdatering utskickad"
-  },
-  "app.shared-instance-publish.uploading": {
-    "message": "Skickar ut uppdatering…"
-  },
-  "app.shared-instance.lock-notice.delete-instance": {
-    "message": "Radera instans"
-  },
-  "app.shared-instance.lock-notice.reason": {
-    "message": "Anledning"
   },
   "app.sidebar.playing-as": {
     "message": "Spelar som"
@@ -3050,12 +2588,6 @@
   "app.skins.section.modrinth": {
     "message": "Modrinth"
   },
-  "app.skins.section.modrinth-pride": {
-    "message": "Modrinth Pride"
-  },
-  "app.skins.section.modrinth-pride.tooltip": {
-    "message": "Du fick dessa utseenden för att du donerade till en Modrinth Pride-insamling under Pride-månaden."
-  },
   "app.skins.section.mounts-of-mayhem": {
     "message": "Mounts of Mayhem"
   },
@@ -3085,18 +2617,6 @@
   },
   "app.skins.toggle-ears-features-on": {
     "message": "Växla på"
-  },
-  "app.survey.body": {
-    "message": "Skulle du kunna svara på några frågor angående din upplevelse med Modrinth App?"
-  },
-  "app.survey.footer": {
-    "message": "Den här återkopplingen kommer gå direkt till Modrinth-teamet och hjälper till att vägleda framtida uppdateringar!"
-  },
-  "app.survey.no-thanks": {
-    "message": "Nej tack"
-  },
-  "app.survey.title": {
-    "message": "Hej där Modrinth-användare!"
   },
   "app.synced-content.change.disable-everywhere": {
     "message": "Inaktivera överallt"
@@ -3161,39 +2681,6 @@
   "app.synced-packs.resource-packs.title": {
     "message": "Synkroniserade resurspaket"
   },
-  "app.update-popup.body.download-complete": {
-    "message": "Modrinth App v{version} har laddats ner. Ladda om för att uppdatera nu, eller automatiskt när du stänger Modrinth App."
-  },
-  "app.update-popup.body.linux": {
-    "message": "Modrinth App v{version} är tillgänglig. Använd din pakethanterare för att uppdatera och få tillgång till de senaste funktionerna och buggfixarna!"
-  },
-  "app.update-popup.body.metered": {
-    "message": "Modrinth App v{version} är nu tillgänglig! Eftersom du använder ett nätverk med datatrafikbegränsningar har vi inte laddat ner det automatiskt."
-  },
-  "app.update-popup.changelog": {
-    "message": "Ändringslogg"
-  },
-  "app.update-popup.download": {
-    "message": "Ladda ner ({size})"
-  },
-  "app.update-popup.download-complete": {
-    "message": "Nedladdning slutförd"
-  },
-  "app.update-popup.reload": {
-    "message": "Ladda om för att uppdatera"
-  },
-  "app.update-popup.title": {
-    "message": "Uppdatering tillgänglig"
-  },
-  "app.update.complete-toast.text": {
-    "message": "Tryck här för att visa ändringsloggen."
-  },
-  "app.update.complete-toast.title": {
-    "message": "Version {version} har installerats!"
-  },
-  "app.update.download-error.missing-version": {
-    "message": "Kunde inte ladda ner uppdatering: ingen version tillgänglig"
-  },
   "app.user.project.install-to-instance": {
     "message": "Installera till instans"
   },
@@ -3229,96 +2716,6 @@
   },
   "app.world.world-item.players-online": {
     "message": "{count} online"
-  },
-  "content.shared-instance.change-version-body": {
-    "message": "Att ändra versionen ändrar endast din lokala kopia. Framtida uppdateringar till den delade instansen kan återställa eller ändra den igen."
-  },
-  "content.shared-instance.delete-bulk-body": {
-    "message": "Vissa valda projekt är en del av den delade instansen. Att radera dem ändrar endast din lokala kopia och framtida uppdateringar till den delade instansen kan återställa eller ändra dem igen."
-  },
-  "content.shared-instance.delete-button": {
-    "message": "Radera ändå"
-  },
-  "content.shared-instance.delete-many-button": {
-    "message": "Radera {count, number} projekt ändå"
-  },
-  "content.shared-instance.delete-single-body": {
-    "message": "Att radera den ändrar endast din lokala kopia. Framtida uppdateringar till den delade instansen kan återställa eller ändra den igen."
-  },
-  "content.shared-instance.disable-button": {
-    "message": "Inaktivera ändå"
-  },
-  "content.shared-instance.disable-many-button": {
-    "message": "Inaktivera {count, number} projekt ändå"
-  },
-  "content.shared-instance.unlink-body": {
-    "message": "Avlänkning ändrar endast din lokala kopia. Framtida uppdateringar av den delade instansen kan återställa och ändra den igen."
-  },
-  "content.shared-instance.warning-header": {
-    "message": "Det här är en del av den delade instansen"
-  },
-  "friends.action.add-friend": {
-    "message": "Lägg till en vän"
-  },
-  "friends.add-friends-to-share": {
-    "message": "<link>Lägg till vänner</link> för att se vad de spelar!"
-  },
-  "friends.friend.actions.label": {
-    "message": "Vänåtgärder"
-  },
-  "friends.friend.cancel-request": {
-    "message": "Avbryt förfrågan"
-  },
-  "friends.friend.remove-friend": {
-    "message": "Ta bort vän"
-  },
-  "friends.friend.request-sent": {
-    "message": "Vänförfrågan skickad"
-  },
-  "friends.friend.view-profile": {
-    "message": "Visa profil"
-  },
-  "friends.heading": {
-    "message": "Vänner"
-  },
-  "friends.heading.offline": {
-    "message": "Offline"
-  },
-  "friends.heading.online": {
-    "message": "Online"
-  },
-  "friends.no-friends-match": {
-    "message": "Inga vänner matchar ''{query}''"
-  },
-  "friends.search-friends-placeholder": {
-    "message": "Sök efter vänner..."
-  },
-  "friends.sign-in-to-add-friends": {
-    "message": "<link>Logga in på ett Modrinth-konto</link> för att lägga till vänner och se vad de spelar!"
-  },
-  "hosting.play.update-to-play": {
-    "message": "Uppdatera för att spela"
-  },
-  "installation-settings.shared-instance.linked-title": {
-    "message": "Länkad delad instans"
-  },
-  "installation-settings.shared-instance.unlink-button": {
-    "message": "Avlänka delad instans"
-  },
-  "installation-settings.shared-instance.unlinking-button": {
-    "message": "Avlänkar..."
-  },
-  "installation-settings.shared-instance.unpublish-description": {
-    "message": "Ta bort den delade instansen från Modrinth och sluta skicka uppdateringar till alla som använder den. Din lokala instans kommer inte att påverkas."
-  },
-  "installation-settings.unlink-shared-instance.modal.admonition-header": {
-    "message": "Avlänkar delad instans"
-  },
-  "installation-settings.unlink-shared-instance.modal.header": {
-    "message": "Avlänka delad instans"
-  },
-  "installation-settings.unpublish-shared-instance.modal.admonition-body": {
-    "message": "Det här raderar den delade instansen från Modrinths servrar. De som använder den i Modrinth App kommer inte längre få uppdateringar, men din lokala instans och dess innehåll är kvar på den här enheten."
   },
   "instance.action.create-shortcut": {
     "message": "Skapa genväg"
@@ -3388,12 +2785,6 @@
   },
   "instance.last-played": {
     "message": "Senast spelad"
-  },
-  "instance.locked.delete-button": {
-    "message": "Radera instans"
-  },
-  "instance.locked.play-tooltip": {
-    "message": "Denna instans har låsts"
   },
   "instance.playtime.never-played": {
     "message": "Aldrig spelad"
@@ -3548,9 +2939,6 @@
   "instance.settings.tabs.installation.loader-version": {
     "message": "{loader} version"
   },
-  "instance.settings.tabs.installation.locked": {
-    "message": "Installationsinställningar är otillgängligt medan den här instansen är låst."
-  },
   "instance.settings.tabs.java.enter-environment-variables": {
     "message": "Ange miljövariabler..."
   },
@@ -3568,9 +2956,6 @@
   },
   "instance.settings.tabs.java.label": {
     "message": "Java och minne"
-  },
-  "instance.settings.tabs.sharing": {
-    "message": "Dela"
   },
   "instance.settings.tabs.synced-options.creative-hotbars.disabled-in-app": {
     "message": "Sparad kreativföremålsmenysynkronisering är avstängd i appinställningarna."
@@ -3626,42 +3011,6 @@
   "instance.settings.tabs.window.width.enter": {
     "message": "Ange bredd..."
   },
-  "instance.shared-instance.error.title": {
-    "message": "Något gick fel"
-  },
-  "instance.shared-instance.file-not-allowed.title": {
-    "message": "Filtyp inte tillåten"
-  },
-  "instance.shared-instance.network-error.text": {
-    "message": "Kan inte ansluta till den delade instansens API"
-  },
-  "instance.shared-instance.network-error.title": {
-    "message": "Nätverksfel"
-  },
-  "instance.shared-instance.owner-tooltip": {
-    "message": "Den här instansens innehåll delas med andra användare."
-  },
-  "instance.shared-instance.tooltip": {
-    "message": "Den här instansens innehåll hanteras av någon annan."
-  },
-  "instance.shared-instance.unavailable.access-revoked-text": {
-    "message": "Din åtkomst till den delade instansen återkallades. Den här instansen är fortfarande tillgänglig, men är inte längre länkad och kommer inte längre få uppdateringar."
-  },
-  "instance.shared-instance.unavailable.locked-text": {
-    "message": "Den här instansen låstes av innehållsmodereringsteamet. Den kommer inte längre få uppdateringar från primärinstansen och kan inte spelas."
-  },
-  "instance.shared-instance.unavailable.locked-title": {
-    "message": "Instans låst"
-  },
-  "instance.shared-instance.unavailable.manager-fallback": {
-    "message": "instanshanteraren"
-  },
-  "instance.shared-instance.unavailable.text": {
-    "message": "Din lokala instans är fortfarande tillgänglig, men är inte längre länkad och kommer inte få uppdateringar."
-  },
-  "instance.shared-instance.unavailable.title": {
-    "message": "Delad instans inte längre tillgänglig"
-  },
   "instance.worlds.a_minecraft_server": {
     "message": "En Minecraft Server"
   },
@@ -3697,9 +3046,6 @@
   },
   "instance.worlds.incompatible_server": {
     "message": "Servern är inkompatibel"
-  },
-  "instance.worlds.instance-locked": {
-    "message": "Den här instansen har låsts"
   },
   "instance.worlds.linked_server": {
     "message": "Hanteras av serverprojekt"
@@ -3776,56 +3122,14 @@
   "minecraft-required.sign-in": {
     "message": "Logga in på Microsoft"
   },
-  "modal.modrinth-account-required.browser-description": {
-    "message": "En ny flik öppnades för att logga in. Slutför inloggningen där, kom sedan tillbaka till appen."
-  },
-  "modal.modrinth-account-required.continue-in-browser-heading": {
-    "message": "Fortsätt i din webbläsare"
-  },
-  "modal.modrinth-account-required.create-account-button": {
-    "message": "Skapa ett konto"
-  },
-  "modal.modrinth-account-required.description": {
-    "message": "Du måste logga in på ditt Modrinth-konto innan du kan använda den här funktionen."
-  },
-  "modal.modrinth-account-required.header": {
-    "message": "Konto krävs"
-  },
-  "modal.modrinth-account-required.open-browser-again-button": {
-    "message": "Öppna webbläsare igen"
-  },
-  "modal.modrinth-account-required.sign-in-button": {
-    "message": "Logga in på Modrinth"
-  },
-  "modal.modrinth-account-required.sign-in-heading": {
-    "message": "Logga in på ett Modrinth-konto"
-  },
-  "modal.modrinth-account-required.signing-in-header": {
-    "message": "Loggar in"
-  },
-  "modal.modrinth-account-required.support-prompt": {
-    "message": "Har du problem med att logga in? <support>Få hjälp</support>"
-  },
-  "modal.modrinth-account-required.waiting-for-browser": {
-    "message": "Väntar på bekräftelse från webbläsaren..."
-  },
   "onboarding-checklist.create-instance": {
     "message": "Skapa först en instans"
   },
   "onboarding-checklist.login-minecraft": {
     "message": "Logga på Minecraft"
   },
-  "onboarding-checklist.login-modrinth": {
-    "message": "Logga in på Modrinth"
-  },
   "onboarding-checklist.title": {
     "message": "Kom igång"
-  },
-  "project.server.status.offline": {
-    "message": "Offline"
-  },
-  "project.server.status.online": {
-    "message": "Online"
   },
   "search.filter.locked.instance": {
     "message": "Tillhandahållet av instansen"
@@ -3841,9 +3145,6 @@
   },
   "search.filter.locked.server-environment.title": {
     "message": "Endast klient-sido moddar kan läggas till i serverinstansen"
-  },
-  "settings.sidebar.label.account": {
-    "message": "Konto"
   },
   "settings.sidebar.label.display": {
     "message": "Visning"

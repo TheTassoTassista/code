@@ -1,5 +1,4 @@
 use crate::State;
-use crate::api::instance::CONFIG_FILE_EXTENSIONS;
 use crate::api::instance::GameOptionsPackSource;
 use crate::api::instance::synced_servers::MODPACK_SERVER_PATHS;
 use crate::event::emit::loading_try_for_each_concurrent;
@@ -18,9 +17,7 @@ use crate::state::instances::commands::{
 use crate::state::{
     CachedEntry, CachedFile, EditInstance, InstanceInstallStage, SideType,
 };
-use crate::util::fetch::{
-    DownloadMeta, DownloadReason, FetchProgressFn, fetch_content_file,
-};
+use crate::util::fetch::{FetchProgressFn, fetch_content_file};
 use crate::util::io;
 use anyhow::{Context, anyhow, bail};
 use futures::StreamExt;
@@ -44,6 +41,23 @@ type ExtractProgressFn<'a> = dyn FnMut(u64) -> Pin<Box<dyn Future<Output = crate
     + Send
     + 'a;
 type HashProgressFn<'a> = dyn FnMut(u64) -> crate::Result<()> + Send + 'a;
+const CONFIG_FILE_EXTENSIONS: [&str; 14] = [
+    "json",
+    "json5",
+    "jsonc",
+    "yml",
+    "yaml",
+    "css",
+    "toml",
+    "txt",
+    "ini",
+    "cfg",
+    "conf",
+    "properties",
+    "xml",
+    "nbt",
+];
+
 const MODPACK_CONTENT_DOWNLOAD_CONCURRENCY: usize = 4;
 const MRPACK_WARNING_IGNORED_EXTENSIONS: &[&str] = &["rpo"];
 
@@ -64,7 +78,6 @@ struct ModpackContentInstallContext {
     instance_id: String,
     instance_path: String,
     instance_full_path: PathBuf,
-    download_meta: DownloadMeta,
     pack_version_id: Option<String>,
     pack_project_id: Option<String>,
     reporter: InstallProgressReporter,
@@ -509,7 +522,6 @@ fn extract_zip_entry(
 pub(crate) fn install_zipped_mrpack_files_with_reporter(
     create_pack: CreatePack,
     ignore_lock: bool,
-    reason: DownloadReason,
     reporter: InstallProgressReporter,
     ignore_modpack_servers: bool,
     preserve_icon: bool,
@@ -517,7 +529,6 @@ pub(crate) fn install_zipped_mrpack_files_with_reporter(
     Box::pin(install_zipped_mrpack_files_with_reporter_inner(
         create_pack,
         ignore_lock,
-        reason,
         reporter,
         ignore_modpack_servers,
         preserve_icon,
@@ -527,7 +538,6 @@ pub(crate) fn install_zipped_mrpack_files_with_reporter(
 async fn install_zipped_mrpack_files_with_reporter_inner(
     create_pack: CreatePack,
     ignore_lock: bool,
-    reason: DownloadReason,
     reporter: InstallProgressReporter,
     ignore_modpack_servers: bool,
     preserve_icon: bool,
@@ -710,12 +720,6 @@ async fn install_zipped_mrpack_files_with_reporter_inner(
         crate::ErrorKind::InputError(format!("unknown instance {instance_id}")),
     )?;
     let instance_path = metadata.instance.path.clone();
-    let download_meta = DownloadMeta {
-        reason,
-        game_version: metadata.applied_content_set.game_version.clone(),
-        loader: metadata.applied_content_set.loader.as_str().to_string(),
-        dependent_on: version_id.clone(),
-    };
 
     let num_files = pack.files.len();
     let content_total_bytes = pack
@@ -770,7 +774,6 @@ async fn install_zipped_mrpack_files_with_reporter_inner(
         instance_id: instance_id.clone(),
         instance_path: instance_path.clone(),
         instance_full_path: instance_full_path.clone(),
-        download_meta,
         pack_version_id: version_id.clone(),
         pack_project_id: project_id.clone(),
         reporter: reporter.clone(),
@@ -904,7 +907,6 @@ async fn install_zipped_mrpack_files_with_reporter_inner(
                         .get(&PackFileHash::Sha512)
                         .map(String::as_str),
                     Some(project_size),
-                    Some(&content_context.download_meta),
                     Some(progress),
                 )
                 .await

@@ -2,8 +2,6 @@ import type { ModrinthApiError } from '../core/errors'
 import type { ClientConfig } from '../types/client'
 import type { RequestOptions } from '../types/request'
 import { appendRequestParams, parseResponseErrorData, toFetchBody } from '../utils/fetch'
-import { GenericSyncClient } from './sync-generic'
-import { GenericWebSocketClient } from './websocket-generic'
 import { XHRUploadClient } from './xhr-upload-client'
 
 /**
@@ -42,23 +40,6 @@ interface HttpError extends Error {
 export class TauriModrinthClient extends XHRUploadClient {
 	declare protected config: TauriClientConfig
 
-	constructor(config: TauriClientConfig) {
-		super(config)
-
-		Object.defineProperty(this.archon, 'sockets', {
-			value: new GenericWebSocketClient(this),
-			writable: false,
-			enumerable: true,
-			configurable: false,
-		})
-		Object.defineProperty(this.archon, 'sync', {
-			value: new GenericSyncClient(this),
-			writable: false,
-			enumerable: true,
-			configurable: false,
-		})
-	}
-
 	protected async executeRequest<T>(url: string, options: RequestOptions): Promise<T> {
 		try {
 			// Dynamically import Tauri HTTP plugin
@@ -90,9 +71,8 @@ export class TauriModrinthClient extends XHRUploadClient {
 				throw error
 			}
 
-			// Handle binary downloads (e.g. kyros fs files) before JSON parsing.
 			const contentType = response.headers.get('content-type')?.toLowerCase() ?? ''
-			if (options.responseType === 'blob' || fullUrl.includes('/fs/download')) {
+			if (options.responseType === 'blob') {
 				return (await response.blob()) as T
 			}
 			if (

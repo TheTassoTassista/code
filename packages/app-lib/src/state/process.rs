@@ -1141,25 +1141,6 @@ impl Process {
         )
         .await;
 
-        // Publish play time update
-        // Allow failure, it will be stored locally and sent next time
-        // Sent in another thread as first call may take a couple seconds and hold up process ending
-        let playtime_instance_id = instance_id.clone();
-        tokio::spawn(async move {
-            if let Err(e) =
-                crate::api::instance::try_update_playtime_by_instance_id(
-                    &playtime_instance_id,
-                )
-                .await
-            {
-                tracing::warn!(
-                    "Failed to update playtime for instance {}: {}",
-                    playtime_instance_id,
-                    e
-                );
-            }
-        });
-
         if let Err(e) = Process::append_to_log_file(
             log_file.as_deref(),
             &format!("\n# Process exited with status: {mc_exit_status}\n"),
@@ -1167,14 +1148,6 @@ impl Process {
             tracing::warn!("Failed to write exit status to log file: {}", e);
         }
         drop(log_file);
-
-        let _ = state
-            .presence
-            .discord_rpc
-            .clear_to_default(true, &state.pool, &state.process_manager)
-            .await;
-
-        let _ = state.presence.friends_socket.update_status(None).await;
 
         #[cfg(feature = "tauri")]
         {

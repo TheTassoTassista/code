@@ -22,8 +22,6 @@ export type {
 	InstallProgressSecondary,
 }
 
-export type SharedInstanceUnavailableReason = 'deleted' | 'access_revoked' | 'quarantined'
-
 export interface PackLocationVersionId {
 	type: 'fromVersionId'
 	project_id: string
@@ -67,104 +65,8 @@ export interface InstallPostInstallEdit {
 	link?: InstanceLink | null
 }
 
-export interface SharedInstanceInstallPreview {
-	sharedInstanceId: string
-	version: number
-	name: string
-	iconUrl?: string | null
-	gameVersion: string
-	loader: InstanceLoader
-	modCount: number
-	externalFileCount: number
-	modpackVersionId?: string | null
-	contentVersionIds: string[]
-	externalFiles: SharedInstanceExternalFilePreview[]
-}
-
-export interface SharedInstanceInviteInstallPreview {
-	sharedInstanceId: string
-	inviter?: { id: string; name: string; avatar: string | null } | null
-	managerId?: string | null
-	serverManagerName?: string | null
-	serverManagerIconUrl?: string | null
-	instanceIconUrl?: string | null
-	instanceIconConfig?: IconConfig | null
-	preview: SharedInstanceInstallPreview
-}
-
-export interface SharedInstanceExternalFilePreview {
-	fileName: string
-	fileType: string
-}
-
-export interface SharedInstanceUpdatePreview {
-	sharedInstanceId: string
-	currentVersion?: number | null
-	latestVersion: number
-	updateAvailable: boolean
-	diffs: SharedInstanceUpdateDiff[]
-}
-
-export interface SharedInstanceUpdateDiff {
-	type:
-		| 'added'
-		| 'removed'
-		| 'updated'
-		| 'modpack_linked'
-		| 'modpack_updated'
-		| 'modpack_unlinked'
-		| 'game_version_updated'
-		| 'loader_updated'
-		| 'config_files_updated'
-	projectId?: string | null
-	projectName?: string | null
-	fileName?: string | null
-	currentVersionName?: string | null
-	newVersionName?: string | null
-	configFileCount?: number | null
-	configFileNames?: string[] | null
-	disabled?: boolean
-}
-
-const SHARED_INSTANCE_UNAVAILABLE_ERROR_CODES: Record<string, SharedInstanceUnavailableReason> = {
-	shared_instance_deleted: 'deleted',
-	shared_instance_access_revoked: 'access_revoked',
-	shared_instance_quarantined: 'quarantined',
-}
-export const SHARED_INSTANCES_API_ERROR_CODE = 'shared_instances_api_error'
-export const SHARED_INSTANCE_FILE_NOT_ALLOWED_ERROR_CODE = 'shared_instance_file_not_allowed'
-export const SHARED_INSTANCE_OWNER_BEHIND_ERROR_CODE = 'shared_instance_owner_behind'
-export const SHARED_INSTANCE_LIMIT_REACHED_ERROR_CODE = 'shared_instance_limit_reached'
-
 function isRecord(value: unknown): value is Record<string, unknown> {
 	return typeof value === 'object' && value !== null
-}
-
-export function isSharedInstanceUnavailableError(error: unknown) {
-	return getSharedInstanceUnavailableReason(error) !== null
-}
-
-export function isSharedInstancesApiError(error: unknown) {
-	return isRecord(error) && error.code === SHARED_INSTANCES_API_ERROR_CODE
-}
-
-export function isSharedInstanceFileNotAllowedError(error: unknown) {
-	return isRecord(error) && error.code === SHARED_INSTANCE_FILE_NOT_ALLOWED_ERROR_CODE
-}
-
-export function isSharedInstanceOwnerBehindError(error: unknown) {
-	return isRecord(error) && error.code === SHARED_INSTANCE_OWNER_BEHIND_ERROR_CODE
-}
-
-export function isSharedInstanceLimitReachedError(error: unknown) {
-	return isRecord(error) && error.code === SHARED_INSTANCE_LIMIT_REACHED_ERROR_CODE
-}
-
-export function getSharedInstanceUnavailableReason(
-	error: unknown,
-): SharedInstanceUnavailableReason | null {
-	if (!isRecord(error) || typeof error.code !== 'string') return null
-	return SHARED_INSTANCE_UNAVAILABLE_ERROR_CODES[error.code] ?? null
 }
 
 export function getErrorMessage(error: unknown): string {
@@ -191,74 +93,6 @@ export async function install_create_modpack_instance(
 	return await invoke<InstallJobSnapshot>('plugin:install|install_create_modpack_instance', {
 		location,
 		postInstallEdit,
-	})
-}
-
-export async function install_get_shared_instance_preview(sharedInstanceId: string, name: string) {
-	return await invoke<SharedInstanceInstallPreview>(
-		'plugin:install|install_get_shared_instance_preview',
-		{
-			sharedInstanceId,
-			name,
-		},
-	)
-}
-
-export async function install_get_shared_instance_invite_preview(inviteId: string) {
-	return await invoke<SharedInstanceInviteInstallPreview>(
-		'plugin:install|install_get_shared_instance_invite_preview',
-		{ inviteId },
-	)
-}
-
-export async function install_accept_shared_instance_invite(
-	sharedInstanceId: string,
-	inviteId: string,
-) {
-	return await invoke<void>('plugin:install|install_accept_shared_instance_invite', {
-		sharedInstanceId,
-		inviteId,
-	})
-}
-
-export async function install_accept_pending_shared_instance_invite(sharedInstanceId: string) {
-	return await invoke<void>('plugin:install|install_accept_pending_shared_instance_invite', {
-		sharedInstanceId,
-	})
-}
-
-export async function install_get_shared_instance_update_preview(instanceId: string) {
-	return await invoke<SharedInstanceUpdatePreview | null>(
-		'plugin:install|install_get_shared_instance_update_preview',
-		{
-			instanceId,
-		},
-	)
-}
-
-export async function install_shared_instance(
-	sharedInstanceId: string,
-	name: string,
-	managerId?: string | null,
-	serverManagerName?: string | null,
-	serverManagerIconUrl?: string | null,
-	instanceIconUrl?: string | null,
-	instanceIconConfig?: IconConfig | null,
-) {
-	return await invoke<InstallJobSnapshot>('plugin:install|install_shared_instance', {
-		sharedInstanceId,
-		name,
-		managerId,
-		serverManagerName,
-		serverManagerIconUrl,
-		instanceIconUrl,
-		instanceIconConfig,
-	})
-}
-
-export async function install_update_shared_instance(instanceId: string) {
-	return await invoke<InstallJobSnapshot>('plugin:install|install_update_shared_instance', {
-		instanceId,
 	})
 }
 

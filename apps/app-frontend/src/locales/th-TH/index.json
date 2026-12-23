@@ -2,9 +2,6 @@
   "app.action-bar.downloading-java": {
     "message": "กำลังดาวน์โหลด Java {version}"
   },
-  "app.action-bar.downloading-update": {
-    "message": "กำลังดาวน์โหลดอัปเดต"
-  },
   "app.action-bar.downloads": {
     "message": "ดาวน์โหลด"
   },
@@ -89,9 +86,6 @@
   "app.action-bar.install.unknown-instance": {
     "message": "อินสแตนซ์ที่ไม่รู้จัก"
   },
-  "app.action-bar.install.updating-shared-content": {
-    "message": "กำลังอัปเดตเนื้อหาที่แชร์"
-  },
   "app.action-bar.make-primary-instance": {
     "message": "กำหนดอินสแตนซ์หลัก"
   },
@@ -104,9 +98,6 @@
   "app.action-bar.primary-instance": {
     "message": "อินสแตนซ์หลัก"
   },
-  "app.action-bar.reload-to-update": {
-    "message": "รีโหลดเพื่ออัปเดต"
-  },
   "app.action-bar.show-downloads": {
     "message": "แสดงการดาวน์โหลดที่กำลังดำเนินอยู่"
   },
@@ -116,9 +107,6 @@
   "app.action-bar.stop-instance": {
     "message": "หยุดโปรไฟล์เกม"
   },
-  "app.action-bar.update": {
-    "message": "อัปเดต"
-  },
   "app.action-bar.view-active-downloads": {
     "message": "ดูการดาวน์โหลดที่กำลังดำเนินการอยู่"
   },
@@ -127,21 +115,6 @@
   },
   "app.action-bar.view-logs": {
     "message": "ดู Log"
-  },
-  "app.ads-consent.accept": {
-    "message": "ยอมรับทั้งหมด"
-  },
-  "app.ads-consent.body": {
-    "message": "โฆษณาทำให้ Modrinth ดำเนินต่อไปได้และเป็นแหล่งเงินทุนสำหรับการจ่ายเงินให้ครีเอเตอร์ พาร์ทเนอร์ของเราอาจจัดเก็บหรือเข้าถึงคุกกี้ในแอปเพื่อปรับแต่งโฆษณาให้เหมาะกับแต่ละบุคคลและวัดประสิทธิภาพ."
-  },
-  "app.ads-consent.manage": {
-    "message": "จัดการการตั้งค่า"
-  },
-  "app.ads-consent.reject": {
-    "message": "ปฏิเสธทั้งหมด"
-  },
-  "app.ads-consent.title": {
-    "message": "ความเป็นส่วนตัวของคุณและวิธีที่โฆษณาช่วยสนับสนุน Modrinth"
   },
   "app.appearance-settings.compact-mode.description": {
     "message": "แสดงชุดเซิร์ฟเวอร์ในไลบรารีในรูปแบบแถวที่กะทัดรัด"
@@ -212,9 +185,6 @@
   "app.behavior-settings.hidden-instances.more-options": {
     "message": "ตัวเลือกเพิ่มเติม"
   },
-  "app.behavior-settings.hidden-instances.not-installed": {
-    "message": "ยังไม่ทำการติดตั้ง"
-  },
   "app.behavior-settings.hidden-instances.title": {
     "message": "โปรไฟล์เกมที่ถูกซ่อนไว้"
   },
@@ -226,15 +196,6 @@
   },
   "app.behavior-settings.startup-and-navigation.title": {
     "message": "การเริ่มต้นและการนำทาง"
-  },
-  "app.behavior-settings.sync-across-devices.description": {
-    "message": "ใช้การตั้งค่าพฤติกรรมเหล่านี้ในทุกที่ที่คุณลงชื่อเข้าใช้ ปิดตัวเลือกนี้เพื่อคงการตั้งค่าแยกต่างหากบนอุปกรณ์นี้."
-  },
-  "app.behavior-settings.sync-across-devices.signed-out-tooltip": {
-    "message": "ลงชื่อเข้าใช้บัญชี Modrinth เพื่อซิงค์การตั้งค่า."
-  },
-  "app.behavior-settings.sync-across-devices.title": {
-    "message": "พฤติกรรมการซิงค์ระหว่างอุปกรณ์"
   },
   "app.browse.add-servers-to-instance": {
     "message": "เพิ่มเซิร์ฟเวอร์ลงในอินสแตนซ์"
@@ -280,9 +241,6 @@
   },
   "app.browse.project-type.mods": {
     "message": "Mods"
-  },
-  "app.browse.project-type.plugins": {
-    "message": "ปลั๊กอิน"
   },
   "app.browse.project-type.resource-packs": {
     "message": "Resource Packs"
@@ -386,12 +344,6 @@
   "app.download-manager.resume": {
     "message": "ดำเนินการติดตั้งต่อ"
   },
-  "app.download-manager.shared-instance": {
-    "message": "รายการที่ใช้ร่วมกัน"
-  },
-  "app.download-manager.shared-instance-update": {
-    "message": "การอัปเดตรายการที่ใช้ร่วมกัน"
-  },
   "app.download-manager.show-tasks": {
     "message": "แสดงการทำงาน"
   },
@@ -473,29 +425,8 @@
   "app.features-settings.sidebar.title": {
     "message": "แถบด้านข้าง"
   },
-  "app.features-settings.sync-across-devices.description": {
-    "message": "ใช้การตั้งค่าคุณสมบัตินี้ทุกที่ที่คุณเข้าสู่ระบบ ปิดสิ่งนี้เพื่อเก็บการตั้งค่าแยกต่างหากบนอุปกรณ์นี้"
-  },
-  "app.features-settings.sync-across-devices.signed-out-tooltip": {
-    "message": "ลงชื่อเข้าใช้บัญชี Modrinth เพื่อซิงค์การตั้งค่า"
-  },
-  "app.features-settings.sync-across-devices.title": {
-    "message": "ซิงค์คุณสมบัติข้ามอุปกรณ์"
-  },
-  "app.file-download.canceling": {
-    "message": "ยกเลิกการดาวน์โหลด…"
-  },
-  "app.file-download.preparing": {
-    "message": "กำลังเตรียมการดาวน์โหลด…"
-  },
-  "app.file-download.waiting": {
-    "message": "กำลังรอเซิร์ฟเวอร์…"
-  },
   "app.home.jump-back-in.actions.label": {
     "message": "การดำเนินการกับโปรไฟล์เกม"
-  },
-  "app.home.jump-back-in.instance-locked": {
-    "message": "โปรไฟล์เกมนี้ถูกล็อค"
   },
   "app.home.jump-back-in.instance-open": {
     "message": "โปรไฟล์เกมนี้ถูกเปิดอยู่แล้ว"
@@ -511,18 +442,6 @@
   },
   "app.home.jump-back-in.title": {
     "message": "เชื่อมต่อโดยตรง"
-  },
-  "app.hosting.update-required.description": {
-    "message": "คุณจำเป็นต้องอัปเดตเพื่อใช้งาน Modrinth Hosting ผ่านแอป Modrinth"
-  },
-  "app.hosting.update-required.download": {
-    "message": "ดาวน์ดหลดเพื่ออัปเดต"
-  },
-  "app.hosting.update-required.rinthbot-alt": {
-    "message": "บอท Modrinth กำลังตื่นเต้น"
-  },
-  "app.hosting.update-required.title": {
-    "message": "จำเป็นต้องอัปเดตแอป Modrinth"
   },
   "app.install.phase.downloading_content": {
     "message": "กำลังดาวน์โหลดข้อมูล"
@@ -605,12 +524,6 @@
   "app.instance.add-server.title": {
     "message": "เพิ่มเซิร์ฟเวอร์ไปยังโปรไฟล์เกม"
   },
-  "app.instance.admonitions.shared-instance.added-label": {
-    "message": "เพิ่มแล้ว"
-  },
-  "app.instance.admonitions.shared-instance.changes-body": {
-    "message": "โปรไฟล์เกมบนเครื่องของคุณเป็นเวอร์ชันใหม่กว่าของผู้ใช้ที่คุณแชร์ด้วย"
-  },
   "app.instance.confirm-delete.admonition-body": {
     "message": "ข้อมูลทั้งหมดที่ถูกเก็บไว้ในโปรไฟล์เกมจะถูกลบออกอย่างถาวร รวมถึงโลก การตั้งค่า และเนื้อหาอื่นที่ติดตั้งไว้ทั้งหมด"
   },
@@ -647,17 +560,11 @@
   "app.instance.modpack-already-installed.instance": {
     "message": "โปรไฟล์เกม"
   },
-  "app.instance.mods.locked-content": {
-    "message": "ไม่สามารถเปลี่ยนแปลงเนื้อหาในชุดเซิร์ฟเวอร์ที่ถูกล็อกได้"
-  },
   "app.instance.mods.project-was-added": {
     "message": "เพิ่ม \"{name}\" เรียบร้อยแล้ว"
   },
   "app.instance.mods.successfully-uploaded": {
     "message": "อัปโหลดสำเร็จ"
-  },
-  "app.instance.share.unable-to-connect.description": {
-    "message": "ขณะนี้ไม่สามารถเข้าถึงบริการสำหรับชุดเซิร์ฟเวอร์ที่แชร์ได้ โปรดลองใหม่อีกครั้งภายหลัง"
   },
   "app.instance.worlds.add-server": {
     "message": "เพิ่มเซิร์ฟเวอร์"
@@ -722,12 +629,6 @@
   "app.modal.install-to-play.mod-count": {
     "message": "{count, plural, other {# ม็อด}}"
   },
-  "app.modal.install-to-play.report-description": {
-    "message": "ใช้แบบฟอร์มนี้เพื่อรายงานชุดเซิร์ฟเวอร์ที่อาจละเมิด <rules-link>กฎ</rules-link> หรือ <terms-link>ข้อกำหนดการใช้งาน</terms-link> ของเรา"
-  },
-  "app.modal.install-to-play.shared-instance": {
-    "message": "โปรไฟล์เกมที่มีร่วมกัน"
-  },
   "app.modal.install-to-play.view-contents": {
     "message": "ดูเนื้อหา"
   },
@@ -752,9 +653,6 @@
   "app.settings.developer-mode-enabled": {
     "message": "โหมดนักพัฒนาเปิดอยู่"
   },
-  "app.settings.downloading": {
-    "message": "ดาวน์โหลดเวอร์ชัน {version}"
-  },
   "app.settings.game-options.compatibility.none": {
     "message": "ชุดเซิร์ฟเวอร์บางรายการของคุณไม่สามารถใช้การตั้งค่านี้ได้"
   },
@@ -766,9 +664,6 @@
   },
   "app.settings.game-options.validation.no-compatible-instances": {
     "message": "ชุดเซิร์ฟเวอร์บางรายการไม่รองรับการตั้งค่านี้"
-  },
-  "app.settings.privacy.discord-rich-presence.description": {
-    "message": "แสดงแอป Modrinth เป็นกิจกรรมปัจจุบันของคุณบน Discord การดำเนินการนี้จะไม่ส่งผลต่อสถานะ Rich Presence ที่เพิ่มโดยม็อดในชุดเซิร์ฟเวอร์ จำเป็นต้องรีสตาร์ทแอปพลิเคชัน"
   },
   "app.settings.resource-management.store.description": {
     "message": "ประหยัดพื้นที่ด้วยการนำชุดติดตั้งเกม ม็อด และแพ็กที่เคยใช้แล้วมาใช้ซ้ำกับหลายๆ โลกม็อดแพ็คของคุณ"
@@ -817,9 +712,6 @@
   },
   "app.settings.tabs.language": {
     "message": "ภาษา"
-  },
-  "app.settings.tabs.privacy": {
-    "message": "ความเป็นส่วนตัว"
   },
   "app.skins.apply-button": {
     "message": "นำไปใช้"
@@ -923,12 +815,6 @@
   "app.skins.section.modrinth": {
     "message": "Modrinth"
   },
-  "app.skins.section.modrinth-pride": {
-    "message": "Modrinth Pride"
-  },
-  "app.skins.section.modrinth-pride.tooltip": {
-    "message": "คุณได้รับสกินเหล่านี้จากการร่วมบริจาคให้กับกิจกรรมระดมทุน Modrinth Pride ในช่วงเดือน Pride Month"
-  },
   "app.skins.section.mounts-of-mayhem": {
     "message": "Mounts of Mayhem"
   },
@@ -977,33 +863,6 @@
   "app.synced-content.desync.description": {
     "message": "ชุดเซิร์ฟเวอร์นี้จะเก็บสำเนาของตัวเอง คุณต้องการให้เนื้อหานี้ถูกซิงค์ในชุดเซิร์ฟเวอร์อื่น หรือลบออกจากพวกมัน"
   },
-  "app.update-popup.body.download-complete": {
-    "message": "ดาวน์โหลด Modrinth v{version} สำเร็จแล้ว เปิดโปรแกรมใหม่อีกครั้งเพื่ออัปเดตตอนนี้ หรือจะรออัปเดตอัตโนมัติ ซึ่งจะเกิดขึ้นเมื่อคุณกดปิดโปรแกรม Modrinth"
-  },
-  "app.update-popup.body.linux": {
-    "message": "Modrinth v{version} พร้อมให้อัปเดตแล้ว โปรดไปที่การจัดการแพ็กเกจของคุณสำหรับการอัปเดตคุณสมบัติใหม่และการแก้ไขต่าง ๆ"
-  },
-  "app.update-popup.body.metered": {
-    "message": "Modrinth v{version} พร้อมให้บริการแล้ว! แต่เนื่องจากคุณเปิดโหมดจำกัดปริมาณการใช้ข้อมูลเครือข่าย เราจึงไม่ได้อัปเดตเนื้อหาโดยอัตโนมัติ"
-  },
-  "app.update-popup.changelog": {
-    "message": "บันทึกการเปลี่ยนแปลง"
-  },
-  "app.update-popup.download": {
-    "message": "ดาวโหลด ({size})"
-  },
-  "app.update-popup.download-complete": {
-    "message": "การดาวน์โหลดเสร็จสมบูรณ์"
-  },
-  "app.update-popup.title": {
-    "message": "มีการอัปเดตใหม่"
-  },
-  "app.update.complete-toast.text": {
-    "message": "คลิกที่นี่เพื่อดูบันทึกการเปลี่ยนแปลง"
-  },
-  "app.update.complete-toast.title": {
-    "message": "เวอร์ชั่น {version} ถูกติดตั้งแล้ว"
-  },
   "app.world.server-modal.placeholder-address": {
     "message": "example.modrinth.gg"
   },
@@ -1015,42 +874,6 @@
   },
   "app.world.world-item.offline": {
     "message": "ออฟไลน์"
-  },
-  "friends.action.add-friend": {
-    "message": "เพิ่มเพื่อน"
-  },
-  "friends.add-friends-to-share": {
-    "message": "<link>เพิ่มเพื่อน</link> เพื่อเห็นว่าพวกเขากำลังเล่นอะไรอยู่!"
-  },
-  "friends.friend.cancel-request": {
-    "message": "ยกเลิกคำขอ"
-  },
-  "friends.friend.remove-friend": {
-    "message": "ลบเพื่อน"
-  },
-  "friends.friend.request-sent": {
-    "message": "ส่งคำขอเป็นเพื่อนแล้ว"
-  },
-  "friends.friend.view-profile": {
-    "message": "ดูโปรไฟล์"
-  },
-  "friends.heading": {
-    "message": "เพื่อน"
-  },
-  "friends.heading.offline": {
-    "message": "ออฟไลน์"
-  },
-  "friends.heading.online": {
-    "message": "ออนไลน์"
-  },
-  "friends.no-friends-match": {
-    "message": "ไม่มีรายชื่อเพื่อนที่ตรงกับ \"{query}\""
-  },
-  "friends.search-friends-placeholder": {
-    "message": "ค้นหาเพื่อน"
-  },
-  "friends.sign-in-to-add-friends": {
-    "message": "<link>ล็อกอินเข้าบัญชี Modrinth</link> เพื่อเพิ่มเพื่อนและเห็นว่าพวกเขากำลังเล่นอะไรอยู่!"
   },
   "instance.add-server.add-and-play": {
     "message": "เพิ่มและเล่นทันที"
@@ -1207,9 +1030,6 @@
   },
   "instance.settings.tabs.window.width.enter": {
     "message": "ป้อนความกว้าง..."
-  },
-  "instance.shared-instance.network-error.text": {
-    "message": "ไม่สามารถเชื่อมต่อกับ API ชุดเซิร์ฟเวอร์ที่แชร์ได้"
   },
   "instance.worlds.a_minecraft_server": {
     "message": "เซิร์ฟเวอร์ Minecraft"

@@ -2,9 +2,7 @@
 import {
 	CodeIcon,
 	CoffeeIcon,
-	EyeOffIcon,
 	GaugeIcon,
-	HeartHandshakeIcon,
 	LanguagesIcon,
 	LightBulbIcon,
 	ModrinthIcon,
@@ -13,7 +11,6 @@ import {
 	Settings2Icon,
 	ShieldIcon,
 	ToggleRightIcon,
-	UserIcon,
 	WindowIcon,
 	WrenchIcon,
 } from '@modrinth/assets'
@@ -23,7 +20,6 @@ import {
 	defineMessage,
 	defineMessages,
 	injectNotificationManager,
-	ProgressBar,
 	TabbedModal,
 	useVIntl,
 } from '@modrinth/ui'
@@ -34,9 +30,6 @@ import { computed, ref } from 'vue'
 
 import { useAppSettings } from '@/composables/use-app-settings.ts'
 import { troubleshootingMessages } from '@/features/debug-info/messages'
-import PrivacySettings from '@/features/settings/account/privacy-settings.vue'
-import ProfileSettings from '@/features/settings/account/profile-settings.vue'
-import SocialSettings from '@/features/settings/account/social-settings.vue'
 import AppearanceSettings from '@/features/settings/display/appearance-settings.vue'
 import BehaviorSettings from '@/features/settings/display/behavior-settings.vue'
 import FeatureFlagSettings from '@/features/settings/display/feature-flag-settings.vue'
@@ -51,7 +44,6 @@ import SyncingSettings from '@/features/settings/syncing/syncing-settings.vue'
 import ResourceManagementSettings from '@/features/settings/system/resource-management-settings/index.vue'
 import TroubleshootingSettings from '@/features/settings/system/troubleshooting-settings.vue'
 import { appSettingsKeys, appSettingsQueryOptions, set } from '@/helpers/settings.ts'
-import { injectAppUpdateDownloadProgress } from '@/providers/download-progress.ts'
 
 import { provideAppSettingsModal } from './context'
 
@@ -73,10 +65,6 @@ const tabCategories = defineMessages({
 	display: {
 		id: 'settings.sidebar.label.display',
 		defaultMessage: 'Display',
-	},
-	account: {
-		id: 'settings.sidebar.label.account',
-		defaultMessage: 'Account',
 	},
 	instanceDefaults: {
 		id: 'app.settings.sidebar.label.instance-defaults',
@@ -131,27 +119,6 @@ const tabs = [
 		icon: ToggleRightIcon,
 		content: FeatureFlagSettings,
 		developerOnly: true,
-	},
-	{
-		name: commonSettingsMessages.profile,
-		category: tabCategories.account,
-		icon: UserIcon,
-		content: ProfileSettings,
-	},
-	{
-		name: commonSettingsMessages.social,
-		category: tabCategories.account,
-		icon: HeartHandshakeIcon,
-		content: SocialSettings,
-	},
-	{
-		name: defineMessage({
-			id: 'app.settings.tabs.privacy',
-			defaultMessage: 'Privacy',
-		}),
-		category: tabCategories.account,
-		icon: EyeOffIcon,
-		content: PrivacySettings,
 	},
 	{
 		name: defineMessage({
@@ -234,18 +201,6 @@ function show() {
 	modal.value?.show()
 }
 
-function showProfile(): void {
-	const profileTabIndex = availableTabs.value.findIndex((tab) => tab.content === ProfileSettings)
-	modal.value?.show(undefined, profileTabIndex >= 0 ? profileTabIndex : undefined)
-}
-
-function showFeatureFlags(): void {
-	const featureFlagsTabIndex = availableTabs.value.findIndex(
-		(tab) => tab.content === FeatureFlagSettings,
-	)
-	modal.value?.show(undefined, featureFlagsTabIndex >= 0 ? featureFlagsTabIndex : undefined)
-}
-
 function showSyncedOptions(): void {
 	const syncedOptionsTabIndex = availableTabs.value.findIndex(
 		(tab) => tab.content === SyncingSettings,
@@ -264,9 +219,7 @@ function showInstanceDefaults(tab: InstanceDefaultsTab): void {
 	modal.value?.show(undefined, tabIndex >= 0 ? tabIndex : undefined)
 }
 
-defineExpose({ show, showProfile, showFeatureFlags, showSyncedOptions, showInstanceDefaults })
-
-const { progress, version: downloadingVersion } = injectAppUpdateDownloadProgress()
+defineExpose({ show, showSyncedOptions, showInstanceDefaults })
 
 const { data: appInfo } = useQuery({
 	queryKey: ['app-info'],
@@ -315,10 +268,6 @@ function devModeCount() {
 }
 
 const messages = defineMessages({
-	downloading: {
-		id: 'app.settings.downloading',
-		defaultMessage: 'Downloading v{version}',
-	},
 	appVersion: {
 		id: 'app.settings.app-version',
 		defaultMessage: 'Modrinth App {version}',
@@ -341,12 +290,6 @@ const messages = defineMessages({
 	>
 		<template #footer>
 			<div class="mt-auto text-secondary text-sm">
-				<div v-if="progress > 0 && progress < 1" class="mb-3">
-					<p class="m-0 mb-2">
-						{{ formatMessage(messages.downloading, { version: downloadingVersion }) }}
-					</p>
-					<ProgressBar :progress="progress" />
-				</div>
 				<p v-if="appSettings.devMode" class="text-brand font-semibold m-0 mb-2">
 					{{ formatMessage(developerModeEnabled) }}
 				</p>

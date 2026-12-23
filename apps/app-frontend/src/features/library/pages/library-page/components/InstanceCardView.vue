@@ -4,12 +4,12 @@ import { computed, ref } from 'vue'
 
 import { useAppSettings } from '@/composables/use-app-settings.ts'
 import { useImageThumbnail } from '@/composables/use-image-thumbnail'
-import type { LibraryInstance } from '@/features/library/library-instance'
 import { getInstanceIconUrl } from '@/helpers/instance'
+import type { GameInstance } from '@/helpers/types'
 
 const props = withDefaults(
 	defineProps<{
-		instance: LibraryInstance
+		instance: GameInstance
 		selected?: boolean
 		dimmed?: boolean
 	}>(),

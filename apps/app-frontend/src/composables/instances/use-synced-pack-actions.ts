@@ -26,7 +26,6 @@ import type { GameInstance } from '@/helpers/types'
 export function useSyncedPackActions(
 	instance: Ref<GameInstance>,
 	modal: Ref<InstanceType<typeof SyncedContentModal> | undefined>,
-	canMutate: (item: ContentItem) => boolean,
 	refresh: () => Promise<unknown>,
 ) {
 	const { formatMessage } = useVIntl()
@@ -92,7 +91,6 @@ export function useSyncedPackActions(
 	function overflowOptions(item: ContentItem): ButtonMenuOption[] {
 		if (
 			!isSyncedPackTypeAvailable(item.project_type) ||
-			!canMutate(item) ||
 			(item.source_kind && item.source_kind !== 'local')
 		)
 			return []

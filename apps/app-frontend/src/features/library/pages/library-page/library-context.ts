@@ -1,7 +1,6 @@
 import { createContext } from '@modrinth/ui'
 
 import type { InstanceCard } from '@/features/instances/use-instance-actions'
-import type { UninstalledSharedInstance } from '@/features/library/shared-instances/types'
 
 import type { useInstanceGroupDrag } from './composables/use-instance-group-drag'
 import type { useLibraryGroups } from './composables/use-library-groups'
@@ -17,7 +16,6 @@ export interface LibraryActionsContext {
 	openGroupInstancesModal: (groupId: string) => void
 	openNewGroupModal: (instanceIds?: Iterable<string>, event?: MouseEvent) => void
 	openInstanceContextMenu: (event: MouseEvent, item: InstanceCard, groupId: string) => void
-	openSharedInstanceContextMenu: (event: MouseEvent, instance: UninstalledSharedInstance) => void
 }
 
 export const [injectLibraryView, provideLibraryView] = createContext<LibraryViewContext>(

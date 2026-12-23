@@ -4,7 +4,6 @@ export { default as ContentItemSummary } from './components/ContentItemSummary.v
 export { default as ManagedContentCard } from './components/managed-content-card/index.vue'
 export type { ManagedContentModalState } from './components/ManagedContentModal.vue'
 export { default as ManagedContentModal } from './components/ManagedContentModal.vue'
-export { default as ConfirmBulkUpdateModal } from './components/modals/ConfirmBulkUpdateModal.vue'
 export { default as ConfirmDeletionModal } from './components/modals/ConfirmDeletionModal.vue'
 export { default as ConfirmDisableModal } from './components/modals/ConfirmDisableModal.vue'
 export { default as ConfirmModpackUpdateModal } from './components/modals/ConfirmModpackUpdateModal.vue'

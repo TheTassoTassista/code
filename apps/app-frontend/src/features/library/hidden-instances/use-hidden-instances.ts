@@ -2,7 +2,6 @@ import { EyeIcon, EyeOffIcon } from '@modrinth/assets'
 import {
 	type ButtonMenuLeafOption,
 	defineMessages,
-	injectAuth,
 	injectNotificationManager,
 	useVIntl,
 } from '@modrinth/ui'
@@ -12,7 +11,7 @@ import { computed } from 'vue'
 import { libraryInstanceMessages } from '@/features/library/messages'
 import { setInstanceHidden } from '@/platform/app-lib/hidden-instances/commands'
 
-import { hiddenInstanceIdsQueryOptions, hiddenInstanceKeys } from './queries'
+import { hiddenInstanceIdsKey, hiddenInstanceIdsQueryOptions } from './queries'
 
 const messages = defineMessages({
 	hiddenTitle: {
@@ -26,18 +25,11 @@ const messages = defineMessages({
 })
 
 export function useHiddenInstances() {
-	const auth = injectAuth()
 	const queryClient = useQueryClient()
 	const { handleError, addNotification } = injectNotificationManager()
 	const { formatMessage } = useVIntl()
-	const userId = computed(() => auth.user.value?.id ?? null)
 
-	const hiddenQuery = useQuery(
-		computed(() => ({
-			...hiddenInstanceIdsQueryOptions(userId.value),
-			enabled: !!userId.value,
-		})),
-	)
+	const hiddenQuery = useQuery(hiddenInstanceIdsQueryOptions)
 	const hiddenIds = computed(() => new Set(hiddenQuery.data.value ?? []))
 
 	const setHiddenMutation = useMutation({
@@ -45,7 +37,7 @@ export function useHiddenInstances() {
 		mutationFn: ({ instanceId, hidden }: { instanceId: string; hidden: boolean }) =>
 			setInstanceHidden(instanceId, hidden),
 		onMutate: async ({ instanceId, hidden }) => {
-			const key = hiddenInstanceKeys.ids(userId.value)
+			const key = hiddenInstanceIdsKey
 			await queryClient.cancelQueries({ queryKey: key })
 			const previousIds = queryClient.getQueryData<string[]>(key)
 			queryClient.setQueryData<string[]>(key, (ids = []) =>
@@ -59,8 +51,7 @@ export function useHiddenInstances() {
 			if (context) queryClient.setQueryData(context.key, context.previousIds)
 			handleError(error)
 		},
-		onSettled: () =>
-			queryClient.invalidateQueries({ queryKey: hiddenInstanceKeys.ids(userId.value) }),
+		onSettled: () => queryClient.invalidateQueries({ queryKey: hiddenInstanceIdsKey }),
 	})
 
 	const setHidden = (instanceId: string, hidden: boolean) =>
@@ -70,7 +61,6 @@ export function useHiddenInstances() {
 		)
 
 	const hide = async (instanceId: string) => {
-		if (!userId.value) return
 		if (!(await setHidden(instanceId, true))) return
 		addNotification({
 			title: formatMessage(messages.hiddenTitle),
@@ -81,29 +71,24 @@ export function useHiddenInstances() {
 
 	const show = (instanceId: string) => setHidden(instanceId, false)
 
-	const canHide = computed(() => !!userId.value)
-
 	const getVisibilityOption = (instanceId: string): ButtonMenuLeafOption =>
 		hiddenIds.value.has(instanceId)
 			? {
 					id: 'show_in_library',
 					label: formatMessage(libraryInstanceMessages.showInLibrary),
 					icon: EyeIcon,
-					shown: canHide.value,
 					action: () => void show(instanceId),
 				}
 			: {
 					id: 'hide',
 					label: formatMessage(libraryInstanceMessages.hideFromLibrary),
 					icon: EyeOffIcon,
-					shown: canHide.value,
 					action: () => void hide(instanceId),
 				}
 
 	return {
 		hiddenIds,
 		hiddenIdsLoaded: computed(() => hiddenQuery.isSuccess.value),
-		canHide,
 		setHidden,
 		hide,
 		show,

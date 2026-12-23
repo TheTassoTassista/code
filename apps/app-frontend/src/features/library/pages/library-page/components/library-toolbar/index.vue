@@ -6,8 +6,6 @@ import {
 	defineMessages,
 	groupingMessages,
 	ListToolbar,
-	type ToolbarTab,
-	ToolbarTabs,
 	useVIntl,
 } from '@modrinth/ui'
 import { computed } from 'vue'
@@ -19,15 +17,14 @@ import {
 	injectLibrarySelection,
 	injectLibraryView,
 } from '../../library-context'
-import type { LibraryTab } from '../../types'
 import GroupMenu from './group-menu.vue'
 import SortMenu from './sort-menu.vue'
 import { useLibraryFilterCategories } from './use-library-filter-categories'
 
-const { search, filters, activeTab, tabInstances, groupsLoaded } = injectLibraryView()
+const { search, filters, libraryInstances, groupsLoaded } = injectLibraryView()
 
 const showingEmptyStateCta = computed(
-	() => groupsLoaded.value && activeTab.value !== 'available' && tabInstances.value.length === 0,
+	() => groupsLoaded.value && libraryInstances.value.length === 0,
 )
 const { selectedInstanceIds } = injectLibrarySelection()
 const instanceCreation = injectInstanceCreation()
@@ -35,8 +32,6 @@ const { openNewGroupModal } = injectLibraryActions()
 const filterCategories = useLibraryFilterCategories()
 const { formatMessage } = useVIntl()
 const messages = defineMessages({
-	tabsLabel: { id: 'app.library.tabs.label', defaultMessage: 'Library sections' },
-	availableTab: { id: 'app.library.tabs.cloud', defaultMessage: 'Cloud' },
 	searchLabel: { id: 'app.library.search.label', defaultMessage: 'Search instances' },
 	searchPlaceholder: {
 		id: 'app.library.search.instances-placeholder',
@@ -44,13 +39,8 @@ const messages = defineMessages({
 	},
 })
 
-const tabs = computed<ToolbarTab<LibraryTab>[]>(() => [
-	{ value: 'installed', label: formatMessage(commonMessages.installedLabel) },
-	{ value: 'available', label: formatMessage(messages.availableTab) },
-])
-
 const searchPlaceholder = computed(() =>
-	formatMessage(messages.searchPlaceholder, { count: tabInstances.value.length }),
+	formatMessage(messages.searchPlaceholder, { count: libraryInstances.value.length }),
 )
 
 function openNewGroup(event: MouseEvent) {
@@ -61,14 +51,8 @@ function openNewGroup(event: MouseEvent) {
 <template>
 	<div class="flex flex-col gap-4">
 		<div class="flex flex-wrap items-center justify-between gap-2">
-			<ToolbarTabs v-model="activeTab" :tabs="tabs" :label="formatMessage(messages.tabsLabel)" />
 			<div class="ml-auto flex gap-2">
-				<Button
-					v-if="activeTab === 'installed' && tabInstances.length > 0"
-					type="outlined"
-					size="lg"
-					@click="openNewGroup"
-				>
+				<Button v-if="libraryInstances.length > 0" type="outlined" size="lg" @click="openNewGroup">
 					<SquarePlusIcon aria-hidden="true" />
 					{{ formatMessage(groupingMessages.newGroup) }}
 				</Button>
@@ -85,7 +69,7 @@ function openNewGroup(event: MouseEvent) {
 			</div>
 		</div>
 		<ListToolbar
-			v-if="tabInstances.length > 0"
+			v-if="libraryInstances.length > 0"
 			v-model:search="search"
 			v-model:filters="filters"
 			:search-label="formatMessage(messages.searchLabel)"

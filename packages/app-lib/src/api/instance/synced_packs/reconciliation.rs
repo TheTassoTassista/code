@@ -306,7 +306,6 @@ async fn prepare_pack(
             file.hashes.get("sha512").map(String::as_str),
             Some(u64::from(file.size)),
             None,
-            None,
         )
         .await?;
         downloaded.store_file(&state.content_store).await?
@@ -346,8 +345,6 @@ async fn prepare_pack(
                 commands::download_project_version(
                     &metadata.instance.id,
                     &dependency.version_id,
-                    fetch::DownloadReason::Dependency,
-                    dependency.dependent_on_version_id,
                     state,
                 )
                 .await?,

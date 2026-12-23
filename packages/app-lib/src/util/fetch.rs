@@ -14,7 +14,6 @@ use parking_lot::Mutex;
 use rand::RngExt;
 use reqwest::Method;
 use serde::de::DeserializeOwned;
-use serde::{Deserialize, Serialize};
 use std::collections::{HashMap, VecDeque};
 use std::future::Future;
 use std::num::NonZeroU32;
@@ -25,32 +24,6 @@ use std::time::{Duration, Instant, SystemTime};
 use tokio::sync::Semaphore;
 use tokio::{fs::File, io::AsyncReadExt, io::AsyncWriteExt};
 use tracing::{debug, info, warn};
-
-pub const DOWNLOAD_META_HEADER: &str = "modrinth-download-meta";
-
-#[derive(Debug, derive_more::Display, Clone, Copy, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case")]
-#[display(rename_all = "snake_case")]
-pub enum DownloadReason {
-    Standalone,
-    Dependency,
-    Modpack,
-    Update,
-}
-
-#[derive(Debug, Clone, Serialize)]
-pub struct DownloadMeta {
-    pub reason: DownloadReason,
-    pub game_version: String,
-    pub loader: String,
-    pub dependent_on: Option<String>,
-}
-
-impl DownloadMeta {
-    pub fn to_header_value(&self) -> String {
-        serde_json::to_string(self).unwrap_or_default()
-    }
-}
 
 #[derive(Debug)]
 pub struct IoSemaphore(pub Semaphore);
@@ -195,16 +168,6 @@ static GLOBAL_FETCH_FENCE: LazyLock<FetchFence> =
 
 const API_RETRY_AFTER_FALLBACK: Duration = Duration::from_secs(60);
 const LOCAL_API_RATE_LIMIT_WAIT: Duration = Duration::from_secs(30);
-
-tokio::task_local! {
-    static WAIT_FOR_LOCAL_API_RATE_LIMIT: ();
-}
-
-pub(crate) async fn wait_for_local_api_rate_limit<F: Future>(
-    future: F,
-) -> F::Output {
-    WAIT_FOR_LOCAL_API_RATE_LIMIT.scope((), future).await
-}
 
 // This means the unit recovery time will be:
 // replenish one unit time in seconds = (60 / (units recovered per minute))
@@ -360,21 +323,6 @@ pub static REQWEST_CLIENT: LazyLock<reqwest::Client> = LazyLock::new(|| {
         .expect("client configuration should be valid")
 });
 
-pub static INSECURE_NO_TIMEOUT_REQWEST_CLIENT: LazyLock<reqwest::Client> =
-    LazyLock::new(|| {
-        reqwest_client_builder()
-            .build()
-            .expect("client configuration should be valid")
-    });
-
-pub static NO_TIMEOUT_REQWEST_CLIENT: LazyLock<reqwest::Client> =
-    LazyLock::new(|| {
-        reqwest_client_builder()
-            .https_only(true)
-            .build()
-            .expect("client configuration should be valid")
-    });
-
 const FETCH_ATTEMPTS: usize = 2;
 
 pub type FetchProgressFn<'a> = dyn FnMut(
@@ -494,7 +442,6 @@ enum FetchBody {
 pub async fn fetch_file(
     url: &str,
     sha1: Option<&str>,
-    download_meta: Option<&DownloadMeta>,
     uri_path: Option<&'static str>,
     semaphore: &FetchSemaphore,
     exec: impl sqlx::Executor<'_, Database = sqlx::Sqlite>,
@@ -508,7 +455,6 @@ pub async fn fetch_file(
         None,
         None,
         None,
-        download_meta,
         None,
         uri_path,
         semaphore,
@@ -529,7 +475,6 @@ pub async fn fetch_file(
 pub(crate) async fn fetch_file_mirrors_in(
     mirrors: &[&str],
     sha1: Option<&str>,
-    download_meta: Option<&DownloadMeta>,
     uri_path: Option<&'static str>,
     semaphore: &FetchSemaphore,
     exec: impl sqlx::Executor<'_, Database = sqlx::Sqlite> + Copy,
@@ -547,7 +492,6 @@ pub(crate) async fn fetch_file_mirrors_in(
             None,
             None,
             None,
-            download_meta,
             None,
             uri_path,
             semaphore,
@@ -608,7 +552,6 @@ pub(crate) async fn fetch_content_file(
     mirrors: &[&str],
     sha512: Option<&str>,
     size: Option<u64>,
-    download_meta: Option<&DownloadMeta>,
     progress: Option<&mut FetchProgressFn<'_>>,
 ) -> crate::Result<DownloadedFile> {
     let acquired = state
@@ -617,7 +560,6 @@ pub(crate) async fn fetch_content_file(
             mirrors,
             sha512,
             size,
-            download_meta,
             &state.fetch_semaphore,
             progress,
         )
@@ -675,7 +617,6 @@ async fn read_memory_response(
 pub async fn fetch(
     url: &str,
     sha1: Option<&str>,
-    download_meta: Option<&DownloadMeta>,
     uri_path: Option<&'static str>,
     semaphore: &FetchSemaphore,
     exec: impl sqlx::Executor<'_, Database = sqlx::Sqlite>,
@@ -686,7 +627,6 @@ pub async fn fetch(
         sha1,
         None,
         None,
-        download_meta,
         None,
         uri_path,
         semaphore,
@@ -699,7 +639,6 @@ pub async fn fetch(
 pub async fn fetch_with_client(
     url: &str,
     sha1: Option<&str>,
-    download_meta: Option<&DownloadMeta>,
     uri_path: Option<&'static str>,
     semaphore: &FetchSemaphore,
     exec: impl sqlx::Executor<'_, Database = sqlx::Sqlite>,
@@ -711,7 +650,6 @@ pub async fn fetch_with_client(
         sha1,
         None,
         None,
-        download_meta,
         None,
         uri_path,
         semaphore,
@@ -735,8 +673,7 @@ where
     T: DeserializeOwned,
 {
     let result = fetch_advanced(
-        method, url, sha1, json_body, None, None, None, uri_path, semaphore,
-        exec,
+        method, url, sha1, json_body, None, None, uri_path, semaphore, exec,
     )
     .await?;
     let value = serde_json::from_slice(&result)?;
@@ -753,7 +690,6 @@ pub async fn fetch_advanced(
     sha1: Option<&str>,
     json_body: Option<serde_json::Value>,
     header: Option<(&str, &str)>,
-    download_meta: Option<&DownloadMeta>,
     loading_bar: Option<(&LoadingBarId, f64)>,
     uri_path: Option<&'static str>,
     semaphore: &FetchSemaphore,
@@ -765,41 +701,11 @@ pub async fn fetch_advanced(
         sha1,
         json_body,
         header,
-        download_meta,
         loading_bar,
         uri_path,
         semaphore,
         exec,
         &INSECURE_REQWEST_CLIENT,
-    )
-    .await
-}
-
-#[tracing::instrument(skip(body, semaphore))]
-#[allow(clippy::too_many_arguments)]
-pub async fn fetch_advanced_bytes(
-    method: Method,
-    url: &str,
-    body: Bytes,
-    header: Option<(&str, &str)>,
-    uri_path: Option<&'static str>,
-    semaphore: &FetchSemaphore,
-    exec: impl sqlx::Executor<'_, Database = sqlx::Sqlite>,
-) -> crate::Result<Bytes> {
-    fetch_advanced_with_client_and_progress(
-        method,
-        url,
-        None,
-        None,
-        Some(body),
-        header,
-        None,
-        None,
-        uri_path,
-        semaphore,
-        exec,
-        &INSECURE_REQWEST_CLIENT,
-        None,
     )
     .await
 }
@@ -812,7 +718,6 @@ pub async fn fetch_advanced_with_progress(
     sha1: Option<&str>,
     json_body: Option<serde_json::Value>,
     header: Option<(&str, &str)>,
-    download_meta: Option<&DownloadMeta>,
     loading_bar: Option<(&LoadingBarId, f64)>,
     uri_path: Option<&'static str>,
     semaphore: &FetchSemaphore,
@@ -826,7 +731,6 @@ pub async fn fetch_advanced_with_progress(
         json_body,
         None,
         header,
-        download_meta,
         loading_bar,
         uri_path,
         semaphore,
@@ -846,7 +750,6 @@ pub async fn fetch_advanced_with_client(
     sha1: Option<&str>,
     json_body: Option<serde_json::Value>,
     header: Option<(&str, &str)>,
-    download_meta: Option<&DownloadMeta>,
     loading_bar: Option<(&LoadingBarId, f64)>,
     uri_path: Option<&'static str>,
     semaphore: &FetchSemaphore,
@@ -860,7 +763,6 @@ pub async fn fetch_advanced_with_client(
         json_body,
         None,
         header,
-        download_meta,
         loading_bar,
         uri_path,
         semaphore,
@@ -882,7 +784,6 @@ async fn fetch_advanced_with_client_and_progress(
     json_body: Option<serde_json::Value>,
     bytes_body: Option<Bytes>,
     header: Option<(&str, &str)>,
-    download_meta: Option<&DownloadMeta>,
     loading_bar: Option<(&LoadingBarId, f64)>,
     uri_path: Option<&'static str>,
     semaphore: &FetchSemaphore,
@@ -897,7 +798,6 @@ async fn fetch_advanced_with_client_and_progress(
         json_body,
         bytes_body,
         header,
-        download_meta,
         loading_bar,
         uri_path,
         semaphore,
@@ -914,17 +814,6 @@ async fn fetch_advanced_with_client_and_progress(
     }
 }
 
-/// Whether `url` points at the Modrinth CDN, compared by scheme and exact
-/// domain so that look-alike hosts such as `cdn.modrinth.com.example.com`
-/// never receive the user's credentials.
-fn is_modrinth_cdn_url(url: &str) -> bool {
-    let url = url::Url::parse(url);
-
-    url.is_ok_and(|url| {
-        url.domain() == Some("cdn.modrinth.com") && url.scheme() == "https"
-    })
-}
-
 async fn fetch_advanced_with_target(
     method: Method,
     url: &str,
@@ -932,11 +821,10 @@ async fn fetch_advanced_with_target(
     json_body: Option<serde_json::Value>,
     bytes_body: Option<Bytes>,
     header: Option<(&str, &str)>,
-    download_meta: Option<&DownloadMeta>,
     loading_bar: Option<(&LoadingBarId, f64)>,
     uri_path: Option<&'static str>,
     semaphore: &FetchSemaphore,
-    exec: impl sqlx::Executor<'_, Database = sqlx::Sqlite>,
+    _exec: impl sqlx::Executor<'_, Database = sqlx::Sqlite>,
     client: &reqwest::Client,
     mut progress: Option<&mut FetchProgressFn<'_>>,
     to_file: bool,
@@ -948,22 +836,8 @@ async fn fetch_advanced_with_target(
     let wait_for_local_rate_limit = is_api_url
         && (crate::install::control::CURRENT_INSTALL
             .try_with(|_| ())
-            .is_ok()
-            || WAIT_FOR_LOCAL_API_RATE_LIMIT.try_with(|_| ()).is_ok());
+            .is_ok());
     let mut rate_limit_deadline = None;
-
-    let creds = if header
-        .as_ref()
-        .is_none_or(|x| &*x.0.to_lowercase() != "authorization")
-        && (is_modrinth_cdn_url(url) || is_api_url)
-    {
-        crate::state::ModrinthCredentials::get_active(exec).await?
-    } else {
-        None
-    };
-
-    let download_meta_header = download_meta
-        .map(|m| (DOWNLOAD_META_HEADER.to_string(), m.to_header_value()));
 
     for attempt in 1..=(FETCH_ATTEMPTS + 1) {
         if let Some(fence_key) = fence_key
@@ -1026,15 +900,6 @@ async fn fetch_advanced_with_target(
 
         if let Some(header) = header {
             req = req.header(header.0, header.1);
-        }
-
-        if let Some(ref creds) = creds {
-            req = req.header("Authorization", &creds.session);
-        }
-
-        if let Some((name, value)) = &download_meta_header {
-            tracing::debug!("Sending download analytics: {value}");
-            req = req.header(name.as_str(), value.as_str());
         }
 
         let result = crate::install::control::download_step(async {
@@ -1159,7 +1024,6 @@ async fn fetch_advanced_with_target(
 pub async fn fetch_mirrors(
     mirrors: &[&str],
     sha1: Option<&str>,
-    download_meta: Option<&DownloadMeta>,
     uri_path: Option<&'static str>,
     semaphore: &FetchSemaphore,
     exec: impl sqlx::Executor<'_, Database = sqlx::Sqlite> + Copy,
@@ -1172,7 +1036,6 @@ pub async fn fetch_mirrors(
         let result = fetch_with_client(
             mirror,
             sha1,
-            download_meta,
             uri_path,
             semaphore,
             exec,
@@ -1188,28 +1051,6 @@ pub async fn fetch_mirrors(
     unreachable!()
 }
 
-/// Posts a JSON to a URL
-#[tracing::instrument(skip(json_body, semaphore))]
-pub async fn post_json(
-    url: &str,
-    json_body: serde_json::Value,
-    semaphore: &FetchSemaphore,
-    exec: impl sqlx::Executor<'_, Database = sqlx::Sqlite>,
-) -> crate::Result<()> {
-    let _permit = semaphore.0.acquire().await?;
-
-    let mut req = INSECURE_REQWEST_CLIENT.post(url).json(&json_body);
-
-    if let Some(creds) =
-        crate::state::ModrinthCredentials::get_active(exec).await?
-    {
-        req = req.header("Authorization", &creds.session);
-    }
-
-    req.send().await?.error_for_status()?;
-    Ok(())
-}
-
 pub async fn read_json<T>(
     path: &Path,
     semaphore: &IoSemaphore,
@@ -1223,28 +1064,6 @@ where
     let json = serde_json::from_slice::<T>(&json)?;
 
     Ok(json)
-}
-
-#[tracing::instrument(skip(bytes, semaphore))]
-pub async fn write(
-    path: &Path,
-    bytes: &[u8],
-    semaphore: &IoSemaphore,
-) -> crate::Result<()> {
-    let _permit = semaphore.0.acquire().await?;
-
-    if let Some(parent) = path.parent() {
-        io::create_dir_all(parent).await?;
-    }
-
-    let mut file = File::create(path)
-        .await
-        .map_err(|e| IOError::with_path(e, path))?;
-    file.write_all(bytes)
-        .await
-        .map_err(|e| IOError::with_path(e, path))?;
-    tracing::trace!("Done writing file {}", path.display());
-    Ok(())
 }
 
 pub async fn write_atomic(
@@ -1354,25 +1173,6 @@ pub async fn sha1_file_async_with_progress(
 mod tests {
     use super::*;
     use chrono::{TimeDelta, Utc};
-
-    #[test]
-    fn test_modrinth_cdn_url_matches_exact_domain() {
-        assert!(is_modrinth_cdn_url(
-            "https://cdn.modrinth.com/data/AANobbMI/versions/1/sodium.jar"
-        ));
-        assert!(is_modrinth_cdn_url("https://cdn.modrinth.com:443/data/x"));
-        assert!(is_modrinth_cdn_url("https://CDN.modrinth.com/data/x"));
-
-        assert!(!is_modrinth_cdn_url(
-            "https://cdn.modrinth.com.example.com/data/x"
-        ));
-        assert!(!is_modrinth_cdn_url(
-            "https://cdn.modrinth.com@example.com/"
-        ));
-        assert!(!is_modrinth_cdn_url("https://cdn.modrinth.comexample.com/"));
-        assert!(!is_modrinth_cdn_url("http://cdn.modrinth.com/data/x"));
-        assert!(!is_modrinth_cdn_url("not a url"));
-    }
 
     #[test]
     fn test_fence_block_after_4_fails() {

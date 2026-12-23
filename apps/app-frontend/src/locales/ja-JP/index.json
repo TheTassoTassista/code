@@ -2,9 +2,6 @@
   "app.action-bar.downloading-java": {
     "message": "Java {version} をダウンロード中"
   },
-  "app.action-bar.downloading-update": {
-    "message": "アップデートをダウンロード中"
-  },
   "app.action-bar.downloads": {
     "message": "ダウンロード"
   },
@@ -89,9 +86,6 @@
   "app.action-bar.install.unknown-instance": {
     "message": "不明なインスタンス"
   },
-  "app.action-bar.install.updating-shared-content": {
-    "message": "シェアされたコンテンツをアップデートしました"
-  },
   "app.action-bar.make-primary-instance": {
     "message": "デフォルトのインスタンスを作成"
   },
@@ -104,9 +98,6 @@
   "app.action-bar.primary-instance": {
     "message": "デフォルトのインスタンス"
   },
-  "app.action-bar.reload-to-update": {
-    "message": "再読み込みしてアップデート"
-  },
   "app.action-bar.show-downloads": {
     "message": "進行中のダウンロードを表示"
   },
@@ -116,9 +107,6 @@
   "app.action-bar.stop-instance": {
     "message": "インスタンスを停止"
   },
-  "app.action-bar.update": {
-    "message": "アップデート"
-  },
   "app.action-bar.view-active-downloads": {
     "message": "進行中のダウンロードを表示"
   },
@@ -127,21 +115,6 @@
   },
   "app.action-bar.view-logs": {
     "message": "ログを表示"
-  },
-  "app.ads-consent.accept": {
-    "message": "すべて受け入れる"
-  },
-  "app.ads-consent.body": {
-    "message": "Modrinthは広告収益によって運営され、クリエイターへの報酬もその収益から支払われています。当社のパートナーは、広告のパーソナライズや効果測定のために、アプリ内でCookieを保存・利用する場合があります。"
-  },
-  "app.ads-consent.manage": {
-    "message": "設定の管理"
-  },
-  "app.ads-consent.reject": {
-    "message": "すべて拒否する"
-  },
-  "app.ads-consent.title": {
-    "message": "プライバシーと広告がModrinthを支える仕組み"
   },
   "app.appearance-settings.compact-mode.description": {
     "message": "ライブラリをコンパクトに表示します。"
@@ -212,9 +185,6 @@
   "app.behavior-settings.hidden-instances.more-options": {
     "message": "追加のオプション"
   },
-  "app.behavior-settings.hidden-instances.not-installed": {
-    "message": "未インストール"
-  },
   "app.behavior-settings.hidden-instances.title": {
     "message": "非表示にしたインスタンス"
   },
@@ -226,15 +196,6 @@
   },
   "app.behavior-settings.startup-and-navigation.title": {
     "message": "起動とナビゲーション"
-  },
-  "app.behavior-settings.sync-across-devices.description": {
-    "message": "ログイン中のすべての端末で同じ設定を使用します。オフにすると、端末ごとに個別の設定を使用できます。"
-  },
-  "app.behavior-settings.sync-across-devices.signed-out-tooltip": {
-    "message": "設定を同期するには、Modrinthアカウントにログインしてください。"
-  },
-  "app.behavior-settings.sync-across-devices.title": {
-    "message": "端末間での設定の同期"
   },
   "app.browse.add-servers-to-instance": {
     "message": "インスタンスにサーバーを追加中"
@@ -256,9 +217,6 @@
   },
   "app.browse.back-to-instance": {
     "message": "インスタンスに戻る"
-  },
-  "app.browse.breadcrumb.hosting": {
-    "message": "ホスティング"
   },
   "app.browse.discover-project-type": {
     "message": "{projectType}を検索"
@@ -283,9 +241,6 @@
   },
   "app.browse.project-type.mods": {
     "message": "Mod"
-  },
-  "app.browse.project-type.plugins": {
-    "message": "プラグイン"
   },
   "app.browse.project-type.resource-packs": {
     "message": "リソースパック"
@@ -395,12 +350,6 @@
   "app.download-manager.resume": {
     "message": "インストールを再開"
   },
-  "app.download-manager.shared-instance": {
-    "message": "シェアされたインスタンス"
-  },
-  "app.download-manager.shared-instance-update": {
-    "message": "シェアされたインスタンスにアップデート"
-  },
   "app.download-manager.show-tasks": {
     "message": "タスクを表示"
   },
@@ -485,29 +434,8 @@
   "app.features-settings.sidebar.title": {
     "message": "サイドバー"
   },
-  "app.features-settings.sync-across-devices.description": {
-    "message": "サインインされているすべてのデバイスでこれらの機能はすべて共有されます。デバイスごとに設定した場合はこの機能をオフにしてください。"
-  },
-  "app.features-settings.sync-across-devices.signed-out-tooltip": {
-    "message": "設定を同期するには、Modrinthアカウントにログインしてください。"
-  },
-  "app.features-settings.sync-across-devices.title": {
-    "message": "デバイス間での同期機能を同期する"
-  },
-  "app.file-download.canceling": {
-    "message": "ダウンロードをキャンセル中…"
-  },
-  "app.file-download.preparing": {
-    "message": "ダウンロードの準備中…"
-  },
-  "app.file-download.waiting": {
-    "message": "サーバーを待機中…"
-  },
   "app.home.jump-back-in.actions.label": {
     "message": "インスタンスの操作"
-  },
-  "app.home.jump-back-in.instance-locked": {
-    "message": "このインスタンスはロックされています"
   },
   "app.home.jump-back-in.instance-open": {
     "message": "インスタンスは既に開いています"
@@ -523,18 +451,6 @@
   },
   "app.home.jump-back-in.title": {
     "message": "さっそく遊ぶ"
-  },
-  "app.hosting.update-required.description": {
-    "message": "Modrinth Hostingを利用するには、Modrinth Appを更新してください"
-  },
-  "app.hosting.update-required.download": {
-    "message": "ダウンロードして更新"
-  },
-  "app.hosting.update-required.rinthbot-alt": {
-    "message": "ワクワクしているModrinth Bot"
-  },
-  "app.hosting.update-required.title": {
-    "message": "Modrinth Appの更新が必要です"
   },
   "app.install.phase.downloading_content": {
     "message": "コンテンツをダウンロード中"
@@ -623,51 +539,6 @@
   "app.instance.add-server.title": {
     "message": "インスタンスにサーバーを追加"
   },
-  "app.instance.admonitions.shared-instance.added-label": {
-    "message": "追加済"
-  },
-  "app.instance.admonitions.shared-instance.changes-body": {
-    "message": "ローカルインスタンスのバージョンが、共有しているユーザー側のバージョンより進んでいます。"
-  },
-  "app.instance.admonitions.shared-instance.changes-header": {
-    "message": "変更はまだ共有されていません"
-  },
-  "app.instance.admonitions.shared-instance.owner-update-body": {
-    "message": "この共有インスタンスは他のModrinth Appから更新がプッシュされました。管理を続けるにはここで最新の変更をダウンロードします。"
-  },
-  "app.instance.admonitions.shared-instance.owner-update-button": {
-    "message": "アップデートをダウンロード"
-  },
-  "app.instance.admonitions.shared-instance.owner-update-header": {
-    "message": "更新が利用可能"
-  },
-  "app.instance.admonitions.shared-instance.publish-button": {
-    "message": "アップデートを公開する"
-  },
-  "app.instance.admonitions.shared-instance.publishing-button": {
-    "message": "公開しています…"
-  },
-  "app.instance.admonitions.shared-instance.removed-label": {
-    "message": "削除されました"
-  },
-  "app.instance.admonitions.shared-instance.restored-body": {
-    "message": "このインスタンスはプッシュされた最新のバージョンから回復されました。まだプッシュしていない他のインストール環境でのコンフィグの変更やコンテンツは含まれません。"
-  },
-  "app.instance.admonitions.shared-instance.restored-header": {
-    "message": "プッシュされたコンテンツのみがダウンロードされました"
-  },
-  "app.instance.admonitions.shared-instance.review-admonition-header": {
-    "message": "アップデートを公開する"
-  },
-  "app.instance.admonitions.shared-instance.review-description": {
-    "message": "このインスタンスを利用しているすべてのユーザーに共有されるコンテンツの変更内容を確認してください。"
-  },
-  "app.instance.admonitions.shared-instance.review-header": {
-    "message": "変更点を確認"
-  },
-  "app.instance.admonitions.shared-instance.reviewing-button": {
-    "message": "審査中…"
-  },
   "app.instance.card.icon-alt": {
     "message": "インスタンスのアイコン"
   },
@@ -755,9 +626,6 @@
   "app.instance.mods.freeze-content": {
     "message": "バージョンを凍結"
   },
-  "app.instance.mods.locked-content": {
-    "message": "ロックされたインスタンス内のコンテンツは変更できません。"
-  },
   "app.instance.mods.project-was-added": {
     "message": "「{name}」が追加されました"
   },
@@ -772,132 +640,6 @@
   },
   "app.instance.navigation.back-to-instance": {
     "message": "インスタンスに戻る"
-  },
-  "app.instance.server.offline.description": {
-    "message": "このサーバーは現在オフラインです。Minecraftを起動することもできますが、接続できない可能性があります。"
-  },
-  "app.instance.server.offline.launch-anyway": {
-    "message": "とにかく起動"
-  },
-  "app.instance.server.offline.title": {
-    "message": "サーバーはオフラインです"
-  },
-  "app.instance.server.status.unknown": {
-    "message": "ステータスが不明"
-  },
-  "app.instance.share.empty.description": {
-    "message": "フレンドとこのインスタンスをシェアしましょう！"
-  },
-  "app.instance.share.empty.heading": {
-    "message": "まだ誰も招待していないようです"
-  },
-  "app.instance.share.empty.invite-friends-button": {
-    "message": "フレンドを招待"
-  },
-  "app.instance.share.invite-friends": {
-    "message": "フレンドを招待"
-  },
-  "app.instance.share.invite-modal.heading": {
-    "message": "{name} をシェアする"
-  },
-  "app.instance.share.invite-modal.user-limit-reached": {
-    "message": "このインスタンスは上限の{limit}人に達しました。"
-  },
-  "app.instance.share.limit-reached.description": {
-    "message": "すでに最大の {limit} 個のインスタンスを共有しています。"
-  },
-  "app.instance.share.limit-reached.heading": {
-    "message": "共有インスタンスの上限に達しました"
-  },
-  "app.instance.share.limit-reached.manage-button": {
-    "message": "共有インスタンスを管理"
-  },
-  "app.instance.share.locked.empty-description-prefix": {
-    "message": "このページにアクセスするには"
-  },
-  "app.instance.share.locked.empty-description-suffix": {
-    "message": "としてサインインする必要があります。"
-  },
-  "app.instance.share.locked.linked-account-fallback": {
-    "message": "リンクされたアカウント"
-  },
-  "app.instance.share.locked.signed-out-heading": {
-    "message": "サインインしていません"
-  },
-  "app.instance.share.locked.wrong-account-heading": {
-    "message": "アカウントが違います"
-  },
-  "app.instance.share.remove-user-modal.effect-access": {
-    "message": "このインスタンスのアップデートは受信できなくなります"
-  },
-  "app.instance.share.remove-user-modal.effect-installed-copy": {
-    "message": "すでにインストール済みのコピーは、そのままデバイスに残ります"
-  },
-  "app.instance.share.remove-user-modal.effect-invite-again": {
-    "message": "後でもう一度招待することもできます"
-  },
-  "app.instance.share.remove-user-modal.effect-last-user": {
-    "message": "彼らがすでにインストールしたコピーは彼らのデバイスに残ります"
-  },
-  "app.instance.share.remove-user-modal.effects-label": {
-    "message": "この変更で何が起きるか？"
-  },
-  "app.instance.share.remove-user-modal.header": {
-    "message": "アクセスを取り消す"
-  },
-  "app.instance.share.remove-user-modal.remove-button": {
-    "message": "アクセスを取り消す"
-  },
-  "app.instance.share.remove-user-modal.user-avatar-alt": {
-    "message": "{username}のアバター"
-  },
-  "app.instance.share.remove-user-modal.warning-body": {
-    "message": "もし{username}のアクセス権を取り消した場合、彼らが再びアップデートを受け取れるようにするには、もう一度招待し直す必要があります。"
-  },
-  "app.instance.share.sign-in.button": {
-    "message": "サインイン"
-  },
-  "app.instance.share.unable-to-connect.description": {
-    "message": "共有インスタンスは現在ご利用いただけません。しばらくしてからもう一度お試しください"
-  },
-  "app.instance.share.unable-to-connect.heading": {
-    "message": "接続エラー"
-  },
-  "app.instance.share.unlink.body": {
-    "message": "インスタンスを共有するには、このModパックのリンクを解除する必要があります"
-  },
-  "app.instance.share.unlink.header": {
-    "message": "共有にはリンクを解除する必要があります"
-  },
-  "app.instance.shared-instance-already-installed.body": {
-    "message": "この共有インスタンスはすでに<bold> {instanceName} </bold>としてインストールされています。別のコピーをインストールしてもよろしいですか？"
-  },
-  "app.instance.shared-instance-already-installed.header": {
-    "message": "共有インスタンスはすでにインストールされています"
-  },
-  "app.instance.shared-instance-already-installed.install-anyway": {
-    "message": "インストールを続行"
-  },
-  "app.instance.shared-instance-already-installed.instance": {
-    "message": "インスタンス"
-  },
-  "app.instance.shared-instance-wrong-account.fallback-username": {
-    "message": "リンクされたアカウント"
-  },
-  "app.instance.shared-instance-wrong-account.owner-admonition-body-v2": {
-    "message": "インスタンスを管理することができます。サインインするまでアップデートを配信することはできません。"
-  },
-  "app.instance.shared-instance-wrong-account.sign-in-as-label": {
-    "message": "このアカウントでサインインすることで"
-  },
-  "app.instance.shared-instance-wrong-account.signed-out-header": {
-    "message": "Modrinthへのサインインが必要です"
-  },
-  "app.instance.shared-instance-wrong-account.user-admonition-body-v2": {
-    "message": "インスタンスのアップデートを受け取ることができます。"
-  },
-  "app.instance.shared-instance-wrong-account.warning-header": {
-    "message": "Modrinthのアカウントが間違っています"
   },
   "app.instance.shortcut.created": {
     "message": "ショートカットを作成しました"
@@ -919,9 +661,6 @@
   },
   "app.instance.tab.screenshots": {
     "message": "スクリーンショット"
-  },
-  "app.instance.tab.share": {
-    "message": "共有"
   },
   "app.instance.worlds.add-server": {
     "message": "サーバーを追加"
@@ -1085,12 +824,6 @@
   "app.library.drag.duplicate-to-group": {
     "message": "グループに複製"
   },
-  "app.library.empty.available.description": {
-    "message": "このデバイスにインストールされていない共有インスタンスはすべてここに表示されます。"
-  },
-  "app.library.empty.available.heading": {
-    "message": "共有インスタンスはありません"
-  },
   "app.library.empty.description": {
     "message": "プレイを開始するためにインスタンスを作成します。"
   },
@@ -1114,24 +847,6 @@
   },
   "app.library.filter.loader": {
     "message": "ローダー"
-  },
-  "app.library.filter.owner": {
-    "message": "所有者"
-  },
-  "app.library.filter.owner.me": {
-    "message": "あなた"
-  },
-  "app.library.filter.owner.others": {
-    "message": "その他"
-  },
-  "app.library.filter.sharing": {
-    "message": "共有設定"
-  },
-  "app.library.filter.sharing.not-shared": {
-    "message": "非共有"
-  },
-  "app.library.filter.sharing.shared": {
-    "message": "共有済み"
   },
   "app.library.group-by.custom-group": {
     "message": "カスタムグループ"
@@ -1244,9 +959,6 @@
   "app.library.instance.action.hide-from-library": {
     "message": "ライブラリから隠す"
   },
-  "app.library.instance.action.leave": {
-    "message": "離脱"
-  },
   "app.library.instance.action.open-folder": {
     "message": "フォルダーを開く"
   },
@@ -1268,12 +980,6 @@
   "app.library.instance.action.stop": {
     "message": "停止"
   },
-  "app.library.instance.action.unpublish": {
-    "message": "非公開にする"
-  },
-  "app.library.instance.action.unpublish-and-leave": {
-    "message": "非公開にして終了"
-  },
   "app.library.instance.actions.label": {
     "message": "インスタンスの操作"
   },
@@ -1282,12 +988,6 @@
   },
   "app.library.instance.deselect-with-name": {
     "message": "{name}の選択を解除"
-  },
-  "app.library.instance.install": {
-    "message": "インストール"
-  },
-  "app.library.instance.install-with-name": {
-    "message": "{name}をインストール"
   },
   "app.library.instance.installing": {
     "message": "インストール中…"
@@ -1313,26 +1013,8 @@
   "app.library.instance.select-with-name": {
     "message": "{name}を選択"
   },
-  "app.library.instance.shared-by": {
-    "message": "{name}さんによる共有"
-  },
-  "app.library.instance.shared-by-owner": {
-    "message": "<owner>{name}</owner> による共有"
-  },
-  "app.library.instance.shared-by-you": {
-    "message": "あなたが共有"
-  },
   "app.library.instance.stop": {
     "message": "停止"
-  },
-  "app.library.leave-shared-instance.modal.admonition-body": {
-    "message": "{count, plural, one {この共有インスタンスにはアクセスできなくなり、ライブラリから削除されます。再参加するには新たな招待が必要です。} other {これらの共有インスタンスにはアクセスできなくなり、ライブラリから削除されます。再参加するには新たな招待が必要です。}}"
-  },
-  "app.library.leave-shared-instance.modal.admonition-header": {
-    "message": "{count, plural, =1 {} other {#件の}}共有インスタンスを解除する"
-  },
-  "app.library.leave-shared-instance.modal.header": {
-    "message": "{count, plural, =1 {} other {#件の}}共有インスタンスを解除しました"
   },
   "app.library.search.instances-placeholder": {
     "message": "{count, plural, other {# 個のインスタンスを検索...}}"
@@ -1348,9 +1030,6 @@
   },
   "app.library.selection.deleting": {
     "message": "選択したインスタンスを削除中"
-  },
-  "app.library.selection.removing-shared-instances": {
-    "message": "選択した共有インスタンスを削除しています"
   },
   "app.library.sort.date-created": {
     "message": "作成日"
@@ -1373,47 +1052,8 @@
   "app.library.sort.name": {
     "message": "名前"
   },
-  "app.library.tabs.cloud": {
-    "message": "クラウド"
-  },
-  "app.library.tabs.label": {
-    "message": "ライブラリセクション"
-  },
   "app.library.title": {
     "message": "ライブラリ"
-  },
-  "app.library.unpublish-and-leave-shared-instances.modal.admonition-body": {
-    "message": "{unpublishCount, plural, one {あなたが所有する#件の共有インスタンスがModrinthのサーバーから削除され、その利用者は} other {あなたが所有する#件の共有インスタンスがModrinthのサーバーから削除され、その利用者は}}更新を受け取れなくなります。{leaveCount, plural, one {もう一方の共有インスタンスにはアクセスできなくなり、再参加には新たな招待が必要です。} other {ほかの#件の共有インスタンスにはアクセスできなくなり、再参加には新たな招待が必要です。}}すべてライブラリから削除されます。"
-  },
-  "app.library.unpublish-and-leave-shared-instances.modal.admonition-header": {
-    "message": "共有インスタンスの公開解除と終了"
-  },
-  "app.library.unpublish-and-leave-shared-instances.modal.header": {
-    "message": "{count, plural, other {# 個の共有インスタンスの公開を停止して退出}}"
-  },
-  "app.library.unpublish-shared-instance.modal.admonition-body": {
-    "message": "{count, plural, one {この共有インスタンスがModrinthのサーバーとあなたのライブラリから削除されます。Modrinthアプリでこのインスタンスを使っている人には更新が届かなくなります。} other {これらの共有インスタンスがModrinthのサーバーとあなたのライブラリから削除されます。Modrinthアプリでこれらのインスタンスを使っている人には更新が届かなくなります。}}"
-  },
-  "app.library.unpublish-shared-instance.modal.admonition-header": {
-    "message": "{count, plural, =1 {} other {#件の}}共有インスタンスの公開を取り消す"
-  },
-  "app.library.unpublish-shared-instance.modal.header": {
-    "message": "{count, plural, =1 {} other {#件の}}共有インスタンスの公開を取り消しました"
-  },
-  "app.modal.install-to-play.additional-context": {
-    "message": "追加のコンテンツ"
-  },
-  "app.modal.install-to-play.additional-context-placeholder": {
-    "message": "可能であれば、リンクや画像も含めてください"
-  },
-  "app.modal.install-to-play.block-user": {
-    "message": "ユーザーをブロック"
-  },
-  "app.modal.install-to-play.content-you-are-reporting": {
-    "message": "通報したインスタンス"
-  },
-  "app.modal.install-to-play.delete-instance": {
-    "message": "インスタンスを削除する"
   },
   "app.modal.install-to-play.external-files-dont-install": {
     "message": "インストールしない"
@@ -1427,65 +1067,17 @@
   "app.modal.install-to-play.install-button": {
     "message": "インストール"
   },
-  "app.modal.install-to-play.invite-warning": {
-    "message": "この招待は他のModrinthユーザーによって作成されたものであり、Modrinth公式のものではありません。信頼できる人からの招待のみ承諾してください。"
-  },
-  "app.modal.install-to-play.invite-warning-with-creator": {
-    "message": "この招待はModrinthではなく<creator>{username}</creator>によって作成されました。信頼できる人物からの招待のみ受諾してください。"
-  },
   "app.modal.install-to-play.managed-content.modpack-header": {
     "message": "Modパックのコンテンツ"
   },
   "app.modal.install-to-play.mod-count": {
     "message": "{count, plural, other {#個のMod}}"
   },
-  "app.modal.install-to-play.owner-install-note": {
-    "message": "これによりプッシュした最新バージョンがダウンロードされます。プッシュしていない他のインストール環境での変更は含まれません。"
-  },
-  "app.modal.install-to-play.queue-header": {
-    "message": "インストールしてプレイします ({current} / {total})"
-  },
-  "app.modal.install-to-play.report-description": {
-    "message": "このフォームを使用して、<rules-link>ルール</rules-link>または<terms-link>利用規約</terms-link>に違反する可能性のある事例を報告してください。"
-  },
-  "app.modal.install-to-play.report-image-invalid-type": {
-    "message": "対応していない画像形式です"
-  },
-  "app.modal.install-to-play.report-image-too-large": {
-    "message": "ファイルが 1 MiBのサイズ制限を超えています"
-  },
-  "app.modal.install-to-play.report-legal-claims": {
-    "message": "DMCA通知やその他の法的請求については、弊社の<copyright-link>著作権ポリシー</copyright-link>をご覧ください。"
-  },
-  "app.modal.install-to-play.report-reason": {
-    "message": "この起動構成はどの規則に違反していますか？"
-  },
-  "app.modal.install-to-play.report-shared-instance-header": {
-    "message": "共有インスタンスを通報する"
-  },
-  "app.modal.install-to-play.report-submitted": {
-    "message": "通報が送信されました"
-  },
-  "app.modal.install-to-play.report-support-and-bugs": {
-    "message": "サポートに関するお問い合わせは、<support-link>サポートチーム</support-link>までご連絡ください。バグの報告は、<github-link>GitHubのIssue</github-link>を作成してください。"
-  },
   "app.modal.install-to-play.reviewed-files": {
     "message": "追加するファイルはModrinthの認証を受けていません。"
   },
   "app.modal.install-to-play.sandbox-and-install": {
     "message": "サンドボックス化してインストール"
-  },
-  "app.modal.install-to-play.shared-instance": {
-    "message": "共有インスタンス"
-  },
-  "app.modal.install-to-play.shared-instance-content": {
-    "message": "共有インスタンスの内容"
-  },
-  "app.modal.install-to-play.shared-instance-unknown-files-description": {
-    "message": "この共有インスタンスには、Modrinthで公開されていないファイルが含まれています。信頼できる提供元からのファイルのみをインストールすることを強くお勧めします。"
-  },
-  "app.modal.install-to-play.skip-button": {
-    "message": "スキップ"
   },
   "app.modal.install-to-play.unavailable-description": {
     "message": "このサーバーで使用されているModPackのバージョンは、現在ダウンロードできません。公開が停止されているか、審査中の可能性があります。後ほど再度お試しいただくか、サーバーの管理者にお問い合わせください。"
@@ -1502,23 +1094,11 @@
   "app.modal.install-to-play.unrecognized-files": {
     "message": "認識されないファイル"
   },
-  "app.modal.install-to-play.user-blocked": {
-    "message": "ユーザーをブロックしました"
-  },
   "app.modal.install-to-play.view-contents": {
     "message": "コンテンツを見る"
   },
   "app.modal.update-to-play.header": {
     "message": "更新してプレイ"
-  },
-  "app.modal.update-to-play.owner-admonition-header": {
-    "message": "他のインストール環境からプッシュしました"
-  },
-  "app.modal.update-to-play.owner-description": {
-    "message": "これらの変更は、別のModrinthアプリのインストールからプッシュされました。このインストール環境での共有コンテンツへのプッシュされていない変更は置き換えられます。"
-  },
-  "app.modal.update-to-play.owner-header": {
-    "message": "更新が利用可能"
   },
   "app.modal.update-to-play.removed": {
     "message": "削除されました"
@@ -1526,23 +1106,8 @@
   "app.modal.update-to-play.server-modpack-unknown-files-description": {
     "message": "このサーバーModパックのアップデートには、Modrinthに公開されていないファイルが含まれています。信頼できるソースからのファイルのみをインストールすることを強く推奨します。"
   },
-  "app.modal.update-to-play.shared-instance-added-label": {
-    "message": "追加済み"
-  },
-  "app.modal.update-to-play.shared-instance-removed-label": {
-    "message": "削除済み"
-  },
-  "app.modal.update-to-play.shared-instance-unknown-files-description": {
-    "message": "この共有インスタンスのアップデートには、Modrinthで公開されていないファイルが含まれています。信頼できる提供元からのファイルのみをインストールすることを強くお勧めします。"
-  },
-  "app.modal.update-to-play.update-required": {
-    "message": "更新が必要です"
-  },
   "app.modal.update-to-play.update-required-description": {
     "message": "<name>{name}</name>をプレイするには、アップデートが必要です。ゲームを起動するには、最新バージョンにアップデートしてください。"
-  },
-  "app.nav.add-account": {
-    "message": "アカウントを追加"
   },
   "app.nav.create-new-instance": {
     "message": "新しいインスタンスを作成"
@@ -1550,29 +1115,8 @@
   "app.nav.home": {
     "message": "ホーム"
   },
-  "app.nav.loading-profile": {
-    "message": "プロフィールを読み込み中…"
-  },
-  "app.nav.modrinth-account": {
-    "message": "Modrinthアカウント"
-  },
-  "app.nav.modrinth-hosting": {
-    "message": "Modrinth Hosting"
-  },
-  "app.nav.remove-account": {
-    "message": "アカウントを削除"
-  },
   "app.nav.screenshots": {
     "message": "スクリーンショット"
-  },
-  "app.nav.sign-in-to-modrinth-account": {
-    "message": "Modrinthへサインイン"
-  },
-  "app.nav.upgrade-to-modrinth-plus": {
-    "message": "Modrinth+にアップグレード"
-  },
-  "app.nav.view-profile": {
-    "message": "プロフィールを表示"
   },
   "app.navigation.go-back": {
     "message": "戻る"
@@ -1585,12 +1129,6 @@
   },
   "app.navigation.next-image": {
     "message": "次の画像"
-  },
-  "app.news.title": {
-    "message": "ニュース"
-  },
-  "app.news.view-all": {
-    "message": "全てのニュースを見る"
   },
   "app.notification.warning": {
     "message": "警告"
@@ -1651,9 +1189,6 @@
   },
   "app.quick-instance-switcher.title": {
     "message": "最近のインスタンス"
-  },
-  "app.restarting": {
-    "message": "再起動中…"
   },
   "app.screenshots.copied": {
     "message": "コピーしました"
@@ -1775,21 +1310,6 @@
   "app.screenshots.sort.name": {
     "message": "名前順"
   },
-  "app.server-sharing-update.notification.description": {
-    "message": "サーバーによって管理されるインスタンスでプレイするフレンドを招待します。"
-  },
-  "app.server-sharing-update.notification.dismiss": {
-    "message": "閉じる"
-  },
-  "app.server-sharing-update.notification.purchase-description": {
-    "message": "サーバーを入手し、サーバーによって管理されるインスタンスでプレイするフレンドを招待します。"
-  },
-  "app.server-sharing-update.notification.view-update": {
-    "message": "アップデートを表示"
-  },
-  "app.server-sharing-update.title": {
-    "message": "フレンドとサーバーを共有する"
-  },
   "app.settings.app-version": {
     "message": "Modrinth App {version}"
   },
@@ -1873,9 +1393,6 @@
   },
   "app.settings.developer-mode-enabled": {
     "message": "開発者モードがオンになっています。"
-  },
-  "app.settings.downloading": {
-    "message": "v{version}をダウンロード中"
   },
   "app.settings.game-options.category.accessibility.description": {
     "message": "アクセシビリティの設定"
@@ -2900,36 +2417,6 @@
   "app.settings.operating-system.macos": {
     "message": "macOS"
   },
-  "app.settings.privacy.ads-consent.intro": {
-    "message": "Modrinthは広告収益によって運営され、クリエイターへの報酬もその収益から支払われています。当社のパートナーは、広告のパーソナライズや効果測定のために、アプリ内でCookieを保存・利用する場合があります。この機能は下のボタンから個別に拒否や許可または変更することができます。"
-  },
-  "app.settings.privacy.discord-rich-presence.description": {
-    "message": "Discordの現在のプレイ中に Modrinth App を表示します。これはModによってインスタンスに追加されるRich Presenceには影響しません。適用にはアプリの再起動が必要です。"
-  },
-  "app.settings.privacy.discord-rich-presence.title": {
-    "message": "Discord Rich Presence"
-  },
-  "app.settings.privacy.telemetry.description": {
-    "message": "Modrinthは、アプリの改善に役立つように、どの機能が使用されるかなどの分析データと使用状況データを収集します。 このデータは、お客様の名前、メールアドレス、Modrinthアカウントにリンクされていません。 このオプションを無効にすると、オプトアウトし、データは収集されなくなります。"
-  },
-  "app.settings.privacy.telemetry.enable.title": {
-    "message": "データ収集を許可"
-  },
-  "app.settings.privacy.telemetry.installation-id.description": {
-    "message": "インストール ID は、Modrinth アプリのこのコピーに対してランダムに生成された識別子です。名前、メールアドレス、またはアカウントにリンクされていません。"
-  },
-  "app.settings.privacy.telemetry.installation-id.title": {
-    "message": "インストール ID"
-  },
-  "app.settings.privacy.telemetry.reset-installation-id": {
-    "message": "インストールIDをリセット"
-  },
-  "app.settings.privacy.telemetry.reset-installation-id.success.title": {
-    "message": "インストールIDのリセット"
-  },
-  "app.settings.privacy.telemetry.title": {
-    "message": "テレメトリ"
-  },
   "app.settings.resource-management.always-show-copy-details.description": {
     "message": "インストールがキューに入っている間または実行中に、「詳細を確認」アクションを表示します。失敗または中断されたインストールでは、常に利用できます。"
   },
@@ -3425,9 +2912,6 @@
   "app.settings.tabs.launch-hooks": {
     "message": "起動フック"
   },
-  "app.settings.tabs.privacy": {
-    "message": "プライバシー設定"
-  },
   "app.settings.tabs.resources": {
     "message": "リソース"
   },
@@ -3448,45 +2932,6 @@
   },
   "app.settings.troubleshooting.clear-cache.confirm.title": {
     "message": "アプリのキャッシュを消去しますか？"
-  },
-  "app.settings.troubleshooting.report-ad.copied": {
-    "message": "コピーしました"
-  },
-  "app.settings.troubleshooting.report-ad.copy": {
-    "message": "広告の詳細をコピー"
-  },
-  "app.settings.troubleshooting.report-ad.description": {
-    "message": "不適切または不適切な広告が表示されていますか？表示中にその詳細をコピーし、 <support>Modrinth Support</support>に送信してください。 私たちはそれを確認し削除いたします。"
-  },
-  "app.settings.troubleshooting.report-ad.no-ad.text": {
-    "message": "広告が読み込まれるのを待ち、もう一度やり直してください。"
-  },
-  "app.settings.troubleshooting.report-ad.no-ad.title": {
-    "message": "広告が見つかりません"
-  },
-  "app.settings.troubleshooting.report-ad.title": {
-    "message": "広告を報告"
-  },
-  "app.shared-instance-publish.preparing": {
-    "message": "アップデートを準備中…"
-  },
-  "app.shared-instance-publish.pushed": {
-    "message": "更新をプッシュしました"
-  },
-  "app.shared-instance-publish.uploading": {
-    "message": "アップデートをプッシュしています…"
-  },
-  "app.shared-instance.lock-notice.delete-instance": {
-    "message": "インスタンスを削除する"
-  },
-  "app.shared-instance.lock-notice.more-actions": {
-    "message": "その他のインスタンスの操作"
-  },
-  "app.shared-instance.lock-notice.reason": {
-    "message": "理由"
-  },
-  "app.shared-instance.lock-notice.title": {
-    "message": "共有インスタンスはロックされています"
   },
   "app.sidebar.playing-as": {
     "message": "プレイ中のアカウント"
@@ -3620,12 +3065,6 @@
   "app.skins.section.modrinth": {
     "message": "Modrinth"
   },
-  "app.skins.section.modrinth-pride": {
-    "message": "Modrinth プライド"
-  },
-  "app.skins.section.modrinth-pride.tooltip": {
-    "message": "これらのスキンは、プライド月間中にModrinthのプライド募金活動に寄付したことで獲得したものです。"
-  },
   "app.skins.section.mounts-of-mayhem": {
     "message": "マウント・オブ・メイヘム"
   },
@@ -3661,21 +3100,6 @@
   },
   "app.splash.moving-app-directory": {
     "message": "アプリディレクトリを移動しています…"
-  },
-  "app.survey.body": {
-    "message": "Modrinth App の使用感についての簡単なアンケートにご協力いただけますか？"
-  },
-  "app.survey.footer": {
-    "message": "このフィードバックはModrinthチームに直接届けられ、今後のアップデートの改善に役立てられます！"
-  },
-  "app.survey.no-thanks": {
-    "message": "結構です"
-  },
-  "app.survey.take-survey": {
-    "message": "アンケートに回答"
-  },
-  "app.survey.title": {
-    "message": "Modrinthユーザーのみなさん、こんにちは！"
   },
   "app.sync-instances-update.choose-source.data-packs": {
     "message": "データパックをコピーするインスタンスを選択します。 この履歴は最初の同期にのみ使用され、後で任意のインスタンスから編集できます。"
@@ -3761,39 +3185,6 @@
   "app.synced-packs.resource-packs.title": {
     "message": "同期されたリソースパック"
   },
-  "app.update-popup.body.download-complete": {
-    "message": "Modrinth App v{version} のダウンロードが完了しました。今すぐ更新するには再読み込みするか、Modrinth Appを閉じる際に自動更新されます。"
-  },
-  "app.update-popup.body.linux": {
-    "message": "Modrinth App v{version} が利用可能です。最新の機能と修正プログラムを入手するには、パッケージマネージャーを使用して更新してください！"
-  },
-  "app.update-popup.body.metered": {
-    "message": "Modrinth App v{version} が利用可能になりました！お使いのネットワークが従量制のため、自動ダウンロードは行っておりません。"
-  },
-  "app.update-popup.changelog": {
-    "message": "更新履歴"
-  },
-  "app.update-popup.download": {
-    "message": "ダウンロード ({size})"
-  },
-  "app.update-popup.download-complete": {
-    "message": "ダウンロード完了"
-  },
-  "app.update-popup.reload": {
-    "message": "再読み込みして更新"
-  },
-  "app.update-popup.title": {
-    "message": "アップデートが利用可能です"
-  },
-  "app.update.complete-toast.text": {
-    "message": "クリックすると更新履歴を表示できます。"
-  },
-  "app.update.complete-toast.title": {
-    "message": "バージョン {version} が正常にインストールされました！"
-  },
-  "app.update.download-error.missing-version": {
-    "message": "更新のダウンロードに失敗しました: 利用可能なバージョンがありません"
-  },
   "app.user.project.install-to-instance": {
     "message": "インスタンスにインストール"
   },
@@ -3829,210 +3220,6 @@
   },
   "app.world.world-item.players-online": {
     "message": "{count}人がオンライン"
-  },
-  "content.shared-instance.change-version-body": {
-    "message": "バージョンの変更はローカルコピーにのみ影響します。今後共有インスタンスがアップデートされた際に、元の状態に戻ったり、別のバージョンに変更されたりする場合があります。"
-  },
-  "content.shared-instance.delete-bulk-body": {
-    "message": "選択された一部のプロジェクトは共有インスタンスの一部です。これらを削除してもローカルコピーのみが変更され、今後共有インスタンスがアップデートされた際に、再び復元されたり変更されたりする場合があります。"
-  },
-  "content.shared-instance.delete-button": {
-    "message": "削除を続行"
-  },
-  "content.shared-instance.delete-many-button": {
-    "message": "{count, number} 個のプロジェクトの削除を続行する"
-  },
-  "content.shared-instance.delete-single-body": {
-    "message": "削除はローカルコピーにのみ影響します。今後共有インスタンスがアップデートされた際に、元の状態に戻ったり、別のバージョンに変更されたりする場合があります。"
-  },
-  "content.shared-instance.disable-bulk-body": {
-    "message": "選択された一部のプロジェクトは共有インスタンスの一部です。これらを無効化してもローカルコピーのみが変更され、今後共有インスタンスがアップデートされた際に、再び有効化されたり、復元されたり、変更されたりする場合があります。"
-  },
-  "content.shared-instance.disable-button": {
-    "message": "無効化を続行"
-  },
-  "content.shared-instance.disable-many-button": {
-    "message": "{count, number} 個のプロジェクトの無効化を続行する"
-  },
-  "content.shared-instance.disable-single-body": {
-    "message": "無効化はローカルコピーにのみ影響します。今後共有インスタンスがアップデートされた際に、再び有効化されたり、元の状態に戻ったり、変更されたりする場合があります。"
-  },
-  "content.shared-instance.unlink-body": {
-    "message": "リンク解除はローカルのコピーにのみ適用されます。将来的に共有インスタンスが更新されると、復元や変更が再度行われる可能性があります。"
-  },
-  "content.shared-instance.warning-header": {
-    "message": "これは共有インスタンスの一部です"
-  },
-  "friends.action.add-friend": {
-    "message": "フレンドを追加"
-  },
-  "friends.add-friend.inline.no-results": {
-    "message": "ユーザーが見つかりませんでした"
-  },
-  "friends.add-friend.inline.placeholder": {
-    "message": "Modrinthのユーザー名"
-  },
-  "friends.add-friend.inline.send": {
-    "message": "{count, plural, one {件} other {件}}のフレンドリクエストを送信"
-  },
-  "friends.add-friend.inline.send-short": {
-    "message": "送る"
-  },
-  "friends.add-friend.title": {
-    "message": "フレンドに追加する"
-  },
-  "friends.add-friends-to-share": {
-    "message": "<link>友達を追加</link>して、彼らが何をしているか見てみよう！"
-  },
-  "friends.friend.actions.label": {
-    "message": "フレンドのアクション"
-  },
-  "friends.friend.cancel-request": {
-    "message": "申請をキャンセル"
-  },
-  "friends.friend.ignore-request": {
-    "message": "無視する"
-  },
-  "friends.friend.remove-friend": {
-    "message": "フレンドを削除"
-  },
-  "friends.friend.request-sent": {
-    "message": "フレンド申請が送信されました"
-  },
-  "friends.friend.status.offline": {
-    "message": "オフライン"
-  },
-  "friends.friend.status.online": {
-    "message": "オンライン"
-  },
-  "friends.friend.status.playing": {
-    "message": "{instance} をプレイ中"
-  },
-  "friends.friend.view-profile": {
-    "message": "プロフィールを表示"
-  },
-  "friends.heading": {
-    "message": "フレンド"
-  },
-  "friends.heading.active": {
-    "message": "プレイ中"
-  },
-  "friends.heading.offline": {
-    "message": "オフライン"
-  },
-  "friends.heading.online": {
-    "message": "オンライン"
-  },
-  "friends.heading.requests": {
-    "message": "リクエスト"
-  },
-  "friends.no-friends-match": {
-    "message": "フレンド「{query}」は見つかりませんでした"
-  },
-  "friends.profile-card.joined": {
-    "message": "{date} から、Modrinthを使い始めました"
-  },
-  "friends.search-friends-placeholder": {
-    "message": "フレンドを検索…"
-  },
-  "friends.sign-in-to-add-friends": {
-    "message": "<link>Modrinthアカウントにサインイン</link>して友達を追加し、彼らがプレイしているゲームをチェックしよう！"
-  },
-  "hosting.play.account-changed": {
-    "message": "Modrinthアカウントが変更されました。もう一度「サーバーを開始」を押して続行してください。"
-  },
-  "hosting.play.no-address": {
-    "message": "このサーバーにはまだ接続アドレスがありません。"
-  },
-  "hosting.play.not-ready": {
-    "message": "このインスタンスは起動できません。ライブラリのインストール状況を確認してください。"
-  },
-  "hosting.play.update-description": {
-    "message": "参加する前に、このインスタンスをサーバーの最新の共有コンテンツに更新してください。"
-  },
-  "hosting.play.update-to-play": {
-    "message": "更新してプレイ"
-  },
-  "hosting.play.world-changed": {
-    "message": "このワールドはアクティブでないか、共有されていません。サーバーパネルを開き、もう一度「サーバーを開始」をしてください。"
-  },
-  "installation-settings.relink-shared-instance.button": {
-    "message": "共有インスタンスを再リンク"
-  },
-  "installation-settings.relink-shared-instance.description": {
-    "message": "招待リンクまたは ID を使用して、このインスタンスをリンク解除された共有インスタンスに再接続します。"
-  },
-  "installation-settings.relink-shared-instance.modal.already-linked": {
-    "message": "あなたのインスタンス \"{name}\" は、既にこの共有インスタンスにリンクされています。"
-  },
-  "installation-settings.relink-shared-instance.modal.blocked-header": {
-    "message": "このインスタンスは再リンクできません"
-  },
-  "installation-settings.relink-shared-instance.modal.confirm-body": {
-    "message": "このインスタンスは再び共有インスタンスのソースとなります。更新を公開するとメンバーは変更を受け取ります。"
-  },
-  "installation-settings.relink-shared-instance.modal.description": {
-    "message": "あなたが所有する共有インスタンスにこのインスタンスを再接続します。"
-  },
-  "installation-settings.relink-shared-instance.modal.find-button": {
-    "message": "共有インスタンスを検索"
-  },
-  "installation-settings.relink-shared-instance.modal.header": {
-    "message": "共有インスタンスを再リンク"
-  },
-  "installation-settings.relink-shared-instance.modal.input-label": {
-    "message": "招待リンクまたは共有インスタンスID"
-  },
-  "installation-settings.relink-shared-instance.modal.input-placeholder": {
-    "message": "https://modrinth.com/share/…"
-  },
-  "installation-settings.relink-shared-instance.modal.mismatch-body": {
-    "message": "このインスタンスは {localLoader} {localGameVersion}を使用しますが、共有インスタンスは {loader} {gameVersion}を使用します。 次回の公開は、共有インスタンスをこのインスタンスに一致させるために変更します。"
-  },
-  "installation-settings.relink-shared-instance.modal.mismatch-header": {
-    "message": "異なるゲームまたはローダーバージョン"
-  },
-  "installation-settings.relink-shared-instance.modal.not-owner": {
-    "message": "所有者のみが共有インスタンスを再リンクすることができます。メンバーとして更新を取得するには、ライブラリから再インストールしてください。"
-  },
-  "installation-settings.relink-shared-instance.modal.relink-button": {
-    "message": "再リンク"
-  },
-  "installation-settings.relink-shared-instance.modal.server-managed": {
-    "message": "この共有インスタンスはサーバーによって管理されるため、再リンクすることはできません。"
-  },
-  "installation-settings.relink-shared-instance.modal.version-summary": {
-    "message": "{loader} {gameVersion} · バージョン {version}"
-  },
-  "installation-settings.relink-shared-instance.title": {
-    "message": "共有インスタンスを再リンク"
-  },
-  "installation-settings.shared-instance.linked-title": {
-    "message": "リンク済の共有インスタンス"
-  },
-  "installation-settings.shared-instance.unlink-button": {
-    "message": "共有インスタンスを解除"
-  },
-  "installation-settings.shared-instance.unlink-description": {
-    "message": "このローカルインスタンスを今後の共有アップデートから切断します。"
-  },
-  "installation-settings.shared-instance.unlinking-button": {
-    "message": "共有を解除中…"
-  },
-  "installation-settings.shared-instance.unpublish-description": {
-    "message": "この共有インスタンスをModrinthから削除し、使用者へのアップデート送信を停止します。ローカルのインスタンスには影響しません。"
-  },
-  "installation-settings.unlink-shared-instance.modal.admonition-body": {
-    "message": "これはローカルインスタンスにのみ影響します。インストール済みのコンテンツはこのデバイスに残り、共有インスタンスやそれを使用している他のユーザーには影響しません。"
-  },
-  "installation-settings.unlink-shared-instance.modal.admonition-header": {
-    "message": "共有インスタンスのリンク解除"
-  },
-  "installation-settings.unlink-shared-instance.modal.header": {
-    "message": "共有インスタンスのリンクを解除"
-  },
-  "installation-settings.unpublish-shared-instance.modal.admonition-body": {
-    "message": "Modrinthのサーバーからこの共有インスタンスを削除します。Modrinthアプリでこれを使用しているユーザーへのアップデート配信は停止しますが、ローカルのインスタンスとそのコンテンツはこのデバイスに残ります。"
   },
   "instance.action.create-shortcut": {
     "message": "ショートカットを作成"
@@ -4105,12 +3292,6 @@
   },
   "instance.last-played": {
     "message": "最終プレイ"
-  },
-  "instance.locked.delete-button": {
-    "message": "インスタンスを削除"
-  },
-  "instance.locked.play-tooltip": {
-    "message": "このインスタンスはロックされています"
   },
   "instance.metadata.playtime-tooltip": {
     "message": "合計プレイ時間"
@@ -4189,9 +3370,6 @@
   },
   "instance.settings.tabs.general.duplicate-button.tooltip.installing": {
     "message": "インストール中に複製することはできません。"
-  },
-  "instance.settings.tabs.general.duplicate-button.tooltip.locked": {
-    "message": "ロックされたインスタンスは複製できません。"
   },
   "instance.settings.tabs.general.duplicate-instance": {
     "message": "複製"
@@ -4304,9 +3482,6 @@
   "instance.settings.tabs.installation.loader-version": {
     "message": "{loader}のバージョン"
   },
-  "instance.settings.tabs.installation.locked": {
-    "message": "このインスタンスがロックされている間は、インストール設定を利用できません。"
-  },
   "instance.settings.tabs.java.enter-environment-variables": {
     "message": "環境変数を入力…"
   },
@@ -4345,9 +3520,6 @@
   },
   "instance.settings.tabs.sandbox.settings-heading": {
     "message": "サンドボックスの設定"
-  },
-  "instance.settings.tabs.sharing": {
-    "message": "共有設定"
   },
   "instance.settings.tabs.synced-options.command-history.disabled-in-app": {
     "message": "アプリの設定でコマンド履歴の同期が無効になっています。"
@@ -4436,66 +3608,6 @@
   "instance.settings.tabs.window.width.enter": {
     "message": "幅を入力…"
   },
-  "instance.shared-instance.error.title": {
-    "message": "問題が発生しました"
-  },
-  "instance.shared-instance.file-not-allowed.title": {
-    "message": "ファイルタイプが許可されていません"
-  },
-  "instance.shared-instance.limit-reached.text": {
-    "message": "これ以上インスタンスを共有できません。"
-  },
-  "instance.shared-instance.limit-reached.title": {
-    "message": "共有インスタンスの上限に達しました"
-  },
-  "instance.shared-instance.network-error.text": {
-    "message": "共有インスタンス API に接続できません"
-  },
-  "instance.shared-instance.network-error.title": {
-    "message": "ネットワークエラー"
-  },
-  "instance.shared-instance.owner-behind.text": {
-    "message": "別のModrinthアプリから新しいバージョンがプッシュされました。ダウンロードしてからもう一度お試しください。"
-  },
-  "instance.shared-instance.owner-behind.title": {
-    "message": "更新をプッシュできませんでした"
-  },
-  "instance.shared-instance.owner-tooltip": {
-    "message": "このインスタンスの内容は他のユーザーに共有されています。"
-  },
-  "instance.shared-instance.tooltip": {
-    "message": "このインスタンスの内容は他のユーザーによって管理されています。"
-  },
-  "instance.shared-instance.unavailable.access-revoked-text": {
-    "message": "共有インスタンスへのアクセス権が取り消されました。このインスタンスは引き続き利用可能ですが、リンクは解除され、今後のアップデートは受信されなくなります。"
-  },
-  "instance.shared-instance.unavailable.locked-owner-text": {
-    "message": "共有インスタンスはコンテンツモデレーションチームによってロックされました。更新をプッシュしたり、このインスタンスを再共有することはできません。"
-  },
-  "instance.shared-instance.unavailable.locked-owner-title": {
-    "message": "インスタンスは共有できなくなりました"
-  },
-  "instance.shared-instance.unavailable.locked-text": {
-    "message": "この共有インスタンスはコンテンツモデレーションチームによってロックされました。プライマリインスタンスからのアップデートの受信は停止し、プレイすることもできません。"
-  },
-  "instance.shared-instance.unavailable.locked-title": {
-    "message": "インスタンスがロックされています"
-  },
-  "instance.shared-instance.unavailable.manager-fallback": {
-    "message": "インスタンスマネージャー"
-  },
-  "instance.shared-instance.unavailable.not-found-text": {
-    "message": "この共有インスタンスを見つけることができませんでした。インストールされたコンテンツはこの端末に残っています。"
-  },
-  "instance.shared-instance.unavailable.not-found-title": {
-    "message": "共有インスタンスは利用できなくなりました"
-  },
-  "instance.shared-instance.unavailable.text": {
-    "message": "ローカルインスタンスは引き続き利用可能ですが、リンクは解除されており、今後のアップデートは受信されません。"
-  },
-  "instance.shared-instance.unavailable.title": {
-    "message": "共有インスタンスは利用できなくなりました"
-  },
   "instance.worlds.a_minecraft_server": {
     "message": "Minecraftサーバー"
   },
@@ -4531,9 +3643,6 @@
   },
   "instance.worlds.incompatible_server": {
     "message": "サーバーに互換性がありません"
-  },
-  "instance.worlds.instance-locked": {
-    "message": "このインスタンスはロックされています"
   },
   "instance.worlds.linked_server": {
     "message": "サーバープロジェクトによる管理"
@@ -4610,59 +3719,17 @@
   "minecraft-required.sign-in": {
     "message": "Microsoftにサインイン"
   },
-  "modal.modrinth-account-required.browser-description": {
-    "message": "サインイン用のタブが開きました。そちらでサインインを完了してから、アプリに戻ってください。"
-  },
-  "modal.modrinth-account-required.continue-in-browser-heading": {
-    "message": "ブラウザで続行"
-  },
-  "modal.modrinth-account-required.create-account-button": {
-    "message": "アカウントを作成"
-  },
-  "modal.modrinth-account-required.description": {
-    "message": "この機能を利用するには、Modrinthアカウントにログインする必要があります。"
-  },
-  "modal.modrinth-account-required.header": {
-    "message": "アカウントが必要です"
-  },
-  "modal.modrinth-account-required.open-browser-again-button": {
-    "message": "もう一度ブラウザを開く"
-  },
-  "modal.modrinth-account-required.sign-in-button": {
-    "message": "Modrinthへサインイン"
-  },
-  "modal.modrinth-account-required.sign-in-heading": {
-    "message": "Modrinthアカウントにサインインしてください"
-  },
-  "modal.modrinth-account-required.signing-in-header": {
-    "message": "サインイン"
-  },
-  "modal.modrinth-account-required.support-prompt": {
-    "message": "サインインでお困りですか？<support>サポート</support>"
-  },
-  "modal.modrinth-account-required.waiting-for-browser": {
-    "message": "ブラウザからの確認を待っています…"
-  },
   "onboarding-checklist.create-instance": {
     "message": "最初のインスタンスを作成"
   },
   "onboarding-checklist.login-minecraft": {
     "message": "Minecraftにサインイン"
   },
-  "onboarding-checklist.login-modrinth": {
-    "message": "Modrinthへサインイン"
-  },
   "onboarding-checklist.title": {
     "message": "はじめる"
   },
   "project.creators.card.organization": {
     "message": "組織"
-  },
-  "project.server.status.offline": {
-    "message": "オフライン"
-  },
-  "project.server.status.online": {
-    "message": "オンライン"
   },
   "search.filter.locked.instance": {
     "message": "インスタンスによる条件"
@@ -4678,9 +3745,6 @@
   },
   "search.filter.locked.server-environment.title": {
     "message": "サーバーインスタンスにはクライアント側Modのみ追加可能"
-  },
-  "settings.sidebar.label.account": {
-    "message": "アカウント"
   },
   "settings.sidebar.label.display": {
     "message": "ディスプレイ"

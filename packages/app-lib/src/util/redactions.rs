@@ -1,5 +1,4 @@
 use crate::prelude::Credentials;
-use crate::state::ModrinthCredentials;
 use regex::bytes::{Captures, Regex};
 use serde::Serialize;
 use sqlx::sqlite::{SqliteConnectOptions, SqliteJournalMode};
@@ -56,12 +55,6 @@ pub(crate) struct Redactor(Vec<(Vec<u8>, Vec<u8>)>);
 impl Redactor {
     pub(crate) async fn load(pool: &SqlitePool) -> crate::Result<Self> {
         let mut replacements = Vec::new();
-        for credentials in ModrinthCredentials::get_all(pool).await? {
-            replacements.push((
-                credentials.session.into_bytes(),
-                b"{MODRINTH_ACCESS_TOKEN}".to_vec(),
-            ));
-        }
         for token in minecraft_tokens(pool).await? {
             replacements
                 .push((token.into_bytes(), b"{MINECRAFT_TOKEN}".to_vec()));
@@ -146,14 +139,6 @@ pub(crate) async fn censor_support_text(
     mut text: String,
     pool: &SqlitePool,
 ) -> crate::Result<String> {
-    for credentials in ModrinthCredentials::get_all(pool).await? {
-        replace_nonempty(
-            &mut text,
-            &credentials.session,
-            "{MODRINTH_ACCESS_TOKEN}",
-        );
-    }
-
     for token in minecraft_tokens(pool).await? {
         replace_nonempty(&mut text, &token, "{MINECRAFT_TOKEN}");
     }

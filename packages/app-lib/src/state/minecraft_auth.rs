@@ -7,9 +7,6 @@ use chrono::{DateTime, Duration, TimeZone, Utc};
 use dashmap::DashMap;
 use futures::TryStreamExt;
 use heck::ToTitleCase;
-use modrinth_app_analytics_sdk::types::enums::{
-    MinecraftAuthErrorCode, MinecraftAuthStep as AnalyticsAuthStep,
-};
 use p256::ecdsa::signature::Signer;
 use p256::ecdsa::{Signature, SigningKey, VerifyingKey};
 use p256::elliptic_curve::Generate;
@@ -95,22 +92,24 @@ struct XboxErrorResponse {
     xerr: u64,
 }
 
-impl From<MinecraftAuthStep> for AnalyticsAuthStep {
-    fn from(step: MinecraftAuthStep) -> Self {
-        match step {
-            MinecraftAuthStep::GetDeviceToken => Self::GetDeviceToken,
-            MinecraftAuthStep::SisuAuthenticate => Self::SisuAuthenticate,
-            MinecraftAuthStep::GetOAuthToken => Self::GetOAuthToken,
-            MinecraftAuthStep::RefreshOAuthToken => Self::RefreshOAuthToken,
-            MinecraftAuthStep::SisuAuthorize => Self::SisuAuthorize,
-            MinecraftAuthStep::XstsAuthorize => Self::XstsAuthorize,
-            MinecraftAuthStep::MinecraftToken => Self::MinecraftToken,
-            MinecraftAuthStep::MinecraftEntitlements => {
-                Self::MinecraftEntitlements
-            }
-            MinecraftAuthStep::MinecraftProfile => Self::MinecraftProfile,
-        }
-    }
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum MinecraftAuthErrorCode {
+    TokenExpired,
+    ClockOutOfSync,
+    RateLimited,
+    ServiceUnavailable,
+    ConnectionRefused,
+    Network,
+    AgeVerification,
+    Banned,
+    Restricted,
+    NoXboxProfile,
+    TermsNotAccepted,
+    RegionUnavailable,
+    AdultVerification,
+    Underage,
+    XstsRejected,
+    Other,
 }
 
 impl MinecraftAuthenticationError {
@@ -150,25 +149,10 @@ impl MinecraftAuthenticationError {
                 "minecraft_auth_adult_verification"
             }
             MinecraftAuthErrorCode::Underage => "minecraft_auth_underage",
-            MinecraftAuthErrorCode::XstsRejected(_) => {
+            MinecraftAuthErrorCode::XstsRejected => {
                 "minecraft_auth_xsts_rejected"
             }
-            MinecraftAuthErrorCode::OtherKnown(_)
-            | MinecraftAuthErrorCode::OtherUnknown => "minecraft_auth_error",
-        }
-    }
-
-    pub(crate) fn related_authentication_flow_step(
-        &self,
-    ) -> Option<MinecraftAuthStep> {
-        match self {
-            Self::SerializeBody { step, .. }
-            | Self::DeserializeResponse { step, .. }
-            | Self::Request { step, .. } => Some(*step),
-            Self::ReadingPublicKey
-            | Self::PEMSerialize(_)
-            | Self::NoSessionId
-            | Self::NoUserHash => None,
+            MinecraftAuthErrorCode::Other => "minecraft_auth_error",
         }
     }
 
@@ -225,16 +209,13 @@ impl MinecraftAuthenticationError {
                         MinecraftAuthErrorCode::AdultVerification
                     }
                     Ok(2148916238) => MinecraftAuthErrorCode::Underage,
-                    result
-                        if matches!(step, MinecraftAuthStep::XstsAuthorize) =>
-                    {
-                        MinecraftAuthErrorCode::XstsRejected(result.ok())
+                    _ if matches!(step, MinecraftAuthStep::XstsAuthorize) => {
+                        MinecraftAuthErrorCode::XstsRejected
                     }
-                    Ok(num) => MinecraftAuthErrorCode::OtherKnown(num),
-                    _ => MinecraftAuthErrorCode::OtherUnknown,
+                    _ => MinecraftAuthErrorCode::Other,
                 }
             }
-            _ => MinecraftAuthErrorCode::OtherUnknown,
+            _ => MinecraftAuthErrorCode::Other,
         }
     }
 

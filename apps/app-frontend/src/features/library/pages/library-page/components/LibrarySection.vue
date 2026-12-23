@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { LibraryIcon, PlusIcon, StarIcon, UserPlusIcon } from '@modrinth/assets'
+import { LibraryIcon, PlusIcon, StarIcon } from '@modrinth/assets'
 import {
 	Button,
 	commonMessages,
@@ -13,8 +13,6 @@ import Draggable from 'vuedraggable'
 
 import { injectInstanceCreation } from '@/features/instances/instance-creation-context'
 import { useInstanceMenu } from '@/features/instances/use-instance-menu'
-import type { UninstalledSharedInstance } from '@/features/library/shared-instances/types'
-import { useSharedInstanceMenu } from '@/features/library/shared-instances/use-shared-instance-menu'
 import type { GameInstance } from '@/helpers/types'
 import { FAVORITES_GROUP_ID } from '@/platform/app-lib/instance-groups/types'
 
@@ -43,7 +41,6 @@ import LibrarySelectionActionBar from './LibrarySelectionActionBar.vue'
 
 const props = defineProps<{
 	instances: GameInstance[]
-	sharedInstances: UninstalledSharedInstance[]
 }>()
 
 const emit = defineEmits<{
@@ -69,31 +66,19 @@ const messages = defineMessages({
 		id: 'app.library.empty.description',
 		defaultMessage: 'Create an instance to start playing.',
 	},
-	emptyAvailableHeading: {
-		id: 'app.library.empty.available.heading',
-		defaultMessage: 'No shared instances available',
-	},
-	emptyAvailableDescription: {
-		id: 'app.library.empty.available.description',
-		defaultMessage: "Any shared instances that aren't installed on this device will appear here.",
-	},
 })
 
 const instanceCreation = injectInstanceCreation()
 const { getInstanceOptions } = useInstanceMenu()
-const { getSharedInstanceOptions } = useSharedInstanceMenu()
 
-const view = useLibraryView({
-	instances: () => props.instances,
-	sharedInstances: () => props.sharedInstances,
-})
+const view = useLibraryView(() => props.instances)
 const selection = useLibrarySelection({
 	libraryInstances: view.libraryInstances,
 	displayedSelections: () =>
 		view.visibleInstanceGroups.value.flatMap((group) =>
 			group.instances.map((instance) => ({ groupId: group.id, instanceId: instance.id })),
 		),
-	resetSources: [() => view.displayState.value.group, view.activeTab],
+	resetSources: [() => view.displayState.value.group],
 })
 const groups = useLibraryGroups(view)
 const drag = useInstanceGroupDrag({ view, selection, groups })
@@ -131,12 +116,9 @@ provideLibraryActions({
 			}),
 		)
 	},
-	openSharedInstanceContextMenu: (event, instance) =>
-		instanceOptions.value?.open(event, getSharedInstanceOptions(instance)),
 })
 
-const { tabInstances, activeTab, groupsLoaded, isSearching, displayState, visibleInstanceGroups } =
-	view
+const { libraryInstances, groupsLoaded, isSearching, displayState, visibleInstanceGroups } = view
 const { anchorInstance, toggleWithRange } = selection
 const { reorderingGroups, reorderGroups } = groups
 
@@ -271,13 +253,7 @@ function handleToggleInstance(groupId: string, instanceId: string, shiftKey: boo
 			<div data-library-page-background class="flex flex-col gap-4">
 				<LibraryToolbar />
 				<EmptyState
-					v-if="groupsLoaded && activeTab === 'available' && tabInstances.length === 0"
-					:icon="UserPlusIcon"
-					:heading="formatMessage(messages.emptyAvailableHeading)"
-					:description="formatMessage(messages.emptyAvailableDescription)"
-				/>
-				<EmptyState
-					v-else-if="groupsLoaded && tabInstances.length === 0"
+					v-if="groupsLoaded && libraryInstances.length === 0"
 					:icon="LibraryIcon"
 					:heading="formatMessage(messages.emptyHeading)"
 					:description="formatMessage(messages.emptyDescription)"

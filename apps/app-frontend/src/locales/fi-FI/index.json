@@ -2,9 +2,6 @@
   "app.action-bar.downloading-java": {
     "message": "Ladataan Java-versiota {version}"
   },
-  "app.action-bar.downloading-update": {
-    "message": "Ladataan päivitystä"
-  },
   "app.action-bar.downloads": {
     "message": "Lataukset"
   },
@@ -86,9 +83,6 @@
   "app.action-bar.install.unknown-instance": {
     "message": "Tuntematon instanssi"
   },
-  "app.action-bar.install.updating-shared-content": {
-    "message": "Päivitetään jaettua sisältöä"
-  },
   "app.action-bar.make-primary-instance": {
     "message": "Tee ensisijaiseksi instanssiksi"
   },
@@ -101,9 +95,6 @@
   "app.action-bar.primary-instance": {
     "message": "Ensisijainen instanssi"
   },
-  "app.action-bar.reload-to-update": {
-    "message": "Lataa uudelleen päivittääksesi"
-  },
   "app.action-bar.show-downloads": {
     "message": "Näytä aktiiviset lataukset"
   },
@@ -113,9 +104,6 @@
   "app.action-bar.stop-instance": {
     "message": "Pysäytä instanssi"
   },
-  "app.action-bar.update": {
-    "message": "Päivitä"
-  },
   "app.action-bar.view-active-downloads": {
     "message": "Näytä aktiiviset lataukset"
   },
@@ -124,21 +112,6 @@
   },
   "app.action-bar.view-logs": {
     "message": "Näytä lokit"
-  },
-  "app.ads-consent.accept": {
-    "message": "Hyväksy kaikki"
-  },
-  "app.ads-consent.body": {
-    "message": "Mainokset mahdollistavat Modrinthin toiminnan ja rahoittavat tekijöiden osuuksia. Meidän kumppanimme saattavat tallentaa tai hyödyntää ohjelman evästeitä henkilökohtaistaakseen mainoksia ja mitatakseen tuloksia."
-  },
-  "app.ads-consent.manage": {
-    "message": "Muuta asetuksia"
-  },
-  "app.ads-consent.reject": {
-    "message": "Hylkää kaikki"
-  },
-  "app.ads-consent.title": {
-    "message": "Yksityisyytesi, ja miten mainokset tukevat Modrinthia"
   },
   "app.appearance-settings.compact-mode.description": {
     "message": "Näytä kirjaston instanssit pienemmässä rivijärjestyksessä."
@@ -209,9 +182,6 @@
   "app.behavior-settings.hidden-instances.more-options": {
     "message": "Lisää vaihtoehtoja"
   },
-  "app.behavior-settings.hidden-instances.not-installed": {
-    "message": "Ei asennettu"
-  },
   "app.behavior-settings.hidden-instances.title": {
     "message": "Piilotetut instanssit"
   },
@@ -223,15 +193,6 @@
   },
   "app.behavior-settings.startup-and-navigation.title": {
     "message": "Käynnistys ja navigaatio"
-  },
-  "app.behavior-settings.sync-across-devices.description": {
-    "message": "Käytä näitä asetuksia kaikkialla, missä olet kirjautuneena. Laita tämä pois päältä pitääksesi erilliset asetukset tällä laitteella."
-  },
-  "app.behavior-settings.sync-across-devices.signed-out-tooltip": {
-    "message": "Kirjaudu Modrinth -tilillä synkronoidaksesi asetukset."
-  },
-  "app.behavior-settings.sync-across-devices.title": {
-    "message": "Synkronoi asetukset laitteiden välillä"
   },
   "app.browse.add-servers-to-instance": {
     "message": "Lisätään palvelinta instanssiin"
@@ -377,12 +338,6 @@
   "app.download-manager.resume": {
     "message": "Jatka asennusta"
   },
-  "app.download-manager.shared-instance": {
-    "message": "Jaettu instanssi"
-  },
-  "app.download-manager.shared-instance-update": {
-    "message": "Jaetun instanssin päivitys"
-  },
   "app.download-manager.tasks": {
     "message": "Tehtävät"
   },
@@ -455,29 +410,8 @@
   "app.features-settings.sidebar.title": {
     "message": "Sivupaneeli"
   },
-  "app.features-settings.sync-across-devices.description": {
-    "message": "Käytä näitä asetuksia kaikkialla, missä olet kirjautuneena. Laita tämä pois päältä pitääksesi erilliset asetukset tällä laitteella."
-  },
-  "app.features-settings.sync-across-devices.signed-out-tooltip": {
-    "message": "Kirjaudu sisään Modrinth -tilillä synkronoidaksesi asetukset."
-  },
-  "app.features-settings.sync-across-devices.title": {
-    "message": "Synkronoi asetukset laitteiden välillä"
-  },
-  "app.file-download.canceling": {
-    "message": "Peruutetaan latausta..."
-  },
-  "app.file-download.preparing": {
-    "message": "Valmistellaan latausta..."
-  },
-  "app.file-download.waiting": {
-    "message": "Odotetaan palvelinta..."
-  },
   "app.home.jump-back-in.actions.label": {
     "message": "Instanssin toiminnot"
-  },
-  "app.home.jump-back-in.instance-locked": {
-    "message": "Tämä instanssi on lukittu"
   },
   "app.home.jump-back-in.instance-open": {
     "message": "Instanssi on jo auki"
@@ -493,18 +427,6 @@
   },
   "app.home.jump-back-in.title": {
     "message": "Hyppää sisään"
-  },
-  "app.hosting.update-required.description": {
-    "message": "Modrinth -ohjelma tulee päivittää käyttääksesi Modrinth Hosting -palvelua"
-  },
-  "app.hosting.update-required.download": {
-    "message": "Päivitä"
-  },
-  "app.hosting.update-required.rinthbot-alt": {
-    "message": "Innokas Modrinth -botti"
-  },
-  "app.hosting.update-required.title": {
-    "message": "Modrinth -ohjelman päivitys vaaditaan"
   },
   "app.install.phase.downloading_content": {
     "message": "Ladataan sisältöä"
@@ -593,36 +515,6 @@
   "app.instance.add-server.title": {
     "message": "Lisää palvelin instanssiin"
   },
-  "app.instance.admonitions.shared-instance.added-label": {
-    "message": "Lisätty"
-  },
-  "app.instance.admonitions.shared-instance.changes-body": {
-    "message": "Paikallinen instanssi on muille jaettuja versioita edellä."
-  },
-  "app.instance.admonitions.shared-instance.changes-header": {
-    "message": "Muutoksia ei ole jaettu vielä"
-  },
-  "app.instance.admonitions.shared-instance.publish-button": {
-    "message": "Jaa päivitys eteenpäin"
-  },
-  "app.instance.admonitions.shared-instance.publishing-button": {
-    "message": "Jaetaan..."
-  },
-  "app.instance.admonitions.shared-instance.removed-label": {
-    "message": "Poistettu"
-  },
-  "app.instance.admonitions.shared-instance.review-admonition-header": {
-    "message": "Jaa päivitys eteenpäin"
-  },
-  "app.instance.admonitions.shared-instance.review-description": {
-    "message": "Katso kokonaiskuva sisällön muutoksista, mitkä jaetaan kaikille, jotka käyttävät tätä instanssia."
-  },
-  "app.instance.admonitions.shared-instance.review-header": {
-    "message": "Katso muutokset"
-  },
-  "app.instance.admonitions.shared-instance.reviewing-button": {
-    "message": "Arvioidaan..."
-  },
   "app.instance.card.icon-alt": {
     "message": "Instanssin kuva"
   },
@@ -692,9 +584,6 @@
   "app.instance.mods.freeze-content": {
     "message": "Lukitse versio"
   },
-  "app.instance.mods.locked-content": {
-    "message": "Lukittujen instanssien sisältöä ei voi muokata."
-  },
   "app.instance.mods.project-was-added": {
     "message": "\"{name}\" lisättiin"
   },
@@ -707,84 +596,6 @@
   "app.instance.navigation.back-to-instance": {
     "message": "Takaisin instanssiin"
   },
-  "app.instance.server.offline.description": {
-    "message": "Tämä palvelin ei käytömään. Sinä voit edelleen käynnistää Minecraftin, mutta et voi yhdistää palvelimeen."
-  },
-  "app.instance.server.offline.launch-anyway": {
-    "message": "Aloittaa siitä huolimatta"
-  },
-  "app.instance.server.offline.title": {
-    "message": "Palvelin ei käytömään"
-  },
-  "app.instance.share.empty.description": {
-    "message": "Voit jakaa tämän instanssin kavereidesi kanssa!"
-  },
-  "app.instance.share.empty.heading": {
-    "message": "Ei kutsuttuja kavereita"
-  },
-  "app.instance.share.empty.invite-friends-button": {
-    "message": "Kutsu kavereita"
-  },
-  "app.instance.share.invite-modal.heading": {
-    "message": "Jaa {name}"
-  },
-  "app.instance.share.invite-modal.user-limit-reached": {
-    "message": "Tämän instanssin {limit} käyttäjän raja on täynnä."
-  },
-  "app.instance.share.locked.empty-description-prefix": {
-    "message": "Kirjaudu sisään käyttäjällä"
-  },
-  "app.instance.share.locked.empty-description-suffix": {
-    "message": "päästäksesi sisään tälle sivulle."
-  },
-  "app.instance.share.locked.linked-account-fallback": {
-    "message": "linkitetty käyttäjä"
-  },
-  "app.instance.share.locked.signed-out-heading": {
-    "message": "Kirjaudu sisään"
-  },
-  "app.instance.share.locked.wrong-account-heading": {
-    "message": "Väärä tili"
-  },
-  "app.instance.share.remove-user-modal.effect-access": {
-    "message": "Hän ei enää saa päivityksiä tästä jaetusta instanssista"
-  },
-  "app.instance.share.remove-user-modal.effect-installed-copy": {
-    "message": "Kaikki laitteeseen jo asennetut kopiot säilyvät laitteessa"
-  },
-  "app.instance.share.remove-user-modal.effect-invite-again": {
-    "message": "Voit kutsua hänet takaisin myöhemmin"
-  },
-  "app.instance.share.remove-user-modal.effect-last-user": {
-    "message": "Tämä on viimeinen käyttäjä, joten jakaminen laitetaan pois päältä tästä instanssista"
-  },
-  "app.instance.share.remove-user-modal.effects-label": {
-    "message": "Mitä tulee tapahtumaan?"
-  },
-  "app.instance.share.remove-user-modal.header": {
-    "message": "Poista pääsyoikeus"
-  },
-  "app.instance.share.remove-user-modal.remove-button": {
-    "message": "Poista pääsyoikeus"
-  },
-  "app.instance.share.remove-user-modal.user-avatar-alt": {
-    "message": "{username} -käyttäjän profiilikuva"
-  },
-  "app.instance.share.remove-user-modal.warning-body": {
-    "message": "Jos poistat pääsyoikeuden {username} -käyttäjältä, hänet tulee kutsua uudelleen, ennen kuin he voivat saada päivityksiä tähän jaettuun instanssiin."
-  },
-  "app.instance.share.sign-in.button": {
-    "message": "Kirjaudu sisään"
-  },
-  "app.instance.share.unable-to-connect.description": {
-    "message": "Instanssinjakopalvelu ei ole saatavilla tällä hetkellä. Kokeile uudelleen myöhemmin."
-  },
-  "app.instance.shared-instance-wrong-account.sign-in-as-label": {
-    "message": "Kirjaudu sisään nimellä"
-  },
-  "app.instance.shared-instance-wrong-account.signed-out-header": {
-    "message": "Tarvitset kirjautua Modrinthiin"
-  },
   "app.instance.tab.content": {
     "message": "Sisältö"
   },
@@ -793,9 +604,6 @@
   },
   "app.instance.tab.logs": {
     "message": "Lokit"
-  },
-  "app.instance.tab.share": {
-    "message": "Jaa"
   },
   "app.instance.worlds.add-server": {
     "message": "Lisää palvelin"
@@ -914,9 +722,6 @@
   "app.modal.install-to-play.mod-count": {
     "message": "{count, plural, one {# mod} other {# modia}}"
   },
-  "app.modal.install-to-play.shared-instance": {
-    "message": "Jaettu instanssi"
-  },
   "app.modal.install-to-play.unknown-files-warning": {
     "message": "Tuntematon tiedoston varoitus"
   },
@@ -941,9 +746,6 @@
   "app.settings.developer-mode-enabled": {
     "message": "Kehittäjätila käytössä."
   },
-  "app.settings.downloading": {
-    "message": "Ladataan v{version}"
-  },
   "app.settings.synced-options.game-settings.button": {
     "message": "Muokkaa peliasetuksia"
   },
@@ -964,9 +766,6 @@
   },
   "app.settings.tabs.language": {
     "message": "Kieli"
-  },
-  "app.settings.tabs.privacy": {
-    "message": "Yksityisyys"
   },
   "app.skins.apply-button": {
     "message": "Käytä"
@@ -1070,12 +869,6 @@
   "app.skins.section.modrinth": {
     "message": "Modrinth"
   },
-  "app.skins.section.modrinth-pride": {
-    "message": "Modrinth Pride"
-  },
-  "app.skins.section.modrinth-pride.tooltip": {
-    "message": "Sait nämä skinit lahjoittamalla Modrinthin Pride-keräykseen Pride-kuukauden aikana."
-  },
   "app.skins.section.mounts-of-mayhem": {
     "message": "Sekasorron ratsut"
   },
@@ -1103,36 +896,6 @@
   "app.skins.toggle-ears-features-on": {
     "message": "Ota käyttöön"
   },
-  "app.update-popup.body.download-complete": {
-    "message": "Modrinth App versio {version} on ladattu. Voit käynnistää sovelluksen uudelleen päivittääksesi heti tai antaa päivityksen asentua automaattisesti, kun suljet Modrinth Appin."
-  },
-  "app.update-popup.body.linux": {
-    "message": "Modrinth App versio {version} on saatavilla. Käytä paketinhallintasi ja päivitä käyttääksesi uusimpia ominaisuuksia ja korjauksia!"
-  },
-  "app.update-popup.body.metered": {
-    "message": "Modrinth App versio {version} on nyt saatavilla! Koska käytät käytön mukaan laskutettavaa verkkoa, emme ladannut sitä automaattisesti."
-  },
-  "app.update-popup.changelog": {
-    "message": "Muutosloki"
-  },
-  "app.update-popup.download": {
-    "message": "Lataa ({size})"
-  },
-  "app.update-popup.download-complete": {
-    "message": "Lataus valmis"
-  },
-  "app.update-popup.reload": {
-    "message": "Lataa uudelleen päivittääksesi"
-  },
-  "app.update-popup.title": {
-    "message": "Päivitys saatavilla"
-  },
-  "app.update.complete-toast.text": {
-    "message": "Klikkaa tästä nähdäksesi muutoslokin."
-  },
-  "app.update.complete-toast.title": {
-    "message": "Versio {version} asennettiin onnistuneesti!"
-  },
   "app.world.server-modal.placeholder-address": {
     "message": "example.modrinth.gg"
   },
@@ -1144,42 +907,6 @@
   },
   "app.world.world-item.offline": {
     "message": "Offline-tilassa"
-  },
-  "friends.action.add-friend": {
-    "message": "Lisää ystävä"
-  },
-  "friends.add-friends-to-share": {
-    "message": "<link>Lisää kavereita</link> nähdäksesi mitä he pelaavat!"
-  },
-  "friends.friend.cancel-request": {
-    "message": "Peruuta pyyntö"
-  },
-  "friends.friend.remove-friend": {
-    "message": "Poista ystävä"
-  },
-  "friends.friend.request-sent": {
-    "message": "Ystäväpyyntö lähetetty"
-  },
-  "friends.friend.view-profile": {
-    "message": "Näytä profiili"
-  },
-  "friends.heading": {
-    "message": "Ystävät"
-  },
-  "friends.heading.offline": {
-    "message": "Offline-tilassa"
-  },
-  "friends.heading.online": {
-    "message": "Online-tilassa"
-  },
-  "friends.no-friends-match": {
-    "message": "Ei ystäviä, jotka vastaavat ''{query}''"
-  },
-  "friends.search-friends-placeholder": {
-    "message": "Hae ystäviä..."
-  },
-  "friends.sign-in-to-add-friends": {
-    "message": "<link>Kirjaudu Modrinth-tilille</link> lisätäksesi ystäviä ja nähdäksesi mitä he pelaavat!"
   },
   "instance.action.create-shortcut": {
     "message": "Luo pikakuvake"

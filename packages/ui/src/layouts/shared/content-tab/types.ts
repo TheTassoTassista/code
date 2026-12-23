@@ -193,9 +193,7 @@ export type ManagedContentCardData =
 			canSwitchVersion?: boolean
 	  })
 	| (ManagedContentCardBase & {
-			kind: 'server' | 'shared-instance'
-			syncedAt?: number
-			updateAvailable: boolean
+			kind: 'server'
 	  })
 
 export interface ManagedContentUpdate {
