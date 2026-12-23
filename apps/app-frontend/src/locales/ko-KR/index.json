@@ -17,9 +17,6 @@
   "app.action-bar.install.dismiss": {
     "message": "무시"
   },
-  "app.action-bar.install.inspect-details": {
-    "message": "상세 정보 보기"
-  },
   "app.action-bar.install.retry": {
     "message": "재시도"
   },
@@ -135,7 +132,7 @@
     "message": "이름표 숨기기"
   },
   "app.appearance-settings.minimize-launcher.description": {
-    "message": "Minecraft가 시작되면 Modrinth App을 최소화합니다."
+    "message": "Minecraft가 시작되면 Icarus을 최소화합니다."
   },
   "app.appearance-settings.minimize-launcher.title": {
     "message": "앱 최소화"
@@ -189,7 +186,7 @@
     "message": "숨겨진 인스턴스"
   },
   "app.behavior-settings.refocus-on-game-close.description": {
-    "message": "Minecraft를 종료하면 Modrinth App을 앞으로 띄웁니다."
+    "message": "Minecraft를 종료하면 Icarus을 앞으로 띄웁니다."
   },
   "app.behavior-settings.refocus-on-game-close.title": {
     "message": "Minecraft를 닫을 때 앱 다시 띄우기"
@@ -355,9 +352,6 @@
   },
   "app.error.copied-debug-info": {
     "message": "복사됨"
-  },
-  "app.error.inspect-debug-info": {
-    "message": "디버그 정보 보기"
   },
   "app.error.state-init.open-backups-folder": {
     "message": "백업 폴더 열기"
@@ -1215,7 +1209,7 @@
     "message": "ZIP 내보내기"
   },
   "app.screenshots.selection.global-export-filename": {
-    "message": "Modrinth 스크린샷.zip"
+    "message": "Icarus 스크린샷.zip"
   },
   "app.screenshots.selection.instance-export-filename": {
     "message": "{instance} 스크린샷.zip"
@@ -1230,7 +1224,7 @@
     "message": "이름"
   },
   "app.settings.app-version": {
-    "message": "Modrinth App {version}"
+    "message": "Icarus {version}"
   },
   "app.settings.default-instance-options.environment-variables.description": {
     "message": "인스턴스를 실행할 때 설정되는 환경 변수입니다."
@@ -1494,7 +1488,7 @@
     "message": "인스턴스 중 하나가 이 설정을 사용할 수 없습니다"
   },
   "app.settings.game-options.compatibility.reason.launcher-controlled": {
-    "message": "이 설정은 Modrinth의 실행 설정에 의해 관리됩니다."
+    "message": "이 설정은 Icarus의 실행 설정에 의해 관리됩니다."
   },
   "app.settings.game-options.custom-value.placeholder": {
     "message": "값 입력"
@@ -2336,12 +2330,6 @@
   "app.settings.operating-system.macos": {
     "message": "macOS"
   },
-  "app.settings.resource-management.always-show-copy-details.description": {
-    "message": "설치가 대기 중이거나 실행 중일 때 세부 정보 검사 작업을 표시합니다. 실패했거나 중단된 설치에서는 항상 사용할 수 있습니다."
-  },
-  "app.settings.resource-management.always-show-copy-details.title": {
-    "message": "항상 상세 정보 표시"
-  },
   "app.settings.resource-management.app-cache.confirm.description": {
     "message": "캐시가 재구축될 때까지 앱 불러오기가 느려질 수 있습니다."
   },
@@ -2370,10 +2358,10 @@
     "message": "기본값으로 변경"
   },
   "app.settings.resource-management.app-directory.description": {
-    "message": "Modrinth App이 인스턴스와 기타 파일을 저장하는 곳입니다."
+    "message": "Icarus이 인스턴스와 기타 파일을 저장하는 곳입니다."
   },
   "app.settings.resource-management.app-directory.modal.admonition-body": {
-    "message": "데이터를 옮기는 동안은 Modrinth App을 사용할 수 없습니다. 시간이 걸릴 수 있습니다."
+    "message": "데이터를 옮기는 동안은 Icarus을 사용할 수 없습니다. 시간이 걸릴 수 있습니다."
   },
   "app.settings.resource-management.app-directory.modal.admonition-header": {
     "message": "모든 파일이 옮겨집니다"
@@ -2436,13 +2424,10 @@
     "message": "경로 복사 실패"
   },
   "app.settings.resource-management.app-directory.pending": {
-    "message": "Modrinth App이 다음에 열릴 때 앱 디렉터리가 {path} 경로로 이동됩니다."
+    "message": "Icarus이 다음에 열릴 때 앱 디렉터리가 {path} 경로로 이동됩니다."
   },
   "app.settings.resource-management.app-directory.title": {
     "message": "앱 경로"
-  },
-  "app.settings.resource-management.debug-info.description": {
-    "message": "앱 로그와 진단 데이터를 ZIP 파일로 내보내 Modrinth 지원팀에 공유할 수 있습니다."
   },
   "app.settings.resource-management.debug-info.export": {
     "message": "디버그 정보 내보내기"
@@ -2519,9 +2504,6 @@
   "app.settings.sandbox.disable.header": {
     "message": "샌드박스를 비활성화하시겠습니까?"
   },
-  "app.settings.sandbox.disable.help": {
-    "message": "질문이 있는 경우 계속하기 전에 <support>고객 지원에 문의</support>하거나 <article>도움말 문서</article>를 읽어보세요."
-  },
   "app.settings.sandbox.disable.risk.account.description": {
     "message": "누군가 계정에 접근하거나 사칭하거나 계정을 잠글 수 있습니다."
   },
@@ -2571,7 +2553,7 @@
     "message": "폴더 경로..."
   },
   "app.settings.sandbox.info": {
-    "message": "샌드박스는 Minecraft를 격리하여 모드의 접근을 시스템 파일, .minecraft 및 아래에서 허용된 항목으로 제한합니다. 모드에 필요한 접근을 샌드박스가 차단하면 일부 모드가 작동하지 않을 수 있습니다. <link>자세히 알아보기</link>"
+    "message": "샌드박스는 Minecraft를 격리하여 모드의 접근을 시스템 파일, .minecraft 및 아래에서 허용된 항목으로 제한합니다. 모드에 필요한 접근을 샌드박스가 차단하면 일부 모드가 작동하지 않을 수 있습니다."
   },
   "app.settings.sandbox.instance.description": {
     "message": "모드가 접근할 수 있는 항목을 제한하려면 샌드박스에서 이 인스턴스를 실행하세요."
@@ -2688,7 +2670,7 @@
     "message": "이 설정은 어딘가에서 변경되었습니다"
   },
   "app.settings.synced-options.game-settings.custom-empty": {
-    "message": "Modrinth가 인스턴스 중에 모드가 추가한 설정을 발견하면 여기에 나타납니다."
+    "message": "Icarus가 인스턴스 중에 모드가 추가한 설정을 발견하면 여기에 나타납니다."
   },
   "app.settings.synced-options.game-settings.disable-all": {
     "message": "모두 동기화 해제"
@@ -3120,10 +3102,10 @@
     "message": "<shortcut>N</shortcut> 키를 눌러 인스턴스를 빠르게 생성합니다"
   },
   "app.welcome-screen.title": {
-    "message": "Modrinth에 오신 것을 환영합니다"
+    "message": "Icarus에 오신 것을 환영합니다"
   },
   "app.world.server-modal.placeholder-address": {
-    "message": "example.modrinth.gg"
+    "message": "play.example.com"
   },
   "app.world.world-item.incompatible-version": {
     "message": "{version} 버전에 호환되지 않음"

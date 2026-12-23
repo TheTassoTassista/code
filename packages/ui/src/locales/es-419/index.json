@@ -1673,9 +1673,6 @@
   "instance.icon-editor.symbol.tnt": {
     "defaultMessage": "Dinamita"
   },
-  "instance.icon-editor.symbol.wrenth-rinth": {
-    "defaultMessage": "Llave Inglesa de Modrinth"
-  },
   "instance.icon-editor.symbol.zombie": {
     "defaultMessage": "Zombi"
   },
@@ -2417,9 +2414,6 @@
   "profile.official-account": {
     "defaultMessage": "Cuenta oficial de Modrinth"
   },
-  "profile.official-account.bio": {
-    "defaultMessage": "La cuenta oficial de Modrinth. Consigue ayuda en <support-link></support-link> o escríbenos por correo electrónico: <email></email>"
-  },
   "project-card.date.published.tooltip": {
     "defaultMessage": "Publicado el {date}"
   },
@@ -2761,33 +2755,6 @@
   },
   "project.follower-count-tooltip": {
     "defaultMessage": "{count, number} {count, plural, one {seguidor} other {seguidores}}"
-  },
-  "project.game-awards.body": {
-    "defaultMessage": "¡{projectName} es uno de los cinco nominados! ¡Ahora necesita tu voto!"
-  },
-  "project.game-awards.category.best-user-creation": {
-    "defaultMessage": "Mejor creación de usuario"
-  },
-  "project.game-awards.days-left": {
-    "defaultMessage": "{days, plural, one {# día restante} other {# días restantes}}"
-  },
-  "project.game-awards.event-name": {
-    "defaultMessage": "The Game Awards {year}"
-  },
-  "project.game-awards.hide-voting-details": {
-    "defaultMessage": "Ocultar detalles de la votación"
-  },
-  "project.game-awards.nominee-for": {
-    "defaultMessage": "Nominado a {category}"
-  },
-  "project.game-awards.official-nominee": {
-    "defaultMessage": "Nominado oficial"
-  },
-  "project.game-awards.vote": {
-    "defaultMessage": "Votar en The Game Awards"
-  },
-  "project.game-awards.vote-now": {
-    "defaultMessage": "Votar ahora"
   },
   "project.license.error": {
     "defaultMessage": "No se pudo conseguir el texto de la licencia."
@@ -3474,7 +3441,7 @@
     "defaultMessage": "Oscuro"
   },
   "settings.display.theme.description": {
-    "defaultMessage": "Selecciona tu tema de color preferido en Modrinth."
+    "defaultMessage": "Selecciona tu tema de color preferido en Icarus."
   },
   "settings.display.theme.light": {
     "defaultMessage": "Claro"
@@ -3507,7 +3474,7 @@
     "defaultMessage": "Resultados de búsqueda"
   },
   "settings.language.coverage.app-tooltip": {
-    "defaultMessage": "Aproximadamente el {percentage}% de la aplicación Modrinth está disponible en este idioma"
+    "defaultMessage": "Aproximadamente el {percentage}% de la aplicación Icarus está disponible en este idioma"
   },
   "settings.language.coverage.label": {
     "defaultMessage": "{percentage}% compatible"
@@ -4001,9 +3968,6 @@
   "unknown-file-sandbox-notice.description": {
     "defaultMessage": "El sandbox aísla Minecraft, limitando los mods a sus archivos de sistema, . inecraft, y cualquier cosa que permitamos o que permitas a continuación. Algunos mods pueden no funcionar si el sandbox bloquea el acceso que necesitan."
   },
-  "unknown-file-sandbox-notice.learn-more": {
-    "defaultMessage": "Saber más"
-  },
   "unknown-file-sandbox-notice.title": {
     "defaultMessage": "Limitar el acceso de los mods con un entorno aislado"
   },
@@ -4124,9 +4088,6 @@
   "user.profile.badge.beta.about.1": {
     "defaultMessage": "Este usuario ha estado presente desde la Beta de Modrinth, la cuál terminó en febrero de 2022."
   },
-  "user.profile.badge.beta.link": {
-    "defaultMessage": "Haz clic para leer sobre el lanzamiento de Modrinth Beta."
-  },
   "user.profile.badge.beta.name": {
     "defaultMessage": "Beta Tester"
   },
@@ -4190,17 +4151,11 @@
   "user.profile.badge.plus.about.1": {
     "defaultMessage": "Este usuario está haciendo un esfuerzo adicional para apoyar a Modrinth y a los creadores de la plataforma."
   },
-  "user.profile.badge.plus.link": {
-    "defaultMessage": "Haz clic para saber más de como puedes volverte miembro."
-  },
   "user.profile.badge.plus.name": {
     "defaultMessage": "Miembro de Modrinth+"
   },
   "user.profile.badge.pride.about.1": {
     "defaultMessage": "Este usuario participó en al menos uno de las Fundaciones Orgullo de Modrinth para la comunidad LGBTQ+."
-  },
-  "user.profile.badge.pride.link": {
-    "defaultMessage": "Haz clic para ver la última Fundación Orgullo."
   },
   "user.profile.badge.pride.name": {
     "defaultMessage": "Soporte de la Fundacion Orgullo"

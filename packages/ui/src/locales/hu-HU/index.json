@@ -1595,9 +1595,6 @@
   "instance.icon-editor.symbol.tnt": {
     "defaultMessage": "TNT"
   },
-  "instance.icon-editor.symbol.wrenth-rinth": {
-    "defaultMessage": "Modrinth csavarkulcs"
-  },
   "instance.icon-editor.symbol.zombie": {
     "defaultMessage": "Zombi"
   },
@@ -2317,9 +2314,6 @@
   },
   "profile.official-account": {
     "defaultMessage": "Hivatalos Modrinth-fiók"
-  },
-  "profile.official-account.bio": {
-    "defaultMessage": "A Modrinth hivatalos felhasználói fiókja. Támogatás a <support-link></support-link> oldalon kaphatsz vagy e-mailben a <email></email> címen."
   },
   "project-card.date.published.tooltip": {
     "defaultMessage": "Közzététel: {date}"
@@ -3318,7 +3312,7 @@
     "defaultMessage": "Sötét"
   },
   "settings.display.theme.description": {
-    "defaultMessage": "Válaszd ki a Modrinth kívánt színtémáját."
+    "defaultMessage": "Válaszd ki a Icarus kívánt színtémáját."
   },
   "settings.display.theme.light": {
     "defaultMessage": "Világos"
@@ -3351,7 +3345,7 @@
     "defaultMessage": "Keresési eredmények"
   },
   "settings.language.coverage.app-tooltip": {
-    "defaultMessage": "A Modrinth App körülbelül {percentage}%-a érhető el ezen a nyelven."
+    "defaultMessage": "A Icarus körülbelül {percentage}%-a érhető el ezen a nyelven."
   },
   "settings.language.coverage.label": {
     "defaultMessage": "{percentage}% támogatott"
@@ -3842,9 +3836,6 @@
   "ui.pagination.previous-page": {
     "defaultMessage": "Előző oldal"
   },
-  "unknown-file-sandbox-notice.learn-more": {
-    "defaultMessage": "Tudj meg többet"
-  },
   "unknown-file-warning-modal.dont-show-again": {
     "defaultMessage": "Ne mutasd ezt a figyelmeztetést mégegyszer"
   },
@@ -3956,9 +3947,6 @@
   "user.profile.badge.beta.about.1": {
     "defaultMessage": "Ez a felhasználó már a Modrinth Beta óta aktív, amely 2022 februárjában ért véget."
   },
-  "user.profile.badge.beta.link": {
-    "defaultMessage": "Kattints ide, hogy elolvasd a Modrinth Beta elindításáról szóló hírt."
-  },
   "user.profile.badge.beta.name": {
     "defaultMessage": "Béta-tesztelő"
   },
@@ -4022,17 +4010,11 @@
   "user.profile.badge.plus.about.1": {
     "defaultMessage": "Ez a felhasználó minden tőle telhetőt megtesz, hogy támogassa a Modrinthot és a platformon tevékenykedő alkotókat."
   },
-  "user.profile.badge.plus.link": {
-    "defaultMessage": "Kattints ide, ha többet szeretnél megtudni arról, hogy hogyan válhatsz taggá."
-  },
   "user.profile.badge.plus.name": {
     "defaultMessage": "Modrinth+ tag"
   },
   "user.profile.badge.pride.about.1": {
     "defaultMessage": "Ez a felhasználó részt vett a Modrinth’s Pride legalább egy, az LGBTQ+ közösség javára szervezett adománygyűjtő akciójában."
-  },
-  "user.profile.badge.pride.link": {
-    "defaultMessage": "Kattints ide, hogy megtekintsd legújabb Pride-jótékonysági akciónkat."
   },
   "user.profile.badge.pride.name": {
     "defaultMessage": "A Pride jótékonysági akció támogatója"

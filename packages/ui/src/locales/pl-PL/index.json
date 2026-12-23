@@ -1850,9 +1850,6 @@
   "instance.icon-editor.symbol.tnt": {
     "defaultMessage": "TNT"
   },
-  "instance.icon-editor.symbol.wrenth-rinth": {
-    "defaultMessage": "Klucz Modrinth"
-  },
   "instance.icon-editor.symbol.zombie": {
     "defaultMessage": "Zombie"
   },
@@ -2633,9 +2630,6 @@
   "profile.official-account": {
     "defaultMessage": "Oficjalne konto Modrinth"
   },
-  "profile.official-account.bio": {
-    "defaultMessage": "Oficjalne konto Modrinth. Otrzymaj wsparcie na stronie <support-link></support-link> lub poprzez e-mail <email></email>"
-  },
   "project-card.date.published.tooltip": {
     "defaultMessage": "Opublikowany {date}"
   },
@@ -2989,33 +2983,6 @@
   },
   "project.follower-count-tooltip": {
     "defaultMessage": "{count, number} {count, plural, one {obserwujący} other {obserwujących}}"
-  },
-  "project.game-awards.body": {
-    "defaultMessage": "{projectName} jest jednym z pięciu nominatów. Teraz potrzebuje twojego głosu!"
-  },
-  "project.game-awards.category.best-user-creation": {
-    "defaultMessage": "Best User Creation"
-  },
-  "project.game-awards.days-left": {
-    "defaultMessage": "{days, plural, one {Został # dzień} few {Zostały # dni} other {Zostało # dni}}"
-  },
-  "project.game-awards.event-name": {
-    "defaultMessage": "The Game Awards {year}"
-  },
-  "project.game-awards.hide-voting-details": {
-    "defaultMessage": "Ukryj szczegóły głosowania"
-  },
-  "project.game-awards.nominee-for": {
-    "defaultMessage": "Nominowany w kategorii {category}"
-  },
-  "project.game-awards.official-nominee": {
-    "defaultMessage": "Oficjalny nominat"
-  },
-  "project.game-awards.vote": {
-    "defaultMessage": "Zagłosuj na Game Awards"
-  },
-  "project.game-awards.vote-now": {
-    "defaultMessage": "Głosuj teraz"
   },
   "project.license.error": {
     "defaultMessage": "Nie można pobrać tekstu licencji."
@@ -3738,7 +3705,7 @@
     "defaultMessage": "Ciemny"
   },
   "settings.display.theme.description": {
-    "defaultMessage": "Wybierz preferowany motyw kolorystyczny dla Modrinth App."
+    "defaultMessage": "Wybierz preferowany motyw kolorystyczny dla Icarus."
   },
   "settings.display.theme.light": {
     "defaultMessage": "Jasny"
@@ -3771,7 +3738,7 @@
     "defaultMessage": "Wyniki wyszukiwania"
   },
   "settings.language.coverage.app-tooltip": {
-    "defaultMessage": "Około {percentage}% Modrinth App jest dostępne w tym języku."
+    "defaultMessage": "Około {percentage}% Icarus jest dostępne w tym języku."
   },
   "settings.language.coverage.label": {
     "defaultMessage": "{percentage}% wspierane"
@@ -4274,9 +4241,6 @@
   "unknown-file-sandbox-notice.description": {
     "defaultMessage": "Sandbox izoluje Minecraft, ograniczając dostęp modyfikacji do plików systemowych, folderu .minecraft oraz lokalizacji dozwolonych przez nas lub przez ciebie poniżej. Niektóre modyfikacje mogą nie działać, jeśli sandbox blokuje wymagany przez nie dostęp."
   },
-  "unknown-file-sandbox-notice.learn-more": {
-    "defaultMessage": "Dowiedz się więcej"
-  },
   "unknown-file-sandbox-notice.title": {
     "defaultMessage": "Ogranicz dostęp modyfikacji środowiskiem zamkniętym"
   },
@@ -4397,9 +4361,6 @@
   "user.profile.badge.beta.about.1": {
     "defaultMessage": "Ten użytkownik utworzył konto za czasów wersji beta Modrinth, trwającej do lutego 2022 r."
   },
-  "user.profile.badge.beta.link": {
-    "defaultMessage": "Kliknij, aby przeczytać o uruchomieniu wersji beta Modrinth."
-  },
   "user.profile.badge.beta.name": {
     "defaultMessage": "Tester wersji beta"
   },
@@ -4463,17 +4424,11 @@
   "user.profile.badge.plus.about.1": {
     "defaultMessage": "Ten użytkownik wspiera Modrinth i wszystkich twórców na platformie."
   },
-  "user.profile.badge.plus.link": {
-    "defaultMessage": "Dowiedz się, jak zostać członkiem Modrinth+."
-  },
   "user.profile.badge.plus.name": {
     "defaultMessage": "Członek Modrinth+"
   },
   "user.profile.badge.pride.about.1": {
     "defaultMessage": "Ten użytkownik wspierał jedną z naszych zbiórek na rzecz osób LGBTQ+."
-  },
-  "user.profile.badge.pride.link": {
-    "defaultMessage": "Odwiedź naszą najnowszą zbiórkę na rzecz miesiąca dumy."
   },
   "user.profile.badge.pride.name": {
     "defaultMessage": "Wsparcie zbiórki na miesiąc dumy"

@@ -23,12 +23,10 @@ import { computed, ref } from 'vue'
 import { injectDebugInfoExports } from '@/features/debug-info/context'
 import { troubleshootingMessages } from '@/features/debug-info/messages'
 import { type ContentListFormat, getContentList } from '@/platform/app-lib/instances/commands'
-import { useCopyAsPaste } from '@/shared/composables/use-copy-as-paste'
 
 import { injectInstanceSettings } from './instance-settings-context'
 
 const { formatMessage } = useVIntl()
-const copyAsPaste = useCopyAsPaste()
 const { addNotification, handleError } = injectNotificationManager()
 const { instance } = injectInstanceSettings()
 const debugInfoExports = injectDebugInfoExports()
@@ -67,17 +65,9 @@ const messages = defineMessages({
 		id: 'instance.settings.tabs.troubleshooting.content-list.markdown-links',
 		defaultMessage: 'Markdown links',
 	},
-	linkCopiedTitle: {
-		id: 'instance.settings.tabs.troubleshooting.content-list.link-copied.title',
-		defaultMessage: 'Content list link copied',
-	},
 	textCopiedTitle: {
 		id: 'instance.settings.tabs.troubleshooting.content-list.text-copied.title',
 		defaultMessage: 'Content list copied',
-	},
-	textCopiedText: {
-		id: 'instance.settings.tabs.troubleshooting.content-list.text-copied.text',
-		defaultMessage: "Couldn't create a link, so the list was copied as text instead.",
 	},
 	debugInfoDescription: {
 		id: 'instance.settings.tabs.troubleshooting.debug-info.description',
@@ -87,25 +77,12 @@ const messages = defineMessages({
 
 const copiedContentList = ref(false)
 
-const { mutate: copyContentListLink, isPending: copyingContentList } = useMutation({
+const { mutate: copyContentList, isPending: copyingContentList } = useMutation({
 	networkMode: 'always',
 	mutationFn: async (format: ContentListFormat) =>
-		copyAsPaste(await getContentList(instance.value.id, { format })),
-	onSuccess: (url) => {
-		addNotification(
-			url
-				? {
-						type: 'success',
-						title: formatMessage(messages.linkCopiedTitle),
-						text: url,
-						copyText: url,
-					}
-				: {
-						type: 'success',
-						title: formatMessage(messages.textCopiedTitle),
-						text: formatMessage(messages.textCopiedText),
-					},
-		)
+		navigator.clipboard.writeText(await getContentList(instance.value.id, { format })),
+	onSuccess: () => {
+		addNotification({ type: 'success', title: formatMessage(messages.textCopiedTitle) })
 		copiedContentList.value = true
 		setTimeout(() => {
 			copiedContentList.value = false
@@ -119,25 +96,25 @@ const formatOptions = computed<ButtonMenuOption[]>(() => [
 		id: 'project-names',
 		label: formatMessage(messages.projectNames),
 		icon: TextCursorInputIcon,
-		action: () => copyContentListLink('names'),
+		action: () => copyContentList('names'),
 	},
 	{
 		id: 'file-names',
 		label: formatMessage(messages.fileNames),
 		icon: FileIcon,
-		action: () => copyContentListLink('file-names'),
+		action: () => copyContentList('file-names'),
 	},
 	{
 		id: 'project-links',
 		label: formatMessage(messages.projectLinks),
 		icon: LinkIcon,
-		action: () => copyContentListLink('urls'),
+		action: () => copyContentList('urls'),
 	},
 	{
 		id: 'markdown-links',
 		label: formatMessage(messages.markdownLinks),
 		icon: CodeIcon,
-		action: () => copyContentListLink('markdown'),
+		action: () => copyContentList('markdown'),
 	},
 ])
 
@@ -165,7 +142,7 @@ async function handleExportDebugInfo() {
 				:options="formatOptions"
 				:menu-label="formatMessage(messages.moreCopyOptions)"
 				:disabled="copyingContentList"
-				@click="copyContentListLink('detailed')"
+				@click="copyContentList('detailed')"
 			>
 				<LoaderCircleIcon
 					v-if="copyingContentList"

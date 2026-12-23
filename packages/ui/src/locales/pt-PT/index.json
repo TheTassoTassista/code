@@ -1289,9 +1289,6 @@
   "profile.label.no-projects": {
     "defaultMessage": "Este utilizador não tem projetos!"
   },
-  "profile.official-account.bio": {
-    "defaultMessage": "A conta oficial do Modrinth. Obtenha assistência em <support-link></support-link> ou por e-mail em <email></email>"
-  },
   "project-card.date.published.tooltip": {
     "defaultMessage": "Publicado a {date}"
   },
@@ -2031,7 +2028,7 @@
     "defaultMessage": "Escuro"
   },
   "settings.display.theme.description": {
-    "defaultMessage": "Escolha o seu tema de cores preferido no Modrinth."
+    "defaultMessage": "Escolha o seu tema de cores preferido no Icarus."
   },
   "settings.display.theme.light": {
     "defaultMessage": "Claro"

@@ -1,45 +1,30 @@
-<picture>
-	<source media="(prefers-color-scheme: light)" srcset=".github/assets/monorepo_cover_light.png">
-	<img alt="Modrinth Monorepo Cover" src=".github/assets/monorepo_cover.png">
-</picture>
+# Icarus
 
-![Issues](https://img.shields.io/github/issues-raw/Modrinth/code?color=c78aff&label=issues&style=for-the-badge)
-![Pull Requests](https://img.shields.io/github/issues-pr-raw/Modrinth/code?color=c78aff&label=PRs&style=for-the-badge)
-![Contributors](https://img.shields.io/github/contributors/Modrinth/code?color=c78aff&label=contributors&style=for-the-badge)
-![Lines of Code](https://img.shields.io/endpoint?url=https://loctopus.creeperkatze.dev/github/modrinth/code/badge?style=flat&logoColor=white&color=c78aff&style=for-the-badge)
-![Commit Activity](https://img.shields.io/github/commit-activity/m/Modrinth/code?color=c78aff&label=commits&style=for-the-badge)
-![Last Commit](https://img.shields.io/github/last-commit/Modrinth/code?color=c78aff&label=last%20commit&style=for-the-badge)
+Launcher per Minecraft, app desktop per uso personale. Cerca e installa mod e modpack da Modrinth, gestisce le istanze e avvia il gioco con un account Microsoft oppure con un nick offline.
 
-## Modrinth Monorepo
+Basato sul codice open source di [Modrinth](https://github.com/modrinth/code), non affiliato.
 
-Welcome to the Modrinth Monorepo, the codebase for the desktop app. It contains ![Lines of code](https://img.shields.io/endpoint?url=https://loctopus.creeperkatze.dev/github/modrinth/code/badge%3Fformat%3Dhuman&logoColor=white&color=black&label=) lines of code and has ![Contributors](https://img.shields.io/github/contributors/Modrinth/code?color=black&label=) contributors!
+## Struttura
 
-If you're not a developer and you've stumbled upon this repository, you can access the web interface on the [Modrinth website](https://modrinth.com) and download the latest release of the app [here](https://modrinth.com/app).
+| Cartella            | Contenuto                                        |
+| ------------------- | ------------------------------------------------ |
+| `apps/app`          | Finestra dell'app (Tauri, Rust)                  |
+| `apps/app-frontend` | Interfaccia (Vue 3)                              |
+| `packages/app-lib`  | Motore: istanze, download, account, avvio (Rust) |
+| `packages/ui`       | Componenti dell'interfaccia                      |
+| `packages/*`        | Altre librerie condivise                         |
 
-## Development
+## Sviluppo
 
-This repository contains several projects. For detailed development information, please refer to their respective guides:
+Servono Rust, Node con pnpm, un JDK 17 o più recente e, su Windows, gli strumenti C++ di Visual Studio.
 
-| Project | Directory  | Guide                                                    |
-| ------- | ---------- | -------------------------------------------------------- |
-| App     | `apps/app` | [Guide](https://docs.modrinth.com/contributing/theseus/) |
+```sh
+pnpm install
+pnpm app:dev
+```
 
-Shared libraries live in `packages/`.
+Prima bisogna creare il file `.env` in `packages/app-lib/`, copiando `.env.prod`. Le regole per chi lavora sul codice sono in [AGENTS.md](AGENTS.md).
 
-## Contributing
+## Licenza
 
-We welcome contributions! Before submitting any contributions, please read our [contributing guidelines](https://docs.modrinth.com/contributing/getting-started/).
-
-If you plan to fork this repository for your own purposes, please review our [copying guidelines](COPYING.md).
-
-## Security
-
-If you discover a security vulnerability within our codebase, please follow our [responsible disclosure guidelines](https://modrinth.com/legal/security).
-
-## Support
-
-If you need help with the app, please visit our [support page](https://support.modrinth.com). For general inquiries, you can also join our [Discord server](https://discord.modrinth.com).
-
-## License
-
-All packages in this repository are licensed under their respective licenses. See the [copying guidelines](COPYING.md) for details, including restrictions on Modrinth branding.
+GPL-3.0, come il progetto di origine. I dettagli sono in [COPYING.md](COPYING.md).

@@ -77,12 +77,7 @@
 				</p>
 			</template>
 
-			<div class="flex w-full items-center justify-between gap-2">
-				<Button type="quiet" color="red" @click="handleReport">
-					<ReportIcon />
-					{{ formatMessage(commonMessages.reportButton) }}
-				</Button>
-
+			<div class="flex w-full items-center justify-end gap-2">
 				<div class="flex items-center gap-2">
 					<template v-if="hasExternalFiles">
 						<Button
@@ -123,11 +118,7 @@
 				{{ formatMessage(messages.unavailableDescription) }}
 			</Admonition>
 
-			<div class="flex w-full items-center justify-between gap-2">
-				<Button type="quiet" color="red" @click="handleReport">
-					<ReportIcon />
-					{{ formatMessage(commonMessages.reportButton) }}
-				</Button>
+			<div class="flex w-full items-center justify-end gap-2">
 				<Button @click="hide">
 					<XIcon />
 					{{ formatMessage(commonMessages.closeButton) }}
@@ -146,14 +137,7 @@
 
 <script setup lang="ts">
 import type { Labrinth } from '@modrinth/api-client'
-import {
-	BanIcon,
-	DownloadIcon,
-	EyeIcon,
-	ReportIcon,
-	ShieldCheckIcon,
-	XIcon,
-} from '@modrinth/assets'
+import { BanIcon, DownloadIcon, EyeIcon, ShieldCheckIcon, XIcon } from '@modrinth/assets'
 import { Button } from '@modrinth/ui'
 import {
 	Admonition,
@@ -170,7 +154,6 @@ import {
 	UnknownFileSandboxNotice,
 	useVIntl,
 } from '@modrinth/ui'
-import { openUrl } from '@tauri-apps/plugin-opener'
 import { computed, ref } from 'vue'
 
 import { useOfferSandbox } from '@/features/sandbox/use-offer-sandbox'
@@ -264,12 +247,6 @@ async function handleAccept(sandbox: boolean) {
 
 function handleDecline() {
 	hide()
-}
-
-function handleReport() {
-	if (project.value?.id) {
-		openUrl(`https://modrinth.com/report?item=project&itemID=${project.value.id}`)
-	}
 }
 
 const managedContentModal = ref<InstanceType<typeof ManagedContentModal>>()

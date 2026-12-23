@@ -2,10 +2,10 @@
 import {
 	BoxIcon,
 	CheckIcon,
+	CopyIcon,
 	DownloadIcon,
 	PauseIcon,
 	PlayIcon,
-	TextSearchIcon,
 	TrashIcon,
 	UpdatedIcon,
 	XIcon,
@@ -46,9 +46,9 @@ const messages = defineMessages({
 	pause: { id: 'app.download-manager.pause', defaultMessage: 'Pause installation' },
 	resume: { id: 'app.download-manager.resume', defaultMessage: 'Resume installation' },
 	retry: { id: 'app.action-bar.install.retry', defaultMessage: 'Retry' },
-	inspectDetails: {
-		id: 'app.action-bar.install.inspect-details',
-		defaultMessage: 'Inspect details',
+	copyDetails: {
+		id: 'app.action-bar.install.copy-details',
+		defaultMessage: 'Copy details',
 	},
 	copied: { id: 'app.action-bar.install.copied-details', defaultMessage: 'Copied' },
 	dismiss: { id: 'app.action-bar.install.dismiss', defaultMessage: 'Dismiss' },
@@ -230,8 +230,8 @@ const rowLabel = computed(() =>
 				@click="$emit('copyDetails', job.id)"
 			>
 				<CheckIcon v-if="job.copied" />
-				<TextSearchIcon v-else />
-				{{ formatMessage(job.copied ? messages.copied : messages.inspectDetails) }}
+				<CopyIcon v-else />
+				{{ formatMessage(job.copied ? messages.copied : messages.copyDetails) }}
 			</Button>
 			<Button
 				v-if="job.canRetry"

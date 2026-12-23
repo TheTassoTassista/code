@@ -1,12 +1,12 @@
 - [Internationalization](#internationalization)
-	- [Translatable strings](#translatable-strings)
-	- [Message definitions](#message-definitions)
-	- [Render messages](#render-messages)
-	- [ICU message format](#icu-message-format)
-	- [Write strings for translation](#write-strings-for-translation)
-	- [Rich-text messages](#rich-text-messages)
-	- [Vue and ICU delimiter conflicts](#vue-and-icu-delimiter-conflicts)
-	- [Imports](#imports)
+  - [Translatable strings](#translatable-strings)
+  - [Message definitions](#message-definitions)
+  - [Render messages](#render-messages)
+  - [ICU message format](#icu-message-format)
+  - [Write strings for translation](#write-strings-for-translation)
+  - [Rich-text messages](#rich-text-messages)
+  - [Vue and ICU delimiter conflicts](#vue-and-icu-delimiter-conflicts)
+  - [Imports](#imports)
 
 # Internationalization
 
@@ -118,14 +118,14 @@ Use named slots in `<IntlFormatted>` to render the tags:
 ```vue
 <IntlFormatted :message-id="messages.tosLabel">
 	<template #terms-link="{ children }">
-		<NuxtLink to="/terms">
+		<RouterLink to="/terms">
 			<component :is="() => children" />
-		</NuxtLink>
+		</RouterLink>
 	</template>
 	<template #privacy-link="{ children }">
-		<NuxtLink to="/privacy">
+		<RouterLink to="/privacy">
 			<component :is="() => children" />
-		</NuxtLink>
+		</RouterLink>
 	</template>
 </IntlFormatted>
 ```
@@ -133,7 +133,7 @@ Use named slots in `<IntlFormatted>` to render the tags:
 Use this pattern for simple emphasis:
 
 ```text
-'Welcome to <strong>Modrinth</strong>!'
+'Welcome to <strong>Icarus</strong>!'
 ```
 
 ```vue

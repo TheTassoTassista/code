@@ -17,9 +17,6 @@
   "app.action-bar.install.dismiss": {
     "message": "ปิด"
   },
-  "app.action-bar.install.inspect-details": {
-    "message": "ตรวจสอบรายละเอียด"
-  },
   "app.action-bar.install.retry": {
     "message": "ลองอีกครั้ง"
   },
@@ -135,7 +132,7 @@
     "message": "ซ่อนป้ายชื่อ"
   },
   "app.appearance-settings.minimize-launcher.description": {
-    "message": "ย่อ Modrinth App เมื่อ Minecraft เริ่มทำงาน"
+    "message": "ย่อ Icarus เมื่อ Minecraft เริ่มทำงาน"
   },
   "app.appearance-settings.minimize-launcher.title": {
     "message": "ย่อแอปให้เล็กสุด"
@@ -189,7 +186,7 @@
     "message": "โปรไฟล์เกมที่ถูกซ่อนไว้"
   },
   "app.behavior-settings.refocus-on-game-close.description": {
-    "message": "นำแอป Modrinth มาไว้เบื้องหน้าเมื่อ Minecraft ปิดตัวลง"
+    "message": "นำแอป Icarus มาไว้เบื้องหน้าเมื่อ Minecraft ปิดตัวลง"
   },
   "app.behavior-settings.refocus-on-game-close.title": {
     "message": "โฟกัสแอปอีกครั้งเมื่อ Minecraft ปิด"
@@ -355,9 +352,6 @@
   },
   "app.error.copied-debug-info": {
     "message": "คัดลอกแล้ว"
-  },
-  "app.error.inspect-debug-info": {
-    "message": "ตรวจสอบข้อมูล Debug"
   },
   "app.error.state-init.open-backups-folder": {
     "message": "เปิดโฟลเดอร์สำรอง"
@@ -684,7 +678,7 @@
     "message": "เพิ่มชุดเซิร์ฟเวอร์ก่อนแก้ไขข้อมูลที่ซิงก์แล้ว"
   },
   "app.settings.synced-options.game-settings.custom-empty": {
-    "message": "การตั้งค่าที่มาจากม็อดจะปรากฏในส่วนนี้หลังจากที่ Modrinth ค้นพบมันจากชุดเซิร์ฟเวอร์ใดชุดหนึ่งของคุณ"
+    "message": "การตั้งค่าที่มาจากม็อดจะปรากฏในส่วนนี้หลังจากที่ Icarus ค้นพบมันจากชุดเซิร์ฟเวอร์ใดชุดหนึ่งของคุณ"
   },
   "app.settings.synced-options.game-settings.sync-setting": {
     "message": "ซิงก์ {setting} ข้ามชุดเซิร์ฟเวอร์ทั้งหมด"
@@ -864,7 +858,7 @@
     "message": "ชุดเซิร์ฟเวอร์นี้จะเก็บสำเนาของตัวเอง คุณต้องการให้เนื้อหานี้ถูกซิงค์ในชุดเซิร์ฟเวอร์อื่น หรือลบออกจากพวกมัน"
   },
   "app.world.server-modal.placeholder-address": {
-    "message": "example.modrinth.gg"
+    "message": "play.example.com"
   },
   "app.world.world-item.incompatible-version": {
     "message": "ไม่สามารถเข้ากับเวอร์ชัน {version} ได้"

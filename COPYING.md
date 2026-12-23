@@ -1,18 +1,9 @@
-# Copying Guidelines
+# Copying
 
-All packages in this repository are licensed under their respective licenses. For more information, refer to the LICENSE file in each package.
+Icarus is a modified version of the [Modrinth](https://github.com/modrinth/code) codebase, © Rinth, Inc. and its contributors. It is not affiliated with, endorsed by or supported by Modrinth.
 
-For detailed information, consult each package's COPYING.md, LICENSE.txt, or LICENSE file, if available.
+All packages in this repository keep their original licenses. Refer to the LICENSE and COPYING.md files in each package.
 
-## Modrinth Branding
+## Branding
 
-The use of Modrinth branding elements, including but not limited to the wrench-in-labyrinth logo, the landing image, and any variations thereof, is strictly prohibited without explicit written permission from Rinth, Inc. This includes trademarks, logos, or other branding elements.
-
-> All rights reserved. © 2020-2026 Rinth, Inc.
-
-This includes, but may not be limited to, the following files or directories:
-
-- .idea/icon.svg
-- .github/assets/
-
-If you fork this repository, you must remove all Modrinth branding assets from your fork.
+The Modrinth name and logo belong to Rinth, Inc. and are not covered by these licenses. Their branding assets have been removed from this repository. "Modrinth" appears only where it names the service the app downloads content from, or the origin of the code.

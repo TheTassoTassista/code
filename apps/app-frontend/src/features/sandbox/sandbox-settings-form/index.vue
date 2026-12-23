@@ -2,7 +2,6 @@
 import {
 	CheckIcon,
 	ClipboardCopyIcon,
-	ExternalIcon,
 	FolderSearchIcon,
 	PlusIcon,
 	TrashIcon,
@@ -13,10 +12,7 @@ import {
 	commonMessages,
 	defineMessages,
 	IconButton,
-	injectPageContext,
 	Input,
-	IntlFormatted,
-	SANDBOX_HELP_URL,
 	Toggle,
 	useVIntl,
 } from '@modrinth/ui'
@@ -35,7 +31,6 @@ const props = defineProps<{
 }>()
 const emit = defineEmits<{ update: [patch: Partial<SandboxSettings>] }>()
 const { formatMessage } = useVIntl()
-const { openExternalUrl } = injectPageContext()
 const id = useId()
 const folderPath = ref('')
 const disableModal = ref<InstanceType<typeof DisableSandboxModal>>()
@@ -53,7 +48,7 @@ const messages = defineMessages({
 	info: {
 		id: 'app.settings.sandbox.info',
 		defaultMessage:
-			'The sandbox isolates Minecraft, limiting mods to your system files, .minecraft, and anything we allow or you allow below. Some mods may not work if the sandbox blocks access they need. <link>Learn more</link>',
+			'The sandbox isolates Minecraft, limiting mods to your system files, .minecraft, and anything we allow or you allow below. Some mods may not work if the sandbox blocks access they need.',
 	},
 	title: {
 		id: 'app.settings.sandbox.title',
@@ -187,20 +182,7 @@ onBeforeUnmount(() => clearTimeout(copiedResetTimeout))
 				class="transition-opacity shadow-none"
 				:class="{ 'opacity-60': disabled }"
 			>
-				<p class="m-0 leading-6">
-					<IntlFormatted :message-id="messages.info">
-						<template #link="{ children }">
-							<button
-								type="button"
-								class="inline-flex cursor-pointer items-center gap-1.5 border-0 bg-transparent p-0 align-bottom text-[length:inherit] font-medium leading-6 text-blue hover:underline"
-								@click="openExternalUrl(SANDBOX_HELP_URL)"
-							>
-								<component :is="() => children" />
-								<ExternalIcon class="size-4" aria-hidden="true" />
-							</button>
-						</template>
-					</IntlFormatted>
-				</p>
+				<p class="m-0 leading-6">{{ formatMessage(messages.info) }}</p>
 			</Admonition>
 			<Admonition
 				v-if="unavailableReason && sandboxed"

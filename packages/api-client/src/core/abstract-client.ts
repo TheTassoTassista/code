@@ -30,7 +30,6 @@ export abstract class AbstractModrinthClient extends AbstractUploadClient {
 	public readonly labrinth!: InferredClientModules['labrinth']
 	public readonly mclogs!: InferredClientModules['mclogs']
 	public readonly launchermeta!: InferredClientModules['launchermeta']
-	public readonly paste!: InferredClientModules['paste']
 
 	constructor(config: ClientConfig) {
 		super()

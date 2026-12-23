@@ -1,6 +1,6 @@
-# packages/app-lib - Modrinth App Library (`theseus`)
+# packages/app-lib - Icarus App Library (`theseus`)
 
-Rust crate holding the core logic of the Modrinth App: instances, installs, launching, shared instances, and the SQLite state. `apps/app` (crate `theseus_gui`) wraps it as Tauri commands in `apps/app/src/api/`, and `apps/app-frontend` calls those commands with `invoke`.
+Rust crate holding the core logic of Icarus: instances, installs, launching, and the SQLite state. `apps/app` (crate `theseus_gui`) wraps it as Tauri commands in `apps/app/src/api/`, and `apps/app-frontend` calls those commands with `invoke`.
 
 ## Checks
 

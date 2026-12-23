@@ -1673,9 +1673,6 @@
   "instance.icon-editor.symbol.tnt": {
     "defaultMessage": "Динаміт"
   },
-  "instance.icon-editor.symbol.wrenth-rinth": {
-    "defaultMessage": "Гайковий ключ Modrinth"
-  },
   "instance.icon-editor.symbol.zombie": {
     "defaultMessage": "Зомбі"
   },
@@ -2417,9 +2414,6 @@
   "profile.official-account": {
     "defaultMessage": "Офіційний обліковий запис Modrinth"
   },
-  "profile.official-account.bio": {
-    "defaultMessage": "Офіційний обліковий запис Modrinth. Звернутися до підтримки можна за <support-link></support-link> або через електронну пошту за <email></email>"
-  },
   "project-card.date.published.tooltip": {
     "defaultMessage": "Опубліковано {date}"
   },
@@ -2761,33 +2755,6 @@
   },
   "project.follower-count-tooltip": {
     "defaultMessage": "{count, number} {count, plural, one {відстежує} few {відстежують} other {відстежують}}"
-  },
-  "project.game-awards.body": {
-    "defaultMessage": "{projectName} — один із пʼяти номінантів. Йому потрібний Ваш голос!"
-  },
-  "project.game-awards.category.best-user-creation": {
-    "defaultMessage": "Найкращий твір"
-  },
-  "project.game-awards.days-left": {
-    "defaultMessage": "{days, plural, one {Залишився # день} few {Залишилося # дні} many {Залишилося # днів} other {Залишилося # дня}}"
-  },
-  "project.game-awards.event-name": {
-    "defaultMessage": "The Game Awards {year}"
-  },
-  "project.game-awards.hide-voting-details": {
-    "defaultMessage": "Приховати деталі голосування"
-  },
-  "project.game-awards.nominee-for": {
-    "defaultMessage": "Номінант на «{category}»"
-  },
-  "project.game-awards.official-nominee": {
-    "defaultMessage": "Офіційний номінант"
-  },
-  "project.game-awards.vote": {
-    "defaultMessage": "Голосуйте на The Game Awards"
-  },
-  "project.game-awards.vote-now": {
-    "defaultMessage": "Голосуйте вже"
   },
   "project.license.error": {
     "defaultMessage": "Не вдалося отримати текст ліцензії."
@@ -3474,7 +3441,7 @@
     "defaultMessage": "Темна"
   },
   "settings.display.theme.description": {
-    "defaultMessage": "Виберіть бажану колірну тему для Modrinth App."
+    "defaultMessage": "Виберіть бажану колірну тему для Icarus."
   },
   "settings.display.theme.light": {
     "defaultMessage": "Світла"
@@ -3507,7 +3474,7 @@
     "defaultMessage": "Результати пошуку"
   },
   "settings.language.coverage.app-tooltip": {
-    "defaultMessage": "Близько {percentage}% Modrinth App доступно цією мовою."
+    "defaultMessage": "Близько {percentage}% Icarus доступно цією мовою."
   },
   "settings.language.coverage.label": {
     "defaultMessage": "Підтримується на {percentage}%"
@@ -4001,9 +3968,6 @@
   "unknown-file-sandbox-notice.description": {
     "defaultMessage": "Пісочниця ізолює Minecraft, завдяки чому моди мають обмежений доступ до системних файлів, .minecraft та всього, що ми або ви дозволите нижче. Деякі моди можуть працювати неправильно, якщо пісочниця блокує потрібні їм дозволи."
   },
-  "unknown-file-sandbox-notice.learn-more": {
-    "defaultMessage": "Дізнатися більше"
-  },
   "unknown-file-sandbox-notice.title": {
     "defaultMessage": "Обмежити доступ модам за допомогою пісочниці"
   },
@@ -4124,9 +4088,6 @@
   "user.profile.badge.beta.about.1": {
     "defaultMessage": "Цей користувач з нами ще з бета-версії Modrinth, яка завершилася в лютому 2022."
   },
-  "user.profile.badge.beta.link": {
-    "defaultMessage": "Натисніть, щоб прочитати про запуск бета-версії Modrinth."
-  },
   "user.profile.badge.beta.name": {
     "defaultMessage": "Бета-тестувальник"
   },
@@ -4190,17 +4151,11 @@
   "user.profile.badge.plus.about.1": {
     "defaultMessage": "Цей користувач активно підтримує Modrinth і творців на платформі."
   },
-  "user.profile.badge.plus.link": {
-    "defaultMessage": "Натисніть, щоб дізнатися, як стати нашим учасником."
-  },
   "user.profile.badge.plus.name": {
     "defaultMessage": "Учасник Modrinth+"
   },
   "user.profile.badge.pride.about.1": {
     "defaultMessage": "Цей користувач брав участь в одному із благодійних зборів на підтримку спільноти ЛГБТК+ від Modrinth."
-  },
-  "user.profile.badge.pride.link": {
-    "defaultMessage": "Натисніть, щоб переглянути останній збір."
   },
   "user.profile.badge.pride.name": {
     "defaultMessage": "Підтримувач збору місяця гордості"

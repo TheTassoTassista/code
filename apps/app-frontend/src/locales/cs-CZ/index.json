@@ -17,9 +17,6 @@
   "app.action-bar.install.dismiss": {
     "message": "Zavřít"
   },
-  "app.action-bar.install.inspect-details": {
-    "message": "Zkontrolovat podrobnosti"
-  },
   "app.action-bar.install.retry": {
     "message": "Zkusit znovu"
   },
@@ -135,7 +132,7 @@
     "message": "Skrýt jmenovku"
   },
   "app.appearance-settings.minimize-launcher.description": {
-    "message": "Minimalizovat Modrinth aplikaci při spuštění Minecraftu."
+    "message": "Minimalizovat Icarus aplikaci při spuštění Minecraftu."
   },
   "app.appearance-settings.minimize-launcher.title": {
     "message": "Minimalizovat aplikaci"
@@ -189,7 +186,7 @@
     "message": "Skryté príležitosti"
   },
   "app.behavior-settings.refocus-on-game-close.description": {
-    "message": "Zobrazit Modrinth App na popředí po opuštění Minecraftu."
+    "message": "Zobrazit Icarus na popředí po opuštění Minecraftu."
   },
   "app.behavior-settings.refocus-on-game-close.title": {
     "message": "Přenést aplikaci na popředí po opuštění Minecraftu"
@@ -355,9 +352,6 @@
   },
   "app.error.copied-debug-info": {
     "message": "Zkopírováno"
-  },
-  "app.error.inspect-debug-info": {
-    "message": "Zkontrolovat ladicí informace"
   },
   "app.error.state-init.open-backups-folder": {
     "message": "Otevřít složku zaloh"
@@ -1212,7 +1206,7 @@
     "message": "Exportovat ZIP"
   },
   "app.screenshots.selection.global-export-filename": {
-    "message": "Modrinth screenshots.zip"
+    "message": "Icarus screenshots.zip"
   },
   "app.screenshots.selection.instance-export-filename": {
     "message": "{instance} screenshots.zip"
@@ -1227,7 +1221,7 @@
     "message": "Název"
   },
   "app.settings.app-version": {
-    "message": "Modrinth App {version}"
+    "message": "Icarus {version}"
   },
   "app.settings.default-instance-options.environment-variables.description": {
     "message": "Nastavení proměnného prostředí při spuštění instance."
@@ -1491,7 +1485,7 @@
     "message": "Některé z vašich instancí nemohou použít toto nastavení"
   },
   "app.settings.game-options.compatibility.reason.launcher-controlled": {
-    "message": "Toto nastavení se řídí nastavením spouštění v Modrinthu."
+    "message": "Toto nastavení se řídí nastavením spouštění v Icarusu."
   },
   "app.settings.game-options.custom-value.placeholder": {
     "message": "Vložte hodnotu"
@@ -2333,12 +2327,6 @@
   "app.settings.operating-system.macos": {
     "message": "macOS"
   },
-  "app.settings.resource-management.always-show-copy-details.description": {
-    "message": "Zobrazovat možnost Zobrazit podrobnosti, pokud instalace čeká ve frontě nebo právě probíhá. Tato možnost je vždy dostupná u neúspěšných nebo přerušených instalací."
-  },
-  "app.settings.resource-management.always-show-copy-details.title": {
-    "message": "Vždy zobrazovat podrobnosti"
-  },
   "app.settings.resource-management.app-cache.confirm.description": {
     "message": "Načítání aplikace může být pomalejší, dokud se mezipaměť neobnoví."
   },
@@ -2367,10 +2355,10 @@
     "message": "Změnit na výchozí"
   },
   "app.settings.resource-management.app-directory.description": {
-    "message": "Kde Modrinth App ukládá instalace a další soubory."
+    "message": "Kde Icarus ukládá instalace a další soubory."
   },
   "app.settings.resource-management.app-directory.modal.admonition-body": {
-    "message": "Kde Modrinth App ukládá instalace a další soubory."
+    "message": "Kde Icarus ukládá instalace a další soubory."
   },
   "app.settings.resource-management.app-directory.modal.admonition-header": {
     "message": ""
@@ -2433,13 +2421,10 @@
     "message": "Nepodařilo se zkopírovat cestu"
   },
   "app.settings.resource-management.app-directory.pending": {
-    "message": "Adresář této aplikacy se přesnue do {path} při dalším spuštění Modrinth Aplikace."
+    "message": "Adresář této aplikacy se přesnue do {path} při dalším spuštění Icarus Aplikace."
   },
   "app.settings.resource-management.app-directory.title": {
     "message": "Složka aplikace"
-  },
-  "app.settings.resource-management.debug-info.description": {
-    "message": "Exportovat protokoly aplikace a diagnostická data do ZIP souboru, který chcete sdílet s podporou Modrinth."
   },
   "app.settings.resource-management.debug-info.export": {
     "message": "Exportovat informace o ladění"
@@ -2553,7 +2538,7 @@
     "message": "Tato nastavení se změnila jinde"
   },
   "app.settings.synced-options.game-settings.custom-empty": {
-    "message": "Nastavení přidaná mody se objeví zde poté, co je Modrinth v jedné z vašich instancí najde."
+    "message": "Nastavení přidaná mody se objeví zde poté, co je Icarus v jedné z vašich instancí najde."
   },
   "app.settings.synced-options.game-settings.disable-all": {
     "message": "Zrušit všechny synchronizace"
@@ -2748,10 +2733,10 @@
     "message": "Stiskněte <shortcut>N</shortcut> pro rychlé vytvoření instance"
   },
   "app.welcome-screen.title": {
-    "message": "Vítejte v Modrinthu"
+    "message": "Vítejte v Icarusu"
   },
   "app.world.server-modal.placeholder-address": {
-    "message": "priklad.modrinth.gg"
+    "message": "play.example.com"
   },
   "app.world.world-item.incompatible-version": {
     "message": "Nekompatibilní verze {version}"

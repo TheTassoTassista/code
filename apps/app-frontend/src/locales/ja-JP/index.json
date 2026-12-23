@@ -17,9 +17,6 @@
   "app.action-bar.install.dismiss": {
     "message": "閉じる"
   },
-  "app.action-bar.install.inspect-details": {
-    "message": "詳細を確認する"
-  },
   "app.action-bar.install.retry": {
     "message": "再試行"
   },
@@ -135,7 +132,7 @@
     "message": "ネームタグを非表示にする"
   },
   "app.appearance-settings.minimize-launcher.description": {
-    "message": "Minecraftを起動したときにModrinth Appを最小化します。"
+    "message": "Minecraftを起動したときにIcarusを最小化します。"
   },
   "app.appearance-settings.minimize-launcher.title": {
     "message": "アプリを最小化する"
@@ -189,7 +186,7 @@
     "message": "非表示にしたインスタンス"
   },
   "app.behavior-settings.refocus-on-game-close.description": {
-    "message": "Minecraftが終了したときに、Modrinth Appを前面に表示します。"
+    "message": "Minecraftが終了したときに、Icarusを前面に表示します。"
   },
   "app.behavior-settings.refocus-on-game-close.title": {
     "message": "Minecraftが閉じられたときにアプリをフォーカスする"
@@ -361,9 +358,6 @@
   },
   "app.error.copied-debug-info": {
     "message": "コピーしました"
-  },
-  "app.error.inspect-debug-info": {
-    "message": "デバッグ情報を確認する"
   },
   "app.error.state-init.open-backups-folder": {
     "message": "バックアップフォルダーを開く"
@@ -1296,7 +1290,7 @@
     "message": "ZIPをエクスポート"
   },
   "app.screenshots.selection.global-export-filename": {
-    "message": "Modrinth screenshots.zip"
+    "message": "Icarus screenshots.zip"
   },
   "app.screenshots.selection.instance-export-filename": {
     "message": "{instance} screenshots.zip"
@@ -1311,7 +1305,7 @@
     "message": "名前順"
   },
   "app.settings.app-version": {
-    "message": "Modrinth App {version}"
+    "message": "Icarus {version}"
   },
   "app.settings.default-instance-options.environment-variables.description": {
     "message": "インスタンス起動時に設定される環境変数"
@@ -1575,7 +1569,7 @@
     "message": "一部のインスタンスはこの設定を使用できません"
   },
   "app.settings.game-options.compatibility.reason.launcher-controlled": {
-    "message": "この設定はModrinthの起動設定によって管理されます。"
+    "message": "この設定はIcarusの起動設定によって管理されます。"
   },
   "app.settings.game-options.custom-value.placeholder": {
     "message": "値を入力"
@@ -2417,12 +2411,6 @@
   "app.settings.operating-system.macos": {
     "message": "macOS"
   },
-  "app.settings.resource-management.always-show-copy-details.description": {
-    "message": "インストールがキューに入っている間または実行中に、「詳細を確認」アクションを表示します。失敗または中断されたインストールでは、常に利用できます。"
-  },
-  "app.settings.resource-management.always-show-copy-details.title": {
-    "message": "常に「詳細を確認」を表示する"
-  },
   "app.settings.resource-management.app-cache.confirm.description": {
     "message": "キャッシュが再構築されるまで、アプリの読み込みが遅くなる場合があります。"
   },
@@ -2451,10 +2439,10 @@
     "message": "デフォルトに戻す"
   },
   "app.settings.resource-management.app-directory.description": {
-    "message": "Modrinth Appがインスタンスやその他のファイルを保存する場所になります。"
+    "message": "Icarusがインスタンスやその他のファイルを保存する場所になります。"
   },
   "app.settings.resource-management.app-directory.modal.admonition-body": {
-    "message": "データの移動中はModrinthアプリを使用できません。しばらく時間がかかる場合があります。"
+    "message": "データの移動中はIcarusアプリを使用できません。しばらく時間がかかる場合があります。"
   },
   "app.settings.resource-management.app-directory.modal.admonition-header": {
     "message": "すべてのファイルが移動されます"
@@ -2517,13 +2505,10 @@
     "message": "パスのコピーに失敗しました"
   },
   "app.settings.resource-management.app-directory.pending": {
-    "message": "次回Modrinth Appが開いたときに、アプリディレクトリは {path} に移動します。"
+    "message": "次回Icarusが開いたときに、アプリディレクトリは {path} に移動します。"
   },
   "app.settings.resource-management.app-directory.title": {
     "message": "アプリのディレクトリ"
-  },
-  "app.settings.resource-management.debug-info.description": {
-    "message": "Modrinthサポートと共有するためにアプリのログと診断データをZIPファイルにエクスポートします。"
   },
   "app.settings.resource-management.debug-info.export": {
     "message": "デバッグ情報をエクスポート"
@@ -2600,9 +2585,6 @@
   "app.settings.sandbox.disable.header": {
     "message": "サンドボックスを無効にしますか？"
   },
-  "app.settings.sandbox.disable.help": {
-    "message": "ご不明な点がございましたら、 <support>サポート</support> までお問い合わせいただくか、 <article>ヘルプ 記事</article> をお読みください。"
-  },
   "app.settings.sandbox.disable.risk.account.description": {
     "message": "アカウントへの不正アクセスやなりすまし、アカウントのロックアウトにつながるおそれがあります。"
   },
@@ -2652,7 +2634,7 @@
     "message": "フォルダーへのパス…"
   },
   "app.settings.sandbox.info": {
-    "message": "サンドボックスはMinecraftを隔離し、Modがアクセスできる範囲をシステムファイル、.minecraft、およびアプリ側またはあなたが下で許可した項目に制限します。必要なアクセスがサンドボックスでブロックされると、一部のModが動作しない場合があります。 <link>詳細はこちら</link>"
+    "message": "サンドボックスはMinecraftを隔離し、Modがアクセスできる範囲をシステムファイル、.minecraft、およびアプリ側またはあなたが下で許可した項目に制限します。必要なアクセスがサンドボックスでブロックされると、一部のModが動作しない場合があります。"
   },
   "app.settings.sandbox.instance.description": {
     "message": "Modがアクセスできる範囲を制限するため、このインスタンスをサンドボックス内で起動します。"
@@ -2769,7 +2751,7 @@
     "message": "これらの設定は他の場所で変更されました"
   },
   "app.settings.synced-options.game-settings.custom-empty": {
-    "message": "ModrinthがいずれかのインスタンスでModsによって追加された設定を見つけると、ここに表示されます。"
+    "message": "IcarusがいずれかのインスタンスでModsによって追加された設定を見つけると、ここに表示されます。"
   },
   "app.settings.synced-options.game-settings.disable-all": {
     "message": "すべての同期解除"
@@ -3204,10 +3186,10 @@
     "message": "<shortcut>N</shortcut>を押してインスタンスをクイック作成"
   },
   "app.welcome-screen.title": {
-    "message": "Modrinthへようこそ"
+    "message": "Icarusへようこそ"
   },
   "app.world.server-modal.placeholder-address": {
-    "message": "example.modrinth.gg"
+    "message": "play.example.com"
   },
   "app.world.world-item.incompatible-version": {
     "message": "互換性の無いバージョン {version}"

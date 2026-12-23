@@ -1853,9 +1853,6 @@
   "instance.icon-editor.symbol.tnt": {
     "defaultMessage": "TNT"
   },
-  "instance.icon-editor.symbol.wrenth-rinth": {
-    "defaultMessage": "Modrinthのレンチ"
-  },
   "instance.icon-editor.symbol.zombie": {
     "defaultMessage": "ゾンビ"
   },
@@ -2630,9 +2627,6 @@
   "profile.official-account": {
     "defaultMessage": "Modrinth 公式アカウント"
   },
-  "profile.official-account.bio": {
-    "defaultMessage": "Modrinthの公式アカウントです。お問い合わせ先は<support-link></support-link>または<email></email>"
-  },
   "project-card.date.published.tooltip": {
     "defaultMessage": "{date}に公開済み"
   },
@@ -2986,33 +2980,6 @@
   },
   "project.follower-count-tooltip": {
     "defaultMessage": "{count, number}人の{count, plural, one {フォロワー} other {フォロワー}}"
-  },
-  "project.game-awards.body": {
-    "defaultMessage": "{projectName}が五つの候補の一つに選ばれました。ぜひ投票してください！"
-  },
-  "project.game-awards.category.best-user-creation": {
-    "defaultMessage": "ベストユーザークリエーション"
-  },
-  "project.game-awards.days-left": {
-    "defaultMessage": "{days, plural, one {残り#日} other {残り#日}}"
-  },
-  "project.game-awards.event-name": {
-    "defaultMessage": "The Game Awards {year}"
-  },
-  "project.game-awards.hide-voting-details": {
-    "defaultMessage": "投票の詳細を非表示にする"
-  },
-  "project.game-awards.nominee-for": {
-    "defaultMessage": "{category}の候補者"
-  },
-  "project.game-awards.official-nominee": {
-    "defaultMessage": "正式な候補者"
-  },
-  "project.game-awards.vote": {
-    "defaultMessage": "The Game Awards で投票する"
-  },
-  "project.game-awards.vote-now": {
-    "defaultMessage": "今すぐ投票してください"
   },
   "project.license.error": {
     "defaultMessage": "ライセンステキストを取得できませんでした。"
@@ -3717,7 +3684,7 @@
     "defaultMessage": "ダーク"
   },
   "settings.display.theme.description": {
-    "defaultMessage": "Modrinth全体のカラーテーマを選択してください。"
+    "defaultMessage": "Icarus全体のカラーテーマを選択してください。"
   },
   "settings.display.theme.light": {
     "defaultMessage": "ライト"
@@ -3750,7 +3717,7 @@
     "defaultMessage": "検索結果"
   },
   "settings.language.coverage.app-tooltip": {
-    "defaultMessage": "Modrinth Appの約{percentage}%がこの言語で利用可能です。"
+    "defaultMessage": "Icarusの約{percentage}%がこの言語で利用可能です。"
   },
   "settings.language.coverage.label": {
     "defaultMessage": "{percentage}%翻訳済み"
@@ -4244,9 +4211,6 @@
   "unknown-file-sandbox-notice.description": {
     "defaultMessage": "サンドボックスは Minecraft を隔離し、Mod の適用範囲を あなたの システムファイル、.minecraft フォルダ、および以下で当社または あなた が許可したものに限定します。サンドボックスが Mod に必要なアクセスをブロックした場合、一部の Mod は動作しない可能性があります。"
   },
-  "unknown-file-sandbox-notice.learn-more": {
-    "defaultMessage": "詳細はこちら"
-  },
   "unknown-file-sandbox-notice.title": {
     "defaultMessage": "サンドボックスでModアクセスを制限する"
   },
@@ -4367,9 +4331,6 @@
   "user.profile.badge.beta.about.1": {
     "defaultMessage": "このユーザーは、2022年二月に終了したModrinthのベータ版の頃から利用しています。"
   },
-  "user.profile.badge.beta.link": {
-    "defaultMessage": "クリックするとModrinthのBeta版リリース記事を読むことができます。"
-  },
   "user.profile.badge.beta.name": {
     "defaultMessage": "Beta Tester"
   },
@@ -4433,17 +4394,11 @@
   "user.profile.badge.plus.about.1": {
     "defaultMessage": "Modrinthとクリエイターに特別なサポートを贈っています。"
   },
-  "user.profile.badge.plus.link": {
-    "defaultMessage": "クリックしてModrinth+のメンバーになる方法を知る。"
-  },
   "user.profile.badge.plus.name": {
     "defaultMessage": "Modrinth+メンバー"
   },
   "user.profile.badge.pride.about.1": {
     "defaultMessage": "このユーザーは、ModrinthがLGBTQ+コミュニティを支援するために開催したPride募金活動に参加しました。"
-  },
-  "user.profile.badge.pride.link": {
-    "defaultMessage": "クリックして最新のプライド募金活動にアクセスしてください。"
   },
   "user.profile.badge.pride.name": {
     "defaultMessage": "プライド募金サポーター"

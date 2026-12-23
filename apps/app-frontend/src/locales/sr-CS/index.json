@@ -17,9 +17,6 @@
   "app.action-bar.install.dismiss": {
     "message": "Otpusti"
   },
-  "app.action-bar.install.inspect-details": {
-    "message": "Ispitaj detalje"
-  },
   "app.action-bar.install.retry": {
     "message": "Probaj ponovo"
   },
@@ -135,7 +132,7 @@
     "message": "Sakrij ime"
   },
   "app.appearance-settings.minimize-launcher.description": {
-    "message": "Smanji Modrinth App kada se Minecraft pokrene."
+    "message": "Smanji Icarus kada se Minecraft pokrene."
   },
   "app.appearance-settings.minimize-launcher.title": {
     "message": "Smanji aplikaciju"
@@ -852,7 +849,7 @@
     "message": "Selektor skina"
   },
   "app.world.server-modal.placeholder-address": {
-    "message": "primer.modrinth.gg"
+    "message": "play.example.com"
   },
   "app.world.world-item.incompatible-version": {
     "message": "Nekompatibilna verzija {version}"

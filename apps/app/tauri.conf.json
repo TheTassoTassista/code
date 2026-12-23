@@ -15,8 +15,7 @@
 		"icon": ["icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
 		"windows": {
 			"nsis": {
-				"installMode": "currentUser",
-				"installerHooks": "./nsis/hooks.nsi"
+				"installMode": "currentUser"
 			}
 		},
 		"longDescription": "",
@@ -28,7 +27,6 @@
 			"providerShortName": null,
 			"signingIdentity": null,
 			"dmg": {
-				"background": "./dmg/dmg-background.png",
 				"windowSize": {
 					"width": 661,
 					"height": 432
@@ -56,14 +54,14 @@
 			}
 		]
 	},
-	"productName": "Modrinth App",
+	"productName": "Icarus Minecraft",
 	"version": "../app-frontend/package.json",
-	"mainBinaryName": "Modrinth App",
-	"identifier": "ModrinthApp",
+	"mainBinaryName": "Icarus Minecraft",
+	"identifier": "app.icarus.minecraft",
 	"plugins": {
 		"deep-link": {
 			"desktop": {
-				"schemes": ["modrinth"]
+				"schemes": ["icarus-mc"]
 			},
 			"mobile": []
 		}
@@ -78,7 +76,7 @@
 				"fullscreen": false,
 				"height": 800,
 				"resizable": true,
-				"title": "Modrinth App",
+				"title": "Icarus",
 				"label": "main",
 				"width": 1280,
 				"minHeight": 700,
@@ -104,7 +102,7 @@
 			"csp": {
 				"default-src": "'self' customprotocol: asset:",
 				"connect-src": "ipc: http://ipc.localhost https://api.modrinth.com https://cdn.modrinth.com https://api.mclo.gs http://textures.minecraft.net https://textures.minecraft.net 'self' data: blob:",
-				"font-src": "https://cdn.modrinth.com/fonts/",
+				"font-src": "'self'",
 				"img-src": "https: 'unsafe-inline' 'self' asset: http://asset.localhost http://textures.minecraft.net blob: data:",
 				"style-src": "'unsafe-inline' 'self'",
 				"script-src": "'self'",

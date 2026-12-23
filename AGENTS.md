@@ -1,6 +1,6 @@
-# Modrinth Monorepo
+# Icarus
 
-This is the Modrinth monorepo — it contains the desktop app and its libraries. When entering a project, either to edit or analyse, you should read its AGENTS.md.
+Icarus is a personal Minecraft launcher based on the open source Modrinth app. This monorepo contains the desktop app and its libraries. When entering a project, either to edit or analyse, you should read its AGENTS.md.
 
 ## Architecture
 
@@ -58,7 +58,7 @@ Each project may have its own file with detailed instructions:
 Task-specific instructions live in `.agents/skills/<name>/SKILL.md`. When a task matches one, read its `SKILL.md` before starting:
 
 - `figma-mcp` — implementing a draft Figma design or a draft figma.com link
-- `tanstack-query` — `useQuery`, `useMutation`, cache invalidation, replacing `useAsyncData`
+- `tanstack-query` — `useQuery`, `useMutation`, cache invalidation
 - `api-module` — adding an endpoint module to `packages/api-client`
 - `i18n-pass` — localizing hard-coded strings
 - `options-syncing-update` — updating the game options sync catalog for a new Minecraft version

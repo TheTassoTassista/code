@@ -14,11 +14,11 @@
   "app.action-bar.install.copied-details": {
     "message": "Copiate"
   },
+  "app.action-bar.install.copy-details": {
+    "message": "Copia dettagli"
+  },
   "app.action-bar.install.dismiss": {
     "message": "Ignora"
-  },
-  "app.action-bar.install.inspect-details": {
-    "message": "Ispeziona info"
   },
   "app.action-bar.install.retry": {
     "message": "Riprova"
@@ -189,7 +189,7 @@
     "message": "Istanze nascoste"
   },
   "app.behavior-settings.refocus-on-game-close.description": {
-    "message": "Riporta la finestra di Modrinth App quando chiudi Minecraft."
+    "message": "Riporta la finestra di Icarus quando chiudi Minecraft."
   },
   "app.behavior-settings.refocus-on-game-close.title": {
     "message": "Riapri l'app alla chiusura del gioco"
@@ -362,8 +362,8 @@
   "app.error.copied-debug-info": {
     "message": "Copiati"
   },
-  "app.error.inspect-debug-info": {
-    "message": "Ispeziona info di debug"
+  "app.error.copy-debug-info": {
+    "message": "Copia info di debug"
   },
   "app.error.state-init.open-backups-folder": {
     "message": "Apri la cartella dei backup"
@@ -1296,7 +1296,7 @@
     "message": "Esporta ZIP"
   },
   "app.screenshots.selection.global-export-filename": {
-    "message": "Schermate di Modrinth.zip"
+    "message": "Schermate di Icarus.zip"
   },
   "app.screenshots.selection.instance-export-filename": {
     "message": "Schermate di {instance}.zip"
@@ -1314,7 +1314,7 @@
     "message": "Nome"
   },
   "app.settings.app-version": {
-    "message": "Modrinth App {version}"
+    "message": "Icarus {version}"
   },
   "app.settings.default-instance-options.environment-variables.description": {
     "message": "Le variabili d'ambiente impostate all'avvio di un'istanza."
@@ -1578,7 +1578,7 @@
     "message": "Alcune istanze non possono usare questa impostazione"
   },
   "app.settings.game-options.compatibility.reason.launcher-controlled": {
-    "message": "L'impostazione è gestita dalle impostazioni di lancio di Modrinth."
+    "message": "L'impostazione è gestita dalle impostazioni di lancio di Icarus."
   },
   "app.settings.game-options.custom-value.placeholder": {
     "message": "Inserisci un valore"
@@ -2421,10 +2421,10 @@
     "message": "macOS"
   },
   "app.settings.resource-management.always-show-copy-details.description": {
-    "message": "Mostra il pulsante Ispeziona info mentre un'installazione è in coda o in esecuzione. Verrà sempre mostrato in caso di errore o di interruzione."
+    "message": "Mostra l'azione «Copia dettagli» mentre un'installazione è in coda o in corso. È sempre disponibile quando un'installazione non riesce."
   },
   "app.settings.resource-management.always-show-copy-details.title": {
-    "message": "Mostra sempre Ispeziona info"
+    "message": "Mostra sempre «Copia dettagli»"
   },
   "app.settings.resource-management.app-cache.confirm.description": {
     "message": "L'app potrebbe caricarsi più lentamente finché la cache non sarà ripristinata."
@@ -2454,7 +2454,7 @@
     "message": "Ripristina al predefinito"
   },
   "app.settings.resource-management.app-directory.description": {
-    "message": "Dove Modrinth App memorizza le istanze e altri file."
+    "message": "Dove Icarus memorizza le istanze e altri file."
   },
   "app.settings.resource-management.app-directory.modal.admonition-body": {
     "message": "Non potrai usare l'app durante il processo. Potrebbe richiedere alcuni minuti."
@@ -2526,7 +2526,7 @@
     "message": "Cartella dell'app"
   },
   "app.settings.resource-management.debug-info.description": {
-    "message": "Esporta i registri e i dati diagnostici dell'app in un file ZIP da condividere con l'assistenza di Modrinth."
+    "message": "Esporta i log dell'app e i dati diagnostici in un file ZIP."
   },
   "app.settings.resource-management.debug-info.export": {
     "message": "Esporta info di debug"
@@ -2603,9 +2603,6 @@
   "app.settings.sandbox.disable.header": {
     "message": "Disabilitare la capsula?"
   },
-  "app.settings.sandbox.disable.help": {
-    "message": "Se hai domande, <support>contatta l'assistenza</support> o leggi il nostro <article>articolo a riguardo</article> prima di continuare."
-  },
   "app.settings.sandbox.disable.risk.account.description": {
     "message": "Qualcuno potrebbe accedere al tuo account, impersonarti o impedirti l'accesso."
   },
@@ -2655,7 +2652,7 @@
     "message": "Percorso della cartella..."
   },
   "app.settings.sandbox.info": {
-    "message": "La capsula isola Minecraft, limitandolo ai file di sistema, .minecraft e quello che consentiamo o consenti sotto. Alcune mod potrebbero non funzionare bloccando gli accessi necessari. <link>Scopri di più</link>"
+    "message": "La capsula isola Minecraft, limitandolo ai file di sistema, .minecraft e quello che consentiamo o consenti sotto. Alcune mod potrebbero non funzionare bloccando gli accessi necessari."
   },
   "app.settings.sandbox.instance.description": {
     "message": "Avvia l'istanza in una capsula e limita i permessi delle mod."
@@ -2775,7 +2772,7 @@
     "message": "Le impostazioni sono cambiate altrove"
   },
   "app.settings.synced-options.game-settings.custom-empty": {
-    "message": "Le impostazioni aggiunte da mod appariranno qui dopo che Modrinth le avrà rilevate tra le istanze."
+    "message": "Le impostazioni aggiunte da mod appariranno qui dopo che Icarus le avrà rilevate tra le istanze."
   },
   "app.settings.synced-options.game-settings.description": {
     "message": "Usa le stesse impostazioni di gioco tra le istanze."
@@ -3222,10 +3219,10 @@
     "message": "Premi <shortcut>N</shortcut> per creare un'istanza rapidamente"
   },
   "app.welcome-screen.title": {
-    "message": "Modrinth ti dà il benvenuto"
+    "message": "Icarus ti dà il benvenuto"
   },
   "app.world.server-modal.placeholder-address": {
-    "message": "example.modrinth.gg"
+    "message": "play.example.com"
   },
   "app.world.world-item.incompatible-version": {
     "message": "Versione {version} incompatibile"
@@ -3656,9 +3653,6 @@
   "instance.settings.tabs.troubleshooting.content-list.file-names": {
     "message": "Nomi dei file"
   },
-  "instance.settings.tabs.troubleshooting.content-list.link-copied.title": {
-    "message": "Link dell'elenco dei contenuti copiato"
-  },
   "instance.settings.tabs.troubleshooting.content-list.markdown-links": {
     "message": "Link markdown"
   },
@@ -3670,9 +3664,6 @@
   },
   "instance.settings.tabs.troubleshooting.content-list.project-names": {
     "message": "Nomi dei progetti"
-  },
-  "instance.settings.tabs.troubleshooting.content-list.text-copied.text": {
-    "message": "Impossibile crare un link. L'elenco è stato copiato come testo."
   },
   "instance.settings.tabs.troubleshooting.content-list.text-copied.title": {
     "message": "Elenco dei contenuti copiato"

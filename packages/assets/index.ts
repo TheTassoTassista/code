@@ -8,24 +8,7 @@
 
 import './omorphia.css'
 
-import _FourOhFourNotFound from './branding/404.svg?component'
-// Branding
-import _ModrinthHostingColorIcon from './branding/hosting-icon.svg?component'
-import _BrowserWindowSuccessIllustration from './branding/illustrations/browser-window-success.svg?component'
-import _InviteBackgroundIllustration from './branding/illustrations/invite-bg.webp?url'
-import _ModrinthIcon from './branding/logo.svg?component'
-import _ModrinthPlusIcon from './branding/modrinth-plus.svg?component'
-import _ModrinthPlusColorIcon from './branding/plus-icon.svg?component'
-import _AngryRinthbot from './branding/rinthbot/angry.webp'
-import _AnnoyedRinthbot from './branding/rinthbot/annoyed.webp'
-import _ConfusedRinthbot from './branding/rinthbot/confused.webp'
-import _ExcitedRinthbot from './branding/rinthbot/excited.webp'
-import _LaughingRinthbot from './branding/rinthbot/laughing.webp'
-import _SadRinthbot from './branding/rinthbot/sad.webp'
-import _SleepingRinthbot from './branding/rinthbot/sleeping.webp'
-import _SobbingRinthbot from './branding/rinthbot/sobbing.webp'
-import _ThinkingRinthbot from './branding/rinthbot/thinking.webp'
-import _WavingRinthbot from './branding/rinthbot/waving.webp'
+import _IcarusIcon from './branding/logo.svg?component'
 // External Icons
 import _AppleIcon from './external/apple.svg?component'
 import _BlueskyIcon from './external/bluesky.svg?component'
@@ -56,7 +39,6 @@ import _PolygonIcon from './external/polygon.svg?component'
 import _RedditIcon from './external/reddit.svg?component'
 import _ReelsIcon from './external/reels.svg?component'
 import _SnapchatIcon from './external/snapchat.svg?component'
-import _TheGameAwardsIcon from './external/thegameawards.svg?component'
 import _ThreadsIcon from './external/threads.svg?component'
 import _TikTokIcon from './external/tiktok.svg?component'
 import _TumblrIcon from './external/tumblr.svg?component'
@@ -71,24 +53,7 @@ import _YouTubeShortsIcon from './external/youtubeshorts.svg?component'
 // Tag icon helpers - import maps from generated-icons
 import type { IconComponent } from './generated-icons'
 import { categoryIconMap, loaderIconMap } from './generated-icons'
-import _ServerInviteFriendsIllustration from './illustrations/server-invite-friends.png?url'
-export const ModrinthIcon = _ModrinthIcon
-export const BrowserWindowSuccessIllustration = _BrowserWindowSuccessIllustration
-export const InviteBackgroundIllustration = _InviteBackgroundIllustration
-export const FourOhFourNotFound = _FourOhFourNotFound
-export const ModrinthPlusIcon = _ModrinthPlusIcon
-export const ModrinthHostingColorIcon = _ModrinthHostingColorIcon
-export const ModrinthPlusColorIcon = _ModrinthPlusColorIcon
-export const AngryRinthbot = _AngryRinthbot
-export const AnnoyedRinthbot = _AnnoyedRinthbot
-export const ConfusedRinthbot = _ConfusedRinthbot
-export const ExcitedRinthbot = _ExcitedRinthbot
-export const LaughingRinthbot = _LaughingRinthbot
-export const SadRinthbot = _SadRinthbot
-export const SleepingRinthbot = _SleepingRinthbot
-export const SobbingRinthbot = _SobbingRinthbot
-export const ThinkingRinthbot = _ThinkingRinthbot
-export const WavingRinthbot = _WavingRinthbot
+export const IcarusIcon = _IcarusIcon
 export const PayPalColorIcon = _PayPalColorIcon
 export const VenmoColorIcon = _VenmoColorIcon
 export const DiscordColorIcon = _DiscordColorIcon
@@ -128,9 +93,7 @@ export const PolygonIcon = _PolygonIcon
 export const USDCColorIcon = _USDCColorIcon
 export const VisaIcon = _VisaIcon
 export const MinecraftServerIcon = _MinecraftServerIcon
-export const ServerInviteFriendsIllustration = _ServerInviteFriendsIllustration
 export const LinuxIcon = _LinuxIcon
-export const TheGameAwardsIcon = _TheGameAwardsIcon
 export * from './generated-icons'
 export { default as ClassicPlayerModel } from './models/classic-player.gltf?url'
 export { default as SlimPlayerModel } from './models/slim-player.gltf?url'

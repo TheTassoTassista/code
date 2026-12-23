@@ -8,7 +8,6 @@ import { LabrinthUsersV3Module } from './labrinth/users/v3'
 import { LauncherMetaManifestV0Module } from './launcher-meta/v0'
 import { MclogsInsightsV1Module } from './mclogs/insights/v1'
 import { MclogsLogsV1Module } from './mclogs/logs/v1'
-import { PastePastesV0Module } from './paste/pastes/v0'
 
 type ModuleConstructor = new (client: AbstractModrinthClient) => AbstractModule
 
@@ -29,7 +28,6 @@ export const MODULE_REGISTRY = {
 	labrinth_users_v3: LabrinthUsersV3Module,
 	labrinth_versions_v2: LabrinthVersionsV2Module,
 	labrinth_versions_v3: LabrinthVersionsV3Module,
-	paste_pastes_v0: PastePastesV0Module,
 } as const satisfies Record<string, ModuleConstructor>
 
 export type ModuleID = keyof typeof MODULE_REGISTRY

@@ -132,7 +132,7 @@
     "message": "Gem nametag"
   },
   "app.appearance-settings.minimize-launcher.description": {
-    "message": "Minimér Modrinth App når Minecraft starter."
+    "message": "Minimér Icarus når Minecraft starter."
   },
   "app.appearance-settings.minimize-launcher.title": {
     "message": "Minimer app"
@@ -174,7 +174,7 @@
     "message": "Hjem og indhold"
   },
   "app.behavior-settings.refocus-on-game-close.description": {
-    "message": "Vis Modrinth-appen i forgrunden, når Minecraft afsluttes."
+    "message": "Vis Icarus-appen i forgrunden, når Minecraft afsluttes."
   },
   "app.behavior-settings.refocus-on-game-close.title": {
     "message": "Omfokusere appen når Minecraft lukkes"
@@ -609,7 +609,7 @@
     "message": "Slå til"
   },
   "app.world.server-modal.placeholder-address": {
-    "message": "eksemple.modrinth.gg"
+    "message": "play.example.com"
   },
   "app.world.world-item.incompatible-version": {
     "message": "Ikke kompatibel version {version}"

@@ -132,7 +132,7 @@
     "message": "Sembunyikan label nama"
   },
   "app.appearance-settings.minimize-launcher.description": {
-    "message": "Minimalkan aplikasi Modrinth saat Minecraft diluncurkan."
+    "message": "Minimalkan aplikasi Icarus saat Minecraft diluncurkan."
   },
   "app.appearance-settings.minimize-launcher.title": {
     "message": "Minimalkan aplikasi"
@@ -558,7 +558,7 @@
     "message": "Pemilih rupa"
   },
   "app.world.server-modal.placeholder-address": {
-    "message": "example.modrinth.gg"
+    "message": "play.example.com"
   },
   "app.world.world-item.incompatible-version": {
     "message": "Versi {version} tidak cocok"

@@ -17,9 +17,6 @@
   "app.action-bar.install.dismiss": {
     "message": "Sluiten"
   },
-  "app.action-bar.install.inspect-details": {
-    "message": "Controleer de details"
-  },
   "app.action-bar.install.retry": {
     "message": "Opnieuw proberen"
   },
@@ -135,7 +132,7 @@
     "message": "Verberg nametag"
   },
   "app.appearance-settings.minimize-launcher.description": {
-    "message": "Minimaliseer de Modrinth-app zodra Minecraft opstart."
+    "message": "Minimaliseer Icarus zodra Minecraft opstart."
   },
   "app.appearance-settings.minimize-launcher.title": {
     "message": "App minimaliseren"
@@ -189,7 +186,7 @@
     "message": "Verborgen instanties"
   },
   "app.behavior-settings.refocus-on-game-close.description": {
-    "message": "Breng de Modrinth App naar de voorgrond als Minecraft sluit."
+    "message": "Breng Icarus naar de voorgrond als Minecraft sluit."
   },
   "app.behavior-settings.refocus-on-game-close.title": {
     "message": "App opnieuw focussen bij sluiten van Minecraft"
@@ -358,9 +355,6 @@
   },
   "app.error.copied-debug-info": {
     "message": "Gekopieerd"
-  },
-  "app.error.inspect-debug-info": {
-    "message": "Debug-informatie inspecteren"
   },
   "app.error.state-init.open-backups-folder": {
     "message": "Open back-up-map"
@@ -1245,7 +1239,7 @@
     "message": "Exporteer ZIP"
   },
   "app.screenshots.selection.global-export-filename": {
-    "message": "Modrinth screenshots.zip"
+    "message": "Icarus screenshots.zip"
   },
   "app.screenshots.selection.instance-export-filename": {
     "message": "{instance} screenshots.zip"
@@ -1263,7 +1257,7 @@
     "message": "Naam"
   },
   "app.settings.app-version": {
-    "message": "Modrinth-app {version}"
+    "message": "Icarus {version}"
   },
   "app.settings.default-instance-options.environment-variables.description": {
     "message": "Omgevingsvariabelen die bij het opstarten van een instantie worden ingesteld."
@@ -1527,7 +1521,7 @@
     "message": "Sommige van uw instanties kunnen deze instelling niet gebruiken."
   },
   "app.settings.game-options.compatibility.reason.launcher-controlled": {
-    "message": "Deze instelling is door Modrinth's startinstellingen beheerd."
+    "message": "Deze instelling is door Icarus's startinstellingen beheerd."
   },
   "app.settings.game-options.custom-value.placeholder": {
     "message": "Voer een waarde in"
@@ -2366,12 +2360,6 @@
   "app.settings.operating-system.macos": {
     "message": "macOS"
   },
-  "app.settings.resource-management.always-show-copy-details.description": {
-    "message": "Toon de actie 'Details inspecteren' terwijl een installatie in de wachtrij staat of wordt uitgevoerd. Het is altijd beschikbaar voor mislukte of onderbroken installaties."
-  },
-  "app.settings.resource-management.always-show-copy-details.title": {
-    "message": "Toon altijd inspectiedetails"
-  },
   "app.settings.resource-management.app-cache.confirm.description": {
     "message": "De app kan wat trager laden totdat de cache opnieuw is opgebouwd."
   },
@@ -2400,10 +2388,10 @@
     "message": "Wijzigen naar standaard"
   },
   "app.settings.resource-management.app-directory.description": {
-    "message": "Waar Modrinth App instanties en andere bestanden opslaat."
+    "message": "Waar Icarus instanties en andere bestanden opslaat."
   },
   "app.settings.resource-management.app-directory.modal.admonition-body": {
-    "message": "Je kunt de Modrinth-app niet gebruiken terwijl we je gegevens verplaatsen. Dit kan even duren."
+    "message": "Je kunt Icarus niet gebruiken terwijl we je gegevens verplaatsen. Dit kan even duren."
   },
   "app.settings.resource-management.app-directory.modal.admonition-header": {
     "message": "Al je bestanden worden verplaatst"
@@ -2460,13 +2448,10 @@
     "message": "Fout bij het kopiëren van het pad"
   },
   "app.settings.resource-management.app-directory.pending": {
-    "message": "Uw app-map wordt verplaatst naar {path} de volgende keer dat Modrinth App wordt geopend."
+    "message": "Uw app-map wordt verplaatst naar {path} de volgende keer dat Icarus wordt geopend."
   },
   "app.settings.resource-management.app-directory.title": {
     "message": "App-folder"
-  },
-  "app.settings.resource-management.debug-info.description": {
-    "message": "Exporteer app logboeken en diagnostische gegevens naar een ZIP bestand om te delen met Modrinth ondersteuning."
   },
   "app.settings.resource-management.debug-info.export": {
     "message": "Exporteer foutopsporingsinformatie"
@@ -2628,7 +2613,7 @@
     "message": "Deze instellingen zijn ergens anders gewijzigd"
   },
   "app.settings.synced-options.game-settings.custom-empty": {
-    "message": "Instellingen die door mods zijn toegevoegd verschijnen hier nadat Modrinth ze in één van je instanties vindt."
+    "message": "Instellingen die door mods zijn toegevoegd verschijnen hier nadat Icarus ze in één van je instanties vindt."
   },
   "app.settings.synced-options.game-settings.disable-all": {
     "message": "Desync alles"
@@ -3054,10 +3039,10 @@
     "message": "Druk op <shortcut>N</shortcut> om snel een instantie te maken"
   },
   "app.welcome-screen.title": {
-    "message": "Welkom bij Modrinth"
+    "message": "Welkom bij Icarus"
   },
   "app.world.server-modal.placeholder-address": {
-    "message": "voorbeeld.modrinth.gg"
+    "message": "play.example.com"
   },
   "app.world.world-item.incompatible-version": {
     "message": "Incompatibele versie{version}"

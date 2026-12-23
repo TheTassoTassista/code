@@ -18,14 +18,8 @@ import {
 } from '@/helpers/install'
 import { get_many as getInstances } from '@/helpers/instance'
 import { highlightInFolder } from '@/helpers/utils'
-import {
-	getInstallJobSupportDetails,
-	getInstallJobSupportPasteUrl,
-	setInstallJobSupportPasteUrl,
-} from '@/platform/app-lib/install/commands'
-import { openExternalUrl } from '@/platform/external-links'
+import { getInstallJobSupportDetails } from '@/platform/app-lib/install/commands'
 import { injectAppEvents } from '@/providers/app-events'
-import { useCopyAsPaste } from '@/shared/composables/use-copy-as-paste'
 
 import { createDownloadTransferTracker } from './download-transfer'
 import { createInstallJobProgressTracker } from './install-job-progress'
@@ -76,7 +70,6 @@ export function useDownloadManager() {
 	const { handleError } = injectNotificationManager()
 	const { tasks: debugInfoExports } = injectDebugInfoExports()
 	const appSettings = useAppSettings()
-	const copyAsPaste = useCopyAsPaste()
 	const display = useInstallJobDisplay()
 	const { formatMessage } = useVIntl()
 	const formatBytes = useFormatBytes()
@@ -359,20 +352,6 @@ export function useDownloadManager() {
 		await Promise.all(completedJobs.value.map((job) => dismiss(job.id)))
 	}
 
-	async function copyInstallJobDetails(id: string) {
-		const cached = await getInstallJobSupportPasteUrl(id)
-		if (cached) {
-			await navigator.clipboard.writeText(cached)
-			return cached
-		}
-		const { details, finished_modified } = await getInstallJobSupportDetails(id)
-		const url = await copyAsPaste(details)
-		if (url && finished_modified !== null) {
-			await setInstallJobSupportPasteUrl(id, url, finished_modified)
-		}
-		return url
-	}
-
 	async function reveal(id: string) {
 		const path = debugInfoExports.value.get(id)?.path
 		if (path) await runAction(id, () => highlightInFolder(path))
@@ -381,9 +360,10 @@ export function useDownloadManager() {
 	async function copyDetails(id: string) {
 		await runAction(id, async () => {
 			const file = debugInfoExports.value.get(id)
-			const url = file ? await copyAsPaste(file.error ?? '') : await copyInstallJobDetails(id)
+			await navigator.clipboard.writeText(
+				file ? (file.error ?? '') : await getInstallJobSupportDetails(id),
+			)
 			if (disposed) return
-			if (url) await openExternalUrl(url)
 			copiedJobs.value.add(id)
 			clearTimeout(copiedTimeouts.get(id))
 			copiedTimeouts.set(

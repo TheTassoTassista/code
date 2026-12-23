@@ -17,9 +17,6 @@
   "app.action-bar.install.dismiss": {
     "message": "Bỏ qua"
   },
-  "app.action-bar.install.inspect-details": {
-    "message": "Xem chi tiết"
-  },
   "app.action-bar.install.retry": {
     "message": "Thử lại"
   },
@@ -135,7 +132,7 @@
     "message": "Ẩn tên người chơi"
   },
   "app.appearance-settings.minimize-launcher.description": {
-    "message": "Thu nhỏ Ứng dụng Modrinth khi Minecraft khởi động."
+    "message": "Thu nhỏ Ứng dụng Icarus khi Minecraft khởi động."
   },
   "app.appearance-settings.minimize-launcher.title": {
     "message": "Thu nhỏ ứng dụng"
@@ -189,7 +186,7 @@
     "message": "Các phiên được ẩn"
   },
   "app.behavior-settings.refocus-on-game-close.description": {
-    "message": "Đưa Ứng dụng Modrinth ra phía trước khi Minecraft thoát."
+    "message": "Đưa Ứng dụng Icarus ra phía trước khi Minecraft thoát."
   },
   "app.behavior-settings.refocus-on-game-close.title": {
     "message": "Đưa ứng dụng ra trước khi Minecraft đóng"
@@ -355,9 +352,6 @@
   },
   "app.error.copied-debug-info": {
     "message": "Đã sao chép"
-  },
-  "app.error.inspect-debug-info": {
-    "message": "Xem thông tin gỡ lỗi"
   },
   "app.error.state-init.open-backups-folder": {
     "message": "Mở thư mục sao lưu"
@@ -1191,7 +1185,7 @@
     "message": "Xuất tệp ZIP"
   },
   "app.screenshots.selection.global-export-filename": {
-    "message": "Modrinth screenshots.zip"
+    "message": "Icarus screenshots.zip"
   },
   "app.screenshots.selection.instance-export-filename": {
     "message": "{instance} screenshots.zip"
@@ -1206,7 +1200,7 @@
     "message": "Tên"
   },
   "app.settings.app-version": {
-    "message": "Ứng dụng Modrinth {version}"
+    "message": "Ứng dụng Icarus {version}"
   },
   "app.settings.default-instance-options.environment-variables.description": {
     "message": "Các biến môi trường được thiết lập khi khởi chạy một bản cài đặt."
@@ -1470,7 +1464,7 @@
     "message": "Một số bản cài đặt của bạn không thể dùng cài đặt này"
   },
   "app.settings.game-options.compatibility.reason.launcher-controlled": {
-    "message": "Cài đặt này được quản lý bởi cài đặt khởi chạy của Modrinth."
+    "message": "Cài đặt này được quản lý bởi cài đặt khởi chạy của Icarus."
   },
   "app.settings.game-options.custom-value.placeholder": {
     "message": "Nhập giá trị"
@@ -2324,9 +2318,6 @@
   "app.settings.resource-management.app-directory.title": {
     "message": "Thư mục ứng dụng"
   },
-  "app.settings.resource-management.debug-info.description": {
-    "message": "Xuất nhật ký hệ thống và dữ liệu chuẩn đoán ra tệp nén để gửi cho đội ngũ hỗ trợ Modrinth."
-  },
   "app.settings.resource-management.debug-info.export": {
     "message": "Xuất thông tin gỡ lỗi"
   },
@@ -2475,7 +2466,7 @@
     "message": "Các cài đặt này đã được thay đổi ở nơi khác"
   },
   "app.settings.synced-options.game-settings.custom-empty": {
-    "message": "Các cài đặt do mod thêm sẽ xuất hiện tại đây sau khi Modrinth tìm thấy chúng trong một bản cài đặt."
+    "message": "Các cài đặt do mod thêm sẽ xuất hiện tại đây sau khi Icarus tìm thấy chúng trong một bản cài đặt."
   },
   "app.settings.synced-options.game-settings.disable-all": {
     "message": "Ngừng đồng bộ tất cả"
@@ -2877,10 +2868,10 @@
     "message": "Nhấn <shortcut>N</shortcut> để tạo nhanh một bản cài đặt"
   },
   "app.welcome-screen.title": {
-    "message": "Chào mừng đến với Modrinth"
+    "message": "Chào mừng đến với Icarus"
   },
   "app.world.server-modal.placeholder-address": {
-    "message": "example.modrinth.gg"
+    "message": "play.example.com"
   },
   "app.world.world-item.incompatible-version": {
     "message": "Phiên bản {version} không tương thích"

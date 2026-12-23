@@ -17,9 +17,6 @@
   "app.action-bar.install.dismiss": {
     "message": "Закрыть"
   },
-  "app.action-bar.install.inspect-details": {
-    "message": "Посмотреть сведения"
-  },
   "app.action-bar.install.retry": {
     "message": "Повторить"
   },
@@ -135,7 +132,7 @@
     "message": "Без имени над скином"
   },
   "app.appearance-settings.minimize-launcher.description": {
-    "message": "Сворачивать Modrinth App при запуске Minecraft."
+    "message": "Сворачивать Icarus при запуске Minecraft."
   },
   "app.appearance-settings.minimize-launcher.title": {
     "message": "Сворачивание приложения"
@@ -189,7 +186,7 @@
     "message": "Скрытые сборки"
   },
   "app.behavior-settings.refocus-on-game-close.description": {
-    "message": "Выводить Modrinth App на передний план при закрытии игры."
+    "message": "Выводить Icarus на передний план при закрытии игры."
   },
   "app.behavior-settings.refocus-on-game-close.title": {
     "message": "Возврат фокуса при закрытии Minecraft"
@@ -361,9 +358,6 @@
   },
   "app.error.copied-debug-info": {
     "message": "Скопировано"
-  },
-  "app.error.inspect-debug-info": {
-    "message": "Посмотреть отладочную информацию"
   },
   "app.error.state-init.open-backups-folder": {
     "message": "Открыть папку резервных копий"
@@ -1296,7 +1290,7 @@
     "message": "Сохранить архив"
   },
   "app.screenshots.selection.global-export-filename": {
-    "message": "Скриншоты Modrinth.zip"
+    "message": "Скриншоты Icarus.zip"
   },
   "app.screenshots.selection.instance-export-filename": {
     "message": "Скриншоты {instance}.zip"
@@ -1314,7 +1308,7 @@
     "message": "Название"
   },
   "app.settings.app-version": {
-    "message": "Modrinth App {version}"
+    "message": "Icarus {version}"
   },
   "app.settings.default-instance-options.environment-variables.description": {
     "message": "Переменные среды при запуске игры."
@@ -1578,7 +1572,7 @@
     "message": "Некоторые сборки не могут использовать эту настройку"
   },
   "app.settings.game-options.compatibility.reason.launcher-controlled": {
-    "message": "Данный параметр может быть изменен настройками запуска Modrinth."
+    "message": "Данный параметр может быть изменен настройками запуска Icarus."
   },
   "app.settings.game-options.custom-value.placeholder": {
     "message": "Введите значение"
@@ -2420,12 +2414,6 @@
   "app.settings.operating-system.macos": {
     "message": "macOS"
   },
-  "app.settings.resource-management.always-show-copy-details.description": {
-    "message": "Показывать кнопку «Посмотреть сведения» на всех этапах установки. Для прерванных установок кнопка видна всегда."
-  },
-  "app.settings.resource-management.always-show-copy-details.title": {
-    "message": "Всегда показывать отладочную информацию"
-  },
   "app.settings.resource-management.app-cache.confirm.description": {
     "message": "Приложение может замедлиться, пока кеш не восстановится."
   },
@@ -2454,10 +2442,10 @@
     "message": "Сбросить"
   },
   "app.settings.resource-management.app-directory.description": {
-    "message": "Где Modrinth App хранит сборки и прочие файлы."
+    "message": "Где Icarus хранит сборки и прочие файлы."
   },
   "app.settings.resource-management.app-directory.modal.admonition-body": {
-    "message": "Вы не можете пользоваться Modrinth App при перемещении данных. Подождите."
+    "message": "Вы не можете пользоваться Icarus при перемещении данных. Подождите."
   },
   "app.settings.resource-management.app-directory.modal.admonition-header": {
     "message": "Все ваши файлы будут перемещены"
@@ -2520,13 +2508,10 @@
     "message": "Не удалось скопировать путь"
   },
   "app.settings.resource-management.app-directory.pending": {
-    "message": "Каталог приложения будет перемещён в {path} при следующем открытии Modrinth App."
+    "message": "Каталог приложения будет перемещён в {path} при следующем открытии Icarus."
   },
   "app.settings.resource-management.app-directory.title": {
     "message": "Каталог приложения"
-  },
-  "app.settings.resource-management.debug-info.description": {
-    "message": "Экспортировать журналы приложения и диагностические данные в ZIP файл, чтобы поделиться ими с поддержкой Modrinth."
   },
   "app.settings.resource-management.debug-info.export": {
     "message": "Экспорт отладочной информации"
@@ -2603,9 +2588,6 @@
   "app.settings.sandbox.disable.header": {
     "message": "Отключить песочницу?"
   },
-  "app.settings.sandbox.disable.help": {
-    "message": "По вопросам <support>обращайтесь в поддержку</support> или прочитайте <article>справочную статью</article>."
-  },
   "app.settings.sandbox.disable.risk.account.description": {
     "message": "Кто-то может получить доступ к аккаунту, притворяться вами или заблокировать доступ."
   },
@@ -2655,7 +2637,7 @@
     "message": "Путь к папке..."
   },
   "app.settings.sandbox.info": {
-    "message": "Песочница изолирует Minecraft, ограничивая модам доступ системными файлами, .minecraft и разрешённым ниже. Некоторые моды могут не работать из-за ограничений доступа песочницы. <link>Подробнее</link>"
+    "message": "Песочница изолирует Minecraft, ограничивая модам доступ системными файлами, .minecraft и разрешённым ниже. Некоторые моды могут не работать из-за ограничений доступа песочницы."
   },
   "app.settings.sandbox.instance.description": {
     "message": "Запустить сборку в песочнице для ограничения доступа модов."
@@ -2775,7 +2757,7 @@
     "message": "Настройки изменились где-то ещё"
   },
   "app.settings.synced-options.game-settings.custom-empty": {
-    "message": "Настройки, добавленные модами, появятся здесь после того, как Modrinth найдёт их в одной из сборок."
+    "message": "Настройки, добавленные модами, появятся здесь после того, как Icarus найдёт их в одной из сборок."
   },
   "app.settings.synced-options.game-settings.description": {
     "message": "Использовать одинаковые настройки игры в сборках."
@@ -3216,10 +3198,10 @@
     "message": "Нажмите <shortcut>Т</shortcut> быстрого создания сборки"
   },
   "app.welcome-screen.title": {
-    "message": "Добро пожаловать в Modrinth"
+    "message": "Добро пожаловать в Icarus"
   },
   "app.world.server-modal.placeholder-address": {
-    "message": "example.modrinth.gg"
+    "message": "play.example.com"
   },
   "app.world.world-item.incompatible-version": {
     "message": "Несовместимая версия {version}"
@@ -3647,9 +3629,6 @@
   "instance.settings.tabs.troubleshooting.content-list.file-names": {
     "message": "Названия файлов"
   },
-  "instance.settings.tabs.troubleshooting.content-list.link-copied.title": {
-    "message": "Ссылка на список контента скопирована"
-  },
   "instance.settings.tabs.troubleshooting.content-list.markdown-links": {
     "message": "Markdown‑ссылки"
   },
@@ -3661,9 +3640,6 @@
   },
   "instance.settings.tabs.troubleshooting.content-list.project-names": {
     "message": "Названия проектов"
-  },
-  "instance.settings.tabs.troubleshooting.content-list.text-copied.text": {
-    "message": "Не удалось создать ссылку, поэтому список скопирован как текст."
   },
   "instance.settings.tabs.troubleshooting.content-list.text-copied.title": {
     "message": "Список контента скопирован"

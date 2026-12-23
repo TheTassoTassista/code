@@ -708,48 +708,6 @@ pub async fn dismiss(id: Uuid, pool: &SqlitePool) -> crate::Result<()> {
     Ok(())
 }
 
-pub async fn get_support_paste_url(
-    id: Uuid,
-    pool: &SqlitePool,
-) -> crate::Result<Option<String>> {
-    let id = id.to_string();
-    let url = sqlx::query_scalar!(
-        "
-		SELECT support_paste_url
-		FROM install_jobs
-		WHERE id = ? AND status NOT IN ('queued', 'running')
-		",
-        id,
-    )
-    .fetch_optional(pool)
-    .await?;
-
-    Ok(url.flatten())
-}
-
-pub async fn set_support_paste_url(
-    id: Uuid,
-    url: &str,
-    finished_modified: i64,
-    pool: &SqlitePool,
-) -> crate::Result<()> {
-    let id = id.to_string();
-    sqlx::query!(
-        "
-		UPDATE install_jobs
-		SET support_paste_url = ?
-		WHERE id = ? AND modified = ? AND status NOT IN ('queued', 'running')
-		",
-        url,
-        id,
-        finished_modified,
-    )
-    .execute(pool)
-    .await?;
-
-    Ok(())
-}
-
 pub async fn get_required(
     id: Uuid,
     pool: &SqlitePool,

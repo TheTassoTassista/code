@@ -1697,9 +1697,6 @@
   "profile.label.joined": {
     "defaultMessage": "הצטרף ב-"
   },
-  "profile.official-account.bio": {
-    "defaultMessage": "חשבון המשתמש הרשמי של Modrinth. קבלו תמיכה בכתובת <support-link></support-link> או באמצעות דוא\"ל בכתובת <email></email>"
-  },
   "project-card.environment.client": {
     "defaultMessage": "לקוח"
   },
@@ -1903,9 +1900,6 @@
   },
   "project.environment.tag.unknown": {
     "defaultMessage": "לא ידוע"
-  },
-  "project.game-awards.vote-now": {
-    "defaultMessage": "הצביעו עכשיו"
   },
   "project.license.title": {
     "defaultMessage": "רישיון"
@@ -2487,7 +2481,7 @@
     "defaultMessage": "תוצאות החיפוש"
   },
   "settings.language.coverage.app-tooltip": {
-    "defaultMessage": "כ-{percentage}% מאפליקציית Modrinth זמינה בשפה זו."
+    "defaultMessage": "כ-{percentage}% מאפליקציית Icarus זמינה בשפה זו."
   },
   "settings.language.coverage.label": {
     "defaultMessage": "נתמכים {percentage}%"
@@ -2863,9 +2857,6 @@
   },
   "unknown-file-sandbox-notice.description": {
     "defaultMessage": "ארגז החול מבודד את Minecraft, ומגביל את המודים לקבצי המערכת שלך, קובצי .minecraft וכל דבר שאנחנו או שאתה מאפשרים למטה. ייתכן שחלק מהמודים לא יעבדו אם ארגז החול חוסם את הגישה הדרושה להם."
-  },
-  "unknown-file-sandbox-notice.learn-more": {
-    "defaultMessage": "מידע נוסף"
   },
   "unknown-file-warning-modal.malware-warning": {
     "defaultMessage": "תוכנות זדוניות מופצות לעתים קרובות באמצעות קבצי מוד על ידי שיתוף שלהם בפלטפורמות כמו דיסקורד."

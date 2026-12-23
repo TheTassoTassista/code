@@ -17,9 +17,6 @@
   "app.action-bar.install.dismiss": {
     "message": "התעלם"
   },
-  "app.action-bar.install.inspect-details": {
-    "message": "בדוק פרטים"
-  },
   "app.action-bar.install.retry": {
     "message": "נסה שוב"
   },
@@ -135,7 +132,7 @@
     "message": "הסתר שם משתמש"
   },
   "app.appearance-settings.minimize-launcher.description": {
-    "message": "מזער את אפליקציית Modrinth בעת הפעלת Minecraft."
+    "message": "מזער את אפליקציית Icarus בעת הפעלת Minecraft."
   },
   "app.appearance-settings.minimize-launcher.title": {
     "message": "הקטן אפליקציה"
@@ -1614,7 +1611,7 @@
     "message": "הוספה"
   },
   "app.settings.sandbox.info": {
-    "message": "ארגז החול מבודד את Minecraft, ומגביל את המודים לקבצי המערכת שלך, קובצי .minecraft וכל דבר שאנחנו או שאתה מאפשרים למטה. ייתכן שחלק מהמודים לא יעבדו אם ארגז החול חוסם את הגישה הדרושה להם. <link>למידע נוסף</link>"
+    "message": "ארגז החול מבודד את Minecraft, ומגביל את המודים לקבצי המערכת שלך, קובצי .minecraft וכל דבר שאנחנו או שאתה מאפשרים למטה. ייתכן שחלק מהמודים לא יעבדו אם ארגז החול חוסם את הגישה הדרושה להם."
   },
   "app.settings.sidebar.label.system": {
     "message": "מערכת"
@@ -1746,7 +1743,7 @@
     "message": "מחק"
   },
   "app.world.server-modal.placeholder-address": {
-    "message": "example.modrinth.gg"
+    "message": "play.example.com"
   },
   "app.world.world-item.incompatible-version": {
     "message": "גרסה לא תואמת: {version}"
