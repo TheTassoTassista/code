@@ -3782,9 +3782,6 @@
   "instance.worlds.world_in_use": {
     "message": "Мир используется"
   },
-  "minecraft-account.add-account": {
-    "message": "Добавить аккаунт"
-  },
   "minecraft-account.label": {
     "message": "Аккаунт Minecraft"
   },
@@ -3797,29 +3794,11 @@
   "minecraft-account.select-account": {
     "message": "Выберите аккаунт"
   },
-  "minecraft-account.sign-in": {
-    "message": "Войти в Minecraft"
-  },
-  "minecraft-required.description": {
-    "message": "Для запуска и игры требуется аккаунт Microsoft с приобретённым Minecraft."
-  },
-  "minecraft-required.description-header": {
-    "message": "Войдите в аккаунт Microsoft"
-  },
   "minecraft-required.dont-have-account": {
     "message": "Нет аккаунта?"
   },
   "minecraft-required.get-minecraft": {
     "message": "Приобрести Minecraft"
-  },
-  "minecraft-required.get-support": {
-    "message": "Поддержка"
-  },
-  "minecraft-required.header": {
-    "message": "Требуется Minecraft"
-  },
-  "minecraft-required.sign-in": {
-    "message": "Войти в Microsoft"
   },
   "onboarding-checklist.create-instance": {
     "message": "Создайте сборку"

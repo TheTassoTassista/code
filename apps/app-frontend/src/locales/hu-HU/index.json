@@ -3380,9 +3380,6 @@
   "instance.worlds.world_in_use": {
     "message": "A világ használatban van"
   },
-  "minecraft-account.add-account": {
-    "message": "Fiók hozzáadása"
-  },
   "minecraft-account.label": {
     "message": "Minecraft-fiók"
   },
@@ -3395,29 +3392,11 @@
   "minecraft-account.select-account": {
     "message": "Fiók kiválasztása"
   },
-  "minecraft-account.sign-in": {
-    "message": "Bejelentkezés a Minecraftba"
-  },
-  "minecraft-required.description": {
-    "message": "A játék indítása és használata előtt rendelkezned kell egy Microsoft-fiókkal, amelyhez Minecraft tartozik."
-  },
-  "minecraft-required.description-header": {
-    "message": "Bejelentkezés egy Microsoft-fiókba"
-  },
   "minecraft-required.dont-have-account": {
     "message": "Még nincs fiókod?"
   },
   "minecraft-required.get-minecraft": {
     "message": "Szerezd be a Minecraftot!"
-  },
-  "minecraft-required.get-support": {
-    "message": "Segítség kérése"
-  },
-  "minecraft-required.header": {
-    "message": "Minecraft szükséges"
-  },
-  "minecraft-required.sign-in": {
-    "message": "Bejelentkezés a Microsft-ba"
   },
   "onboarding-checklist.create-instance": {
     "message": "Első példány létrehozása"

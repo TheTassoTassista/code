@@ -1721,9 +1721,6 @@
   "instance.worlds.world_in_use": {
     "message": "Mundo está em uso"
   },
-  "minecraft-account.add-account": {
-    "message": "Adicionar conta"
-  },
   "search.filter.locked.instance": {
     "message": "Fornecido pela instância"
   },

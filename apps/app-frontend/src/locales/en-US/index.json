@@ -3035,6 +3035,12 @@
   "app.skins.modal.upload-skin-first-tooltip": {
     "message": "Upload a skin first!"
   },
+  "app.skins.offline-account.description": {
+    "message": "You are using an offline nickname, so you can preview skins but not save or apply them."
+  },
+  "app.skins.offline-account.title": {
+    "message": "Skins need a Microsoft account"
+  },
   "app.skins.preview.edit-button": {
     "message": "Edit skin"
   },
@@ -3788,14 +3794,29 @@
   "instance.worlds.world_in_use": {
     "message": "World is in use"
   },
-  "minecraft-account.add-account": {
-    "message": "Add account"
-  },
   "minecraft-account.label": {
     "message": "Minecraft account"
   },
   "minecraft-account.not-signed-in": {
     "message": "Not signed in"
+  },
+  "minecraft-account.offline.account": {
+    "message": "Offline account"
+  },
+  "minecraft-account.offline.confirm": {
+    "message": "Use this nickname"
+  },
+  "minecraft-account.offline.description": {
+    "message": "Play in singleplayer, on your local network and on servers that do not check accounts. Other servers will refuse this nickname."
+  },
+  "minecraft-account.offline.label": {
+    "message": "Offline"
+  },
+  "minecraft-account.offline.nickname": {
+    "message": "Nickname"
+  },
+  "minecraft-account.offline.rules": {
+    "message": "3 to 16 characters: letters, numbers and underscores."
   },
   "minecraft-account.remove-account": {
     "message": "Remove account"
@@ -3803,14 +3824,17 @@
   "minecraft-account.select-account": {
     "message": "Select account"
   },
-  "minecraft-account.sign-in": {
-    "message": "Sign in to Minecraft"
+  "minecraft-account.sign-in-with-microsoft": {
+    "message": "Sign in with Microsoft"
   },
-  "minecraft-required.description": {
-    "message": "You need a Microsoft account that owns Minecraft before you can launch and play."
+  "minecraft-account.use-offline-nickname": {
+    "message": "Use an offline nickname"
   },
-  "minecraft-required.description-header": {
-    "message": "Sign in to a Microsoft account"
+  "minecraft-required.choose-account": {
+    "message": "Choose how to play"
+  },
+  "minecraft-required.choose-account-description": {
+    "message": "Sign in with the Microsoft account that owns Minecraft, or pick a nickname to play offline."
   },
   "minecraft-required.dont-have-account": {
     "message": "Don’t have an account?"
@@ -3818,14 +3842,8 @@
   "minecraft-required.get-minecraft": {
     "message": "Get Minecraft"
   },
-  "minecraft-required.get-support": {
-    "message": "Get support"
-  },
-  "minecraft-required.header": {
-    "message": "Minecraft required"
-  },
-  "minecraft-required.sign-in": {
-    "message": "Sign in to Microsoft"
+  "minecraft-required.title": {
+    "message": "Account required"
   },
   "onboarding-checklist.create-instance": {
     "message": "Create first instance"

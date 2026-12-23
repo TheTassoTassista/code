@@ -1079,9 +1079,6 @@
   "instance.worlds.world_in_use": {
     "message": "โลกนี้กำลังถูกใช้งานอยู่"
   },
-  "minecraft-account.add-account": {
-    "message": "เพิ่มบัญชี"
-  },
   "minecraft-account.label": {
     "message": "บัญชี Minecraft"
   },
@@ -1093,9 +1090,6 @@
   },
   "minecraft-account.select-account": {
     "message": "เลือกบัญชี"
-  },
-  "minecraft-account.sign-in": {
-    "message": "ลงชื่อเข้าใช้ Minecraft"
   },
   "search.filter.locked.instance": {
     "message": "ให้โปรไฟล์เกมกำหนดเอง"

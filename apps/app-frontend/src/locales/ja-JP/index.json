@@ -3680,9 +3680,6 @@
   "instance.worlds.world_in_use": {
     "message": "ワールドは使用中"
   },
-  "minecraft-account.add-account": {
-    "message": "アカウントを追加"
-  },
   "minecraft-account.label": {
     "message": "Minecraftアカウント"
   },
@@ -3695,29 +3692,11 @@
   "minecraft-account.select-account": {
     "message": "アカウントを選択"
   },
-  "minecraft-account.sign-in": {
-    "message": "Minecraftにサインイン"
-  },
-  "minecraft-required.description": {
-    "message": "Minecraftを起動してプレイするには、Minecraftを所有しているMicrosoftアカウントが必要です。"
-  },
-  "minecraft-required.description-header": {
-    "message": "Microsoftアカウントにサインインしてください"
-  },
   "minecraft-required.dont-have-account": {
     "message": "まだアカウントを持っていませんか？"
   },
   "minecraft-required.get-minecraft": {
     "message": "Minecraft を入手する"
-  },
-  "minecraft-required.get-support": {
-    "message": "サポートを受ける"
-  },
-  "minecraft-required.header": {
-    "message": "Minecraftが必要です"
-  },
-  "minecraft-required.sign-in": {
-    "message": "Microsoftにサインイン"
   },
   "onboarding-checklist.create-instance": {
     "message": "最初のインスタンスを作成"
