@@ -76,6 +76,7 @@ import { handleSevereError } from '@/composables/use-error.js'
 import {
 	get_default_user,
 	login as login_flow,
+	type MinecraftCredential,
 	remove_user,
 	set_default_user,
 	users,
@@ -93,14 +94,6 @@ const { handleError } = injectNotificationManager()
 const emit = defineEmits<{
 	change: []
 }>()
-
-type MinecraftCredential = {
-	account_type: 'microsoft' | 'offline'
-	profile: {
-		id: string
-		name: string
-	}
-}
 
 const accounts: Ref<MinecraftCredential[]> = ref([])
 const open = ref(false)
