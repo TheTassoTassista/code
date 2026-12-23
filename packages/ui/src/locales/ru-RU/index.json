@@ -1817,9 +1817,6 @@
   "instance.icon-editor.symbol.tnt": {
     "defaultMessage": "Динамит"
   },
-  "instance.icon-editor.symbol.wrenth-rinth": {
-    "defaultMessage": "Гаечный ключ Modrinth"
-  },
   "instance.icon-editor.symbol.zombie": {
     "defaultMessage": "Зомби"
   },
@@ -2600,9 +2597,6 @@
   "profile.official-account": {
     "defaultMessage": "Официальный аккаунт Modrinth"
   },
-  "profile.official-account.bio": {
-    "defaultMessage": "Официальный аккаунт Modrinth. Связь с поддержкой: <support-link></support-link> или по почте <email></email>"
-  },
   "project-card.date.published.tooltip": {
     "defaultMessage": "Опубликован {date}"
   },
@@ -2953,30 +2947,6 @@
   },
   "project.follower-count-tooltip": {
     "defaultMessage": "{count, number} {count, plural, one {подписчик} few {подписчика} other {подписчиков}}"
-  },
-  "project.game-awards.body": {
-    "defaultMessage": "{projectName} — один из пяти номинантов. Ваш голос важен!"
-  },
-  "project.game-awards.category.best-user-creation": {
-    "defaultMessage": "Лучшее творение сообщества"
-  },
-  "project.game-awards.event-name": {
-    "defaultMessage": "The Game Awards {year}"
-  },
-  "project.game-awards.hide-voting-details": {
-    "defaultMessage": "Скрыть сведения о голосовании"
-  },
-  "project.game-awards.nominee-for": {
-    "defaultMessage": "Номинант на «{category}»"
-  },
-  "project.game-awards.official-nominee": {
-    "defaultMessage": "Официальный номинант"
-  },
-  "project.game-awards.vote": {
-    "defaultMessage": "Голосовать на The Game Awards"
-  },
-  "project.game-awards.vote-now": {
-    "defaultMessage": "Голосовать"
   },
   "project.license.error": {
     "defaultMessage": "Не удалось получить текст лицензии."
@@ -3696,7 +3666,7 @@
     "defaultMessage": "Тёмная"
   },
   "settings.display.theme.description": {
-    "defaultMessage": "Выберите тему для Modrinth."
+    "defaultMessage": "Выберите тему для Icarus."
   },
   "settings.display.theme.light": {
     "defaultMessage": "Светлая"
@@ -3729,7 +3699,7 @@
     "defaultMessage": "Результаты поиска"
   },
   "settings.language.coverage.app-tooltip": {
-    "defaultMessage": "Около {percentage}% Modrinth App переведено на этот язык."
+    "defaultMessage": "Около {percentage}% Icarus переведено на этот язык."
   },
   "settings.language.coverage.label": {
     "defaultMessage": "Поддерживается {percentage}%"
@@ -4232,9 +4202,6 @@
   "unknown-file-sandbox-notice.description": {
     "defaultMessage": "Песочница изолирует Minecraft, ограничивая модам доступ к файлам системы, .minecraft и разрешённым ниже. Некоторые моды могут не работать при ограничении доступа."
   },
-  "unknown-file-sandbox-notice.learn-more": {
-    "defaultMessage": "Подробнее"
-  },
   "unknown-file-sandbox-notice.title": {
     "defaultMessage": "Ограничение доступа мода песочницей"
   },
@@ -4355,9 +4322,6 @@
   "user.profile.badge.beta.about.1": {
     "defaultMessage": "Этот пользователь присоединился к Modrinth до завершения бета‑тестирования в феврале 2022 года."
   },
-  "user.profile.badge.beta.link": {
-    "defaultMessage": "Нажмите, чтобы узнать о запуске бета‑версии Modrinth."
-  },
   "user.profile.badge.beta.name": {
     "defaultMessage": "Участник беты"
   },
@@ -4421,17 +4385,11 @@
   "user.profile.badge.plus.about.1": {
     "defaultMessage": "Этот пользователь активно поддерживает Modrinth и авторов на платформе."
   },
-  "user.profile.badge.plus.link": {
-    "defaultMessage": "Нажмите, чтобы узнать, как стать подписчиком."
-  },
   "user.profile.badge.plus.name": {
     "defaultMessage": "Подписчик Modrinth+"
   },
   "user.profile.badge.pride.about.1": {
     "defaultMessage": "Этот пользователь поддержал сообщество ЛГБТК+ в благотворительной акции Modrinth."
-  },
-  "user.profile.badge.pride.link": {
-    "defaultMessage": "Нажмите, чтобы узнать о последнем сборе средств."
   },
   "user.profile.badge.pride.name": {
     "defaultMessage": "Поддержка сообщества ЛГБТК+"

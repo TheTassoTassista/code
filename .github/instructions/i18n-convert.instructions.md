@@ -2,7 +2,7 @@
 applyTo: '**/*.vue'
 ---
 
-You are given a Nuxt/Vue single-file component (.vue). Your task is to convert every hard-coded natural-language string in the <template> into our localization system using vue-i18n with utilities from `@modrinth/ui`.
+You are given a Vue single-file component (.vue). Your task is to convert every hard-coded natural-language string in the <template> into our localization system using vue-i18n with utilities from `@modrinth/ui`.
 
 Please follow these rules precisely:
 
@@ -34,17 +34,17 @@ Please follow these rules precisely:
 - Render rich-text messages with `<IntlFormatted>` from `@modrinth/ui` using named slots:
   <IntlFormatted :message-id="messages.tosLabel">
   <template #terms-link="{ children }">
-  <NuxtLink to="/terms">
+  <RouterLink to="/terms">
   <component :is="() => children" />
-  </NuxtLink>
+  </RouterLink>
   </template>
   <template #privacy-link="{ children }">
-  <NuxtLink to="/privacy">
+  <RouterLink to="/privacy">
   <component :is="() => children" />
-  </NuxtLink>
+  </RouterLink>
   </template>
   </IntlFormatted>
-- For simple emphasis: `'Welcome to <strong>Modrinth</strong>!'` with a slot:
+- For simple emphasis: `'Welcome to <strong>Icarus</strong>!'` with a slot:
   <template #strong="{ children }">
   <strong><component :is="() => children" /></strong>
   </template>

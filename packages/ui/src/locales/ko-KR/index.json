@@ -1664,9 +1664,6 @@
   "instance.icon-editor.symbol.tnt": {
     "defaultMessage": "TNT"
   },
-  "instance.icon-editor.symbol.wrenth-rinth": {
-    "defaultMessage": "Modrinth 렌치"
-  },
   "instance.icon-editor.symbol.zombie": {
     "defaultMessage": "좀비"
   },
@@ -2408,9 +2405,6 @@
   "profile.official-account": {
     "defaultMessage": "공식 Modrinth 계정"
   },
-  "profile.official-account.bio": {
-    "defaultMessage": "Modrinth의 공식 사용자 계정입니다. <support-link></support-link> 또는 <email></email> 을 통해 문의해 주세요"
-  },
   "project-card.date.published.tooltip": {
     "defaultMessage": "{date}에 게시됨"
   },
@@ -2752,33 +2746,6 @@
   },
   "project.follower-count-tooltip": {
     "defaultMessage": "{count, number} {count, plural, one {팔로워} other {팔로워}}"
-  },
-  "project.game-awards.body": {
-    "defaultMessage": "{projectName} 프로젝트가 다섯 개의 후보 중 하나로 선정되었습니다. 지금 여러분의 투표가 필요합니다!"
-  },
-  "project.game-awards.category.best-user-creation": {
-    "defaultMessage": "최고의 사용자 창작물"
-  },
-  "project.game-awards.days-left": {
-    "defaultMessage": "{days, plural, other {#일 남음}}"
-  },
-  "project.game-awards.event-name": {
-    "defaultMessage": "더 게임 어워드 {year}"
-  },
-  "project.game-awards.hide-voting-details": {
-    "defaultMessage": "투표 세부 정보 숨기기"
-  },
-  "project.game-awards.nominee-for": {
-    "defaultMessage": "{category} 부문 후보"
-  },
-  "project.game-awards.official-nominee": {
-    "defaultMessage": "공식 후보"
-  },
-  "project.game-awards.vote": {
-    "defaultMessage": "더 게임 어워드에서 투표하기"
-  },
-  "project.game-awards.vote-now": {
-    "defaultMessage": "지금 투표하기"
   },
   "project.license.error": {
     "defaultMessage": "라이선스 텍스트를 가져올 수 없습니다."
@@ -3465,7 +3432,7 @@
     "defaultMessage": "어두운 테마"
   },
   "settings.display.theme.description": {
-    "defaultMessage": "Modrinth에서 사용할 색상 테마를 선택합니다."
+    "defaultMessage": "Icarus에서 사용할 색상 테마를 선택합니다."
   },
   "settings.display.theme.light": {
     "defaultMessage": "밝은 테마"
@@ -3498,7 +3465,7 @@
     "defaultMessage": "검색 결과"
   },
   "settings.language.coverage.app-tooltip": {
-    "defaultMessage": "Modrinth App의 약 {percentage}%가 이 언어로 제공됩니다."
+    "defaultMessage": "Icarus의 약 {percentage}%가 이 언어로 제공됩니다."
   },
   "settings.language.coverage.label": {
     "defaultMessage": "{percentage}% 지원됨"
@@ -3992,9 +3959,6 @@
   "unknown-file-sandbox-notice.description": {
     "defaultMessage": "샌드박스는 Minecraft를 격리하여 모드의 접근을 시스템 파일, .minecraft 및 아래에서 허용된 항목으로 제한합니다. 모드에 필요한 접근을 샌드박스가 차단하면 일부 모드가 작동하지 않을 수 있습니다."
   },
-  "unknown-file-sandbox-notice.learn-more": {
-    "defaultMessage": "자세히 알아보기"
-  },
   "unknown-file-sandbox-notice.title": {
     "defaultMessage": "샌드박스로 모드 접근 제한"
   },
@@ -4115,9 +4079,6 @@
   "user.profile.badge.beta.about.1": {
     "defaultMessage": "이 사용자는 2022년 2월에 종료된 Modrinth 베타 버전 시절부터 활동해 왔습니다."
   },
-  "user.profile.badge.beta.link": {
-    "defaultMessage": "Modrinth 베타 출시 소식을 보려면 여기를 클릭하세요."
-  },
   "user.profile.badge.beta.name": {
     "defaultMessage": "베타 테스터"
   },
@@ -4181,17 +4142,11 @@
   "user.profile.badge.plus.about.1": {
     "defaultMessage": "이 사용자는 Modrinth와 플랫폼의 크리에이터들을 지원하기 위해 아낌없는 노력을 기울이고 있습니다."
   },
-  "user.profile.badge.plus.link": {
-    "defaultMessage": "멤버가 되는 방법에 대해 자세히 알아보려면 클릭하세요."
-  },
   "user.profile.badge.plus.name": {
     "defaultMessage": "Modrinth+ 유저"
   },
   "user.profile.badge.pride.about.1": {
     "defaultMessage": "이 사용자는 LGBTQ+ 커뮤니티를 위한 Modrinth의 프라이드 모금 행사에 최소 한 번 이상 참여했습니다."
-  },
-  "user.profile.badge.pride.link": {
-    "defaultMessage": "최신 프라이드 모금 행사 페이지를 방문하려면 클릭하세요."
   },
   "user.profile.badge.pride.name": {
     "defaultMessage": "프라이드 모금 행사 후원자"

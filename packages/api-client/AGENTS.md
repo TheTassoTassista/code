@@ -14,7 +14,7 @@ Request Flow:
 - **`src/core/`** — base classes (`AbstractModrinthClient`, `AbstractModule`, `AbstractFeature`, etc.)
 - **`src/platform/`** — platform implementations (generic, tauri, xhr-upload)
 - **`src/features/`** — middleware plugins (auth, retry, circuit-breaker, etc.)
-- **`src/modules/`** — API endpoint modules organized by service (`labrinth/`, `launcher-meta/`, `mclogs/`, `paste/`)
+- **`src/modules/`** — API endpoint modules organized by service (`labrinth/`, `launcher-meta/`, `mclogs/`)
 - **`src/types/`** — core type definitions (client config, request options, upload types, errors)
 
 ### Client Hierarchy

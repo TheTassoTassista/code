@@ -132,7 +132,7 @@
     "message": "Itago ang nametag"
   },
   "app.appearance-settings.minimize-launcher.description": {
-    "message": "Itago ang Modrinth App pag nagsimula ang Minecraft."
+    "message": "Itago ang Icarus pag nagsimula ang Minecraft."
   },
   "app.appearance-settings.minimize-launcher.title": {
     "message": "Itago ang aplikasyon"
@@ -174,7 +174,7 @@
     "message": "Tahanan at nilalaman"
   },
   "app.behavior-settings.refocus-on-game-close.description": {
-    "message": "Ilitaw ang Modrinth App kapag nagsara ang Minecraft."
+    "message": "Ilitaw ang Icarus kapag nagsara ang Minecraft."
   },
   "app.behavior-settings.refocus-on-game-close.title": {
     "message": "Ibabalik ang pokus sa aplikasyon kapag nagsara ang Minecraft"
@@ -351,7 +351,7 @@
     "message": "Modrinth"
   },
   "app.world.server-modal.placeholder-address": {
-    "message": "example.modrinth.gg"
+    "message": "play.example.com"
   },
   "app.world.world-item.incompatible-version": {
     "message": "Di-magkatugmang bersiyong {version}"

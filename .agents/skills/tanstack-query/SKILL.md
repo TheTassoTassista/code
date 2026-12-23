@@ -1,6 +1,6 @@
 ---
 name: tanstack-query
-description: Convert Vue server-state code to TanStack Query. Use for useQuery, useMutation, cache invalidation, optimistic updates, or replacement of useAsyncData and manual ref patterns.
+description: Convert Vue server-state code to TanStack Query. Use for useQuery, useMutation, cache invalidation, optimistic updates, or replacement of manual ref patterns.
 ---
 
 # Convert Data Code to TanStack Query
@@ -10,7 +10,7 @@ Read the applicable `AGENTS.md` files before you edit code.
 Read [the TanStack Query standard](../../../standards/frontend/FETCHING_DATA.md) in full.
 
 1. Identify the target file from the request.
-2. Find `useAsyncData`, `useFetch`, manual API refs, and fetch calls in `onMounted`.
+2. Find manual API refs and fetch calls in `onMounted`.
 3. Identify mutations that use manual loading, error, or result refs.
 
 For queries:
@@ -32,7 +32,7 @@ For mutations:
 
 Remove manual loading and error refs that TanStack Query replaces. Remove obsolete `onMounted` fetch calls.
 
-Keep Nuxt SSR behavior. Match route-shell prefetch options when `ReadyTransition` and `useReadyState` depend on the query.
+Match route-shell prefetch options when `ReadyTransition` and `useReadyState` depend on the query.
 
 Check query keys, invalidation prefixes, reactive values, and rollback data.
 

@@ -4,7 +4,7 @@ This standard applies only to `apps/app-frontend` and follows [Application Struc
 
 Use TanStack Query for backend data that the app displays, including data returned by app-lib commands. Keep the raw command in `platform/app-lib/` and its query definitions in the feature that owns the resource. Instance queries belong to instances, even when the library also uses them.
 
-The same placement applies to HTTP resources such as the news feed. Keep its query options in `features/news/queries.ts` and read them in the news component. The sidebar renders that component; root startup does not need to fetch its articles into a separate ref. Keep the query key, cache settings, and refresh rules with the query when moving it.
+The same placement applies to HTTP resources such as project searches. Keep the query options in the feature that owns them and read them in its components; root startup does not need to fetch them into a separate ref. Keep the query key, cache settings, and refresh rules with the query when moving it.
 
 When two views need the same data, use the same query keys and options. Read the query result directly or derive display values with `computed`. A separate writable copy would need its own updates whenever the query changes. Form drafts can keep editable copies until the user saves them.
 
@@ -20,7 +20,7 @@ Keep refresh rules with the feature that owns the data. App-wide event subscript
 
 TanStack Query defaults to `networkMode: 'online'`, which pauses queries and mutations while the system reports offline. App-lib commands that only touch local state (SQLite, settings, files, instance state, or app-lib's cache) must set `networkMode: 'always'`, otherwise they never run offline and the UI shows empty or stale state. Put it in the query-option factory so prefetch and `ensureQueryData` callers get it too. For a mutation, `onMutate` still runs while it is paused, so the optimistic update appears but the write never happens.
 
-Keep the default for anything that needs the network: Modrinth API client calls, the server panel, billing, and app-lib commands that make network requests on the Rust side (invites, friends, shared-instance previews and eligibility, server pings). Do not change the default on the global `QueryClient`. If a function does both local and network work, split it, or keep the default and handle the offline case explicitly.
+Keep the default for anything that needs the network: Modrinth API client calls and app-lib commands that make network requests on the Rust side (downloads, server pings). Do not change the default on the global `QueryClient`. If a function does both local and network work, split it, or keep the default and handle the offline case explicitly.
 
 The [network mode guide](https://tanstack.com/query/latest/docs/framework/vue/guides/network-mode) explains each mode.
 

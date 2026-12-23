@@ -17,9 +17,6 @@
   "app.action-bar.install.dismiss": {
     "message": "Dispensar"
   },
-  "app.action-bar.install.inspect-details": {
-    "message": "Inspecionar detalhes"
-  },
   "app.action-bar.install.retry": {
     "message": "Tentar novamente"
   },
@@ -135,7 +132,7 @@
     "message": "Ocultar nametag"
   },
   "app.appearance-settings.minimize-launcher.description": {
-    "message": "Minimiza o Modrinth App ao iniciar o Minecraft."
+    "message": "Minimiza o Icarus ao iniciar o Minecraft."
   },
   "app.appearance-settings.minimize-launcher.title": {
     "message": "Minimizar aplicativo"
@@ -189,7 +186,7 @@
     "message": "Instâncias ocultas"
   },
   "app.behavior-settings.refocus-on-game-close.description": {
-    "message": "Traga o Modrinth App para o primeiro plano quando o Minecraft for fechado."
+    "message": "Traga o Icarus para o primeiro plano quando o Minecraft for fechado."
   },
   "app.behavior-settings.refocus-on-game-close.title": {
     "message": "Retornar ao aplicativo quando o Minecraft fechar"
@@ -361,9 +358,6 @@
   },
   "app.error.copied-debug-info": {
     "message": "Copiado"
-  },
-  "app.error.inspect-debug-info": {
-    "message": "Inspecionar informações de depuração"
   },
   "app.error.state-init.open-backups-folder": {
     "message": "Abrir pasta das cópias de segurança"
@@ -1296,7 +1290,7 @@
     "message": "Exportar ZIP"
   },
   "app.screenshots.selection.global-export-filename": {
-    "message": "Capturas de Modrinth.zip"
+    "message": "Capturas de Icarus.zip"
   },
   "app.screenshots.selection.instance-export-filename": {
     "message": "Capturas de {instance}.zip"
@@ -1314,7 +1308,7 @@
     "message": "Nome"
   },
   "app.settings.app-version": {
-    "message": "Modrinth App {version}"
+    "message": "Icarus {version}"
   },
   "app.settings.default-instance-options.environment-variables.description": {
     "message": "As variáveis do ambiente definidas ao iniciar uma instância."
@@ -1578,7 +1572,7 @@
     "message": "Alguma de suas instâncias não pode usar essa configuração"
   },
   "app.settings.game-options.compatibility.reason.launcher-controlled": {
-    "message": "Essa configuração é gerenciada pelas configurações de inicialização do Modrinth."
+    "message": "Essa configuração é gerenciada pelas configurações de inicialização do Icarus."
   },
   "app.settings.game-options.custom-value.placeholder": {
     "message": "Insira um valor"
@@ -2420,12 +2414,6 @@
   "app.settings.operating-system.macos": {
     "message": "macOS"
   },
-  "app.settings.resource-management.always-show-copy-details.description": {
-    "message": "Exibe a ação de copiar detalhes caso uma instalação esteja na fila ou em execução. Essa opção está sempre disponível para instalações interrompidas ou falhas."
-  },
-  "app.settings.resource-management.always-show-copy-details.title": {
-    "message": "Sempre mostre os detalhes da inspeção"
-  },
   "app.settings.resource-management.app-cache.confirm.description": {
     "message": "O aplicativo talvez carregue mais lentamente até o cache ser refeito."
   },
@@ -2454,10 +2442,10 @@
     "message": "Alterar para o padrão"
   },
   "app.settings.resource-management.app-directory.description": {
-    "message": "Onde o Modrinth App armazena instâncias e outros arquivos."
+    "message": "Onde o Icarus armazena instâncias e outros arquivos."
   },
   "app.settings.resource-management.app-directory.modal.admonition-body": {
-    "message": "Você não poderá usar o aplicativo Modrinth enquanto transferimos seus dados. Isso pode levar algum tempo."
+    "message": "Você não poderá usar o aplicativo Icarus enquanto transferimos seus dados. Isso pode levar algum tempo."
   },
   "app.settings.resource-management.app-directory.modal.admonition-header": {
     "message": "Todos os seus arquivos serão movidos"
@@ -2520,13 +2508,10 @@
     "message": "Falha ao copiar o caminho"
   },
   "app.settings.resource-management.app-directory.pending": {
-    "message": "O diretório do seu aplicativo será movido para {path} na próxima vez que o Modrinth App for aberto."
+    "message": "O diretório do seu aplicativo será movido para {path} na próxima vez que o Icarus for aberto."
   },
   "app.settings.resource-management.app-directory.title": {
     "message": "Diretório de aplicativo"
-  },
-  "app.settings.resource-management.debug-info.description": {
-    "message": "Exportar logs do app e dados de diagnóstico para um arquivo ZIP para compartilhar com o suporte do Modrinth."
   },
   "app.settings.resource-management.debug-info.export": {
     "message": "Exportar informações de depuração"
@@ -2603,9 +2588,6 @@
   "app.settings.sandbox.disable.header": {
     "message": "Desativar ambiente isolado?"
   },
-  "app.settings.sandbox.disable.help": {
-    "message": "Em caso de dúvidas, <support>entre em contato com o suporte</support> ou leia o nosso <article>artigo de ajuda</article> antes de continuar."
-  },
   "app.settings.sandbox.disable.risk.account.description": {
     "message": "Alguém poderia obter acesso à sua conta, se passar por você ou bloquear seu acesso."
   },
@@ -2655,7 +2637,7 @@
     "message": "Caminho para a pasta..."
   },
   "app.settings.sandbox.info": {
-    "message": "O ambiente isolado (sandbox) controla o Minecraft, limitando os mods aos arquivos do sistema, à pasta .minecraft e a qualquer outro arquivo permitido por nós ou por você nas configurações abaixo. Alguns mods podem não funcionar se o ambiente isolado bloquear o acesso necessário a eles. <link>Saiba mais</link>"
+    "message": "O ambiente isolado (sandbox) controla o Minecraft, limitando os mods aos arquivos do sistema, à pasta .minecraft e a qualquer outro arquivo permitido por nós ou por você nas configurações abaixo. Alguns mods podem não funcionar se o ambiente isolado bloquear o acesso necessário a eles."
   },
   "app.settings.sandbox.instance.description": {
     "message": "Inicie esta instância em um ambiente isolado para restringir o que os mods podem acessar."
@@ -2775,7 +2757,7 @@
     "message": "Essas configurações foram alteradas em outro lugar"
   },
   "app.settings.synced-options.game-settings.custom-empty": {
-    "message": "Configurações adicionadas por mods aparecerão aqui depois do Modrinth encontrá-las em uma de suas instâncias."
+    "message": "Configurações adicionadas por mods aparecerão aqui depois do Icarus encontrá-las em uma de suas instâncias."
   },
   "app.settings.synced-options.game-settings.description": {
     "message": "Use as mesmas configurações do jogo em todas as suas instâncias."
@@ -3216,10 +3198,10 @@
     "message": "Pressione <shortcut>N</shortcut> para criar rapidamente uma instância"
   },
   "app.welcome-screen.title": {
-    "message": "Bem-vindo ao Modrinth"
+    "message": "Bem-vindo ao Icarus"
   },
   "app.world.server-modal.placeholder-address": {
-    "message": "exemplo.modrinth.gg"
+    "message": "play.example.com"
   },
   "app.world.world-item.incompatible-version": {
     "message": "Versão incompatível {version}"
@@ -3650,9 +3632,6 @@
   "instance.settings.tabs.troubleshooting.content-list.file-names": {
     "message": "Nomes dos arquivos"
   },
-  "instance.settings.tabs.troubleshooting.content-list.link-copied.title": {
-    "message": "Link para a lista de conteúdo copiado"
-  },
   "instance.settings.tabs.troubleshooting.content-list.markdown-links": {
     "message": "Links em Markdown"
   },
@@ -3664,9 +3643,6 @@
   },
   "instance.settings.tabs.troubleshooting.content-list.project-names": {
     "message": "Nomes do projeto"
-  },
-  "instance.settings.tabs.troubleshooting.content-list.text-copied.text": {
-    "message": "Não foi possível criar um link, então a lista foi copiada como texto."
   },
   "instance.settings.tabs.troubleshooting.content-list.text-copied.title": {
     "message": "Lista de conteúdo copiada"

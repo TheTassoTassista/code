@@ -1,24 +1,11 @@
 <script setup lang="ts">
 import { ShieldOffIcon, XIcon } from '@modrinth/assets'
-import {
-	Button,
-	Checkbox,
-	commonMessages,
-	defineMessages,
-	injectPageContext,
-	IntlFormatted,
-	NewModal,
-	SANDBOX_HELP_URL,
-	useVIntl,
-} from '@modrinth/ui'
+import { Button, Checkbox, commonMessages, defineMessages, NewModal, useVIntl } from '@modrinth/ui'
 import { computed, ref } from 'vue'
-
-import { SUPPORT_URL } from './links'
 
 const emit = defineEmits<{ confirm: [] }>()
 
 const { formatMessage } = useVIntl()
-const { openExternalUrl } = injectPageContext()
 
 const messages = defineMessages({
 	header: {
@@ -57,11 +44,6 @@ const messages = defineMessages({
 	accountDescription: {
 		id: 'app.settings.sandbox.disable.risk.account.description',
 		defaultMessage: 'Someone could gain access to your account, impersonate you, or lock you out.',
-	},
-	help: {
-		id: 'app.settings.sandbox.disable.help',
-		defaultMessage:
-			'If you have any questions, <support>contact support</support> or read our <article>help article</article> before continuing.',
 	},
 	confirm: {
 		id: 'app.settings.sandbox.disable.confirm',
@@ -119,28 +101,6 @@ defineExpose({ show })
 					</span>
 				</Checkbox>
 			</div>
-			<p class="m-0 leading-6">
-				<IntlFormatted :message-id="messages.help">
-					<template #support="{ children }">
-						<button
-							type="button"
-							class="inline cursor-pointer border-0 bg-transparent p-0 text-[length:inherit] font-medium leading-[inherit] text-blue hover:underline"
-							@click="openExternalUrl(SUPPORT_URL)"
-						>
-							<component :is="() => children" />
-						</button>
-					</template>
-					<template #article="{ children }">
-						<button
-							type="button"
-							class="inline cursor-pointer border-0 bg-transparent p-0 text-[length:inherit] font-medium leading-[inherit] text-blue hover:underline"
-							@click="openExternalUrl(SANDBOX_HELP_URL)"
-						>
-							<component :is="() => children" />
-						</button>
-					</template>
-				</IntlFormatted>
-			</p>
 		</div>
 
 		<template #actions>

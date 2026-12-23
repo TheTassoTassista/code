@@ -132,7 +132,7 @@
     "message": "Piilota nimimerkki"
   },
   "app.appearance-settings.minimize-launcher.description": {
-    "message": "Minimisoi Modrinth -ohjelma, kun Minecraft käynnistyy."
+    "message": "Minimisoi Icarus -ohjelma, kun Minecraft käynnistyy."
   },
   "app.appearance-settings.minimize-launcher.title": {
     "message": "Minimisoi ohjelma"
@@ -186,7 +186,7 @@
     "message": "Piilotetut instanssit"
   },
   "app.behavior-settings.refocus-on-game-close.description": {
-    "message": "Tuo Modrinth -ohjelma etualalle, kun Minecraft sulkeutuu."
+    "message": "Tuo Icarus -ohjelma etualalle, kun Minecraft sulkeutuu."
   },
   "app.behavior-settings.refocus-on-game-close.title": {
     "message": "Uudelleenkeskitä ohjelma, kun Minecraft sulkeutuu"
@@ -897,7 +897,7 @@
     "message": "Ota käyttöön"
   },
   "app.world.server-modal.placeholder-address": {
-    "message": "example.modrinth.gg"
+    "message": "play.example.com"
   },
   "app.world.world-item.incompatible-version": {
     "message": "Yhteensopimaton versio {version}"

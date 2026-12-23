@@ -2,7 +2,7 @@
 
 For `app-frontend`, choose the feature or shell folder using [Application Structure](app-frontend/APP_FRONTEND_STRUCTURE.md) before organising the component's own files. Keep its supporting code nearby, with larger feature behavior outside the component folder. [App Composables](app-frontend/APP_FRONTEND_COMPOSABLES.md) explains when it helps to separate reactive behavior.
 
-These app-specific placement rules do not change the website or shared UI folder structure.
+These app-specific placement rules do not change the shared UI folder structure.
 
 ## File Names
 

@@ -1,19 +1,10 @@
 <script setup lang="ts">
-import {
-	CheckIcon,
-	DropdownIcon,
-	LogInIcon,
-	MessagesSquareIcon,
-	TextSearchIcon,
-	WrenchIcon,
-} from '@modrinth/assets'
-import { Admonition, Button, ButtonLink, Collapsible, NewModal } from '@modrinth/ui'
+import { CheckIcon, CopyIcon, DropdownIcon, LogInIcon, WrenchIcon } from '@modrinth/assets'
+import { Admonition, Button, Collapsible, NewModal } from '@modrinth/ui'
 import { computed, ref } from 'vue'
 
 import { handleSevereError } from '@/composables/use-error.js'
 import { login as login_flow, set_default_user } from '@/helpers/auth.js'
-import { openExternalUrl } from '@/platform/external-links'
-import { useCopyAsPaste } from '@/shared/composables/use-copy-as-paste'
 
 import { type MinecraftAuthError, minecraftAuthErrors } from './minecraft-auth-errors'
 
@@ -22,8 +13,6 @@ const rawError = ref<string>('')
 const matchedError = ref<MinecraftAuthError | null>(null)
 const debugCollapsed = ref(true)
 const copied = ref(false)
-const copying = ref(false)
-const copyAsPaste = useCopyAsPaste()
 const loadingSignIn = ref(false)
 
 function show(errorVal: { message?: string; code?: string }) {
@@ -61,14 +50,8 @@ async function signInAgain() {
 
 const debugInfo = computed(() => rawError.value || 'No error message.')
 
-async function inspectDebugInfo(text: string) {
-	copying.value = true
-	try {
-		const url = await copyAsPaste(text)
-		if (url) await openExternalUrl(url)
-	} finally {
-		copying.value = false
-	}
+async function copyDebugInfo(text: string) {
+	await navigator.clipboard.writeText(text)
 	copied.value = true
 	setTimeout(() => {
 		copied.value = false
@@ -132,8 +115,7 @@ async function inspectDebugInfo(text: string) {
 								href="https://www.minecraft.net/en-us/login"
 								>Minecraft Login</a
 							>
-							and signing in, as it may prompt you with the necessary steps. You can also contact
-							support and we can look into it further.
+							and signing in, as it may prompt you with the necessary steps.
 						</p>
 					</div>
 				</template>
@@ -141,9 +123,6 @@ async function inspectDebugInfo(text: string) {
 
 			<!-- Action buttons -->
 			<div class="flex items-center gap-1">
-				<ButtonLink href="https://support.modrinth.com" class="flex-1" @click="modal?.hide()">
-					<MessagesSquareIcon /> Contact support
-				</ButtonLink>
 				<Button
 					type="colored"
 					color="brand"
@@ -186,12 +165,12 @@ async function inspectDebugInfo(text: string) {
 								type="outlined"
 								size="xs"
 								class="w-fit"
-								:disabled="copied || copying"
-								@click="inspectDebugInfo(debugInfo)"
+								:disabled="copied"
+								@click="copyDebugInfo(debugInfo)"
 							>
 								<CheckIcon v-if="copied" />
-								<TextSearchIcon v-else />
-								{{ copied ? 'Copied' : 'Inspect debug info' }}
+								<CopyIcon v-else />
+								{{ copied ? 'Copied' : 'Copy debug info' }}
 							</Button>
 						</div>
 					</Collapsible>

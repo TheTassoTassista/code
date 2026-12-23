@@ -1,13 +1,6 @@
 <template>
 	<div v-if="data">
 		<Teleport to="#sidebar-teleport-target">
-			<GameAwardsNomineeCard
-				v-if="gameAwardsNominee"
-				v-bind="gameAwardsNominee"
-				:dismissed="gameAwardsDismissed"
-				class="!mb-0 border-x-0 border-t-0 !rounded-none pr-6"
-				@dismiss="dismissGameAwardsVotingDetails"
-			/>
 			<ProjectSidebarCompatibility
 				v-if="!isServerProject"
 				:project="data"
@@ -251,7 +244,6 @@ import {
 	MoreVerticalIcon,
 	PlayIcon,
 	PlusIcon,
-	ReportIcon,
 	SpinnerIcon,
 	StopCircleIcon,
 } from '@modrinth/assets'
@@ -262,8 +254,6 @@ import {
 	ContentUpdaterModal,
 	ContextMenu,
 	defineMessages,
-	GameAwardsNomineeCard,
-	getGameAwardsNominee,
 	IconButton,
 	injectNotificationManager,
 	NavTabs,
@@ -385,17 +375,6 @@ const { installingServerProjects, playServerProject, showAddServerToInstanceModa
 	injectServerInstall()
 const installing = ref(false)
 const data = shallowRef(null)
-
-const GAME_AWARDS_VOTING_DETAILS_DISMISSED_KEY = 'game-awards-voting-details-dismissed'
-const gameAwardsDismissed = ref(
-	localStorage.getItem(GAME_AWARDS_VOTING_DETAILS_DISMISSED_KEY) === 'true',
-)
-const gameAwardsNominee = computed(() => getGameAwardsNominee(data.value))
-
-function dismissGameAwardsVotingDetails() {
-	gameAwardsDismissed.value = true
-	localStorage.setItem(GAME_AWARDS_VOTING_DETAILS_DISMISSED_KEY, 'true')
-}
 
 function getProjectBreadcrumbSummary(projectId) {
 	const identifier = Array.isArray(projectId) ? projectId[0] : projectId
@@ -553,16 +532,6 @@ const serverProjectHeaderMoreActions = computed(() => [
 		icon: ExternalIcon,
 		action: openProjectInBrowser,
 	},
-	{
-		type: 'divider',
-	},
-	{
-		id: 'report',
-		label: formatMessage(commonMessages.reportButton),
-		icon: ReportIcon,
-		tone: 'red',
-		action: reportProject,
-	},
 ])
 const projectHeaderMoreActions = computed(() => [
 	{
@@ -586,16 +555,6 @@ const projectHeaderMoreActions = computed(() => [
 		label: formatMessage(commonMessages.openInModrinthButton),
 		icon: ExternalIcon,
 		action: openProjectInBrowser,
-	},
-	{
-		type: 'divider',
-	},
-	{
-		id: 'report',
-		label: formatMessage(commonMessages.reportButton),
-		icon: ReportIcon,
-		tone: 'red',
-		action: reportProject,
 	},
 ])
 const projectSearchUrl = computed(
@@ -654,11 +613,6 @@ function openProjectInBrowser() {
 	if (!data.value) return
 	const type = isServerProject.value ? 'project' : data.value.project_type
 	void openUrl(`https://modrinth.com/${type}/${data.value.slug}`)
-}
-
-function reportProject() {
-	if (!data.value) return
-	void openUrl(`https://modrinth.com/report?item=project&itemID=${data.value.id}`)
 }
 
 async function fetchProjectData() {

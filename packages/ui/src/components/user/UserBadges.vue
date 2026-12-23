@@ -75,10 +75,6 @@ type Badge = {
 	name: MessageDescriptor
 	about: MessageDescriptor[]
 	criteria: BadgeCriterion[] // if any criterion matches, the badge will apply (OR logic)
-	link?: {
-		href: string
-		message: MessageDescriptor
-	}
 }
 
 const BADGES = [
@@ -169,13 +165,6 @@ const BADGES = [
 				cutoff: new Date('2022-02-27T08:00:00.000Z'),
 			},
 		],
-		link: {
-			href: 'https://modrinth.com/news/article/modrinth-beta/',
-			message: defineMessage({
-				id: 'user.profile.badge.beta.link',
-				defaultMessage: `Click to read about the launch of Modrinth Beta.`,
-			}),
-		},
 	},
 	{
 		icon: PlusBadge,
@@ -198,13 +187,6 @@ const BADGES = [
 				type: 'midas',
 			},
 		],
-		link: {
-			href: 'https://modrinth.com/plus',
-			message: defineMessage({
-				id: 'user.profile.badge.plus.link',
-				defaultMessage: `Click to learn more about how you can become a member.`,
-			}),
-		},
 	},
 	{
 		icon: PrideBadge,
@@ -223,13 +205,6 @@ const BADGES = [
 				type: 'pride',
 			},
 		],
-		link: {
-			href: 'https://modrinth.com/pride?from=badge',
-			message: defineMessage({
-				id: 'user.profile.badge.pride.link',
-				defaultMessage: `Click to visit our latest Pride fundraiser.`,
-			}),
-		},
 	},
 	{
 		icon: EarlyModpackBadge,
@@ -493,7 +468,6 @@ const earnedBadges = computed(() => {
 				:name="badge.name"
 				:icon="badge.icon"
 				:about="badge.about"
-				:link="badge.link"
 			/>
 			<UserBadge
 				v-if="downloadsBadge"

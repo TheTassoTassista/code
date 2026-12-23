@@ -1,22 +1,22 @@
 - [Dependency injection](#dependency-injection)
-	- [The `createContext` factory](#the-createcontext-factory)
-	- [When to use DI](#when-to-use-di)
-		- [Platform abstraction](#platform-abstraction)
-		- [Page context](#page-context)
-	- [Where a context lives](#where-a-context-lives)
-	- [Create a provider](#create-a-provider)
-		- [1. Define the interface](#1-define-the-interface)
-		- [2. Use an abstract class for complex logic](#2-use-an-abstract-class-for-complex-logic)
-	- [Connect providers](#connect-providers)
-		- [App frontend](#app-frontend)
-	- [Use providers](#use-providers)
-	- [When not to use DI](#when-not-to-use-di)
-	- [Existing providers](#existing-providers)
-	- [Key files](#key-files)
+  - [The `createContext` factory](#the-createcontext-factory)
+  - [When to use DI](#when-to-use-di)
+    - [Platform abstraction](#platform-abstraction)
+    - [Page context](#page-context)
+  - [Where a context lives](#where-a-context-lives)
+  - [Create a provider](#create-a-provider)
+    - [1. Define the interface](#1-define-the-interface)
+    - [2. Use an abstract class for complex logic](#2-use-an-abstract-class-for-complex-logic)
+  - [Connect providers](#connect-providers)
+    - [App frontend](#app-frontend)
+  - [Use providers](#use-providers)
+  - [When not to use DI](#when-not-to-use-di)
+  - [Existing providers](#existing-providers)
+  - [Key files](#key-files)
 
 # Dependency Injection
 
-Modrinth uses a small dependency-injection (DI) layer that uses Vue `provide` and `inject`.
+Icarus uses a small dependency-injection (DI) layer that uses Vue `provide` and `inject`.
 
 This layer shares platform capabilities and page state with common UI components.
 
@@ -45,20 +45,20 @@ export const [injectMyContext, provideMyContext] = createContext<MyContext>('MyC
 
 Use DI in these conditions:
 
-- The same interface needs different implementations on the website and the desktop app.
+- The same interface needs different implementations in the desktop app and in Storybook.
 - Deep descendant components need the same page state, and props must pass through three or more levels.
 
 ### Platform Abstraction
 
 Components in `packages/ui` can need capabilities that the app frontend implements:
 
-| Provider      | App frontend                       |
-| ------------- | ---------------------------------- |
-| API client    | Tauri HTTP client                  |
-| Notifications | `ref()` state and window control   |
-| File picker   | Native Tauri dialogs               |
-| Tags          | Tauri commands                     |
-| Page context  | Sidebar and advertisement hooks    |
+| Provider      | App frontend                     |
+| ------------- | -------------------------------- |
+| API client    | Tauri HTTP client                |
+| Notifications | `ref()` state and window control |
+| File picker   | Native Tauri dialogs             |
+| Tags          | Tauri commands                   |
+| Page context  | Sidebar and advertisement hooks  |
 
 ### Page Context
 
@@ -68,11 +68,11 @@ Use DI to share page data with deep descendants. Examples include the project si
 
 Place a context definition with the code that owns it. There are three scopes:
 
-| Scope | Location | Who provides it | Examples |
-| ----- | -------- | --------------- | -------- |
-| Platform contract | `packages/ui/src/providers/` | The host app, in its root setup | API client, file download, icon cache, server play launcher |
-| Layout context | `layouts/shared/<module>/providers/` or `layouts/wrapped/<page>/providers/` | The layout's root component | Content manager, server play migration |
-| Component context | Beside the component, for example `components/<feature>/context.ts` | The component or a sibling at the same level | Creation flow, server onboarding flow, invite handoff |
+| Scope             | Location                                                                    | Who provides it                              | Examples                                                    |
+| ----------------- | --------------------------------------------------------------------------- | -------------------------------------------- | ----------------------------------------------------------- |
+| Platform contract | `packages/ui/src/providers/`                                                | The host app, in its root setup              | API client, file download, icon cache, server play launcher |
+| Layout context    | `layouts/shared/<module>/providers/` or `layouts/wrapped/<page>/providers/` | The layout's root component                  | Content manager, server play migration                      |
+| Component context | Beside the component, for example `components/<feature>/context.ts`         | The component or a sibling at the same level | Creation flow, server onboarding flow, invite handoff       |
 
 Only put a context in `packages/ui/src/providers/` when each frontend implements it differently, or when it is app-wide page state that many unrelated pages read. A context that only one layout and its children use belongs in that layout's `providers/` folder. A context that coordinates one component with its siblings belongs beside that component, even when the host app has to call its `provide` function at the root.
 
@@ -115,8 +115,7 @@ export abstract class AbstractMyFeatureManager {
 	}
 }
 
-export const [injectMyFeature, provideMyFeature] =
-	createContext<AbstractMyFeatureManager>('MyFeature')
+export const [injectMyFeature, provideMyFeature] = createContext<AbstractMyFeatureManager>('MyFeature')
 ```
 
 Refer to `AbstractWebNotificationManager` in `packages/ui/src/providers/web-notifications.ts` for an example.

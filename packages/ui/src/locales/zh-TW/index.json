@@ -1859,9 +1859,6 @@
   "instance.icon-editor.symbol.tnt": {
     "defaultMessage": "TNT"
   },
-  "instance.icon-editor.symbol.wrenth-rinth": {
-    "defaultMessage": "Modrinth 扳手"
-  },
   "instance.icon-editor.symbol.zombie": {
     "defaultMessage": "殭屍"
   },
@@ -2612,9 +2609,6 @@
   "profile.official-account": {
     "defaultMessage": "Modrinth 官方帳號"
   },
-  "profile.official-account.bio": {
-    "defaultMessage": "Modrinth 的官方使用者帳號。請至 <support-link></support-link> 取得支援，或透過電子郵件 <email></email> 聯絡客服團隊"
-  },
   "project-card.date.published.tooltip": {
     "defaultMessage": "發布時間：{date}"
   },
@@ -2956,33 +2950,6 @@
   },
   "project.follower-count-tooltip": {
     "defaultMessage": "{count, number} 位{count, plural, other {追蹤者}}"
-  },
-  "project.game-awards.body": {
-    "defaultMessage": "{projectName} 是五個入圍作品之一，敬請投票支持！"
-  },
-  "project.game-awards.category.best-user-creation": {
-    "defaultMessage": "最佳玩家創作內容"
-  },
-  "project.game-awards.days-left": {
-    "defaultMessage": "{days, plural, other {剩餘 # 天}}"
-  },
-  "project.game-awards.event-name": {
-    "defaultMessage": "The Game Awards {year}"
-  },
-  "project.game-awards.hide-voting-details": {
-    "defaultMessage": "隱藏投票資訊"
-  },
-  "project.game-awards.nominee-for": {
-    "defaultMessage": "入圍「{category}」"
-  },
-  "project.game-awards.official-nominee": {
-    "defaultMessage": "正式入圍"
-  },
-  "project.game-awards.vote": {
-    "defaultMessage": "在 The Game Awards 投票"
-  },
-  "project.game-awards.vote-now": {
-    "defaultMessage": "立即投票"
   },
   "project.license.error": {
     "defaultMessage": "取得授權條款文字內容時發生錯誤。"
@@ -3705,7 +3672,7 @@
     "defaultMessage": "深色"
   },
   "settings.display.theme.description": {
-    "defaultMessage": "選擇你偏好的 Modrinth 色彩主題。"
+    "defaultMessage": "選擇你偏好的 Icarus 色彩主題。"
   },
   "settings.display.theme.light": {
     "defaultMessage": "淺色"
@@ -3738,7 +3705,7 @@
     "defaultMessage": "搜尋結果"
   },
   "settings.language.coverage.app-tooltip": {
-    "defaultMessage": "Modrinth App 在這個語言的翻譯完成度約為 {percentage}%。"
+    "defaultMessage": "Icarus 在這個語言的翻譯完成度約為 {percentage}%。"
   },
   "settings.language.coverage.label": {
     "defaultMessage": "翻譯完成度 {percentage}%"
@@ -4241,9 +4208,6 @@
   "unknown-file-sandbox-notice.description": {
     "defaultMessage": "沙盒會將 Minecraft 隔離，限制模組只能存取系統檔案、.minecraft 資料夾，以及我們或你在下方允許的任何其他檔案。如果沙盒阻止了某些模組所需的存取權限，這些模組可能會無法正常運作。"
   },
-  "unknown-file-sandbox-notice.learn-more": {
-    "defaultMessage": "了解更多"
-  },
   "unknown-file-sandbox-notice.title": {
     "defaultMessage": "使用沙盒限制模組存取權限"
   },
@@ -4364,9 +4328,6 @@
   "user.profile.badge.beta.about.1": {
     "defaultMessage": "這個使用者自 Modrinth Beta 時期便已加入，早在該版本於2022年2月結束之前。"
   },
-  "user.profile.badge.beta.link": {
-    "defaultMessage": "按這裡了解 Modrinth Beta 推出的相關資訊。"
-  },
   "user.profile.badge.beta.name": {
     "defaultMessage": "Beta 測試者"
   },
@@ -4430,17 +4391,11 @@
   "user.profile.badge.plus.about.1": {
     "defaultMessage": "這個使用者盡其所能支持了 Modrinth 以及平臺上的創作者。"
   },
-  "user.profile.badge.plus.link": {
-    "defaultMessage": "按這裡了解如何成為會員。"
-  },
   "user.profile.badge.plus.name": {
     "defaultMessage": "Modrinth+ 會員"
   },
   "user.profile.badge.pride.about.1": {
     "defaultMessage": "這個使用者參與了至少一場 Modrinth 為 LGBTQ+ 社群舉辦的驕傲月籌款活動。"
-  },
-  "user.profile.badge.pride.link": {
-    "defaultMessage": "按這裡前往我們最新的驕傲月籌款活動。"
   },
   "user.profile.badge.pride.name": {
     "defaultMessage": "驕傲月籌款活動捐款者"

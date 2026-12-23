@@ -1,16 +1,10 @@
 # Copying
 
-The source code of Modrinth's UI library is licensed under the GNU General Public License, Version 3 only, which is provided in the file [LICENSE](./LICENSE). However, some files listed below are licensed under a different license.
+The source code of the Icarus assets package is licensed under the GNU General Public License, Version 3 only, which is provided in the file [LICENSE](./LICENSE). It is a modified version of the Modrinth codebase, © Rinth, Inc. and its contributors.
 
-## Modrinth logo
+## Fonts
 
-The use of Modrinth branding elements, including but not limited to the wrench-in-labyrinth logo, the landing image, and any variations thereof, is strictly prohibited without explicit written permission from Rinth, Inc. This includes trademarks, logos, or other branding elements.
-
-> All rights reserved. © 2020-2025 Rinth, Inc.
-
-This includes, but may not be limited to, the following files:
-
-- branding/\*
+The Inter font in `styles/inter/` is licensed under the SIL Open Font License 1.1, provided in the file [LICENSE.txt](./styles/inter/LICENSE.txt).
 
 ## External logos
 

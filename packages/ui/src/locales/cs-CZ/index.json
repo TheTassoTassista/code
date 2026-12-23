@@ -2919,7 +2919,7 @@
     "defaultMessage": "Výsledky vyhledávání"
   },
   "settings.language.coverage.app-tooltip": {
-    "defaultMessage": "Přibližně {percentage}% aplikace Modrinthu je k dispozici v tomto jazyce."
+    "defaultMessage": "Přibližně {percentage}% aplikace Icarus je k dispozici v tomto jazyce."
   },
   "settings.language.coverage.label": {
     "defaultMessage": "{percentage}% podporováno"

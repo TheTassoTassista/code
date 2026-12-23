@@ -1,8 +1,8 @@
 # Structure
 
-This standard applies only to `apps/app-frontend`. It describes how to organise the desktop frontend as we add features and refactor existing code. The website and `packages/ui` keep their existing structures.
+This standard applies only to `apps/app-frontend`. It describes how to organise the desktop frontend as we add features and refactor existing code. `packages/ui` keeps its existing structure.
 
-Keep the friend list, its state, and its actions together. Someone changing friends should be able to find that code under one feature.
+Keep the instance list, its state, and its actions together. Someone changing instances should be able to find that code under one feature.
 
 Use this structure for new work and refactors in the area you are changing. Existing files can move gradually as those areas change.
 
@@ -21,7 +21,6 @@ src/
 │   ├── modrinth-client.ts  # packages/api-client impl
 │   ├── app-lib/            # invoke stuff
 │   │   ├── instances/
-│   │   ├── friends/
 │   │   └── settings/
 │   ├── events/             # app events/listeners
 │   └── adapters/           # any cross platform pages get implemented here
@@ -29,7 +28,6 @@ src/
 │   ├── instances/
 │   ├── installation/
 │   ├── library/
-│   ├── friends/
 │   ├── settings/
 │   └── skins/
 │       ├── pages/
@@ -49,9 +47,9 @@ This tree shows the intended structure, rather than a completed migration. The f
 
 ## Keep related code in a feature
 
-A feature contains the code for one part of the app, such as instances, skins, friends, or screenshots. Its pages, components, composables, query definitions, and actions belong together. For example, `features/instances/queries.ts` is where other parts of the app can find instance queries.
+A feature contains the code for one part of the app, such as instances, skins, or screenshots. Its pages, components, composables, query definitions, and actions belong together. For example, `features/instances/queries.ts` is where other parts of the app can find instance queries.
 
-Within a feature, keep a component's supporting files beside that component. A composable used only by the friend list stays with the friend list. Code used throughout the friends feature can live directly under `features/friends/`. [Component Structure](../COMPONENT_STRUCTURE.md) explains when a component needs its own folder.
+Within a feature, keep a component's supporting files beside that component. A composable used only by the skin preview stays with the skin preview. Code used throughout the skins feature can live directly under `features/skins/`. [Component Structure](../COMPONENT_STRUCTURE.md) explains when a component needs its own folder.
 
 Vue's [guide to extracting composables](https://vuejs.org/guide/reusability/composables.html#extracting-composables-for-code-organization) explains how separating related behavior can make a component easier to read, even when that behavior is not reused.
 
@@ -63,9 +61,9 @@ A page can also render an existing layout from `@modrinth/ui`. Keep the route co
 
 The `app/` folder contains startup, route registration, and the code that connects features to shared services. Its `shell/` folder contains the visible frame of the app: navigation, title bars, sidebars, and the area that displays routes. Plugins and directives that the app registers also belong here.
 
-Keep the behavior behind those controls with the feature it serves. An update button belongs in the shell, while the update workflow belongs in `features/updates/`. The shell can call that workflow without containing all its rules.
+Keep the behavior behind those controls with the feature it serves. A create instance button belongs in the shell, while the creation workflow belongs in `features/instances/`. The shell can call that workflow without containing all its rules.
 
-The sidebar arranges feature components such as accounts, friends, onboarding, and news. Those components stay in their features; sidebar layout and promotion placement belong in the shell.
+The sidebar arranges feature components such as accounts and onboarding. Those components stay in their features; sidebar layout belongs in the shell.
 
 Use `app/runtime/` for work that coordinates the whole app, such as startup order, session restoration, route loading, or commands that open different features. Root setup creates app-wide services and registers their providers before loading data. The installation feature should not quietly register an unrelated file picker or user-country provider.
 
@@ -75,7 +73,7 @@ When moving shell code, preserve its props, events, exposed actions, provider sc
 
 ## Put native access in platform
 
-The `platform/` folder is where the frontend talks to app-lib and the computer. Typed app-lib calls belong in `platform/app-lib/`, grouped by the area they serve. Native file dialogs, window operations, updates, and the desktop API client also belong under `platform/`.
+The `platform/` folder is where the frontend talks to app-lib and the computer. Typed app-lib calls belong in `platform/app-lib/`, grouped by the area they serve. Native file dialogs, window operations, and the desktop API client also belong under `platform/`.
 
 Use `platform/modrinth-client.ts` to configure the client from `packages/api-client`, including URLs, auth, and logging. Root setup creates and provides that client.
 
@@ -109,6 +107,6 @@ The app connects features, and features use platform functions and shared code. 
 
 A feature can use another feature's named queries or actions when it needs them. It should not reach into that feature's private components or route views. If two features depend on each other, move their shared work to one place or coordinate them from `app/runtime/`.
 
-As existing helpers move, separate their different jobs. Friend commands go to `platform/app-lib/friends/`, while friend transformations and UI behavior stay in `features/friends/`. New code should follow those names instead of expanding general `helpers`, `providers`, or `composables` folders at the root.
+As existing helpers move, separate their different jobs. Instance commands go to `platform/app-lib/instances/`, while instance transformations and UI behavior stay in `features/instances/`. New code should follow those names instead of expanding general `helpers`, `providers`, or `composables` folders at the root.
 
 [Composables](APP_FRONTEND_COMPOSABLES.md) explains how to separate reactive behavior within a feature. The [app data guidance](APP_FRONTEND_FETCHING_DATA.md) explains where queries belong and how to keep their state consistent.

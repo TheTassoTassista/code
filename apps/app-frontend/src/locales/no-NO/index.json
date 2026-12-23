@@ -17,9 +17,6 @@
   "app.action-bar.install.dismiss": {
     "message": "Avvis"
   },
-  "app.action-bar.install.inspect-details": {
-    "message": "Inspiser detaljer"
-  },
   "app.action-bar.install.retry": {
     "message": "Prøv igjen"
   },
@@ -135,7 +132,7 @@
     "message": "Gjøm navnelapp"
   },
   "app.appearance-settings.minimize-launcher.description": {
-    "message": "Minimer Modrinth App når Minecraft starter."
+    "message": "Minimer Icarus når Minecraft starter."
   },
   "app.appearance-settings.minimize-launcher.title": {
     "message": "Minimer app"
@@ -189,7 +186,7 @@
     "message": "Skjulte instanser"
   },
   "app.behavior-settings.refocus-on-game-close.description": {
-    "message": "Vis Modrinth App i forgrunnen når Minecraft lukkes."
+    "message": "Vis Icarus i forgrunnen når Minecraft lukkes."
   },
   "app.behavior-settings.refocus-on-game-close.title": {
     "message": "Refokuser appen når Minecraft lukkes"
@@ -355,9 +352,6 @@
   },
   "app.error.copied-debug-info": {
     "message": "Kopiert"
-  },
-  "app.error.inspect-debug-info": {
-    "message": "Inspiser feilsøkingsinformasjon"
   },
   "app.error.state-init.open-backups-folder": {
     "message": "Åpne backups-mappe"

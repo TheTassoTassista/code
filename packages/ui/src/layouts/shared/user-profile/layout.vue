@@ -4,7 +4,7 @@
 			<template #header>
 				<UserPageHeader
 					:user="user"
-					:summary="isModrinthUser ? null : profileHeaderSummary"
+					:summary="profileHeaderSummary"
 					:is-modrinth-user="isModrinthUser"
 					:is-official-account="isOfficialAccount"
 					:projects-count="projects.length"
@@ -14,30 +14,6 @@
 				>
 					<template v-if="$slots['header-details']" #badges>
 						<slot name="header-details" :user="user" />
-					</template>
-					<template v-if="isModrinthUser" #summary>
-						<IntlFormatted :message-id="messages.officialAccountBio">
-							<template #support-link>
-								<a
-									href="https://support.modrinth.com"
-									class="text-link hover:underline"
-									target="_blank"
-									rel="noopener noreferrer"
-								>
-									https://support.modrinth.com
-								</a>
-							</template>
-							<template #email>
-								<a
-									href="mailto:support@modrinth.com"
-									class="text-link hover:underline"
-									target="_blank"
-									rel="noopener noreferrer"
-								>
-									support@modrinth.com
-								</a>
-							</template>
-						</IntlFormatted>
 					</template>
 				</UserPageHeader>
 			</template>
@@ -191,7 +167,6 @@ import AutoLink from '#ui/components/base/AutoLink.vue'
 import Avatar from '#ui/components/base/Avatar.vue'
 import { Button } from '#ui/components/base/buttons'
 import EmptyState from '#ui/components/base/EmptyState.vue'
-import IntlFormatted from '#ui/components/base/IntlFormatted.vue'
 import NavTabs from '#ui/components/base/NavTabs.vue'
 import SmartClickable from '#ui/components/base/SmartClickable.vue'
 import NormalPage from '#ui/components/page/NormalPage.vue'
@@ -294,11 +269,6 @@ const messages = defineMessages({
 	userLoadErrorDescription: {
 		id: 'profile.error.load-description',
 		defaultMessage: 'The user profile could not be loaded.',
-	},
-	officialAccountBio: {
-		id: 'profile.official-account.bio',
-		defaultMessage:
-			'The official user account of Modrinth. Get support at <support-link></support-link> or via email at <email></email>',
 	},
 })
 

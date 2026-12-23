@@ -17,9 +17,6 @@
   "app.action-bar.install.dismiss": {
     "message": "忽略"
   },
-  "app.action-bar.install.inspect-details": {
-    "message": "檢視詳細資訊"
-  },
   "app.action-bar.install.retry": {
     "message": "重試"
   },
@@ -135,7 +132,7 @@
     "message": "隱藏名牌"
   },
   "app.appearance-settings.minimize-launcher.description": {
-    "message": "當 Minecraft 啟動時將 Modrinth App 最小化。"
+    "message": "當 Minecraft 啟動時將 Icarus 最小化。"
   },
   "app.appearance-settings.minimize-launcher.title": {
     "message": "最小化應用程式"
@@ -189,7 +186,7 @@
     "message": "隱藏的實例"
   },
   "app.behavior-settings.refocus-on-game-close.description": {
-    "message": "當 Minecraft 關閉時，將 Modrinth App 切換至前景。"
+    "message": "當 Minecraft 關閉時，將 Icarus 切換至前景。"
   },
   "app.behavior-settings.refocus-on-game-close.title": {
     "message": "Minecraft 關閉後開啟應用程式"
@@ -361,9 +358,6 @@
   },
   "app.error.copied-debug-info": {
     "message": "已複製"
-  },
-  "app.error.inspect-debug-info": {
-    "message": "檢視除錯資訊"
   },
   "app.error.state-init.open-backups-folder": {
     "message": "開啟備份資料夾"
@@ -1296,7 +1290,7 @@
     "message": "匯出 ZIP"
   },
   "app.screenshots.selection.global-export-filename": {
-    "message": "Modrinth screenshots.zip"
+    "message": "Icarus screenshots.zip"
   },
   "app.screenshots.selection.instance-export-filename": {
     "message": "{instance} screenshots.zip"
@@ -1314,7 +1308,7 @@
     "message": "名稱"
   },
   "app.settings.app-version": {
-    "message": "Modrinth App {version}"
+    "message": "Icarus {version}"
   },
   "app.settings.default-instance-options.environment-variables.description": {
     "message": "啟動實例時設定的環境變數。"
@@ -1578,7 +1572,7 @@
     "message": "你的部分實例無法使用這項設定"
   },
   "app.settings.game-options.compatibility.reason.launcher-controlled": {
-    "message": "這項設定由 Modrinth 的啟動設定管理。"
+    "message": "這項設定由 Icarus 的啟動設定管理。"
   },
   "app.settings.game-options.custom-value.placeholder": {
     "message": "輸入一個值"
@@ -2420,12 +2414,6 @@
   "app.settings.operating-system.macos": {
     "message": "macOS"
   },
-  "app.settings.resource-management.always-show-copy-details.description": {
-    "message": "當安裝已排入佇列或正在執行時，顯示「檢視詳細資訊」按鈕。這項設定僅適用於前述安裝情形，安裝失敗或中斷時一律顯示該按鈕。"
-  },
-  "app.settings.resource-management.always-show-copy-details.title": {
-    "message": "一律顯示「檢視詳細資訊」"
-  },
   "app.settings.resource-management.app-cache.confirm.description": {
     "message": "在快取完成重建前，應用程式的載入速度可能會比較慢。"
   },
@@ -2454,10 +2442,10 @@
     "message": "重設為預設值"
   },
   "app.settings.resource-management.app-directory.description": {
-    "message": "Modrinth App 儲存實例及其他檔案的位置。"
+    "message": "Icarus 儲存實例及其他檔案的位置。"
   },
   "app.settings.resource-management.app-directory.modal.admonition-body": {
-    "message": "在我們遷移你的資料期間，你將無法使用 Modrinth App。這可能需要一段時間。"
+    "message": "在我們遷移你的資料期間，你將無法使用 Icarus。這可能需要一段時間。"
   },
   "app.settings.resource-management.app-directory.modal.admonition-header": {
     "message": "你的所有檔案將被移動"
@@ -2520,13 +2508,10 @@
     "message": "無法複製路徑"
   },
   "app.settings.resource-management.app-directory.pending": {
-    "message": "下次開啟 Modrinth App 時，你的應用程式資料夾將移至 {path}。"
+    "message": "下次開啟 Icarus 時，你的應用程式資料夾將移至 {path}。"
   },
   "app.settings.resource-management.app-directory.title": {
     "message": "應用程式資料夾"
-  },
-  "app.settings.resource-management.debug-info.description": {
-    "message": "將應用程式紀錄與診斷資料匯出為 ZIP 檔案，以便與 Modrinth 客服團隊分享。"
   },
   "app.settings.resource-management.debug-info.export": {
     "message": "匯出除錯資訊"
@@ -2603,9 +2588,6 @@
   "app.settings.sandbox.disable.header": {
     "message": "要停用沙盒嗎？"
   },
-  "app.settings.sandbox.disable.help": {
-    "message": "如有任何疑問，請先<support>聯絡客服</support>或閱讀我們的<article>說明文章</article>再繼續。"
-  },
   "app.settings.sandbox.disable.risk.account.description": {
     "message": "有人可能會存取你的帳號、冒充你，或讓你無法使用帳號。"
   },
@@ -2655,7 +2637,7 @@
     "message": "資料夾路徑..."
   },
   "app.settings.sandbox.info": {
-    "message": "沙盒會將 Minecraft 隔離，限制模組只能存取系統檔案、.minecraft 資料夾，以及我們或你在下方允許的任何其他檔案。如果沙盒阻止了某些模組所需的存取權限，這些模組可能會無法正常運作。<link>了解更多</link>"
+    "message": "沙盒會將 Minecraft 隔離，限制模組只能存取系統檔案、.minecraft 資料夾，以及我們或你在下方允許的任何其他檔案。如果沙盒阻止了某些模組所需的存取權限，這些模組可能會無法正常運作。"
   },
   "app.settings.sandbox.instance.description": {
     "message": "在沙盒中啟動這個實例，以限制模組的存取權限。"
@@ -2775,7 +2757,7 @@
     "message": "這些設定已在其他地方變更"
   },
   "app.settings.synced-options.game-settings.custom-empty": {
-    "message": "當 Modrinth 在你的實例中找到模組新增的設定後，便會顯示在這裡。"
+    "message": "當 Icarus 在你的實例中找到模組新增的設定後，便會顯示在這裡。"
   },
   "app.settings.synced-options.game-settings.description": {
     "message": "在所有實例中使用相同的遊戲設定。"
@@ -3216,10 +3198,10 @@
     "message": "按 <shortcut>N</shortcut> 快速建立實例"
   },
   "app.welcome-screen.title": {
-    "message": "歡迎使用 Modrinth"
+    "message": "歡迎使用 Icarus"
   },
   "app.world.server-modal.placeholder-address": {
-    "message": "example.modrinth.gg"
+    "message": "play.example.com"
   },
   "app.world.world-item.incompatible-version": {
     "message": "版本不相容：{version}"
@@ -3650,9 +3632,6 @@
   "instance.settings.tabs.troubleshooting.content-list.file-names": {
     "message": "檔案名稱"
   },
-  "instance.settings.tabs.troubleshooting.content-list.link-copied.title": {
-    "message": "內容清單連結已複製"
-  },
   "instance.settings.tabs.troubleshooting.content-list.markdown-links": {
     "message": "Markdown 連結"
   },
@@ -3664,9 +3643,6 @@
   },
   "instance.settings.tabs.troubleshooting.content-list.project-names": {
     "message": "專案名稱"
-  },
-  "instance.settings.tabs.troubleshooting.content-list.text-copied.text": {
-    "message": "無法建立鏈接，因此列表被複製為文字。"
   },
   "instance.settings.tabs.troubleshooting.content-list.text-copied.title": {
     "message": "內容清單已複製"

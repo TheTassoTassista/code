@@ -3,9 +3,9 @@ import {
 	CodeIcon,
 	CoffeeIcon,
 	GaugeIcon,
+	IcarusIcon,
 	LanguagesIcon,
 	LightBulbIcon,
-	ModrinthIcon,
 	PaintbrushIcon,
 	RefreshCwIcon,
 	Settings2Icon,
@@ -270,7 +270,7 @@ function devModeCount() {
 const messages = defineMessages({
 	appVersion: {
 		id: 'app.settings.app-version',
-		defaultMessage: 'Modrinth App {version}',
+		defaultMessage: 'Icarus {version}',
 	},
 	macos: {
 		id: 'app.settings.operating-system.macos',
@@ -304,7 +304,7 @@ const messages = defineMessages({
 						}"
 						@click="devModeCount"
 					>
-						<ModrinthIcon aria-hidden="true" class="w-6 h-6" />
+						<IcarusIcon aria-hidden="true" class="w-6 h-6" />
 					</button>
 					<div v-if="appInfo" class="max-w-[200px]">
 						<p class="m-0">

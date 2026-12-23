@@ -17,9 +17,6 @@
   "app.action-bar.install.dismiss": {
     "message": "Reddet"
   },
-  "app.action-bar.install.inspect-details": {
-    "message": "Detayları incele"
-  },
   "app.action-bar.install.retry": {
     "message": "Yeniden Dene"
   },
@@ -135,7 +132,7 @@
     "message": "İsim etiketini gizle"
   },
   "app.appearance-settings.minimize-launcher.description": {
-    "message": "Minecraft başladığında Modrinth uygulamasını küçült."
+    "message": "Minecraft başladığında Icarus uygulamasını küçült."
   },
   "app.appearance-settings.minimize-launcher.title": {
     "message": "Uygulamayı küçült"
@@ -189,7 +186,7 @@
     "message": "Gizli oturumlar"
   },
   "app.behavior-settings.refocus-on-game-close.description": {
-    "message": "Minecraft'tan çıkıldığında Modrinth App'i ön plana getirir."
+    "message": "Minecraft'tan çıkıldığında Icarus'i ön plana getirir."
   },
   "app.behavior-settings.refocus-on-game-close.title": {
     "message": "Minecraft kapandığında uygulamaya yeniden odaklan"
@@ -355,9 +352,6 @@
   },
   "app.error.copied-debug-info": {
     "message": "Kopyalandı"
-  },
-  "app.error.inspect-debug-info": {
-    "message": "Hata ayıklama bilgilerini dışa aktar"
   },
   "app.error.state-init.open-backups-folder": {
     "message": "Yedekler klasörünü aç"
@@ -1215,7 +1209,7 @@
     "message": "ZIP dışa aktar"
   },
   "app.screenshots.selection.global-export-filename": {
-    "message": "Modrinth ekran görüntüleri.zip"
+    "message": "Icarus ekran görüntüleri.zip"
   },
   "app.screenshots.selection.instance-export-filename": {
     "message": "{instance} ekran görüntüleri.zip"
@@ -1230,7 +1224,7 @@
     "message": "Ad"
   },
   "app.settings.app-version": {
-    "message": "Modrinth Uygulaması {version}"
+    "message": "Icarus Uygulaması {version}"
   },
   "app.settings.default-instance-options.environment-variables.description": {
     "message": "Ortam değişkenleri örnekler açılırken ayarlanır."
@@ -1494,7 +1488,7 @@
     "message": "Bazı profilleriniz bu ayarı kullanamaz"
   },
   "app.settings.game-options.compatibility.reason.launcher-controlled": {
-    "message": "Bu ayar Modrinth'in başlatma seçenekleri tarafından yönetiliyor"
+    "message": "Bu ayar Icarus'in başlatma seçenekleri tarafından yönetiliyor"
   },
   "app.settings.game-options.custom-value.placeholder": {
     "message": "Bir değer gir"
@@ -2333,12 +2327,6 @@
   "app.settings.operating-system.macos": {
     "message": "macOS"
   },
-  "app.settings.resource-management.always-show-copy-details.description": {
-    "message": "Bir yükleme işlemi kuyrukta beklerken veya devam ederken Ayrıntıları İncele eylemini gösterir. Bu eylem, başarısız olan veya kesintiye uğrayan yüklemeler için her zaman kullanılabilir."
-  },
-  "app.settings.resource-management.always-show-copy-details.title": {
-    "message": "İnceleme ayrıntılarını her zaman göster"
-  },
   "app.settings.resource-management.app-cache.confirm.description": {
     "message": "Önbellek yeniden inşa edilene kadar uygulama daha yavaş yüklenebilir."
   },
@@ -2367,10 +2355,10 @@
     "message": "Varsayılana dön"
   },
   "app.settings.resource-management.app-directory.description": {
-    "message": "Modrinth App'in örnekleri ve diğer dosyaları sakladığı yer."
+    "message": "Icarus'in örnekleri ve diğer dosyaları sakladığı yer."
   },
   "app.settings.resource-management.app-directory.modal.admonition-body": {
-    "message": "Verilerinizi taşıdığımız sırada Modrinth Uygulaması'nı kullanamayacaksınız. Bu işlem biraz zaman alabilir."
+    "message": "Verilerinizi taşıdığımız sırada Icarus Uygulaması'nı kullanamayacaksınız. Bu işlem biraz zaman alabilir."
   },
   "app.settings.resource-management.app-directory.modal.admonition-header": {
     "message": "Tüm dosyalarınız taşınacak"
@@ -2433,13 +2421,10 @@
     "message": "Yol kopyalanamadı"
   },
   "app.settings.resource-management.app-directory.pending": {
-    "message": "Uygulama dizininiz, Modrinth App bir sonraki açılışında {path} konumuna taşınacaktır."
+    "message": "Uygulama dizininiz, Icarus bir sonraki açılışında {path} konumuna taşınacaktır."
   },
   "app.settings.resource-management.app-directory.title": {
     "message": "Uygulama dizini"
-  },
-  "app.settings.resource-management.debug-info.description": {
-    "message": "Uygulama günlüklerini ve teşhis verilerini Modrinth destek ekibiyle paylaşmak üzere bir ZIP dosyası olarak dışa aktarın."
   },
   "app.settings.resource-management.debug-info.export": {
     "message": "Hata Ayıklama Bilgilerini Dışa Aktar"
@@ -2516,9 +2501,6 @@
   "app.settings.sandbox.disable.header": {
     "message": "Korumalı alanı devre dışı bırak?"
   },
-  "app.settings.sandbox.disable.help": {
-    "message": "Herhangi bir sorunuz varsa, devam etmeden önce <support>destek ekibiyle iletişime geçin</support> veya <article>yardım makalemizi</article> okuyun."
-  },
   "app.settings.sandbox.disable.risk.account.description": {
     "message": "Birisi hesabınıza erişim sağlayabilir, sizin yerinize geçebilir ya da sizi hesabınızın dışında bırakabilir."
   },
@@ -2568,7 +2550,7 @@
     "message": "Klasör yolu..."
   },
   "app.settings.sandbox.info": {
-    "message": "Korumalı alan, Minecraft'ı izole ederek modları yalnızca sistem dosyaları, .minecraft ve aşağıda izin verilenlere erişmesiyle sınırlı kılar. Korumalı alan bazı modların çalışması için gerekli olan erişimi engelleyebilir. <link>Daha fazla bilgi</link>"
+    "message": "Korumalı alan, Minecraft'ı izole ederek modları yalnızca sistem dosyaları, .minecraft ve aşağıda izin verilenlere erişmesiyle sınırlı kılar. Korumalı alan bazı modların çalışması için gerekli olan erişimi engelleyebilir."
   },
   "app.settings.sandbox.instance.description": {
     "message": "Bu kurulumu modların erişimini sınırlandırmak için korumalı alanla başlat."
@@ -2958,10 +2940,10 @@
     "message": "Hızlıca bir kurulum oluşturmak için <shortcut>N</shortcut> tuşuna basın"
   },
   "app.welcome-screen.title": {
-    "message": "Modrinth'e Hoş Geldiniz"
+    "message": "Icarus'e Hoş Geldiniz"
   },
   "app.world.server-modal.placeholder-address": {
-    "message": "example.modrinth.gg"
+    "message": "play.example.com"
   },
   "app.world.world-item.incompatible-version": {
     "message": "Uyumsuz sürüm {version}"

@@ -42,8 +42,7 @@ const copyDetailsMutation = useMutation({
 const messages = defineMessages({
 	debugInfoDescription: {
 		id: 'app.settings.resource-management.debug-info.description',
-		defaultMessage:
-			'Export app logs and diagnostic data to a ZIP file to share with Modrinth support.',
+		defaultMessage: 'Export app logs and diagnostic data to a ZIP file.',
 	},
 	appCacheTitle: {
 		id: 'app.settings.resource-management.app-cache.title',
@@ -81,12 +80,12 @@ const messages = defineMessages({
 	},
 	alwaysShowCopyDetailsTitle: {
 		id: 'app.settings.resource-management.always-show-copy-details.title',
-		defaultMessage: 'Always show inspect details',
+		defaultMessage: 'Always show copy details',
 	},
 	alwaysShowCopyDetailsDescription: {
 		id: 'app.settings.resource-management.always-show-copy-details.description',
 		defaultMessage:
-			'Show the Inspect details action while an install is queued or running. It is always available for failed or interrupted installs.',
+			'Show the Copy details action while an install is queued or running. It is always available for failed or interrupted installs.',
 	},
 })
 

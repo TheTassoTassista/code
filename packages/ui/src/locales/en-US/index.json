@@ -1886,9 +1886,6 @@
   "instance.icon-editor.symbol.tnt": {
     "defaultMessage": "TNT"
   },
-  "instance.icon-editor.symbol.wrenth-rinth": {
-    "defaultMessage": "Modrinth Wrench"
-  },
   "instance.icon-editor.symbol.zombie": {
     "defaultMessage": "Zombie"
   },
@@ -2669,9 +2666,6 @@
   "profile.official-account": {
     "defaultMessage": "Official Modrinth account"
   },
-  "profile.official-account.bio": {
-    "defaultMessage": "The official user account of Modrinth. Get support at <support-link></support-link> or via email at <email></email>"
-  },
   "project-card.date.published.tooltip": {
     "defaultMessage": "Published {date}"
   },
@@ -3025,33 +3019,6 @@
   },
   "project.follower-count-tooltip": {
     "defaultMessage": "{count, number} {count, plural, one {follower} other {followers}}"
-  },
-  "project.game-awards.body": {
-    "defaultMessage": "{projectName} is one of five nominees. Now it needs your vote!"
-  },
-  "project.game-awards.category.best-user-creation": {
-    "defaultMessage": "Best User Creation"
-  },
-  "project.game-awards.days-left": {
-    "defaultMessage": "{days, plural, one {# day left} other {# days left}}"
-  },
-  "project.game-awards.event-name": {
-    "defaultMessage": "The Game Awards {year}"
-  },
-  "project.game-awards.hide-voting-details": {
-    "defaultMessage": "Hide voting details"
-  },
-  "project.game-awards.nominee-for": {
-    "defaultMessage": "Nominee for {category}"
-  },
-  "project.game-awards.official-nominee": {
-    "defaultMessage": "Official nominee"
-  },
-  "project.game-awards.vote": {
-    "defaultMessage": "Vote at The Game Awards"
-  },
-  "project.game-awards.vote-now": {
-    "defaultMessage": "Vote now"
   },
   "project.license.error": {
     "defaultMessage": "License text could not be retrieved."
@@ -3774,7 +3741,7 @@
     "defaultMessage": "Dark"
   },
   "settings.display.theme.description": {
-    "defaultMessage": "Select your preferred color theme across Modrinth."
+    "defaultMessage": "Select your preferred color theme."
   },
   "settings.display.theme.light": {
     "defaultMessage": "Light"
@@ -3807,7 +3774,7 @@
     "defaultMessage": "Search results"
   },
   "settings.language.coverage.app-tooltip": {
-    "defaultMessage": "About {percentage}% of the Modrinth App is available in this language."
+    "defaultMessage": "About {percentage}% of Icarus is available in this language."
   },
   "settings.language.coverage.label": {
     "defaultMessage": "{percentage}% supported"
@@ -4310,9 +4277,6 @@
   "unknown-file-sandbox-notice.description": {
     "defaultMessage": "The sandbox isolates Minecraft, limiting mods to your system files, .minecraft, and anything we allow or you allow below. Some mods may not work if the sandbox blocks access they need."
   },
-  "unknown-file-sandbox-notice.learn-more": {
-    "defaultMessage": "Learn more"
-  },
   "unknown-file-sandbox-notice.title": {
     "defaultMessage": "Limit mod access with a sandbox"
   },
@@ -4433,9 +4397,6 @@
   "user.profile.badge.beta.about.1": {
     "defaultMessage": "This user has been around since Modrinth Beta, which ended in February 2022."
   },
-  "user.profile.badge.beta.link": {
-    "defaultMessage": "Click to read about the launch of Modrinth Beta."
-  },
   "user.profile.badge.beta.name": {
     "defaultMessage": "Beta Tester"
   },
@@ -4499,17 +4460,11 @@
   "user.profile.badge.plus.about.1": {
     "defaultMessage": "This user is going the extra mile to support Modrinth and the creators on the platform."
   },
-  "user.profile.badge.plus.link": {
-    "defaultMessage": "Click to learn more about how you can become a member."
-  },
   "user.profile.badge.plus.name": {
     "defaultMessage": "Modrinth+ Member"
   },
   "user.profile.badge.pride.about.1": {
     "defaultMessage": "This user participated in at least one of Modrinth's Pride fundraisers for the LGBTQ+ community."
-  },
-  "user.profile.badge.pride.link": {
-    "defaultMessage": "Click to visit our latest Pride fundraiser."
   },
   "user.profile.badge.pride.name": {
     "defaultMessage": "Pride Fundraiser Supporter"

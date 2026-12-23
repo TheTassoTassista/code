@@ -41,14 +41,10 @@ const models = () => {
 				const check = (v) => {
 					const m = v?.getModel?.()
 					if (!m) return
-					m.original
-						? out.push(m.original.getValue(), m.modified.getValue())
-						: out.push(m.getValue())
+					m.original ? out.push(m.original.getValue(), m.modified.getValue()) : out.push(m.getValue())
 					done = true
 				}
-				Object.values(f.memoizedProps ?? {}).forEach(
-					(v) => !done && (check(v), check(v?.current)),
-				)
+				Object.values(f.memoizedProps ?? {}).forEach((v) => !done && (check(v), check(v?.current)))
 				for (let st = f.memoizedState, k = 0; st && k < 30 && !done; st = st.next, k++) {
 					check(st.memoizedState)
 					check(st.memoizedState?.current)
@@ -134,5 +130,5 @@ The repository does not contain the script that generated the README. Edit the f
 2. Report your results to the user.
    - Include a table that shows each changed key, the change, and the catalog update for it.
    - Name the builds that you compared, and identify the checks that you did not complete.
-3. Write changelog bullets that follow `standards/maintaining/CHANGELOG.md`. Use the UI names "Sync game settings" and "Game settings".
+3. Summarize the changes. Use the UI names "Sync game settings" and "Game settings".
 4. Do not commit unless the user tells you to.

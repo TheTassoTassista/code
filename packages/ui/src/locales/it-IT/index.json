@@ -1886,9 +1886,6 @@
   "instance.icon-editor.symbol.tnt": {
     "defaultMessage": "TNT"
   },
-  "instance.icon-editor.symbol.wrenth-rinth": {
-    "defaultMessage": "Chiave di Modrinth"
-  },
   "instance.icon-editor.symbol.zombie": {
     "defaultMessage": "Zombi"
   },
@@ -2669,9 +2666,6 @@
   "profile.official-account": {
     "defaultMessage": "Account Modrinth ufficiale"
   },
-  "profile.official-account.bio": {
-    "defaultMessage": "L'account ufficiale di Modrinth. Ricevi assistenza presso <support-link></support-link> o tramite mail presso <email></email>"
-  },
   "project-card.date.published.tooltip": {
     "defaultMessage": "Pubblicato {date}"
   },
@@ -3025,33 +3019,6 @@
   },
   "project.follower-count-tooltip": {
     "defaultMessage": "{count, number} follower"
-  },
-  "project.game-awards.body": {
-    "defaultMessage": "{projectName} è uno dei cinque candidati. Ha bisogno del tuo voto!"
-  },
-  "project.game-awards.category.best-user-creation": {
-    "defaultMessage": "Miglior creazione utente"
-  },
-  "project.game-awards.days-left": {
-    "defaultMessage": "{days, plural, one {# giorno rimanente} other {# giorni rimanenti}}"
-  },
-  "project.game-awards.event-name": {
-    "defaultMessage": "The Game Awards {year}"
-  },
-  "project.game-awards.hide-voting-details": {
-    "defaultMessage": "Nascondi info voti"
-  },
-  "project.game-awards.nominee-for": {
-    "defaultMessage": "Candidati per: {category}"
-  },
-  "project.game-awards.official-nominee": {
-    "defaultMessage": "Candidato ufficiale"
-  },
-  "project.game-awards.vote": {
-    "defaultMessage": "Vota ai The Game Awards"
-  },
-  "project.game-awards.vote-now": {
-    "defaultMessage": "Vota ora"
   },
   "project.license.error": {
     "defaultMessage": "Impossibile recuperare la descrizione della licenza."
@@ -3774,7 +3741,7 @@
     "defaultMessage": "Scuro"
   },
   "settings.display.theme.description": {
-    "defaultMessage": "Scegli il tema che Modrinth App userà."
+    "defaultMessage": "Scegli il tema che Icarus userà."
   },
   "settings.display.theme.light": {
     "defaultMessage": "Chiaro"
@@ -3807,7 +3774,7 @@
     "defaultMessage": "Risultati di ricerca"
   },
   "settings.language.coverage.app-tooltip": {
-    "defaultMessage": "Circa {percentage}% di Modrinth App è disponibile in questa lingua."
+    "defaultMessage": "Circa {percentage}% di Icarus è disponibile in questa lingua."
   },
   "settings.language.coverage.label": {
     "defaultMessage": "{percentage}% supportata"
@@ -4310,9 +4277,6 @@
   "unknown-file-sandbox-notice.description": {
     "defaultMessage": "La capsula isola Minecraft, limitandolo ai file di sistema, .minecraft e quello che consentiamo o consenti sotto. Alcune mod potrebbero non funzionare bloccando gli accessi necessari."
   },
-  "unknown-file-sandbox-notice.learn-more": {
-    "defaultMessage": "Scopri di più"
-  },
   "unknown-file-sandbox-notice.title": {
     "defaultMessage": "Limita i permessi delle mod con una capsula"
   },
@@ -4433,9 +4397,6 @@
   "user.profile.badge.beta.about.1": {
     "defaultMessage": "L'utente è qui dai tempi della beta di Modrinth, conclusasi a febbraio 2022."
   },
-  "user.profile.badge.beta.link": {
-    "defaultMessage": "Clicca per sapere di più sulla beta di Modrinth."
-  },
   "user.profile.badge.beta.name": {
     "defaultMessage": "Beta Tester"
   },
@@ -4499,17 +4460,11 @@
   "user.profile.badge.plus.about.1": {
     "defaultMessage": "L'utente sta facendo di tutto per sostenere Modrinth e i creatori sulla piattaforma."
   },
-  "user.profile.badge.plus.link": {
-    "defaultMessage": "Clicca per scoprire come puoi diventare anche tu un membro."
-  },
   "user.profile.badge.plus.name": {
     "defaultMessage": "Abbonato a Modrinth+"
   },
   "user.profile.badge.pride.about.1": {
     "defaultMessage": "L'utente ha partecipato a una delle nostre raccolte fondi per la comunità LGBTQ+."
-  },
-  "user.profile.badge.pride.link": {
-    "defaultMessage": "Clicca per vedere la nostra ultima raccolta fondi per il Pride."
   },
   "user.profile.badge.pride.name": {
     "defaultMessage": "Sostenitore del Pride"

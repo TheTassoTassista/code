@@ -17,9 +17,6 @@
   "app.action-bar.install.dismiss": {
     "message": "Dispensar"
   },
-  "app.action-bar.install.inspect-details": {
-    "message": "Inspecionar detalhes"
-  },
   "app.action-bar.install.retry": {
     "message": "Tentar novamente"
   },
@@ -135,7 +132,7 @@
     "message": "Ocultar crachá"
   },
   "app.appearance-settings.minimize-launcher.description": {
-    "message": "Minimizar a Modrinth App quando o Minecraft iniciar."
+    "message": "Minimizar a Icarus quando o Minecraft iniciar."
   },
   "app.appearance-settings.minimize-launcher.title": {
     "message": "Minimizar app"
@@ -189,7 +186,7 @@
     "message": "Instâncias ocultas"
   },
   "app.behavior-settings.refocus-on-game-close.description": {
-    "message": "Trazer o Modrinth para primeiro plano ao sair do Minecraft."
+    "message": "Trazer o Icarus para primeiro plano ao sair do Minecraft."
   },
   "app.behavior-settings.refocus-on-game-close.title": {
     "message": "Reativar a aplicação quando o Minecraft for encerrado"
@@ -355,9 +352,6 @@
   },
   "app.error.copied-debug-info": {
     "message": "Copiado"
-  },
-  "app.error.inspect-debug-info": {
-    "message": "Inspecionar informações de debug"
   },
   "app.error.state-init.open-backups-folder": {
     "message": "Abrir a pasta de cópias de segurança"
@@ -1151,12 +1145,6 @@
   "app.settings.operating-system.macos": {
     "message": "macOS"
   },
-  "app.settings.resource-management.always-show-copy-details.description": {
-    "message": "Mostrar a ação Verificar detalhes enquanto uma instalação estiver na fila ou em execução. Esta ação está sempre disponível para instalações que falharam ou foram interrompidas."
-  },
-  "app.settings.resource-management.always-show-copy-details.title": {
-    "message": "Mostrar sempre os detalhes da inspeção"
-  },
   "app.settings.resource-management.app-cache.description": {
     "message": "Limpe os dados da cache e faça o download novamente a partir do Modrinth. A aplicação poderá demorar mais tempo a carregar até que a cache seja reconstruída."
   },
@@ -1176,16 +1164,13 @@
     "message": "Mudar de diretório"
   },
   "app.settings.resource-management.app-directory.description": {
-    "message": "Onde a aplicação Modrinth armazena instâncias e outros ficheiros."
+    "message": "Onde a aplicação Icarus armazena instâncias e outros ficheiros."
   },
   "app.settings.resource-management.app-directory.open-in-explorer": {
     "message": "Abrir no Explorador de ficheiros"
   },
   "app.settings.resource-management.app-directory.title": {
     "message": "Diretório de aplicações"
-  },
-  "app.settings.resource-management.debug-info.description": {
-    "message": "Exporte os registos da aplicação e os dados de diagnóstico para um ficheiro ZIP, para partilhar com o apoio técnico da Modrinth."
   },
   "app.settings.resource-management.debug-info.export": {
     "message": "Exportar informações de depuração"
@@ -1260,7 +1245,7 @@
     "message": "Caminho para a pasta..."
   },
   "app.settings.sandbox.info": {
-    "message": "A sandbox isola o Minecraft, limitando os mods aos ficheiros do sistema, à pasta .minecraft e a tudo o que nós ou tu autorizarmos a seguir. Alguns mods podem não funcionar se a sandbox bloquear o acesso de que necessitam. <link>Saiba mais</link>"
+    "message": "A sandbox isola o Minecraft, limitando os mods aos ficheiros do sistema, à pasta .minecraft e a tudo o que nós ou tu autorizarmos a seguir. Alguns mods podem não funcionar se a sandbox bloquear o acesso de que necessitam."
   },
   "app.settings.sandbox.network": {
     "message": "Rede de acesso"
@@ -1446,7 +1431,7 @@
     "message": "Pode remover {count, plural, one {it} other {them}} apenas desta instância ou de todas as instâncias sincronizadas. A remoção de {count, plural, one{it} other {them}} apenas desta instância ativará as substituições, e esta instância deixará de receber as alterações sincronizadas do pacote de recursos."
   },
   "app.world.server-modal.placeholder-address": {
-    "message": "exemplo.modrinth.gg"
+    "message": "play.example.com"
   },
   "app.world.world-item.incompatible-version": {
     "message": "Versão incompatível {version}"

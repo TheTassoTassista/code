@@ -48,23 +48,12 @@
 							href: `https://modrinth.com/${project.project_type}/${project.slug}/version/${version.id}`,
 							target: '_blank',
 						},
-						{
-							id: 'report',
-							label: formatMessage(commonMessages.reportButton),
-							type: 'link',
-							tone: 'red',
-							href: `https://modrinth.com/report?item=version&itemID=${version.id}`,
-							target: '_blank',
-						},
 					]"
 				>
 					<MoreVerticalIcon aria-hidden="true" />
 					<template #open-in-browser>
 						<ExternalIcon aria-hidden="true" />
 						{{ formatMessage(commonMessages.openInBrowserButton) }}
-					</template>
-					<template #report>
-						<ReportIcon aria-hidden="true" /> {{ formatMessage(commonMessages.reportButton) }}
 					</template>
 				</TeleportOverflowMenu>
 			</template>
@@ -85,7 +74,6 @@ import {
 	DownloadIcon,
 	ExternalIcon,
 	MoreVerticalIcon,
-	ReportIcon,
 	VersionIcon,
 } from '@modrinth/assets'
 import { BackToParentLink, Button, ButtonLink, TeleportOverflowMenu } from '@modrinth/ui'
