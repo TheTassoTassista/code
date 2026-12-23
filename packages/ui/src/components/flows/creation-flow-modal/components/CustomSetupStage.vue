@@ -358,12 +358,12 @@ const gameVersionOptions = computed<ComboboxOption<string>[]>(() => {
 		const manifest = ctx.loaderVersionsCache.value[apiLoader]
 		if (!manifest) return []
 
-		const hasPlaceholder = manifest.gameVersions.some((x) => x.id === '${icarus.gameVersion}')
+		const hasPlaceholder = manifest.gameVersions.some((x) => x.id === '${modrinth.gameVersion}')
 		const supportedVersions = new Set(
 			manifest.gameVersions
 				.filter(
 					(x) =>
-						x.id !== '${icarus.gameVersion}' &&
+						x.id !== '${modrinth.gameVersion}' &&
 						(hasPlaceholder || x.loaders.length > 0 || !!x.versionGroup),
 				)
 				.map((x) => x.id),
@@ -424,7 +424,7 @@ function getLoaderVersionsForGameVersion(
 	if (!manifest) return []
 
 	// Some loaders (e.g. Fabric) list all versions under a placeholder entry
-	const placeholder = manifest.gameVersions.find((x) => x.id === '${icarus.gameVersion}')
+	const placeholder = manifest.gameVersions.find((x) => x.id === '${modrinth.gameVersion}')
 	if (placeholder) {
 		if (!manifest.gameVersions.some((x) => x.id === gameVersion)) return []
 		debug(

@@ -268,7 +268,7 @@ provideInstallationSettings({
 			})
 			return result
 		}
-		const placeholder = manifest.gameVersions?.find((item) => item.id === '${icarus.gameVersion}')
+		const placeholder = manifest.gameVersions?.find((item) => item.id === '${modrinth.gameVersion}')
 		if (placeholder) {
 			const result = manifest.gameVersions?.some((item) => item.id === gameVersion)
 				? placeholder.loaders

@@ -1450,3 +1450,26 @@ pub async fn launch_minecraft(
         )
         .await
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn finds_loaders_under_the_served_placeholder() {
+        let manifest: Manifest = serde_json::from_str(
+            r#"{"gameVersions":[
+                {"id":"${modrinth.gameVersion}","stable":true,"loaders":[
+                    {"id":"0.20.1","stable":true,"url":"https://example.com/0.20.1.json"}
+                ]},
+                {"id":"1.21.1","stable":true,"loaders":[]}
+            ]}"#,
+        )
+        .unwrap();
+
+        let loaders =
+            loader_versions_for_game_version(&manifest, "1.21.1").unwrap();
+
+        assert_eq!(loaders[0].id, "0.20.1");
+    }
+}
