@@ -263,7 +263,7 @@ panic = "abort"  # Strip expensive panic clean-up logic
 inherits = "dev"
 debug = "line-tables-only"
 
-# Faster release profile for Modrinth App dev builds, which trade binary size for build time
+# Faster release profile for dev builds, which trade binary size for build time
 [profile.release-with-thin-lto]
 inherits = "release"
 lto = "thin"  # Enable LTO but keep compile times reasonable
