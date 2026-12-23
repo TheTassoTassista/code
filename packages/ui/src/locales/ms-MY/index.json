@@ -662,9 +662,6 @@
   "files.navbar.share-to-mclogs": {
     "defaultMessage": "Kongsi ke mclo.gs"
   },
-  "files.navbar.upload-from-zip-url": {
-    "defaultMessage": "Muat naik daripada URL .zip"
-  },
   "files.rename-modal.header": {
     "defaultMessage": "Namakan semula {name}"
   },
@@ -703,27 +700,6 @@
   },
   "files.validation.name-required": {
     "defaultMessage": "Nama diperlukan."
-  },
-  "files.zip-url-modal.error-url-invalid": {
-    "defaultMessage": "URL mestilah sah."
-  },
-  "files.zip-url-modal.error-url-required": {
-    "defaultMessage": "URL diperlukan."
-  },
-  "files.zip-url-modal.install-button": {
-    "defaultMessage": "Pasang"
-  },
-  "files.zip-url-modal.install-failed-title": {
-    "defaultMessage": "Pemasangan gagal"
-  },
-  "files.zip-url-modal.unknown-error": {
-    "defaultMessage": "Sebuah ralat yang tidak diketahui telah berlaku"
-  },
-  "files.zip-url-modal.zip-description": {
-    "defaultMessage": "Salin dan tampal URL muat turun terus fail .zip."
-  },
-  "files.zip-url-modal.zip-header": {
-    "defaultMessage": "Memuat naik kandungan .zip daripada URL"
   },
   "filter-bar.add": {
     "defaultMessage": "Tambah"

@@ -1010,27 +1010,6 @@
   "files.create-modal.placeholder-file": {
     "defaultMessage": "e.g. config.yml"
   },
-  "files.create-zip-modal.already-exists": {
-    "defaultMessage": "A file with this name already exists."
-  },
-  "files.create-zip-modal.check-failed": {
-    "defaultMessage": "Could not check whether this file already exists."
-  },
-  "files.create-zip-modal.create-button": {
-    "defaultMessage": "Create ZIP"
-  },
-  "files.create-zip-modal.header": {
-    "defaultMessage": "Create ZIP"
-  },
-  "files.create-zip-modal.invalid": {
-    "defaultMessage": "The archive name must be a single file name."
-  },
-  "files.create-zip-modal.name-label": {
-    "defaultMessage": "Archive name"
-  },
-  "files.create-zip-modal.required": {
-    "defaultMessage": "Enter an archive name."
-  },
   "files.delete-modal.deleting-name": {
     "defaultMessage": "Deleting \"{name}\""
   },
@@ -1139,9 +1118,6 @@
   "files.item-type.folders": {
     "defaultMessage": "folders"
   },
-  "files.layout.create-zip": {
-    "defaultMessage": "Create ZIP"
-  },
   "files.layout.dry-run-failed-text": {
     "defaultMessage": "Error running dry run"
   },
@@ -1208,17 +1184,11 @@
   "files.navbar.share-to-mclogs": {
     "defaultMessage": "Share to mclo.gs"
   },
-  "files.navbar.upload-from-zip-url": {
-    "defaultMessage": "Upload from .zip URL"
-  },
   "files.rename-modal.header": {
     "defaultMessage": "Rename {name}"
   },
   "files.rename-modal.new-name-label": {
     "defaultMessage": "New name"
-  },
-  "files.row.create-zip": {
-    "defaultMessage": "Create ZIP"
   },
   "files.row.parent-folder": {
     "defaultMessage": "Parent folder"
@@ -1258,30 +1228,6 @@
   },
   "files.validation.name-required": {
     "defaultMessage": "Name is required."
-  },
-  "files.zip-url-modal.backup-name": {
-    "defaultMessage": "Before .zip URL upload"
-  },
-  "files.zip-url-modal.error-url-invalid": {
-    "defaultMessage": "URL must be valid."
-  },
-  "files.zip-url-modal.error-url-required": {
-    "defaultMessage": "URL is required."
-  },
-  "files.zip-url-modal.install-button": {
-    "defaultMessage": "Install"
-  },
-  "files.zip-url-modal.install-failed-title": {
-    "defaultMessage": "Installation failed"
-  },
-  "files.zip-url-modal.unknown-error": {
-    "defaultMessage": "An unknown error occurred"
-  },
-  "files.zip-url-modal.zip-description": {
-    "defaultMessage": "Copy and paste the direct download URL of a .zip file."
-  },
-  "files.zip-url-modal.zip-header": {
-    "defaultMessage": "Uploading .zip contents from URL"
   },
   "filter-bar.add": {
     "defaultMessage": "Add"

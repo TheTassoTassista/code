@@ -25,7 +25,6 @@ export type ApiErrorData = {
 
 /**
  * Modrinth V1 error response format
- * Used by kyros + archon APIs
  */
 export type ModrinthErrorResponse = {
 	/**

@@ -29,16 +29,8 @@ function parseResponseBody(body: string): unknown {
  */
 export abstract class XHRUploadClient extends AbstractModrinthClient {
 	upload<T = void>(path: string, options: UploadRequestOptions): UploadHandle<T> {
-		let baseUrl: string
-		if (options.api === 'labrinth') {
-			baseUrl = this.resolveBaseUrl(this.config.labrinthBaseUrl!)
-		} else if (options.api === 'archon') {
-			baseUrl = this.resolveBaseUrl(this.config.archonBaseUrl!)
-		} else if (options.api === 'sharedinstances') {
-			baseUrl = this.resolveBaseUrl(this.config.sharedInstancesBaseUrl!)
-		} else {
-			baseUrl = options.api
-		}
+		const baseUrl =
+			options.api === 'labrinth' ? this.resolveBaseUrl(this.config.labrinthBaseUrl!) : options.api
 
 		const url = this.buildUrl(path, baseUrl, options.version)
 
@@ -73,7 +65,6 @@ export abstract class XHRUploadClient extends AbstractModrinthClient {
 						...options.headers,
 					},
 				}
-				this.attachArchonSentryCaptureHeader(mergedOptions)
 
 				const uploadContext = this.buildUploadContext(url, path, mergedOptions)
 				context = uploadContext

@@ -839,27 +839,6 @@
   "files.create-modal.placeholder-file": {
     "defaultMessage": "Bijv. config.yml"
   },
-  "files.create-zip-modal.already-exists": {
-    "defaultMessage": "Een bestand met deze naam bestaat al."
-  },
-  "files.create-zip-modal.check-failed": {
-    "defaultMessage": "Kon niet controleren of dit bestand al bestaat."
-  },
-  "files.create-zip-modal.create-button": {
-    "defaultMessage": "ZIP maken"
-  },
-  "files.create-zip-modal.header": {
-    "defaultMessage": "ZIP maken"
-  },
-  "files.create-zip-modal.invalid": {
-    "defaultMessage": "De archiefnaam moet een enkele bestandsnaam zijn."
-  },
-  "files.create-zip-modal.name-label": {
-    "defaultMessage": "Archief naam"
-  },
-  "files.create-zip-modal.required": {
-    "defaultMessage": "Voer een archief naam in."
-  },
   "files.delete-modal.deleting-name": {
     "defaultMessage": "“{name}” verwijderen"
   },
@@ -968,9 +947,6 @@
   "files.item-type.folders": {
     "defaultMessage": "mappen"
   },
-  "files.layout.create-zip": {
-    "defaultMessage": "ZIP maken"
-  },
   "files.layout.dry-run-failed-text": {
     "defaultMessage": "Fout bij uitvoeren van proefdraai"
   },
@@ -1034,14 +1010,8 @@
   "files.navbar.share-to-mclogs": {
     "defaultMessage": "Delen op mclo.gs"
   },
-  "files.navbar.upload-from-zip-url": {
-    "defaultMessage": "Uploaden via een .zip-URL"
-  },
   "files.rename-modal.new-name-label": {
     "defaultMessage": "Nieuwe naam"
-  },
-  "files.row.create-zip": {
-    "defaultMessage": "ZIP maken"
   },
   "files.row.parent-folder": {
     "defaultMessage": "Bovenliggende map"
@@ -1081,30 +1051,6 @@
   },
   "files.validation.name-required": {
     "defaultMessage": "De naam is verplicht."
-  },
-  "files.zip-url-modal.backup-name": {
-    "defaultMessage": "Voor .zip URL uploaden"
-  },
-  "files.zip-url-modal.error-url-invalid": {
-    "defaultMessage": "De URL moet geldig zijn."
-  },
-  "files.zip-url-modal.error-url-required": {
-    "defaultMessage": "Een URL is vereist."
-  },
-  "files.zip-url-modal.install-button": {
-    "defaultMessage": "Installeren"
-  },
-  "files.zip-url-modal.install-failed-title": {
-    "defaultMessage": "Het installeren is mislukt"
-  },
-  "files.zip-url-modal.unknown-error": {
-    "defaultMessage": "Er is een onbekende fout opgetreden"
-  },
-  "files.zip-url-modal.zip-description": {
-    "defaultMessage": "Kopieer en plak de directe downloadlink van een .zip-bestand."
-  },
-  "files.zip-url-modal.zip-header": {
-    "defaultMessage": "De inhoud van een .zip-bestand uploaden via een URL"
   },
   "filter-bar.add": {
     "defaultMessage": "Toevoegen"

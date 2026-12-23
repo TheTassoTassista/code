@@ -12,7 +12,6 @@ export * from './loading-state'
 export * from './modal-behavior'
 export * from './page-context'
 export * from './popup-notifications'
-export * from './project-page'
 export * from './route-scope'
 export * from './tags'
 export {

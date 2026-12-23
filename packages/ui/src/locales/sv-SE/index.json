@@ -779,27 +779,6 @@
   "files.create-modal.placeholder-file": {
     "defaultMessage": "t.ex. config.yml"
   },
-  "files.create-zip-modal.already-exists": {
-    "defaultMessage": "En fil med samma namn finns redan."
-  },
-  "files.create-zip-modal.check-failed": {
-    "defaultMessage": "Kunde inte kontrollera om den här filen redan finns."
-  },
-  "files.create-zip-modal.create-button": {
-    "defaultMessage": "Skapa ZIP"
-  },
-  "files.create-zip-modal.header": {
-    "defaultMessage": "Skapa ZIP"
-  },
-  "files.create-zip-modal.invalid": {
-    "defaultMessage": "Arkivnamnet måste vara ett ensamstående filnamn."
-  },
-  "files.create-zip-modal.name-label": {
-    "defaultMessage": "Arkivnamn"
-  },
-  "files.create-zip-modal.required": {
-    "defaultMessage": "Ange ett arkivnamn."
-  },
   "files.delete-modal.deleting-name": {
     "defaultMessage": "Raderar \"{name}\""
   },
@@ -908,9 +887,6 @@
   "files.item-type.folders": {
     "defaultMessage": "mappar"
   },
-  "files.layout.create-zip": {
-    "defaultMessage": "Skapa ZIP"
-  },
   "files.layout.dry-run-failed-text": {
     "defaultMessage": "Fel vid provkörning"
   },
@@ -971,17 +947,11 @@
   "files.navbar.share-to-mclogs": {
     "defaultMessage": "Dela till mclo.gs"
   },
-  "files.navbar.upload-from-zip-url": {
-    "defaultMessage": "Uppladdad från .zip-URL"
-  },
   "files.rename-modal.header": {
     "defaultMessage": "Byt namn på {name}"
   },
   "files.rename-modal.new-name-label": {
     "defaultMessage": "Nytt namn"
-  },
-  "files.row.create-zip": {
-    "defaultMessage": "Skapa ZIP"
   },
   "files.table-header.created": {
     "defaultMessage": "Skapad"
@@ -1018,27 +988,6 @@
   },
   "files.validation.name-required": {
     "defaultMessage": "Namn krävs."
-  },
-  "files.zip-url-modal.error-url-invalid": {
-    "defaultMessage": "URL måste vara giltig."
-  },
-  "files.zip-url-modal.error-url-required": {
-    "defaultMessage": "Länk krävs."
-  },
-  "files.zip-url-modal.install-button": {
-    "defaultMessage": "Installera"
-  },
-  "files.zip-url-modal.install-failed-title": {
-    "defaultMessage": "Installation misslyckades"
-  },
-  "files.zip-url-modal.unknown-error": {
-    "defaultMessage": "Ett okänt fel inträffade"
-  },
-  "files.zip-url-modal.zip-description": {
-    "defaultMessage": "Kopiera och klistra in nedladdnings-URL:en för .zip-filen."
-  },
-  "files.zip-url-modal.zip-header": {
-    "defaultMessage": "Laddar upp .zip-innehåll från URL"
   },
   "filter-bar.add": {
     "defaultMessage": "Lägg till"

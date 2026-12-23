@@ -785,27 +785,6 @@
   "files.validation.name-required": {
     "defaultMessage": "Numele este obligatoriu."
   },
-  "files.zip-url-modal.error-url-invalid": {
-    "defaultMessage": "URL trebuie sa fie valid."
-  },
-  "files.zip-url-modal.error-url-required": {
-    "defaultMessage": "URL este obligatoriu."
-  },
-  "files.zip-url-modal.install-button": {
-    "defaultMessage": "Instalează"
-  },
-  "files.zip-url-modal.install-failed-title": {
-    "defaultMessage": "Instalarea a eșuat"
-  },
-  "files.zip-url-modal.unknown-error": {
-    "defaultMessage": "A apărut o eroare neprevăzută"
-  },
-  "files.zip-url-modal.zip-description": {
-    "defaultMessage": "Copiază si lipește URL-ul descărcării directe al unui fișier .zip."
-  },
-  "files.zip-url-modal.zip-header": {
-    "defaultMessage": "Se postează conținuturile .zip din URL"
-  },
   "form.label.address-line": {
     "defaultMessage": "Adresă"
   },

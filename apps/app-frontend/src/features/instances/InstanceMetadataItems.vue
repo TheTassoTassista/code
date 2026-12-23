@@ -35,7 +35,6 @@ import {
 	formatLoaderLabel,
 	PageHeaderMetadataItem,
 	PageHeaderMetadataTimeItem,
-	type ServerLoader,
 	TagIcon,
 	useVIntl,
 } from '@modrinth/ui'
@@ -62,7 +61,7 @@ const messages = defineMessages({
 
 const { formatMessage } = useVIntl()
 
-const loaderDisplayName = computed(() => formatLoaderLabel(props.instance.loader) as ServerLoader)
+const loaderDisplayName = computed(() => formatLoaderLabel(props.instance.loader))
 const loaderLabel = computed(() =>
 	[loaderDisplayName.value, props.instance.game_version].filter(Boolean).join(' '),
 )

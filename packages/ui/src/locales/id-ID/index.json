@@ -611,9 +611,6 @@
   "files.navbar.share-to-mclogs": {
     "defaultMessage": "Bagikan ke mclo.gs"
   },
-  "files.navbar.upload-from-zip-url": {
-    "defaultMessage": "Unggah dari URL .zip"
-  },
   "files.rename-modal.header": {
     "defaultMessage": "Ganti nama {name}"
   },

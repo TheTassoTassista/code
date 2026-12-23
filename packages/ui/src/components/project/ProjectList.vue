@@ -53,7 +53,6 @@ import type { Labrinth } from '@modrinth/api-client'
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 
-import { PROJECT_DEP_MARKER_QUERY } from '#ui/providers'
 import {
 	getProjectCardAllTags,
 	getProjectCardTags,
@@ -94,14 +93,6 @@ function statusFor(project: Labrinth.Projects.v3.Project) {
 }
 
 function openModpackProject(projectId: string): void {
-	const path = `/project/${projectId}`
-	if (props.linkMode === 'app') {
-		void router.push(path)
-		return
-	}
-	void router.push({
-		path,
-		query: { ...PROJECT_DEP_MARKER_QUERY },
-	})
+	void router.push(`/project/${projectId}`)
 }
 </script>

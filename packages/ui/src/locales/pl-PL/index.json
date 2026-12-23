@@ -974,27 +974,6 @@
   "files.create-modal.placeholder-file": {
     "defaultMessage": "np. config.yml"
   },
-  "files.create-zip-modal.already-exists": {
-    "defaultMessage": "Plik o tej nazwie już istnieje."
-  },
-  "files.create-zip-modal.check-failed": {
-    "defaultMessage": "Nie można sprawdzić, czy ten plik już istnieje."
-  },
-  "files.create-zip-modal.create-button": {
-    "defaultMessage": "Utwórz ZIP"
-  },
-  "files.create-zip-modal.header": {
-    "defaultMessage": "Utwórz ZIP"
-  },
-  "files.create-zip-modal.invalid": {
-    "defaultMessage": "Nazwa archiwum musi być pojedynczą nazwą pliku."
-  },
-  "files.create-zip-modal.name-label": {
-    "defaultMessage": "Nazwa archiwum"
-  },
-  "files.create-zip-modal.required": {
-    "defaultMessage": "Wprowadź nazwę archiwum."
-  },
   "files.delete-modal.deleting-name": {
     "defaultMessage": "Usuwanie \"{name}\""
   },
@@ -1103,9 +1082,6 @@
   "files.item-type.folders": {
     "defaultMessage": "foldery"
   },
-  "files.layout.create-zip": {
-    "defaultMessage": "Utwórz ZIP"
-  },
   "files.layout.dry-run-failed-text": {
     "defaultMessage": "Wystąpił błąd podczas przebiegu próbnego"
   },
@@ -1172,17 +1148,11 @@
   "files.navbar.share-to-mclogs": {
     "defaultMessage": "Prześlij do mclo.gs"
   },
-  "files.navbar.upload-from-zip-url": {
-    "defaultMessage": "Prześlij z adresu URL .zip"
-  },
   "files.rename-modal.header": {
     "defaultMessage": "Zmień nazwę {name}"
   },
   "files.rename-modal.new-name-label": {
     "defaultMessage": "Nowa nazwa"
-  },
-  "files.row.create-zip": {
-    "defaultMessage": "Utwórz ZIP"
   },
   "files.row.parent-folder": {
     "defaultMessage": "Folder nadrzędny"
@@ -1222,30 +1192,6 @@
   },
   "files.validation.name-required": {
     "defaultMessage": "Nazwa jest wymagana."
-  },
-  "files.zip-url-modal.backup-name": {
-    "defaultMessage": "Przed przesłaniem adresu URL .zip"
-  },
-  "files.zip-url-modal.error-url-invalid": {
-    "defaultMessage": "Adres URL musi być prawidłowy."
-  },
-  "files.zip-url-modal.error-url-required": {
-    "defaultMessage": "Adres URL jest wymagany."
-  },
-  "files.zip-url-modal.install-button": {
-    "defaultMessage": "Zainstaluj"
-  },
-  "files.zip-url-modal.install-failed-title": {
-    "defaultMessage": "Instalacja nie powiodła się"
-  },
-  "files.zip-url-modal.unknown-error": {
-    "defaultMessage": "Wystąpił nieoczekiwany błąd"
-  },
-  "files.zip-url-modal.zip-description": {
-    "defaultMessage": "Kopiuj i wklej adres URL do bezpośredniego pobrania pliku .zip."
-  },
-  "files.zip-url-modal.zip-header": {
-    "defaultMessage": "Przesyłanie danych z pliku .zip pod adresem URL"
   },
   "filter-bar.add": {
     "defaultMessage": "Dodaj"

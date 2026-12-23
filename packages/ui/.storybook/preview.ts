@@ -205,10 +205,12 @@ const StorybookProvider = defineComponent({
 
 		const gameVersions = ref<Labrinth.Tags.v2.GameVersion[]>([])
 		const loaders = ref<Labrinth.Tags.v2.Loader[]>([])
-		modrinthClient.labrinth.state.build().then((state) => {
-			gameVersions.value = state.gameVersions
-			loaders.value = state.loaders
-		})
+		modrinthClient
+			.request<Labrinth.Tags.v2.GameVersion[]>('/tag/game_version', { api: 'labrinth', version: 2 })
+			.then((value) => (gameVersions.value = value))
+		modrinthClient
+			.request<Labrinth.Tags.v2.Loader[]>('/tag/loader', { api: 'labrinth', version: 2 })
+			.then((value) => (loaders.value = value))
 		provideTags({ gameVersions, loaders })
 
 		provideFilePicker({

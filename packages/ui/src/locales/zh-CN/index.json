@@ -839,27 +839,6 @@
   "files.create-modal.placeholder-file": {
     "defaultMessage": "如：config.yml"
   },
-  "files.create-zip-modal.already-exists": {
-    "defaultMessage": "同名文件已存在。"
-  },
-  "files.create-zip-modal.check-failed": {
-    "defaultMessage": "无法检查此文件是否已存在。"
-  },
-  "files.create-zip-modal.create-button": {
-    "defaultMessage": "创建 ZIP"
-  },
-  "files.create-zip-modal.header": {
-    "defaultMessage": "创建 ZIP"
-  },
-  "files.create-zip-modal.invalid": {
-    "defaultMessage": "文件名只能有一个。"
-  },
-  "files.create-zip-modal.name-label": {
-    "defaultMessage": "文件名"
-  },
-  "files.create-zip-modal.required": {
-    "defaultMessage": "输入文件名。"
-  },
   "files.delete-modal.deleting-name": {
     "defaultMessage": "正在删除“{name}”"
   },
@@ -968,9 +947,6 @@
   "files.item-type.folders": {
     "defaultMessage": "文件夹"
   },
-  "files.layout.create-zip": {
-    "defaultMessage": "创建 ZIP"
-  },
   "files.layout.dry-run-failed-text": {
     "defaultMessage": "执行模拟运行时出错"
   },
@@ -1034,17 +1010,11 @@
   "files.navbar.share-to-mclogs": {
     "defaultMessage": "分享到 mclo.gs"
   },
-  "files.navbar.upload-from-zip-url": {
-    "defaultMessage": "通过 .zip 链接导入"
-  },
   "files.rename-modal.header": {
     "defaultMessage": "重命名 {name}"
   },
   "files.rename-modal.new-name-label": {
     "defaultMessage": "新名称"
-  },
-  "files.row.create-zip": {
-    "defaultMessage": "创建ZIP"
   },
   "files.row.parent-folder": {
     "defaultMessage": "父文件夹"
@@ -1084,30 +1054,6 @@
   },
   "files.validation.name-required": {
     "defaultMessage": "名称为必填项。"
-  },
-  "files.zip-url-modal.backup-name": {
-    "defaultMessage": "在 .zip 文件 URL 上传前"
-  },
-  "files.zip-url-modal.error-url-invalid": {
-    "defaultMessage": "链接必须是有效的。"
-  },
-  "files.zip-url-modal.error-url-required": {
-    "defaultMessage": "链接是必填项。"
-  },
-  "files.zip-url-modal.install-button": {
-    "defaultMessage": "安装"
-  },
-  "files.zip-url-modal.install-failed-title": {
-    "defaultMessage": "安装失败"
-  },
-  "files.zip-url-modal.unknown-error": {
-    "defaultMessage": "发生未知错误"
-  },
-  "files.zip-url-modal.zip-description": {
-    "defaultMessage": "复制并粘贴 .zip 文件的直链下载链接。"
-  },
-  "files.zip-url-modal.zip-header": {
-    "defaultMessage": "正在用链接上传 .zip 内容"
   },
   "filter-bar.add": {
     "defaultMessage": "添加"

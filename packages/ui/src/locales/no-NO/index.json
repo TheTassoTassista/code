@@ -380,9 +380,6 @@
   "files.move-modal.current-location": {
     "defaultMessage": "Nåværende plassering"
   },
-  "files.navbar.upload-from-zip-url": {
-    "defaultMessage": "Last opp fra .zip URL"
-  },
   "files.table-header.created": {
     "defaultMessage": "Oppretta"
   },
@@ -394,9 +391,6 @@
   },
   "files.table-header.size": {
     "defaultMessage": "Størrelse"
-  },
-  "files.zip-url-modal.install-button": {
-    "defaultMessage": "Installer"
   },
   "form.label.address-line": {
     "defaultMessage": "Adresse"
