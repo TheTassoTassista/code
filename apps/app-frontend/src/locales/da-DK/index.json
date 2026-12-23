@@ -851,9 +851,6 @@
   "instance.worlds.world_in_use": {
     "message": "Verden er i brug"
   },
-  "minecraft-account.add-account": {
-    "message": "Tilføj konto"
-  },
   "minecraft-account.label": {
     "message": "Minecraft konto"
   },
@@ -866,26 +863,11 @@
   "minecraft-account.select-account": {
     "message": "Vælg konto"
   },
-  "minecraft-account.sign-in": {
-    "message": "Log ind på Minecraft"
-  },
-  "minecraft-required.description-header": {
-    "message": "Log ind med en Microsoft konto"
-  },
   "minecraft-required.dont-have-account": {
     "message": "Har du ikke en konto?"
   },
   "minecraft-required.get-minecraft": {
     "message": "Få Minecraft"
-  },
-  "minecraft-required.get-support": {
-    "message": "Få hjælp"
-  },
-  "minecraft-required.header": {
-    "message": "Minecraft påkrævet"
-  },
-  "minecraft-required.sign-in": {
-    "message": "Log ind på Microsoft"
   },
   "search.filter.locked.instance": {
     "message": "Givet af instanceen"

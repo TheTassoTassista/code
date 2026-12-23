@@ -5,6 +5,10 @@
  */
 import { invoke } from '@tauri-apps/api/core'
 
+/**
+ * @typedef {{ account_type: 'microsoft' | 'offline', profile: { id: string, name: string } }} MinecraftCredential
+ */
+
 // Example function:
 // User goes to auth_url to complete flow, and when completed, authenticate_await_completion() returns the credentials
 // export async function authenticate() {
@@ -36,7 +40,7 @@ export async function login() {
 /**
  * Creates an account that plays under a nickname without signing in, and selects it.
  * @param {string} name
- * @returns {Promise<Credential>}
+ * @returns {Promise<MinecraftCredential>}
  */
 export async function create_offline_account(name) {
 	return await invoke('plugin:auth|create_offline_account', { name })
@@ -68,7 +72,7 @@ export async function remove_user(user) {
 
 /**
  * Returns a list of users
- * @returns {Promise<Credential[]>}
+ * @returns {Promise<MinecraftCredential[]>}
  */
 export async function users() {
 	return await invoke('plugin:auth|get_users')

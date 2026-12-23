@@ -3785,9 +3785,6 @@
   "instance.worlds.world_in_use": {
     "message": "El mundo ya está en uso"
   },
-  "minecraft-account.add-account": {
-    "message": "Añadir cuenta"
-  },
   "minecraft-account.label": {
     "message": "Cuenta de Minecraft"
   },
@@ -3800,29 +3797,11 @@
   "minecraft-account.select-account": {
     "message": "Seleccionar cuenta"
   },
-  "minecraft-account.sign-in": {
-    "message": "Inicia sesión en Minecraft"
-  },
-  "minecraft-required.description": {
-    "message": "Necesitas una cuenta de Microsoft con Minecraft comprado para poder iniciar el juego."
-  },
-  "minecraft-required.description-header": {
-    "message": "Inicia sesión en Microsoft"
-  },
   "minecraft-required.dont-have-account": {
     "message": "¿No tienes una cuenta?"
   },
   "minecraft-required.get-minecraft": {
     "message": "Compra Minecraft"
-  },
-  "minecraft-required.get-support": {
-    "message": "Conseguir soporte"
-  },
-  "minecraft-required.header": {
-    "message": "Minecraft requerido"
-  },
-  "minecraft-required.sign-in": {
-    "message": "Inicia sesión en Microsoft"
   },
   "onboarding-checklist.create-instance": {
     "message": "Crear una primera instancia"

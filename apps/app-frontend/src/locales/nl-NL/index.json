@@ -3473,9 +3473,6 @@
   "instance.worlds.world_in_use": {
     "message": "Wereld wordt gebruikt"
   },
-  "minecraft-account.add-account": {
-    "message": "Voeg account toe"
-  },
   "minecraft-account.label": {
     "message": "Minecraft account"
   },
@@ -3488,29 +3485,11 @@
   "minecraft-account.select-account": {
     "message": "Selecteer account"
   },
-  "minecraft-account.sign-in": {
-    "message": "Meld je aan bij Minecraft"
-  },
-  "minecraft-required.description": {
-    "message": "Je hebt een Microsoft-account nodig waarop Minecraft is geregistreerd voordat je het spel kunt starten en spelen."
-  },
-  "minecraft-required.description-header": {
-    "message": "Meld je aan bij een Microsoft-account"
-  },
   "minecraft-required.dont-have-account": {
     "message": "Heb je nog geen account?"
   },
   "minecraft-required.get-minecraft": {
     "message": "Minecraft kopen"
-  },
-  "minecraft-required.get-support": {
-    "message": "Hulp krijgen"
-  },
-  "minecraft-required.header": {
-    "message": "Minecraft vereist"
-  },
-  "minecraft-required.sign-in": {
-    "message": "Aanmelden bij Microsoft"
   },
   "onboarding-checklist.create-instance": {
     "message": "Nieuwe instantie aanmaken"

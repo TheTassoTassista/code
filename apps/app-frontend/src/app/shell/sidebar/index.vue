@@ -3,6 +3,7 @@ import { defineMessages, useScrollIndicator, useVIntl } from '@modrinth/ui'
 import { OverlayScrollbars } from 'overlayscrollbars'
 import { computed, onMounted, onScopeDispose, ref } from 'vue'
 
+import { useError } from '@/composables/use-error.js'
 import { useTheme } from '@/composables/use-theme'
 import AccountsCard from '@/features/minecraft-accounts/accounts-card.vue'
 import type { MinecraftAccountsActions } from '@/features/minecraft-accounts/context'
@@ -19,6 +20,7 @@ const emit = defineEmits<{
 
 const { formatMessage } = useVIntl()
 const appTheme = useTheme()
+const error = useError()
 const { hasLoggedIntoMinecraft } = injectOnboardingChecklist()
 const accounts = ref<InstanceType<typeof AccountsCard> | null>(null)
 const scrollContainer = ref<HTMLElement | null>(null)
@@ -45,7 +47,7 @@ const minecraftAccounts = computed<MinecraftAccountsActions | null>(() => {
 		refreshValues: card.refreshValues,
 		setEquippedSkin: card.setEquippedSkin,
 		setLoginDisabled: card.setLoginDisabled,
-		login: card.login,
+		useOfflineNickname: card.useOfflineNickname,
 	}
 })
 
@@ -82,7 +84,7 @@ const messages = defineMessages({
 			>
 				<OnboardingChecklist
 					@create-instance="emit('create-instance')"
-					@login-minecraft="accounts?.login()"
+					@login-minecraft="error.minecraftRequiredModal?.show()"
 				/>
 				<div id="sidebar-teleport-target" class="sidebar-teleport-content empty:hidden"></div>
 				<div

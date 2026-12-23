@@ -3566,9 +3566,6 @@
   "instance.worlds.world_in_use": {
     "message": "У цьому світі грають"
   },
-  "minecraft-account.add-account": {
-    "message": "Додати обліковий запис"
-  },
   "minecraft-account.label": {
     "message": "Обліковий запис Minecraft"
   },
@@ -3581,29 +3578,11 @@
   "minecraft-account.select-account": {
     "message": "Вибрати обліковий запис"
   },
-  "minecraft-account.sign-in": {
-    "message": "Увійти в Minecraft"
-  },
-  "minecraft-required.description": {
-    "message": "Ви повинні мати обліковий запис Microsoft із придбаним Minecraft, перш ніж запускати ігри."
-  },
-  "minecraft-required.description-header": {
-    "message": "Увійти в обліковий запис Microsoft"
-  },
   "minecraft-required.dont-have-account": {
     "message": "Не маєте облікового запису?"
   },
   "minecraft-required.get-minecraft": {
     "message": "Отримати Minecraft"
-  },
-  "minecraft-required.get-support": {
-    "message": "Отримати допомогу"
-  },
-  "minecraft-required.header": {
-    "message": "Потрібний Minecraft"
-  },
-  "minecraft-required.sign-in": {
-    "message": "Увійти в Microsoft"
   },
   "onboarding-checklist.create-instance": {
     "message": "Створити перший примірник"

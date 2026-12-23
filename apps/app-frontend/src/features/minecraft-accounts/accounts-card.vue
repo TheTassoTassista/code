@@ -4,10 +4,14 @@
 		class="card-surface flex flex-col gap-3 bg-button-bg border-surface-5 rounded-xl p-3 shadow-none"
 	>
 		<span>{{ formatMessage(messages.notSignedIn) }}</span>
-		<Button type="colored" color="brand" :disabled="loginDisabled" @click="login()">
-			<LogInIcon v-if="!loginDisabled" />
+		<Button :disabled="loginDisabled" @click="login()">
+			<WindowsIcon v-if="!loginDisabled" />
 			<SpinnerIcon v-else class="animate-spin" />
-			{{ formatMessage(messages.signInToMinecraft) }}
+			{{ formatMessage(accountChoiceMessages.signInWithMicrosoft) }}
+		</Button>
+		<Button :disabled="loginDisabled" @click="useOfflineNickname()">
+			<UserIcon />
+			{{ formatMessage(accountChoiceMessages.useOfflineNickname) }}
 		</Button>
 	</div>
 	<TeleportOverflowMenu
@@ -22,13 +26,17 @@
 		@open="open = true"
 		@close="open = false"
 	>
-		<Avatar size="36px" :src="selectedAccount ? avatarUrl : STEVE_HEAD" />
+		<Avatar size="36px" :src="avatarUrl" />
 		<span class="flex w-full min-w-0 flex-col items-start">
 			<span class="w-full truncate text-left text-contrast">{{
 				selectedAccount ? selectedAccount.profile.name : formatMessage(messages.selectAccount)
 			}}</span>
 			<span class="text-xs font-normal text-secondary">{{
-				formatMessage(messages.minecraftAccount)
+				formatMessage(
+					selectedAccount && isOffline(selectedAccount)
+						? messages.offlineAccount
+						: messages.minecraftAccount,
+				)
 			}}</span>
 		</span>
 		<ChevronDownIcon
@@ -39,12 +47,16 @@
 		<template v-for="account in accounts" :key="account.profile.id" #[accountOptionId(account)]>
 			<Avatar :src="getAccountAvatarUrl(account)" size="24px" />
 			<span class="truncate">{{ account.profile.name }}</span>
+			<span v-if="isOffline(account)" class="shrink-0 text-xs font-normal text-secondary">
+				{{ formatMessage(messages.offline) }}
+			</span>
 		</template>
 	</TeleportOverflowMenu>
+	<OfflineAccountModal ref="offlineAccountModal" @created="onOfflineAccountCreated" />
 </template>
 
 <script setup lang="ts">
-import { ChevronDownIcon, LogInIcon, PlusIcon, SpinnerIcon, XIcon } from '@modrinth/assets'
+import { ChevronDownIcon, SpinnerIcon, UserIcon, WindowsIcon, XIcon } from '@modrinth/assets'
 import {
 	Avatar,
 	Button,
@@ -58,11 +70,13 @@ import {
 import type { Ref } from 'vue'
 import { computed, onUnmounted, ref } from 'vue'
 
+import steveHead from '@/assets/skins/steve-head.png'
 import { useAppEvent } from '@/composables/use-app-event'
 import { handleSevereError } from '@/composables/use-error.js'
 import {
 	get_default_user,
 	login as login_flow,
+	type MinecraftCredential,
 	remove_user,
 	set_default_user,
 	users,
@@ -71,6 +85,9 @@ import type { Skin } from '@/helpers/skins'
 import { get_available_skins } from '@/helpers/skins'
 import { renderSkinHead } from '@/platform/app-lib/skins/commands'
 
+import { accountChoiceMessages } from './messages'
+import OfflineAccountModal from './offline-account-modal.vue'
+
 const { formatMessage } = useVIntl()
 const { handleError } = injectNotificationManager()
 
@@ -78,17 +95,9 @@ const emit = defineEmits<{
 	change: []
 }>()
 
-type MinecraftCredential = {
-	profile: {
-		id: string
-		name: string
-	}
-}
-
-const STEVE_HEAD = 'https://launcher-files.modrinth.com/assets/steve_head.png'
-
 const accounts: Ref<MinecraftCredential[]> = ref([])
 const open = ref(false)
+const offlineAccountModal = ref<InstanceType<typeof OfflineAccountModal>>()
 
 const loginDisabled = ref(false)
 const defaultUser = ref<string | undefined>()
@@ -157,7 +166,7 @@ defineExpose({
 	refreshValues,
 	setEquippedSkin,
 	setLoginDisabled,
-	login,
+	useOfflineNickname,
 	loginDisabled,
 })
 
@@ -169,6 +178,7 @@ const selectedAccount = computed(() =>
 )
 
 const avatarUrl = computed(() => {
+	if (!selectedAccount.value || isOffline(selectedAccount.value)) return steveHead
 	if (equippedSkin.value?.texture_key) {
 		const cachedUrl = equippedHeadUrl.value
 		if (cachedUrl) {
@@ -176,11 +186,12 @@ const avatarUrl = computed(() => {
 		}
 		return `https://mc-heads.net/avatar/${equippedSkin.value.texture_key}/128`
 	}
-	if (selectedAccount.value?.profile?.id) {
-		return `https://mc-heads.net/avatar/${selectedAccount.value.profile.id}/128`
-	}
-	return STEVE_HEAD
+	return `https://mc-heads.net/avatar/${selectedAccount.value.profile.id}/128`
 })
+
+function isOffline(account: MinecraftCredential) {
+	return account.account_type === 'offline'
+}
 
 function isSelected(account: MinecraftCredential) {
 	return selectedAccount.value?.profile.id === account.profile.id
@@ -207,15 +218,23 @@ const menuOptions = computed<ButtonMenuOption[]>(() => [
 	})),
 	{ type: 'divider' },
 	{
-		id: 'add-account',
-		label: formatMessage(messages.addAccount),
-		icon: PlusIcon,
+		id: 'add-microsoft-account',
+		label: formatMessage(accountChoiceMessages.signInWithMicrosoft),
+		icon: WindowsIcon,
 		disabled: loginDisabled.value,
 		action: () => void login(),
+	},
+	{
+		id: 'add-offline-account',
+		label: formatMessage(accountChoiceMessages.useOfflineNickname),
+		icon: UserIcon,
+		disabled: loginDisabled.value,
+		action: useOfflineNickname,
 	},
 ])
 
 function getAccountAvatarUrl(account: MinecraftCredential) {
+	if (isOffline(account)) return steveHead
 	if (
 		account.profile.id === selectedAccount.value?.profile?.id &&
 		equippedSkin.value?.texture_key
@@ -246,6 +265,15 @@ async function login() {
 	loginDisabled.value = false
 }
 
+function useOfflineNickname() {
+	offlineAccountModal.value?.show()
+}
+
+async function onOfflineAccountCreated() {
+	await refreshValues()
+	emit('change')
+}
+
 async function logout(id: string) {
 	await remove_user(id).catch(handleError)
 	await refreshValues()
@@ -267,10 +295,6 @@ const messages = defineMessages({
 		id: 'minecraft-account.not-signed-in',
 		defaultMessage: 'Not signed in',
 	},
-	addAccount: {
-		id: 'minecraft-account.add-account',
-		defaultMessage: 'Add account',
-	},
 	removeAccount: {
 		id: 'minecraft-account.remove-account',
 		defaultMessage: 'Remove account',
@@ -283,9 +307,13 @@ const messages = defineMessages({
 		id: 'minecraft-account.label',
 		defaultMessage: 'Minecraft account',
 	},
-	signInToMinecraft: {
-		id: 'minecraft-account.sign-in',
-		defaultMessage: 'Sign in to Minecraft',
+	offline: {
+		id: 'minecraft-account.offline.label',
+		defaultMessage: 'Offline',
+	},
+	offlineAccount: {
+		id: 'minecraft-account.offline.account',
+		defaultMessage: 'Offline account',
 	},
 })
 </script>

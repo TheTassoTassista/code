@@ -3,6 +3,7 @@ import { reactive } from 'vue'
 const errorState = reactive({
 	errorModal: null,
 	minecraftAuthErrorModal: null,
+	/** @type {{ show: () => void } | null} */
 	minecraftRequiredModal: null,
 	setErrorModal(ref) {
 		this.errorModal = ref

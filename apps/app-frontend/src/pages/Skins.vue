@@ -38,7 +38,13 @@ import { useAppSettings } from '@/composables/use-app-settings.ts'
 import { handleSevereError } from '@/composables/use-error.js'
 import { injectMinecraftAccounts } from '@/features/minecraft-accounts/context'
 import { deleteLegacySkinPreviewStorage } from '@/features/skins/legacy-preview-storage'
-import { check_reachable, get_default_user, login as login_flow, users } from '@/helpers/auth'
+import {
+	check_reachable,
+	get_default_user,
+	login as login_flow,
+	type MinecraftCredential,
+	users,
+} from '@/helpers/auth'
 import type { Cape, Skin, SkinTextureUrl } from '@/helpers/skins.ts'
 import {
 	equip_skin,
@@ -196,6 +202,15 @@ const messages = defineMessages({
 		id: 'app.skins.demo.description',
 		defaultMessage: 'Sign in to your Minecraft account to save and apply skins!',
 	},
+	offlineTitle: {
+		id: 'app.skins.offline-account.title',
+		defaultMessage: 'Skins need a Microsoft account',
+	},
+	offlineDescription: {
+		id: 'app.skins.offline-account.description',
+		defaultMessage:
+			'You are using an offline nickname, so you can preview skins but not save or apply them.',
+	},
 	signInButton: {
 		id: 'app.skins.sign-in.button',
 		defaultMessage: 'Sign in to Microsoft',
@@ -224,7 +239,7 @@ const capes = ref<Cape[]>([])
 const offline = ref(!navigator.onLine)
 
 const minecraftAccounts = injectMinecraftAccounts()
-const currentUser = ref(undefined)
+const currentUser = ref<MinecraftCredential>()
 const currentUserId = ref<string | undefined>(undefined)
 
 const username = computed(() => currentUser.value?.profile?.name ?? undefined)
@@ -329,9 +344,11 @@ const skinTexture = computedAsync(async () => {
 const capeTexture = computed(() => currentCape.value?.texture)
 const skinVariant = computed(() => selectedSkin.value?.variant)
 const skinNametag = computed(() => (appSettings.hideNametagSkinsPage ? undefined : username.value))
+const isOfflineAccount = computed(() => currentUser.value?.account_type === 'offline')
+const isDemo = computed(() => !currentUser.value || isOfflineAccount.value)
 const isSkinManagementReadOnly = computed(
 	() =>
-		!!currentUser.value &&
+		!isDemo.value &&
 		(offline.value || (authServerQuery.isError.value && !authServerQuery.isLoading.value)),
 )
 const hasPendingSkinChange = computed(
@@ -728,7 +745,7 @@ function schedulePendingSkinRefresh() {
 async function applySelectedSkin() {
 	const skinToApply = selectedSkin.value
 	if (
-		!currentUser.value ||
+		isDemo.value ||
 		!skinToApply ||
 		!hasPendingSkinChange.value ||
 		isApplyingSkin.value ||
@@ -919,7 +936,7 @@ await loadSkins()
 	<EditSkinModal
 		ref="editSkinModal"
 		:capes="capes"
-		:demo="!currentUser"
+		:demo="isDemo"
 		@saved="onSkinSaved"
 		@deleted="() => loadSkins()"
 	/>
@@ -988,7 +1005,7 @@ await loadSkins()
 								</Button>
 								<Button
 									v-tooltip="
-										!currentUser
+										isDemo
 											? formatMessage(messages.demoApplyTooltip)
 											: selectedSkinHasEarsFeatures
 												? formatMessage(messages.applyButton)
@@ -998,7 +1015,7 @@ await loadSkins()
 									color="brand"
 									size="lg"
 									class="skin-preview-action-button"
-									:disabled="!currentUser || isApplyingSkin || isSkinManagementReadOnly"
+									:disabled="isDemo || isApplyingSkin || isSkinManagementReadOnly"
 									:aria-label="formatMessage(messages.applyButton)"
 									@click="applySelectedSkin"
 								>
@@ -1146,7 +1163,7 @@ await loadSkins()
 			</div>
 		</div>
 
-		<div v-if="!currentUser" class="sticky bottom-6 z-20 col-span-full">
+		<div v-if="isDemo" class="sticky bottom-6 z-20 col-span-full">
 			<div
 				class="card-surface mx-auto flex w-full max-w-5xl items-center justify-between gap-3 rounded-[20px] border-surface-5 p-4"
 			>
@@ -1154,10 +1171,14 @@ await loadSkins()
 					<InfoIcon class="size-6 shrink-0 text-blue" />
 					<div class="flex min-w-0 flex-col gap-1">
 						<p class="m-0 text-lg font-semibold leading-6 text-contrast">
-							{{ formatMessage(messages.demoTitle) }}
+							{{ formatMessage(isOfflineAccount ? messages.offlineTitle : messages.demoTitle) }}
 						</p>
 						<p class="m-0 text-base leading-6 text-primary">
-							{{ formatMessage(messages.demoDescription) }}
+							{{
+								formatMessage(
+									isOfflineAccount ? messages.offlineDescription : messages.demoDescription,
+								)
+							}}
 						</p>
 					</div>
 				</div>
