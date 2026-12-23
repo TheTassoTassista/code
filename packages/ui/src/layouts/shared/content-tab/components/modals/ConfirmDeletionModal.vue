@@ -81,14 +81,12 @@ const props = withDefaults(
 		itemType: string
 		warning?: ContentActionWarning | null
 		variant?: 'instance' | 'server'
-		backupTip?: string
 		actionDisabled?: boolean
 		actionDisabledTooltip?: string
 	}>(),
 	{
 		warning: null,
 		variant: 'instance',
-		backupTip: undefined,
 		actionDisabled: false,
 		actionDisabledTooltip: undefined,
 	},

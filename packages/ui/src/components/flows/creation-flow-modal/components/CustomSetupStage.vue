@@ -176,6 +176,7 @@ import { computed, onMounted, ref, watch } from 'vue'
 
 import { useDebugLogger } from '#ui/composables/debug-logger'
 import { formatProjectTypeSentence, getProjectTypeTitleMessage } from '#ui/utils/common-messages'
+import { formatLoaderLabel } from '#ui/utils/loaders'
 
 import { injectFilePicker, injectTags } from '../../../../providers'
 import Avatar from '../../../base/Avatar.vue'
@@ -188,7 +189,6 @@ import InstanceIconPicker from '../../../base/InstanceIconPicker.vue'
 import SegmentedControl from '../../../base/tabs/SegmentedControl.vue'
 import type { LoaderVersionEntry, LoaderVersionType } from '../creation-flow-context'
 import { injectCreationFlowContext } from '../creation-flow-context'
-import { formatLoaderLabel } from '#ui/utils/loaders'
 
 const debug = useDebugLogger('CustomSetupStage')
 const ctx = injectCreationFlowContext()

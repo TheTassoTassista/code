@@ -61,7 +61,6 @@ const selectionText = computed(
 )
 const clearLabel = computed(() => formatMessage(commonMessages.clearButton))
 
-const barEl = ref<HTMLElement | null>(null)
 const toolbarEl = ref<HTMLElement | null>(null)
 const compact = ref(false)
 const attentionRequested = ref(false)
@@ -192,7 +191,6 @@ defineOptions({
 			<div
 				v-if="shown"
 				v-bind="$attrs"
-				ref="barEl"
 				class="floating-action-bar drop-shadow-2xl"
 				:class="
 					inline ? 'floating-action-bar--inline z-10' : 'pointer-events-none fixed bottom-0 p-4'

@@ -55,7 +55,6 @@ export interface ContentManagerContext {
 
 	permissions: (item: ContentItem) => ContentPermissions
 	canAdd: Readonly<Ref<boolean>>
-	addDeniedReason?: string
 	warn?: (action: 'remove' | 'disable', items: ContentItem[]) => ContentActionWarning | null
 	confirm?: (
 		action: 'enable' | 'disable' | 'remove',
@@ -92,7 +91,6 @@ export interface ContentManagerContext {
 	persistKey?: string
 
 	searchQueryParam?: string
-	showSharedContentFilter?: Readonly<Ref<boolean>>
 	disableWhileMutating?: boolean
 }
 

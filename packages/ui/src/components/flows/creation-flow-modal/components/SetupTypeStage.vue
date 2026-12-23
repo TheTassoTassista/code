@@ -28,9 +28,7 @@
 					<span>
 						{{
 							formatMessage(
-								isModpackOption(item.value)
-									? messages.installModpack
-									: messages.createInstance,
+								isModpackOption(item.value) ? messages.installModpack : messages.createInstance,
 							)
 						}}
 					</span>

@@ -26,11 +26,7 @@
 					@bulk:enable="(items) => setEnabled(items, true)"
 					@bulk:disable="(items) => setEnabled(items, false)"
 				/>
-				<ExportModal
-					v-if="installedItems.length > 0"
-					ref="exportModal"
-					:instance="instance"
-				/>
+				<ExportModal v-if="installedItems.length > 0" ref="exportModal" :instance="instance" />
 			</template>
 		</ContentPageLayout>
 	</ReadyTransition>

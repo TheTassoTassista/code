@@ -4,11 +4,7 @@ import { computed, type ComputedRef, nextTick, type Ref, ref, type ShallowRef, w
 import type { ComponentExposed } from 'vue-component-type-helpers'
 
 import { useDebugLogger } from '#ui/composables/debug-logger'
-import {
-	defineMessages,
-	useVIntl,
-	type VIntlFormatters,
-} from '#ui/composables/i18n'
+import { defineMessages, useVIntl, type VIntlFormatters } from '#ui/composables/i18n'
 import { formatLoaderLabel } from '#ui/utils/loaders'
 
 import { createContext, injectModrinthClient, injectNotificationManager } from '../../../providers'

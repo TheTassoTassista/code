@@ -1,9 +1,4 @@
-import {
-	defineMessages,
-	injectNotificationManager,
-	useFormatBytes,
-	useVIntl,
-} from '@modrinth/ui'
+import { defineMessages, injectNotificationManager, useFormatBytes, useVIntl } from '@modrinth/ui'
 import { convertFileSrc } from '@tauri-apps/api/core'
 import { computed, onMounted, onScopeDispose, ref, watch } from 'vue'
 
@@ -158,10 +153,7 @@ export function useDownloadManager() {
 	const debugExportRows = computed(() =>
 		[...debugInfoExports.value.values()].map(buildDebugExportRow),
 	)
-	const allRows = computed(() => [
-		...rows.value,
-		...debugExportRows.value,
-	])
+	const allRows = computed(() => [...rows.value, ...debugExportRows.value])
 
 	const activeJobs = computed(() =>
 		allRows.value

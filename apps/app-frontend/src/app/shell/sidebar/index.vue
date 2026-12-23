@@ -84,10 +84,7 @@ const messages = defineMessages({
 					@create-instance="emit('create-instance')"
 					@login-minecraft="accounts?.login()"
 				/>
-				<div
-					id="sidebar-teleport-target"
-					class="sidebar-teleport-content empty:hidden"
-				></div>
+				<div id="sidebar-teleport-target" class="sidebar-teleport-content empty:hidden"></div>
 				<div
 					class="sidebar-default-content hidden flex-col pb-2 pt-1"
 					:class="{ 'sidebar-enabled': visible }"

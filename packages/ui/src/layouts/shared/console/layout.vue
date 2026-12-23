@@ -455,7 +455,6 @@ async function handleShare() {
 </script>
 
 <style>
-
 .modrinth-console-fullscreen-active .loading-indicator-container,
 .modrinth-console-fullscreen-active .app-contents::before {
 	z-index: 14 !important;

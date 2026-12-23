@@ -7,7 +7,7 @@ use crate::state::content_store::{
     StoredFileStatus, validate_digest,
 };
 use crate::util::content_hash::{hash_file, temporary_file};
-use crate::util::fetch::{self, DownloadMeta, FetchProgressFn, FetchSemaphore};
+use crate::util::fetch::{self, FetchProgressFn, FetchSemaphore};
 use anyhow::{Context, bail};
 use sha2::{Digest, Sha512};
 use std::path::Path;
@@ -19,7 +19,6 @@ impl ContentStore {
         mirrors: &[&str],
         sha512: Option<&str>,
         size: Option<u64>,
-        download_meta: Option<&DownloadMeta>,
         semaphore: &FetchSemaphore,
         progress: Option<&mut FetchProgressFn<'_>>,
     ) -> crate::Result<GetFileResult> {
@@ -40,7 +39,6 @@ impl ContentStore {
             &self.staging,
             &self.pool,
             mirrors,
-            download_meta,
             semaphore,
             progress,
         )

@@ -7,11 +7,7 @@ import {
 	instanceLinkedProjectQueryOptions,
 } from '@/features/instances/queries'
 
-import {
-	browseTagsQueryOptions,
-	installedProjectIdsQueryOptions,
-	readQueryString,
-} from './queries'
+import { browseTagsQueryOptions, installedProjectIdsQueryOptions, readQueryString } from './queries'
 
 export function useBrowseRoutePrefetch() {
 	const router = useRouter()

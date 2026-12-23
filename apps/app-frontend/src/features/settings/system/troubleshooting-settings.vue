@@ -1,17 +1,6 @@
 <script setup lang="ts">
-import {
-	DownloadIcon,
-	FolderOpenIcon,
-	LoaderCircleIcon,
-	TrashIcon,
-} from '@modrinth/assets'
-import {
-	Button,
-	defineMessages,
-	injectNotificationManager,
-	Toggle,
-	useVIntl,
-} from '@modrinth/ui'
+import { DownloadIcon, FolderOpenIcon, LoaderCircleIcon, TrashIcon } from '@modrinth/assets'
+import { Button, defineMessages, injectNotificationManager, Toggle, useVIntl } from '@modrinth/ui'
 import { useMutation, useQueryClient } from '@tanstack/vue-query'
 import { computed, ref } from 'vue'
 
@@ -22,14 +11,12 @@ import { troubleshootingMessages } from '@/features/debug-info/messages'
 import { purge_cache_types } from '@/helpers/cache.js'
 import { appSettingsKeys, get, set } from '@/helpers/settings.ts'
 import { showAppDbBackupsFolder } from '@/helpers/utils.js'
-import { useCopyAsPaste } from '@/shared/composables/use-copy-as-paste'
 
 const { handleError } = injectNotificationManager()
 const { formatMessage } = useVIntl()
 const appSettings = useAppSettings()
 const debugInfoExports = injectDebugInfoExports()
 const exportingDebugInfo = computed(() => debugInfoExports.isExporting())
-const copyAsPaste = useCopyAsPaste()
 const queryClient = useQueryClient()
 const clearCacheConfirmModal = ref<InstanceType<typeof ConfirmModalWrapper> | null>(null)
 

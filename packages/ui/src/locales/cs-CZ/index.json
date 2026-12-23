@@ -8,27 +8,6 @@
   "app.appearance-settings.native-decorations.title": {
     "defaultMessage": "Rám systémového okna"
   },
-  "app.instance.admonitions.shared-instance.changes-header": {
-    "defaultMessage": "Vaše změny ještě nebyly sdíleny"
-  },
-  "app.instance.admonitions.shared-instance.publish-button": {
-    "defaultMessage": "Zveřejnit aktualizaci"
-  },
-  "app.instance.admonitions.shared-instance.publishing-button": {
-    "defaultMessage": "Zveřejňování..."
-  },
-  "app.instance.admonitions.shared-instance.reviewing-button": {
-    "defaultMessage": "Kontrolování..."
-  },
-  "app.instance.share.members.empty": {
-    "defaultMessage": "Zatím se nepřipojili žádní uživatelé"
-  },
-  "app.instance.share.members.no-filter-results": {
-    "defaultMessage": "Vašim filtrům neodpovídají žádní uživatelé."
-  },
-  "app.server-settings.failed-to-load-server": {
-    "defaultMessage": "Načtení nastavení serveru se nezdařilo"
-  },
   "badge.alpha": {
     "defaultMessage": "Alpha"
   },
@@ -43,72 +22,6 @@
   },
   "badge.release": {
     "defaultMessage": "Vydání"
-  },
-  "billing.resubscribe-modal.add-payment-method": {
-    "defaultMessage": "Přidat platební metodu"
-  },
-  "billing.resubscribe-modal.cancel": {
-    "defaultMessage": "Zrušit"
-  },
-  "billing.resubscribe-modal.change-payment-method": {
-    "defaultMessage": "Změnit"
-  },
-  "billing.resubscribe-modal.charged-now": {
-    "defaultMessage": "Dnes vám bude účtována částka {total} a poté každé {period}, dokud nezrušíte předplatné. Předplatné můžete kdykoli zrušit na stránce nastavení."
-  },
-  "billing.resubscribe-modal.charged-on-date": {
-    "defaultMessage": "Bude vám účtována částka {total} dne <charge-date>{date}</charge-date> a poté každé {period}, dokud nezrušíte předplatné. Předplatné můžete kdykoli zrušit na stránce nastavení."
-  },
-  "billing.resubscribe-modal.description": {
-    "defaultMessage": "Chystáte se znovu přihlásit k odběru <server-name>{serverName}</server-name>. Vaše předplatné bude znovu aktivováno a váš server bude pokračovat v provozu bez přerušení."
-  },
-  "billing.resubscribe-modal.error.payment-method": {
-    "defaultMessage": "Změna způsobu platby se nezdařila."
-  },
-  "billing.resubscribe-modal.error.text": {
-    "defaultMessage": "Nelze obnovit předplatné, načtení údajů o předplatném se nezdařilo."
-  },
-  "billing.resubscribe-modal.error.title": {
-    "defaultMessage": "Chyba"
-  },
-  "billing.resubscribe-modal.failed-load": {
-    "defaultMessage": "Nepodařilo se načíst podrobnosti předplatného."
-  },
-  "billing.resubscribe-modal.no-payment-method": {
-    "defaultMessage": "Nebyl zvolen žádný způsob platby"
-  },
-  "billing.resubscribe-modal.period": {
-    "defaultMessage": "{interval, select, fiveDays {5 dní} monthly {month} quarterly {3 měsíce} yearly {year} other {{interval}}}"
-  },
-  "billing.resubscribe-modal.plan-item": {
-    "defaultMessage": "Modrinth Hosting ({plan})"
-  },
-  "billing.resubscribe-modal.plan.custom": {
-    "defaultMessage": "Vlastní"
-  },
-  "billing.resubscribe-modal.plan.large": {
-    "defaultMessage": "Velký"
-  },
-  "billing.resubscribe-modal.plan.medium": {
-    "defaultMessage": "Střední"
-  },
-  "billing.resubscribe-modal.plan.small": {
-    "defaultMessage": "Malý"
-  },
-  "billing.resubscribe-modal.preview-error": {
-    "defaultMessage": "Nemohli jsme vypočítat náklady na opětovné přihlášení. Ujistěte se, že vaše platební metoda má fakturační adresu, a zkuste to znovu."
-  },
-  "billing.resubscribe-modal.recurring-notice": {
-    "defaultMessage": "Kliknutím na „Obnovit předplatné“ obnovíte automaticky obnovované předplatné."
-  },
-  "billing.resubscribe-modal.resubscribe": {
-    "defaultMessage": "Znovu se přihlásit k odběru"
-  },
-  "billing.resubscribe-modal.tax-item": {
-    "defaultMessage": "Daň"
-  },
-  "billing.resubscribe-modal.title": {
-    "defaultMessage": "Obnovit odebírání Modrinth Hosting"
   },
   "browse.advanced-filters.apply-saved-preferences": {
     "defaultMessage": "Používat uložené preference"
@@ -184,9 +97,6 @@
   },
   "button.continue": {
     "defaultMessage": "Pokračovat"
-  },
-  "button.copied-to-clipboard": {
-    "defaultMessage": "Zkopírováno"
   },
   "button.copy-filename": {
     "defaultMessage": "Kopírovat jméno souboru"
@@ -347,21 +257,6 @@
   "button.upload-image": {
     "defaultMessage": "Nahrát obrázek"
   },
-  "collection-widget.empty-collection": {
-    "defaultMessage": "Tato kolekce je prázdná."
-  },
-  "collection-widget.loading-projects": {
-    "defaultMessage": "Načítání projektů..."
-  },
-  "collection-widget.no-search-results": {
-    "defaultMessage": "Žádné projekty neodpovídají tvému vyhledávání."
-  },
-  "collection-widget.project-count": {
-    "defaultMessage": "{count, plural, one {# projekt} few {# projekty} other {# projektů}}"
-  },
-  "collection-widget.search-placeholder": {
-    "defaultMessage": "Hledat projekty"
-  },
   "collections.label.private": {
     "defaultMessage": "Soukromé"
   },
@@ -410,21 +305,6 @@
   "content.card.uploaded-file": {
     "defaultMessage": "Nahraný soubor"
   },
-  "content.confirm-bulk-update.admonition-body": {
-    "defaultMessage": "Skutečně chceš aktualizovat {count, plural, one {# projekt} other {# projektů}} na jejich poslední kompatibilní verzi? Doporučujeme aktualizovat obsah jeden po jednom."
-  },
-  "content.confirm-bulk-update.admonition-header": {
-    "defaultMessage": "Upozornění na aktualizaci"
-  },
-  "content.confirm-bulk-update.header": {
-    "defaultMessage": "Aktualizovat projekty"
-  },
-  "content.confirm-bulk-update.shift-click-hint": {
-    "defaultMessage": "Chcete-li toto potvrzení příště přeskočit, podržte Shift při kliknutí na \"Aktualizovat vše\"."
-  },
-  "content.confirm-bulk-update.update-button": {
-    "defaultMessage": "Aktualizovat {count, plural, one {# projekt} other {# projektů}}"
-  },
   "content.confirm-deletion.admonition-body": {
     "defaultMessage": "Smazáním modu může poškodit tvůj svět, způsobit chybějící věci nebo neočekávatelné chyby."
   },
@@ -436,45 +316,6 @@
   },
   "content.confirm-deletion.header": {
     "defaultMessage": "Smazat {itemType}"
-  },
-  "content.confirm-environment.admonition-title": {
-    "defaultMessage": "Tento obsah může být nekompatibilní"
-  },
-  "content.confirm-environment.disable-player-body": {
-    "defaultMessage": "{project} je vyžadován na straně klienta hráčů. Jeho vypnutí může hráčům zabránit ve správném používání tohoto obsahu."
-  },
-  "content.confirm-environment.disable-player-title": {
-    "defaultMessage": "Zakázat pro hráče?"
-  },
-  "content.confirm-environment.disable-server-body": {
-    "defaultMessage": "{project} je vyžadován na serveru. Jeho vypnutí může způsobit, že váš server nebude fungovat správně."
-  },
-  "content.confirm-environment.disable-server-title": {
-    "defaultMessage": "Zakázat pro váš server?"
-  },
-  "content.confirm-environment.distant-horizons-server-body": {
-    "defaultMessage": "Distant Horizons může výrazně zvýšit vytížení procesoru vašeho serveru a způsobit lagy. Doporučujeme jej ponechat zapnutý pouze na straně hráčů."
-  },
-  "content.confirm-environment.performance-admonition-title": {
-    "defaultMessage": "Upozornění na výkon"
-  },
-  "content.confirm-environment.player-body": {
-    "defaultMessage": "{project} není určen ke spuštění na straně klienta hráčů. Jeho zapnutí může způsobit chyby nebo zabránit spuštění jejich hry."
-  },
-  "content.confirm-environment.player-title": {
-    "defaultMessage": "Povolit pro hráče?"
-  },
-  "content.confirm-environment.required-admonition-title": {
-    "defaultMessage": "Tento obsah je zde vyžadován"
-  },
-  "content.confirm-environment.server-body": {
-    "defaultMessage": "{project} není určen ke spuštění na serveru. Jeho zapnutí může způsobit chyby nebo zabránit spuštění vašeho serveru."
-  },
-  "content.confirm-environment.server-title": {
-    "defaultMessage": "Povolit pro váš server?"
-  },
-  "content.confirm-environment.singleplayer-body": {
-    "defaultMessage": "{project} je určen pro hru jednoho hráče. Jeho povolení na vašem serveru může způsobit chyby nebo zabránit spuštění serveru."
   },
   "content.confirm-modpack-update.admonition-body": {
     "defaultMessage": "{action, select, downgrade {Downgrading} other {Updating}} může způsobit problémy s kompatibilitou. Mody nebo obsah, který jste přidali na modpack, zůstanou zachovány, ale nemusí být kompatibilní s novou verzí."
@@ -668,26 +509,11 @@
   "content.inline-backup.backup-failed": {
     "defaultMessage": "Vytvoření zálohy se nezdařilo. Můžeš přesto pokračovat."
   },
-  "content.inline-backup.backup-in-progress": {
-    "defaultMessage": "Probíhá zálohování. Doporučujeme počkat na jeho dokončení, než tuto akci provedeš."
-  },
-  "content.inline-backup.backup-takes-a-while": {
-    "defaultMessage": "Vytvoření zálohy může trvat několik minut dle velikosti tvého serveru."
-  },
   "content.inline-backup.create-backup": {
     "defaultMessage": "Vytvořit zálohu"
   },
-  "content.inline-backup.instance-label": {
-    "defaultMessage": "instance"
-  },
   "content.inline-backup.shift-click-hint": {
     "defaultMessage": "Podrž Shift a klikni, jestli chceš přeskočit potvrzení."
-  },
-  "content.inline-backup.warning-body": {
-    "defaultMessage": "Doporučujeme vytvoření zálohy před pokračováním dále. V případě nějaké chyby můžeš obnovit {type} pokud se něco rozbije."
-  },
-  "content.inline-backup.world-label": {
-    "defaultMessage": "svět"
   },
   "content.managed-card.modpack-content": {
     "defaultMessage": "Obsah modpacku"
@@ -713,12 +539,6 @@
   "content.managed-card.switch-version": {
     "defaultMessage": "Změnit verzi"
   },
-  "content.managed-card.synced": {
-    "defaultMessage": "Synchronizováno {time}"
-  },
-  "content.managed-card.update-available": {
-    "defaultMessage": "Je dostupná aktualizace"
-  },
   "content.managed-card.updated": {
     "defaultMessage": "Aktualizováno {time}"
   },
@@ -733,9 +553,6 @@
   },
   "content.metadata-filter.open-source": {
     "defaultMessage": "Otevřený zdroj"
-  },
-  "content.metadata-filter.shared-content": {
-    "defaultMessage": "Sdílený obsah"
   },
   "content.metadata-filter.source.external": {
     "defaultMessage": "Externí"
@@ -760,9 +577,6 @@
   },
   "content.page-layout.additional-content": {
     "defaultMessage": "Dodatečný obsah"
-  },
-  "content.page-layout.busy-description": {
-    "defaultMessage": "Před úpravou obsahu prosím počkej, až se operace dokončí."
   },
   "content.page-layout.empty.no-content-installed": {
     "defaultMessage": "Není nainstalován žádný obsah"
@@ -830,59 +644,11 @@
   "creation-flow.button.create-instance": {
     "defaultMessage": "Vytvořit instanci"
   },
-  "creation-flow.button.create-world": {
-    "defaultMessage": "Vytvořit svět"
-  },
-  "creation-flow.button.finish": {
-    "defaultMessage": "Dokončit"
-  },
   "creation-flow.button.import": {
     "defaultMessage": "Importovat"
   },
   "creation-flow.button.import-instances": {
     "defaultMessage": "Importovat {count, plural, one {# instanci} few {# instance} other {# instancí}}"
-  },
-  "creation-flow.button.setup-server": {
-    "defaultMessage": "Nastavit server"
-  },
-  "creation-flow.curseforge.change-button": {
-    "defaultMessage": "Změnit"
-  },
-  "creation-flow.curseforge.file-label": {
-    "defaultMessage": "CurseForge Modpack soubor"
-  },
-  "creation-flow.curseforge.link-label": {
-    "defaultMessage": "CurseForge modpack odkaz"
-  },
-  "creation-flow.curseforge.lookup-failed": {
-    "defaultMessage": "Nemohly jsme dosáhnout CurseForge. Prosím zkuste to později."
-  },
-  "creation-flow.curseforge.minecraft-version": {
-    "defaultMessage": "Minecraft {version}"
-  },
-  "creation-flow.curseforge.not-found": {
-    "defaultMessage": "Nemohly jsme najít tento modpack na CurseForge."
-  },
-  "creation-flow.curseforge.remove-file": {
-    "defaultMessage": "Odstranit {filename}"
-  },
-  "creation-flow.curseforge.selected-file-label": {
-    "defaultMessage": "Modpack soubor"
-  },
-  "creation-flow.curseforge.title": {
-    "defaultMessage": "Nahrát CurseForge modpack"
-  },
-  "creation-flow.modal.custom-setup.build-number.label": {
-    "defaultMessage": "Číslo buildu"
-  },
-  "creation-flow.modal.custom-setup.build-number.placeholder": {
-    "defaultMessage": "Vybrat číslo buildu"
-  },
-  "creation-flow.modal.custom-setup.build-number.search-placeholder": {
-    "defaultMessage": "Hledat číslo buildu..."
-  },
-  "creation-flow.modal.custom-setup.content-loader.label": {
-    "defaultMessage": "Loader obsahu"
   },
   "creation-flow.modal.custom-setup.game-version.placeholder": {
     "defaultMessage": "Vybrat verzi hry"
@@ -923,105 +689,6 @@
   "creation-flow.modal.custom-setup.name.placeholder": {
     "defaultMessage": "Zadej název instance"
   },
-  "creation-flow.modal.final-config.additional-settings.title": {
-    "defaultMessage": "Další nastavení"
-  },
-  "creation-flow.modal.final-config.backup.before-reset-server.name": {
-    "defaultMessage": "Před resetem serveru"
-  },
-  "creation-flow.modal.final-config.difficulty.easy": {
-    "defaultMessage": "Lehká"
-  },
-  "creation-flow.modal.final-config.difficulty.hard": {
-    "defaultMessage": "Těžká"
-  },
-  "creation-flow.modal.final-config.difficulty.label": {
-    "defaultMessage": "Obtížnost"
-  },
-  "creation-flow.modal.final-config.difficulty.normal": {
-    "defaultMessage": "Normální"
-  },
-  "creation-flow.modal.final-config.difficulty.peaceful": {
-    "defaultMessage": "Mírumilovná"
-  },
-  "creation-flow.modal.final-config.game-version.placeholder": {
-    "defaultMessage": "Vyber verzi hry"
-  },
-  "creation-flow.modal.final-config.gamemode.creative": {
-    "defaultMessage": "Tvořivá hra"
-  },
-  "creation-flow.modal.final-config.gamemode.hardcore": {
-    "defaultMessage": "Nemilosrdná hra"
-  },
-  "creation-flow.modal.final-config.gamemode.label": {
-    "defaultMessage": "Typ hry"
-  },
-  "creation-flow.modal.final-config.gamemode.survival": {
-    "defaultMessage": "Hra o přežití"
-  },
-  "creation-flow.modal.final-config.generate-structures.description": {
-    "defaultMessage": "Určuje, zda vesnice, pevnosti a další struktury generují v nových chuncích."
-  },
-  "creation-flow.modal.final-config.generate-structures.label": {
-    "defaultMessage": "Náhodné stavby"
-  },
-  "creation-flow.modal.final-config.generator-settings-json.placeholder": {
-    "defaultMessage": "Zadejte nastavení generátoru v JSONu"
-  },
-  "creation-flow.modal.final-config.generator-settings.custom": {
-    "defaultMessage": "Vlastní"
-  },
-  "creation-flow.modal.final-config.generator-settings.default": {
-    "defaultMessage": "Výchozí"
-  },
-  "creation-flow.modal.final-config.generator-settings.description": {
-    "defaultMessage": "Používá se pro pokročilé přizpůsobení světa, například vlastní vrstvy Superplochého světa."
-  },
-  "creation-flow.modal.final-config.generator-settings.flat": {
-    "defaultMessage": "Plochý"
-  },
-  "creation-flow.modal.final-config.generator-settings.label": {
-    "defaultMessage": "Nastavení generování"
-  },
-  "creation-flow.modal.final-config.generator-settings.placeholder": {
-    "defaultMessage": "Vyber nastavení generátoru"
-  },
-  "creation-flow.modal.final-config.world-name.label": {
-    "defaultMessage": "Název světa"
-  },
-  "creation-flow.modal.final-config.world-name.placeholder": {
-    "defaultMessage": "Zadej název světa"
-  },
-  "creation-flow.modal.final-config.world-seed.description": {
-    "defaultMessage": "Nech prázdné pro náhodný seed."
-  },
-  "creation-flow.modal.final-config.world-seed.label-with-optional": {
-    "defaultMessage": "Seed světa <optional>(Volitelný)</optional>"
-  },
-  "creation-flow.modal.final-config.world-seed.placeholder": {
-    "defaultMessage": "Zadej seed světa"
-  },
-  "creation-flow.modal.final-config.world-type.amplified": {
-    "defaultMessage": "Zesílený"
-  },
-  "creation-flow.modal.final-config.world-type.default": {
-    "defaultMessage": "Výchozí"
-  },
-  "creation-flow.modal.final-config.world-type.label": {
-    "defaultMessage": "Typ světa"
-  },
-  "creation-flow.modal.final-config.world-type.large-biomes": {
-    "defaultMessage": "Rozlehlé biomy"
-  },
-  "creation-flow.modal.final-config.world-type.placeholder": {
-    "defaultMessage": "Vyber typ světa"
-  },
-  "creation-flow.modal.final-config.world-type.single-biome": {
-    "defaultMessage": "Jediný biom"
-  },
-  "creation-flow.modal.final-config.world-type.superflat": {
-    "defaultMessage": "Dokonalá rovina"
-  },
   "creation-flow.modal.import-instance.action.add": {
     "defaultMessage": "Přidat"
   },
@@ -1048,18 +715,6 @@
   },
   "creation-flow.modal.import-instance.search.placeholder": {
     "defaultMessage": "Najít název instance"
-  },
-  "creation-flow.modal.modpack.action.browse": {
-    "defaultMessage": "Procházet modpacky"
-  },
-  "creation-flow.modal.modpack.action.import": {
-    "defaultMessage": "Importovat modpack"
-  },
-  "creation-flow.modal.modpack.known-modpack.prompt": {
-    "defaultMessage": "Už víš modpack, který chceš nainstalovat?"
-  },
-  "creation-flow.modal.modpack.search.placeholder": {
-    "defaultMessage": "Hledat modpack"
   },
   "creation-flow.modal.project.known-project.prompt": {
     "defaultMessage": "Už víš, co chceš hrát?"
@@ -1097,281 +752,17 @@
   "creation-flow.modal.setup-type.option.upload-modpack.title": {
     "defaultMessage": "Nahrát modpack"
   },
-  "creation-flow.modal.setup-type.option.vanilla-minecraft.description": {
-    "defaultMessage": "Klasický Minecraft bez módů nebo pluginů."
-  },
-  "creation-flow.modal.setup-type.option.vanilla-minecraft.title": {
-    "defaultMessage": "Vanilla Minecraft"
-  },
-  "creation-flow.modal.setup-type.title.installation": {
-    "defaultMessage": "Vyber typ instalace"
-  },
   "creation-flow.modal.setup-type.title.instance": {
     "defaultMessage": "Vyber typ instance"
-  },
-  "creation-flow.modal.setup-type.title.world": {
-    "defaultMessage": "Vyber typ světa"
-  },
-  "creation-flow.modal.uploading.mrpack-file-label": {
-    "defaultMessage": ".mrpack soubor"
   },
   "creation-flow.title.create-instance": {
     "defaultMessage": "Vytvoření instance"
   },
-  "creation-flow.title.create-world": {
-    "defaultMessage": "Vytvořit svět"
-  },
   "creation-flow.title.import-instance": {
     "defaultMessage": "Importovat instanci"
   },
-  "creation-flow.title.reset-server": {
-    "defaultMessage": "Resetovat server"
-  },
-  "creation-flow.title.set-up-server": {
-    "defaultMessage": "Nastavit server"
-  },
   "empty-state.upload-versions.description": {
     "defaultMessage": "Vraťte se zpět, jakmile nahrajete své verze."
-  },
-  "external-files.permissions-card.add-files-modal.confirm": {
-    "defaultMessage": "{count, plural, one {Přidat soubor} other {Přidat soubory}}"
-  },
-  "external-files.permissions-card.add-files-modal.description": {
-    "defaultMessage": "Vyberte soubory, které by měly být přesunuty do této skupiny."
-  },
-  "external-files.permissions-card.add-files-modal.empty": {
-    "defaultMessage": "V jiných skupinách nejsou žádné soubory, které sem lze přesunout."
-  },
-  "external-files.permissions-card.add-files-modal.load-error.title": {
-    "defaultMessage": "Soubory se nepodařilo načíst"
-  },
-  "external-files.permissions-card.add-files-modal.no-search-results": {
-    "defaultMessage": "Žádné soubory neodpovídají tvému vyhledávání."
-  },
-  "external-files.permissions-card.add-files-modal.search-placeholder": {
-    "defaultMessage": "Hledat soubory..."
-  },
-  "external-files.permissions-card.add-files-modal.selected-count": {
-    "defaultMessage": "{count, plural, one {# soubor vybrán} few {# soubory vybrány} other {# souborů vybráno}}"
-  },
-  "external-files.permissions-card.add-files-modal.title": {
-    "defaultMessage": "Přidat soubory do této skupiny"
-  },
-  "external-files.permissions-card.add-files-to-group": {
-    "defaultMessage": "Přidat soubory..."
-  },
-  "external-files.permissions-card.assign-files-error.title": {
-    "defaultMessage": "Soubory se nepodařilo přidat"
-  },
-  "external-files.permissions-card.attribution.moderation-status.content-not-allowed": {
-    "defaultMessage": "Obsah není povolen"
-  },
-  "external-files.permissions-card.attribution.moderation-status.passed": {
-    "defaultMessage": "Prošlo"
-  },
-  "external-files.permissions-card.attribution.moderation-status.rejected-proof": {
-    "defaultMessage": "Důkaz zamítnut"
-  },
-  "external-files.permissions-card.badge.attributed": {
-    "defaultMessage": "Dokončeno"
-  },
-  "external-files.permissions-card.badge.no-permission": {
-    "defaultMessage": "Žádná práva"
-  },
-  "external-files.permissions-card.badge.not-allowed": {
-    "defaultMessage": "Není povoleno"
-  },
-  "external-files.permissions-card.badge.pending": {
-    "defaultMessage": "Čeká na vyřízení"
-  },
-  "external-files.permissions-card.badge.proof-rejected": {
-    "defaultMessage": "Informace odmítnuty"
-  },
-  "external-files.permissions-card.custom-license-option": {
-    "defaultMessage": "Jiná"
-  },
-  "external-files.permissions-card.editor.add": {
-    "defaultMessage": "Přidat uvedení autora"
-  },
-  "external-files.permissions-card.editor.all-rights-reserved": {
-    "defaultMessage": "Všechna práva vyhrazena / žádná licence"
-  },
-  "external-files.permissions-card.editor.custom-license-label": {
-    "defaultMessage": "Odkaz na licenci"
-  },
-  "external-files.permissions-card.editor.custom-license-my-project-label": {
-    "defaultMessage": "Název licence, pokud možno identifikátor SPDX"
-  },
-  "external-files.permissions-card.editor.error.license-required": {
-    "defaultMessage": "Prosím vyberte licenci."
-  },
-  "external-files.permissions-card.editor.error.link-invalid-url": {
-    "defaultMessage": "Odkaz musí být platná URL adresa."
-  },
-  "external-files.permissions-card.editor.example-spdx-license": {
-    "defaultMessage": "např. MPL-1.1"
-  },
-  "external-files.permissions-card.editor.input-optional": {
-    "defaultMessage": "(volitelné)"
-  },
-  "external-files.permissions-card.editor.license-label": {
-    "defaultMessage": "Licence"
-  },
-  "external-files.permissions-card.editor.link-label": {
-    "defaultMessage": "Odkaz k dílu"
-  },
-  "external-files.permissions-card.editor.link-to-license-url-placeholder": {
-    "defaultMessage": "odkaz-na-licenci"
-  },
-  "external-files.permissions-card.editor.link-to-work-url-placeholder": {
-    "defaultMessage": "odkaz-k-dilu"
-  },
-  "external-files.permissions-card.editor.modrinth-link-to-work": {
-    "defaultMessage": "Toto vypadá jako odkaz na Modrinth. Pokud je tento obsah dostupný na Modrinthu, váš pack byl pravděpodobně exportován nesprávně. Pokud jste ho stáhli z jiného webu, zkuste místo toho stáhnout verzi z Modrinthu; někdy nejde o totožné soubory."
-  },
-  "external-files.permissions-card.editor.notes-label": {
-    "defaultMessage": "Poznámky"
-  },
-  "external-files.permissions-card.editor.notes-placeholder": {
-    "defaultMessage": "Něco sem napiště..."
-  },
-  "external-files.permissions-card.editor.proof-image-alt": {
-    "defaultMessage": "Důkazový snímek obrazovky {n}"
-  },
-  "external-files.permissions-card.editor.proof-image-remove": {
-    "defaultMessage": "Odebrat obrázek"
-  },
-  "external-files.permissions-card.editor.proof-images-label": {
-    "defaultMessage": "Důkazové obrázky"
-  },
-  "external-files.permissions-card.editor.proof-images-upload-prompt": {
-    "defaultMessage": "Přetažením nahrajte nebo kliknutím vyberte obrázek"
-  },
-  "external-files.permissions-card.editor.proof-warning.body": {
-    "defaultMessage": "Pokud se zjistí, že jste měnily nebo manipulovaly obrázky, váš projekt a účet mohou být vymazány."
-  },
-  "external-files.permissions-card.editor.proof-warning.title": {
-    "defaultMessage": "Modrinth pracovníci mohou ověřit předložené důkazy"
-  },
-  "external-files.permissions-card.editor.save": {
-    "defaultMessage": "Uložit uvedení autora"
-  },
-  "external-files.permissions-card.editor.select-license-label": {
-    "defaultMessage": "Hledat licence..."
-  },
-  "external-files.permissions-card.editor.type-label": {
-    "defaultMessage": "Důvod práva"
-  },
-  "external-files.permissions-card.error.custom-license-required": {
-    "defaultMessage": "Přidejte prosím odkaz na svou licenci. Pokud žádnou nemáte, měli byste pravděpodobně vybrat „Všechna práva vyhrazena / žádná licence“"
-  },
-  "external-files.permissions-card.error.explanation-or-images-required": {
-    "defaultMessage": "Uveďte prosím vysvětlení nebo nahrajte alespoň jeden obrázek jako důkaz."
-  },
-  "external-files.permissions-card.error.link-required": {
-    "defaultMessage": "Zadejte prosím odkaz."
-  },
-  "external-files.permissions-card.error.notes-or-images-required": {
-    "defaultMessage": "Uveďte prosím poznámku nebo nahrajte alespoň jeden obrázek jako důkaz."
-  },
-  "external-files.permissions-card.error.proof-image-invalid-type": {
-    "defaultMessage": "Prosím nahrajte PNG, JPEG, GIF, WebP nebo BMP obrázek."
-  },
-  "external-files.permissions-card.error.proof-images-required": {
-    "defaultMessage": "Prosím nahrajte alespoň jeden obrázek jako důkaz."
-  },
-  "external-files.permissions-card.explanation-description": {
-    "defaultMessage": "Je nutné uvést krátké vysvětlení nebo nahrát důkazní obrázky."
-  },
-  "external-files.permissions-card.explanation-label": {
-    "defaultMessage": "Vysvětlení"
-  },
-  "external-files.permissions-card.file-count": {
-    "defaultMessage": "{count, plural, one {# soubor} few {# soubory} other {# souborů}}"
-  },
-  "external-files.permissions-card.included-files": {
-    "defaultMessage": "Zahrnuté soubory:"
-  },
-  "external-files.permissions-card.included-in-versions": {
-    "defaultMessage": "Zahrnuto {count, plural, one {v # verzi} few {ve # verzích} other {v # verzích}}:"
-  },
-  "external-files.permissions-card.last-updated": {
-    "defaultMessage": "Naposledy upraveno {date} uživatelem {user}"
-  },
-  "external-files.permissions-card.license.unknown": {
-    "defaultMessage": "Neznámé"
-  },
-  "external-files.permissions-card.licensed-as": {
-    "defaultMessage": "Licencováno:"
-  },
-  "external-files.permissions-card.link-label": {
-    "defaultMessage": "Odkaz k dílu:"
-  },
-  "external-files.permissions-card.moderation-reason": {
-    "defaultMessage": "Důvod"
-  },
-  "external-files.permissions-card.moderation.error.title": {
-    "defaultMessage": "Moderátorskou kontrolu se nepodařilo uložit"
-  },
-  "external-files.permissions-card.not-used-in-versions": {
-    "defaultMessage": "Tyto soubory momentálně nepoužívá žádná verze."
-  },
-  "external-files.permissions-card.notes-label": {
-    "defaultMessage": "Poznámky:"
-  },
-  "external-files.permissions-card.notes-none": {
-    "defaultMessage": "Žádné"
-  },
-  "external-files.permissions-card.original-project-page": {
-    "defaultMessage": "Originální projekt"
-  },
-  "external-files.permissions-card.proof-image-alt": {
-    "defaultMessage": "Důkazový snímek obrazovky {n}"
-  },
-  "external-files.permissions-card.proof-images-label": {
-    "defaultMessage": "Důkazové obrázky:"
-  },
-  "external-files.permissions-card.reason.license": {
-    "defaultMessage": "Licence"
-  },
-  "external-files.permissions-card.reason.my-project": {
-    "defaultMessage": "Můj projekt"
-  },
-  "external-files.permissions-card.reason.my-project.description": {
-    "defaultMessage": "Originální tvorba vytvořena tebou."
-  },
-  "external-files.permissions-card.reason.no-permission": {
-    "defaultMessage": "Žádná práva"
-  },
-  "external-files.permissions-card.reason.no-permission.automatic.description": {
-    "defaultMessage": "Tento soubor jsme už dříve zaznamenali a jeho licence obvykle neumožňuje redistribuci."
-  },
-  "external-files.permissions-card.reason.no-permission.description": {
-    "defaultMessage": "Nemáte práva na použití tohoto díla."
-  },
-  "external-files.permissions-card.reason.special-permission": {
-    "defaultMessage": "Specíální povolení"
-  },
-  "external-files.permissions-card.remove-group": {
-    "defaultMessage": "Odstranit skupinu"
-  },
-  "external-files.permissions-card.remove-group-confirmation.title": {
-    "defaultMessage": "Smazat {title}?"
-  },
-  "external-files.permissions-card.remove-group-error.title": {
-    "defaultMessage": "Skupinu nelze odstranit"
-  },
-  "external-files.permissions-card.split-file": {
-    "defaultMessage": "Odebrat ze skupiny"
-  },
-  "external-files.permissions-card.split-file-error.title": {
-    "defaultMessage": "Soubor se nepodařilo rozdělit"
-  },
-  "external-files.permissions-card.unnamed-multi-group-title": {
-    "defaultMessage": "{filename} + {count} další"
-  },
-  "external-files.permissions-card.updated-by-moderator": {
-    "defaultMessage": "Moderátor"
   },
   "external-project-license-status.no": {
     "defaultMessage": "Ne"
@@ -1390,9 +781,6 @@
   },
   "external-project-license-status.yes": {
     "defaultMessage": "Ano"
-  },
-  "file-button.file-too-large.title": {
-    "defaultMessage": "Soubor je až moc velký"
   },
   "files.conflict-modal.header": {
     "defaultMessage": "Shrnutí extrakce"
@@ -1538,9 +926,6 @@
   "files.item-type.folders": {
     "defaultMessage": "složky"
   },
-  "files.layout.busy-warning": {
-    "defaultMessage": "Souborové operace jsou vypnuty dokud běží tato operace."
-  },
   "files.layout.create-zip": {
     "defaultMessage": "Vytvořit ZIP"
   },
@@ -1610,36 +995,6 @@
   "files.navbar.upload-from-zip-url": {
     "defaultMessage": "Nahrát ze souboru .zip URL"
   },
-  "files.operations.compressed": {
-    "defaultMessage": "{progress}% komprimováno"
-  },
-  "files.operations.compressing": {
-    "defaultMessage": "Vytváření {source}"
-  },
-  "files.operations.compressing-completed": {
-    "defaultMessage": "Vytváření {source} dokončeno"
-  },
-  "files.operations.compressing-failed": {
-    "defaultMessage": "Vytváření {source} selhalo"
-  },
-  "files.operations.current-file": {
-    "defaultMessage": "Aktuální soubor: {file}"
-  },
-  "files.operations.extracted": {
-    "defaultMessage": "{size} extrahováno"
-  },
-  "files.operations.extracting": {
-    "defaultMessage": "Extrahování {source}"
-  },
-  "files.operations.extracting-completed": {
-    "defaultMessage": "Extrahování {source} dokončeno"
-  },
-  "files.operations.extracting-failed": {
-    "defaultMessage": "Extrahování {source} selhalo"
-  },
-  "files.operations.modpack-from-url": {
-    "defaultMessage": "modpack z URL"
-  },
   "files.rename-modal.header": {
     "defaultMessage": "Přejmenovat {name}"
   },
@@ -1669,36 +1024,6 @@
   },
   "files.unsaved-changes-modal.header": {
     "defaultMessage": "Neuložené změny"
-  },
-  "files.upload-dropdown.cancelled": {
-    "defaultMessage": "Zrušeno"
-  },
-  "files.upload-dropdown.failed-file-exists": {
-    "defaultMessage": "Selhalo - Soubor již existuje"
-  },
-  "files.upload-dropdown.failed-generic": {
-    "defaultMessage": "Selhalo - {error}"
-  },
-  "files.upload-dropdown.failed-incorrect-type": {
-    "defaultMessage": "Selhalo - Nesprávný typ souboru"
-  },
-  "files.upload-dropdown.failed-to-upload": {
-    "defaultMessage": "{fileName} se nepodařilo nahrát"
-  },
-  "files.upload-dropdown.file": {
-    "defaultMessage": "Soubor"
-  },
-  "files.upload-dropdown.file-uploads": {
-    "defaultMessage": "Nahrané soubory typu {fileType}"
-  },
-  "files.upload-dropdown.incorrect-file-type": {
-    "defaultMessage": "Nahraný soubor má nesprávný typ"
-  },
-  "files.upload-dropdown.unexpected-error": {
-    "defaultMessage": "Došlo k neočekávané chybě."
-  },
-  "files.upload-dropdown.uploads-left": {
-    "defaultMessage": " - zbývá {count}"
   },
   "files.upload.drag-and-drop.drop-to-upload": {
     "defaultMessage": "Přetáhněte sem {type} pro nahrání"
@@ -1876,102 +1201,6 @@
   },
   "header.category.resolutions": {
     "defaultMessage": "Rozlišení"
-  },
-  "hosting.content.enabled-for.shader-lock": {
-    "defaultMessage": "Shadery mohou být povoleny pouze pro hráče."
-  },
-  "hosting.content.failed-to-bulk-delete": {
-    "defaultMessage": "Obsah se nepodařilo smazat"
-  },
-  "hosting.content.failed-to-bulk-update": {
-    "defaultMessage": "Obsah se nepodařilo nahrát"
-  },
-  "hosting.content.failed-to-install": {
-    "defaultMessage": "Obsah se nepodařilo nainstalovat"
-  },
-  "hosting.content.failed-to-load-modpack-content": {
-    "defaultMessage": "Obsah modpacku se nepodařilo načíst"
-  },
-  "hosting.content.failed-to-remove": {
-    "defaultMessage": "Obsah se nepodařilo odebrat"
-  },
-  "hosting.content.failed-to-unlink": {
-    "defaultMessage": "Modpack se nepodařilo odpojit"
-  },
-  "hosting.content.failed-to-update": {
-    "defaultMessage": "Aktualizace se nezdařila"
-  },
-  "hosting.content.failed-to-upload": {
-    "defaultMessage": "Soubor se nepodařilo nahrát"
-  },
-  "hosting.content.managed-content.modpack-header": {
-    "defaultMessage": "Obsah modpacku"
-  },
-  "hosting.loader.failed-to-change-version": {
-    "defaultMessage": "Nepodařilo se změnit verzi modpacku"
-  },
-  "hosting.loader.failed-to-reinstall": {
-    "defaultMessage": "Nepodařilo se přeinstalovat modpack"
-  },
-  "hosting.loader.failed-to-repair": {
-    "defaultMessage": "Server se nepodařilo opravit"
-  },
-  "hosting.loader.failed-to-reset-to-onboarding": {
-    "defaultMessage": "Nepodařilo se resetovat server do úvodního nastavení"
-  },
-  "hosting.loader.failed-to-save-settings": {
-    "defaultMessage": "Nepodařilo se uložit nastavení instalace"
-  },
-  "hosting.loader.failed-to-unlink": {
-    "defaultMessage": "Nepodařilo se odpojit modpack"
-  },
-  "hosting.loader.repair-started-text": {
-    "defaultMessage": "Vaše serverová instalace byla opravena."
-  },
-  "hosting.loader.repair-started-title": {
-    "defaultMessage": "Oprava dokončena"
-  },
-  "hosting.loader.reset-server": {
-    "defaultMessage": "Resetovat server"
-  },
-  "hosting.save-banner.saved": {
-    "defaultMessage": "Uloženo"
-  },
-  "hosting.settings.update-channel.alpha": {
-    "defaultMessage": "Alfa"
-  },
-  "hosting.settings.update-channel.beta": {
-    "defaultMessage": "Beta"
-  },
-  "hosting.settings.warn-environment-changes.title": {
-    "defaultMessage": "Upozornit mě na nekompatibilní nebo potřebný obsah"
-  },
-  "hosting.specs.burst": {
-    "defaultMessage": "Vylítne až na {cpus} CPUs"
-  },
-  "hosting.specs.burst.tooltip": {
-    "defaultMessage": "CPU vylítávání dovolí tvýmu serveru dočasně použít přídavné vlákna aby to pohlo rozsprostřít TPS spiky. Klikněte pro více infa."
-  },
-  "hosting.specs.gb-ram": {
-    "defaultMessage": "{ram} GB RAM"
-  },
-  "hosting.specs.gb-storage": {
-    "defaultMessage": "{storage} GB Storage"
-  },
-  "hosting.specs.shared-cpus": {
-    "defaultMessage": "{cpus} Shared CPUs"
-  },
-  "icon-select.edit": {
-    "defaultMessage": "Upravit ikonu"
-  },
-  "icon-select.remove": {
-    "defaultMessage": "Odstranit ikonu"
-  },
-  "icon-select.replace": {
-    "defaultMessage": "Změnit ikonu"
-  },
-  "icon-select.select": {
-    "defaultMessage": "Vybrat ikonu"
   },
   "image-viewer.close": {
     "defaultMessage": "Zavřít"
@@ -2203,39 +1432,6 @@
   },
   "instance.icon-editor.title": {
     "defaultMessage": "Editor ikon"
-  },
-  "instance.settings.sharing.active-invites.actions": {
-    "defaultMessage": "Akce"
-  },
-  "instance.settings.sharing.active-invites.title": {
-    "defaultMessage": "Aktivní pozvánky"
-  },
-  "instance.settings.sharing.active-invites.uses": {
-    "defaultMessage": "Použití"
-  },
-  "instance.settings.sharing.revoke-invite.admonition-body": {
-    "defaultMessage": "Pozvánkový odkaz <monospace>{code}</monospace> přestane fungovat hned. Lidem co se již připojily zůstane přístup."
-  },
-  "instance.settings.sharing.revoke-invite.admonition-header": {
-    "defaultMessage": "Tato akce nemůže být zrušena"
-  },
-  "instance.shared-instance.publish-review.added-label": {
-    "defaultMessage": "Přidáno"
-  },
-  "instance.shared-instance.publish-review.changes-tab": {
-    "defaultMessage": "Změny"
-  },
-  "instance.shared-instance.publish-review.files-tab": {
-    "defaultMessage": "Soubory"
-  },
-  "instance.shared-instance.publish-review.loading-files": {
-    "defaultMessage": "Načítání souborů..."
-  },
-  "instance.shared-instance.publish-review.removed-label": {
-    "defaultMessage": "Odstraněno"
-  },
-  "instance.shared-instance.publish-review.storage-usage": {
-    "defaultMessage": "{used} z {limit}"
   },
   "instance.worlds.game_mode.adventure": {
     "defaultMessage": "Dobrodružná hra"
@@ -2618,9 +1814,6 @@
   "label.yes": {
     "defaultMessage": "Ano"
   },
-  "layout.account-switcher.switching": {
-    "defaultMessage": "Probíhá změna účtu..."
-  },
   "locale.cs-CZ": {
     "defaultMessage": "Čeština"
   },
@@ -2716,135 +1909,6 @@
   },
   "locale.zh-TW": {
     "defaultMessage": "Čínština (tradiční)"
-  },
-  "markdown-editor.default-image-alt-text": {
-    "defaultMessage": "Nahraďte tento text popisem"
-  },
-  "markdown-editor.error-label": {
-    "defaultMessage": "Chyba"
-  },
-  "markdown-editor.image-modal.description-field.placeholder": {
-    "defaultMessage": "Popište obrázek..."
-  },
-  "markdown-editor.image-modal.description-field.title": {
-    "defaultMessage": "Popisek (alt text)"
-  },
-  "markdown-editor.image-modal.header": {
-    "defaultMessage": "Vložit obrázek"
-  },
-  "markdown-editor.image-modal.upload-mode.label": {
-    "defaultMessage": "Zdroj obrázku"
-  },
-  "markdown-editor.image-modal.upload-mode.link": {
-    "defaultMessage": "Odkaz"
-  },
-  "markdown-editor.image-modal.upload-mode.upload": {
-    "defaultMessage": "Nahrát"
-  },
-  "markdown-editor.image-modal.upload.prompt": {
-    "defaultMessage": "Přetažením nahrajte nebo kliknutím vyberte soubor"
-  },
-  "markdown-editor.image-modal.url-field.placeholder": {
-    "defaultMessage": "Vložte URL adresu obrázku..."
-  },
-  "markdown-editor.insert-button": {
-    "defaultMessage": "Vložit"
-  },
-  "markdown-editor.link-modal.header": {
-    "defaultMessage": "Vložit odkaz"
-  },
-  "markdown-editor.link-modal.label-field.placeholder": {
-    "defaultMessage": "Zadejte štítek..."
-  },
-  "markdown-editor.link-modal.label-field.title": {
-    "defaultMessage": "Štítek"
-  },
-  "markdown-editor.link-modal.url-field.placeholder": {
-    "defaultMessage": "Zadejte URL odkazu..."
-  },
-  "markdown-editor.markdown-formatting-support": {
-    "defaultMessage": "Tento editor podporuje <markdown-link>formátování Markdown</markdown-link>."
-  },
-  "markdown-editor.max-length.unlimited": {
-    "defaultMessage": "Neomezené"
-  },
-  "markdown-editor.max-length.value": {
-    "defaultMessage": "{currentLength}/{maxLength}"
-  },
-  "markdown-editor.preview-label": {
-    "defaultMessage": "Náhled"
-  },
-  "markdown-editor.preview-toggle.label": {
-    "defaultMessage": "Náhled"
-  },
-  "markdown-editor.toolbar.bold": {
-    "defaultMessage": "Tučně"
-  },
-  "markdown-editor.toolbar.code": {
-    "defaultMessage": "Kód"
-  },
-  "markdown-editor.toolbar.heading-1": {
-    "defaultMessage": "Nadpis 1"
-  },
-  "markdown-editor.toolbar.heading-2": {
-    "defaultMessage": "Nadpis 2"
-  },
-  "markdown-editor.toolbar.heading-3": {
-    "defaultMessage": "Nadpis 3"
-  },
-  "markdown-editor.toolbar.image": {
-    "defaultMessage": "Obrázek"
-  },
-  "markdown-editor.toolbar.italic": {
-    "defaultMessage": "Kurzíva"
-  },
-  "markdown-editor.toolbar.link": {
-    "defaultMessage": "Odkaz"
-  },
-  "markdown-editor.toolbar.ordered-list": {
-    "defaultMessage": "Seřadit seznam"
-  },
-  "markdown-editor.toolbar.quote": {
-    "defaultMessage": "Citace"
-  },
-  "markdown-editor.toolbar.spoiler": {
-    "defaultMessage": "Spoiler"
-  },
-  "markdown-editor.toolbar.strikethrough": {
-    "defaultMessage": "Přeškrtnutí"
-  },
-  "markdown-editor.toolbar.video": {
-    "defaultMessage": "Video"
-  },
-  "markdown-editor.url-label": {
-    "defaultMessage": "URL"
-  },
-  "markdown-editor.video-embed.title": {
-    "defaultMessage": "YouTube video přehrávač"
-  },
-  "markdown-editor.video-modal.header": {
-    "defaultMessage": "Vložit YouTube video"
-  },
-  "markdown-editor.video-modal.url-field.description": {
-    "defaultMessage": "Vložte platný odkaz na YouTube video."
-  },
-  "modal.add-payment-method.action": {
-    "defaultMessage": "Přidat platební metodu"
-  },
-  "modal.add-payment-method.title": {
-    "defaultMessage": "Přidávání platební metody"
-  },
-  "modal.open-in-app.get-app": {
-    "defaultMessage": "Získat Modrinth App"
-  },
-  "modal.open-in-app.opening-automatically": {
-    "defaultMessage": "Modrinth App se otevře automaticky..."
-  },
-  "modal.open-in-app.title": {
-    "defaultMessage": "Otevírání Modrinth App"
-  },
-  "modal.open-in-app.why-use": {
-    "defaultMessage": "Proč používat Modrinth App"
   },
   "notification.error.title": {
     "defaultMessage": "Došlo k chybě"
@@ -2942,27 +2006,6 @@
   "omorphia.component.badge.label.withheld": {
     "defaultMessage": "Zneveřejněno moderátory"
   },
-  "omorphia.component.copy.action.copy": {
-    "defaultMessage": "Zkopírovat kód do schránky"
-  },
-  "omorphia.component.environment-indicator.label.client": {
-    "defaultMessage": "Klient"
-  },
-  "omorphia.component.environment-indicator.label.client-and-server": {
-    "defaultMessage": "Klient a server"
-  },
-  "omorphia.component.environment-indicator.label.client-or-server": {
-    "defaultMessage": "Klient nebo server"
-  },
-  "omorphia.component.environment-indicator.label.server": {
-    "defaultMessage": "Server"
-  },
-  "omorphia.component.environment-indicator.label.type": {
-    "defaultMessage": "{type}"
-  },
-  "omorphia.component.environment-indicator.label.unsupported": {
-    "defaultMessage": "Nepodporováno"
-  },
   "payment-method.amazon_pay": {
     "defaultMessage": "Amazon Pay"
   },
@@ -3032,71 +2075,8 @@
   "profile.bio.fallback.user": {
     "defaultMessage": "Modrinth uživatel."
   },
-  "profile.block-user.admonition-title": {
-    "defaultMessage": "Opravdu si přeješ zablokovat tohoto uživatele?"
-  },
-  "profile.block-user.error-description": {
-    "defaultMessage": "Při blokování tohoto uživatele došlo k chybě. Zkuste to znovu."
-  },
-  "profile.block-user.error-title": {
-    "defaultMessage": "Blokování uživatele se nezdařilo"
-  },
-  "profile.block-user.success-description": {
-    "defaultMessage": "{username} byl zablokován."
-  },
-  "profile.block-user.success-title": {
-    "defaultMessage": "Uživatel zablokován"
-  },
-  "profile.block-user.title": {
-    "defaultMessage": "Zablokovat {username}"
-  },
-  "profile.button.block": {
-    "defaultMessage": "Zablokovat"
-  },
-  "profile.button.create-project": {
-    "defaultMessage": "Vytvořit projekt"
-  },
-  "profile.button.info": {
-    "defaultMessage": "Zobrazit podrobnosti uživatele"
-  },
-  "profile.button.manage-projects": {
-    "defaultMessage": "Spravovat projekty"
-  },
-  "profile.button.unblock": {
-    "defaultMessage": "Odblokovat"
-  },
   "profile.collection.projects-count": {
     "defaultMessage": "{count, plural, one {# projekt} few {# projekty} other {# projektů}}"
-  },
-  "profile.details.error.github-popup-blocked": {
-    "defaultMessage": "Povolte vyskakovací okna pro Modrinth, pak to zkuste znovu."
-  },
-  "profile.details.label.email-verified": {
-    "defaultMessage": "Email ověřen"
-  },
-  "profile.details.label.has-password": {
-    "defaultMessage": "Má heslo"
-  },
-  "profile.details.label.has-totp": {
-    "defaultMessage": "Má TOTP"
-  },
-  "profile.details.label.loading-github-profile": {
-    "defaultMessage": "Načítání..."
-  },
-  "profile.details.label.payment-methods": {
-    "defaultMessage": "Platební metody"
-  },
-  "profile.details.label.view-github-profile": {
-    "defaultMessage": "Zobrazit profil"
-  },
-  "profile.details.title": {
-    "defaultMessage": "Podrobnosti o uživateli"
-  },
-  "profile.details.tooltip.email-not-verified": {
-    "defaultMessage": "Email není ověřen"
-  },
-  "profile.details.tooltip.email-verified": {
-    "defaultMessage": "E-mail ověřen"
   },
   "profile.error.load-description": {
     "defaultMessage": "Uživatelský profil nelze načíst."
@@ -3124,15 +2104,6 @@
   },
   "profile.official-account": {
     "defaultMessage": "Oficiální Modrinth účet"
-  },
-  "profile.unblock-user.error-title": {
-    "defaultMessage": "Odblokování uživatele selhalo"
-  },
-  "profile.unblock-user.success-description": {
-    "defaultMessage": "{username} byl odblokován."
-  },
-  "profile.unblock-user.success-title": {
-    "defaultMessage": "Uživatel odblokován"
   },
   "project-card.date.published.tooltip": {
     "defaultMessage": "Zveřejněno {date}"
@@ -3713,62 +2684,20 @@
   "project.settings.disclosures.telemetry.consent-always-active": {
     "defaultMessage": "Vždy aktivní"
   },
-  "project.settings.environment.client_and_server.description": {
-    "defaultMessage": "Má některé funkce na klientu i serveru, i když jen částečně."
-  },
-  "project.settings.environment.client_and_server.optional_both.title": {
-    "defaultMessage": "Volitelné na obou, funguje stejně je-li instalován na kterékoliv straně"
-  },
-  "project.settings.environment.client_and_server.optional_both_prefers_both.title": {
-    "defaultMessage": "Volitelné na obou, funguje nejlépe je-li instalován na obou stranách"
-  },
-  "project.settings.environment.client_and_server.optional_client.title": {
-    "defaultMessage": "Volitelné na klientovi"
-  },
-  "project.settings.environment.client_and_server.optional_server.title": {
-    "defaultMessage": "Volitelné na serveru"
-  },
-  "project.settings.environment.client_and_server.required_both.title": {
-    "defaultMessage": "Vyžadováno na obou"
-  },
   "project.settings.environment.client_and_server.title": {
     "defaultMessage": "Klient a server"
-  },
-  "project.settings.environment.client_only.description": {
-    "defaultMessage": "Veškerá funkcionalita je udělána na straně klienta a je kompatibilní s vanilla servery."
   },
   "project.settings.environment.client_only.title": {
     "defaultMessage": "Pouze na straně klienta"
   },
-  "project.settings.environment.server_only.dedicated_only.title": {
-    "defaultMessage": "Pouze dedikovaný server"
-  },
-  "project.settings.environment.server_only.description": {
-    "defaultMessage": "Veškerá funkcionalita je udělána na straně serveru a je kompatibilní s vanilla klienty."
-  },
-  "project.settings.environment.server_only.supports_singleplayer.title": {
-    "defaultMessage": "Funguje také ve hře jednoho hráče"
-  },
   "project.settings.environment.server_only.title": {
     "defaultMessage": "Pouze na straně serveru"
-  },
-  "project.settings.environment.singleplayer.description": {
-    "defaultMessage": "Funguje pouze ve hře jednoho hráče nebo když není připojen na server s více hráči."
   },
   "project.settings.environment.singleplayer.title": {
     "defaultMessage": "Pouze hra jednoho hráče"
   },
-  "project.settings.environment.suboption.accessibility-option-label": {
-    "defaultMessage": "{title}: {description}"
-  },
-  "project.settings.environment.suboption.accessibility-suboption-group-label": {
-    "defaultMessage": "Dílčí možnosti {option}"
-  },
   "project.settings.environment.title": {
     "defaultMessage": "Prostředí"
-  },
-  "project.settings.environment.verification.verify-button": {
-    "defaultMessage": "Ověřit"
   },
   "project.settings.gallery.title": {
     "defaultMessage": "Galerie"
@@ -3814,9 +2743,6 @@
   },
   "project.stats.followers-label": {
     "defaultMessage": "{count, plural, one {sledující} few {sledující} other {sledujících}}"
-  },
-  "project.status.archived.header": {
-    "defaultMessage": "{title} byl archivován"
   },
   "project.versions.channel.alpha.symbol": {
     "defaultMessage": "A"
@@ -3892,9 +2818,6 @@
   },
   "search.filter.included_content.remove_project.tooltip": {
     "defaultMessage": "Odebrat projekt"
-  },
-  "search.filter.locked.default": {
-    "defaultMessage": "Filtr uzamčen"
   },
   "search.filter.locked.default.description": {
     "defaultMessage": "Odemknutí tohoto filtru vám může umožnit instalaci nekompatibilního obsahu."
@@ -3988,684 +2911,6 @@
   },
   "search.server_content_type.vanilla": {
     "defaultMessage": "Vanilla"
-  },
-  "servers.access-page.activity-log-filter.action-group.backups": {
-    "defaultMessage": "Zálohy"
-  },
-  "servers.access-page.activity-log-filter.action-group.content": {
-    "defaultMessage": "Obsah a modpack"
-  },
-  "servers.access-page.activity-log-filter.action-group.files": {
-    "defaultMessage": "Soubory a SFTP"
-  },
-  "servers.access-page.activity-log-filter.action-group.power-console": {
-    "defaultMessage": "Ovládání a konzole"
-  },
-  "servers.access-page.activity-log-filter.action-group.server": {
-    "defaultMessage": "Server"
-  },
-  "servers.access-page.activity-log-filter.action-group.settings": {
-    "defaultMessage": "Nastavení a běhové prostředí"
-  },
-  "servers.access-page.activity-log-filter.action-group.users": {
-    "defaultMessage": "Uživatelé a pozvánky"
-  },
-  "servers.access-page.activity-log-filter.action-types": {
-    "defaultMessage": "Akce"
-  },
-  "servers.access-page.activity-log-filter.action-types-search": {
-    "defaultMessage": "Hledat akce..."
-  },
-  "servers.access-page.activity-log-filter.action.addon-added": {
-    "defaultMessage": "Přidal obsah"
-  },
-  "servers.access-page.activity-log-filter.action.addon-deleted": {
-    "defaultMessage": "Smazání obsahu"
-  },
-  "servers.access-page.activity-log-filter.action.addon-disabled": {
-    "defaultMessage": "Vypnul obsah"
-  },
-  "servers.access-page.activity-log-filter.action.addon-enabled": {
-    "defaultMessage": "Zapnul obsah"
-  },
-  "servers.access-page.activity-log-filter.action.addon-updated": {
-    "defaultMessage": "Aktualizoval obsah"
-  },
-  "servers.access-page.activity-log-filter.action.addon-uploaded": {
-    "defaultMessage": "Nahrál obsah"
-  },
-  "servers.access-page.activity-log-filter.action.backup-created": {
-    "defaultMessage": "Vytvořil zálohu"
-  },
-  "servers.access-page.activity-log-filter.action.backup-deleted": {
-    "defaultMessage": "Smazání zálohy"
-  },
-  "servers.access-page.activity-log-filter.action.backup-renamed": {
-    "defaultMessage": "Přejmenování zálohy"
-  },
-  "servers.access-page.activity-log-filter.action.backup-restored": {
-    "defaultMessage": "Obnovil zálohu"
-  },
-  "servers.access-page.activity-log-filter.action.changed-server-name": {
-    "defaultMessage": "Změna názvu serveru"
-  },
-  "servers.access-page.activity-log-filter.action.changed-server-subdomain": {
-    "defaultMessage": "Změnil subdoménu serveru"
-  },
-  "servers.access-page.activity-log-filter.action.console-cleared": {
-    "defaultMessage": "Smazal konzoli"
-  },
-  "servers.access-page.activity-log-filter.action.console-command-executed": {
-    "defaultMessage": "Použil konzolový příkaz"
-  },
-  "servers.access-page.activity-log-filter.action.file-deleted": {
-    "defaultMessage": "Smazání souboru"
-  },
-  "servers.access-page.activity-log-filter.action.file-edited": {
-    "defaultMessage": "Upravil soubor"
-  },
-  "servers.access-page.activity-log-filter.action.file-renamed": {
-    "defaultMessage": "Přejmenování souboru"
-  },
-  "servers.access-page.activity-log-filter.action.file-uploaded": {
-    "defaultMessage": "Nahrál soubor"
-  },
-  "servers.access-page.activity-log-filter.action.game-version-edited": {
-    "defaultMessage": "Změnil Minecraft verzi"
-  },
-  "servers.access-page.activity-log-filter.action.java-runtime-modified": {
-    "defaultMessage": "Změnil běhové prostředí Java"
-  },
-  "servers.access-page.activity-log-filter.action.java-version-modified": {
-    "defaultMessage": "Změnil Java verzi"
-  },
-  "servers.access-page.activity-log-filter.action.loader-version-edited": {
-    "defaultMessage": "Změnil loader verzi"
-  },
-  "servers.access-page.activity-log-filter.action.modpack-changed": {
-    "defaultMessage": "Změnil modpack"
-  },
-  "servers.access-page.activity-log-filter.action.modpack-unlinked": {
-    "defaultMessage": "Odpojení modpacku"
-  },
-  "servers.access-page.activity-log-filter.action.port-allocation-added": {
-    "defaultMessage": "Přidal alokaci portu"
-  },
-  "servers.access-page.activity-log-filter.action.port-allocation-removed": {
-    "defaultMessage": "Odebral alokaci portu"
-  },
-  "servers.access-page.activity-log-filter.action.server-created": {
-    "defaultMessage": "Vytvořil server"
-  },
-  "servers.access-page.activity-log-filter.action.server-killed": {
-    "defaultMessage": "Násilné ukončení serveru"
-  },
-  "servers.access-page.activity-log-filter.action.server-plan-changed": {
-    "defaultMessage": "Změna plán"
-  },
-  "servers.access-page.activity-log-filter.action.server-properties-modified": {
-    "defaultMessage": "Změna vlastností serveru"
-  },
-  "servers.access-page.activity-log-filter.action.server-repaired": {
-    "defaultMessage": "Opravil server"
-  },
-  "servers.access-page.activity-log-filter.action.server-reset": {
-    "defaultMessage": "Resetoval/a server"
-  },
-  "servers.access-page.activity-log-filter.action.server-restarted": {
-    "defaultMessage": "Restartoval server"
-  },
-  "servers.access-page.activity-log-filter.action.server-started": {
-    "defaultMessage": "Zapnul/a server"
-  },
-  "servers.access-page.activity-log-filter.action.server-stopped": {
-    "defaultMessage": "Vypnul/a server"
-  },
-  "servers.access-page.activity-log-filter.action.sftp-login": {
-    "defaultMessage": "Přihlásil/a se přes SFTP"
-  },
-  "servers.access-page.activity-log-filter.action.startup-command-modified": {
-    "defaultMessage": "Změnil/a spouštěcí příkaz"
-  },
-  "servers.access-page.activity-log-filter.clear": {
-    "defaultMessage": "Vymazat filtry"
-  },
-  "servers.access-page.activity-log-filter.empty-options": {
-    "defaultMessage": "Žádné dostupné možnosti."
-  },
-  "servers.access-page.activity-log-filter.empty-search": {
-    "defaultMessage": "Žádné možnosti nalezeny."
-  },
-  "servers.access-page.activity-log-filter.instances": {
-    "defaultMessage": "Instance"
-  },
-  "servers.access-page.activity-log-filter.server-scoped-instance": {
-    "defaultMessage": "Server"
-  },
-  "servers.access-page.activity-log-filter.support-actor": {
-    "defaultMessage": "Podpora"
-  },
-  "servers.access-page.activity-log-filter.users": {
-    "defaultMessage": "Uživatel"
-  },
-  "servers.access-page.activity-log-title": {
-    "defaultMessage": "Historie aktivit"
-  },
-  "servers.access-page.invite-friends": {
-    "defaultMessage": "Přidat uživatele"
-  },
-  "servers.access-page.notification.invite-sent.text": {
-    "defaultMessage": "{target} pozván jako {role}."
-  },
-  "servers.access-page.notification.invite-sent.title": {
-    "defaultMessage": "Pozvánka odeslána"
-  },
-  "servers.access-page.role.editor": {
-    "defaultMessage": "Editor"
-  },
-  "servers.access-page.role.owner": {
-    "defaultMessage": "Majitel"
-  },
-  "servers.access-page.role.viewer": {
-    "defaultMessage": "Omezený"
-  },
-  "servers.access-role.editor": {
-    "defaultMessage": "Editor"
-  },
-  "servers.access-role.owner": {
-    "defaultMessage": "Majitel"
-  },
-  "servers.access-role.viewer": {
-    "defaultMessage": "Omezený"
-  },
-  "servers.access-table.action.cancel-invite": {
-    "defaultMessage": "Zrušit pozvánku"
-  },
-  "servers.access-table.action.remove-user": {
-    "defaultMessage": "Odebrat přístup"
-  },
-  "servers.access-table.action.resend-invite": {
-    "defaultMessage": "Pozvat znovu"
-  },
-  "servers.access-table.action.resend-invite-cooldown": {
-    "defaultMessage": "Poslat znovu za {seconds}s"
-  },
-  "servers.access-table.column.actions": {
-    "defaultMessage": "Akce"
-  },
-  "servers.access-table.column.joined": {
-    "defaultMessage": "Členem od"
-  },
-  "servers.access-table.column.role": {
-    "defaultMessage": "Role"
-  },
-  "servers.access-table.column.user": {
-    "defaultMessage": "Uživatel"
-  },
-  "servers.access-table.empty": {
-    "defaultMessage": "Vašim filtrům neodpovídají žádní uživatelé."
-  },
-  "servers.access-table.member-actions-label": {
-    "defaultMessage": "Akce pro {username}"
-  },
-  "servers.access-table.pending": {
-    "defaultMessage": "Nevyřízeno"
-  },
-  "servers.access-table.unknown-joined-date": {
-    "defaultMessage": "—"
-  },
-  "servers.access-table.user-avatar-alt": {
-    "defaultMessage": "Avatar uživatele {username}"
-  },
-  "servers.audit-log.actor.support": {
-    "defaultMessage": "Podpora"
-  },
-  "servers.audit-log.column.event": {
-    "defaultMessage": "Akce"
-  },
-  "servers.audit-log.column.time": {
-    "defaultMessage": "Čas"
-  },
-  "servers.audit-log.column.user": {
-    "defaultMessage": "Uživatel"
-  },
-  "servers.audit-log.column.world": {
-    "defaultMessage": "Instance"
-  },
-  "servers.audit-log.column.world.tooltip-title": {
-    "defaultMessage": "Již brzy!"
-  },
-  "servers.audit-log.event.addon-added": {
-    "defaultMessage": "Přidal obsah <content></content>"
-  },
-  "servers.audit-log.event.addon-changed": {
-    "defaultMessage": "Změnil obsah <content></content>"
-  },
-  "servers.audit-log.event.addon-deleted": {
-    "defaultMessage": "Smazal obsah <content></content>"
-  },
-  "servers.audit-log.event.addon-deleted-label": {
-    "defaultMessage": "Smazal obsah"
-  },
-  "servers.audit-log.event.addon-disabled": {
-    "defaultMessage": "Vypnul/a obsah <content></content>"
-  },
-  "servers.audit-log.event.addon-enabled": {
-    "defaultMessage": "Zapnul/a obsah <content></content>"
-  },
-  "servers.audit-log.event.addon-updated": {
-    "defaultMessage": "Aktualizoval obsah <content></content>"
-  },
-  "servers.audit-log.event.addon-uploaded": {
-    "defaultMessage": "Nahrál <files></files>"
-  },
-  "servers.audit-log.event.backup-changed": {
-    "defaultMessage": "Změnil zálohu <backup></backup>"
-  },
-  "servers.audit-log.event.backup-changed-fallback": {
-    "defaultMessage": "Změnil zálohu"
-  },
-  "servers.audit-log.event.backup-created": {
-    "defaultMessage": "Vytvořil zálohu <backup></backup>"
-  },
-  "servers.audit-log.event.backup-created-fallback": {
-    "defaultMessage": "Vytvořil zálohu"
-  },
-  "servers.audit-log.event.backup-deleted": {
-    "defaultMessage": "Smazal zálohu <backup></backup>"
-  },
-  "servers.audit-log.event.backup-deleted-fallback": {
-    "defaultMessage": "Smazal zálohu"
-  },
-  "servers.audit-log.event.backup-renamed": {
-    "defaultMessage": "Přejmenoval zálohu <from></from> na <renamed-backup></renamed-backup>"
-  },
-  "servers.audit-log.event.backup-renamed-fallback": {
-    "defaultMessage": "Přejmenoval zálohu"
-  },
-  "servers.audit-log.event.backup-restored": {
-    "defaultMessage": "Obnovil zálohu <backup></backup>"
-  },
-  "servers.audit-log.event.backup-restored-fallback": {
-    "defaultMessage": "Obnovil zálohu"
-  },
-  "servers.audit-log.event.entity-list.hidden-count": {
-    "defaultMessage": "+{count, number}"
-  },
-  "servers.audit-log.event.file-changed": {
-    "defaultMessage": "Změnil soubor <file></file>"
-  },
-  "servers.audit-log.event.file-deleted": {
-    "defaultMessage": "Smazal soubor <file></file>"
-  },
-  "servers.audit-log.event.file-edited": {
-    "defaultMessage": "Upravil soubor <file></file>"
-  },
-  "servers.audit-log.event.file-renamed": {
-    "defaultMessage": "Přejmenoval <from></from> na <to></to>"
-  },
-  "servers.audit-log.event.file-uploaded": {
-    "defaultMessage": "Nahrál soubor <file></file>"
-  },
-  "servers.audit-log.event.game-version-changed": {
-    "defaultMessage": "Změnil Minecraft verzi na <version></version>"
-  },
-  "servers.audit-log.event.modpack-changed": {
-    "defaultMessage": "Změnil modpack"
-  },
-  "servers.audit-log.event.modpack-changed-to-modpack": {
-    "defaultMessage": "Změnil modpack na <modpack></modpack>"
-  },
-  "servers.audit-log.event.modpack-changed-to-version": {
-    "defaultMessage": "Změnil verzi modpacku na <version></version>"
-  },
-  "servers.audit-log.event.modpack-unlinked": {
-    "defaultMessage": "Odpojil modpack"
-  },
-  "servers.audit-log.event.modpack-unlinked-modpack": {
-    "defaultMessage": "Odpojil modpack <modpack></modpack>"
-  },
-  "servers.audit-log.event.modpack-unlinked-version": {
-    "defaultMessage": "Odpojil verzi modpecku <version></version>"
-  },
-  "servers.audit-log.event.server-created": {
-    "defaultMessage": "Vytvořil server"
-  },
-  "servers.audit-log.event.server-killed": {
-    "defaultMessage": "Vypnul server"
-  },
-  "servers.audit-log.event.server-name-changed": {
-    "defaultMessage": "Změnil název serveru na <name></name>"
-  },
-  "servers.audit-log.event.server-plan.cpu": {
-    "defaultMessage": "{count, plural, one {# CPU} other {# CPU}}"
-  },
-  "servers.audit-log.event.server-plan.new-plan": {
-    "defaultMessage": "nový plán"
-  },
-  "servers.audit-log.event.server-plan.ram-gb": {
-    "defaultMessage": "{amount, number} GB RAM"
-  },
-  "servers.audit-log.event.server-started": {
-    "defaultMessage": "Zapnul/a server"
-  },
-  "servers.audit-log.event.server-stopped": {
-    "defaultMessage": "Vypnul/a server"
-  },
-  "servers.audit-log.event.server-subdomain-changed": {
-    "defaultMessage": "Změnil/a subdoménu serveru na <subdomain></subdomain>"
-  },
-  "servers.audit-log.event.sftp-login": {
-    "defaultMessage": "Přihlásil/a se přes SFTP"
-  },
-  "servers.audit-log.event.unknown": {
-    "defaultMessage": "Neznámý event"
-  },
-  "servers.audit-log.event.user-invite-revoked": {
-    "defaultMessage": "Zrušil pozvánku pro <target-user></target-user>"
-  },
-  "servers.audit-log.event.user-invited": {
-    "defaultMessage": "Pozval <target-user></target-user>"
-  },
-  "servers.audit-log.event.user-invited-with-permissions": {
-    "defaultMessage": "Pozval <target-user></target-user> jako <permission-label>{permissions}</permission-label>"
-  },
-  "servers.audit-log.scope.server": {
-    "defaultMessage": "Server"
-  },
-  "servers.audit-log.user-avatar-alt": {
-    "defaultMessage": "Avatar uživatele {username}"
-  },
-  "servers.backups.admonition.backup-cancelled.description": {
-    "defaultMessage": "Záloha {backupName} byla zrušena."
-  },
-  "servers.backups.admonition.backup-cancelled.title": {
-    "defaultMessage": "Zálohování zrušeno"
-  },
-  "servers.backups.admonition.backup-completed.description": {
-    "defaultMessage": "{backupName} dokončena úspěšně."
-  },
-  "servers.backups.admonition.backup-completed.title": {
-    "defaultMessage": "Zálohování dokončeno"
-  },
-  "servers.backups.admonition.backup-failed.title": {
-    "defaultMessage": "Zálohování selhalo"
-  },
-  "servers.backups.admonition.backup-queued.description": {
-    "defaultMessage": "{backupName} je v pořadí a brzy se spustí."
-  },
-  "servers.backups.admonition.backup-queued.title": {
-    "defaultMessage": "Zálohování v pořadí"
-  },
-  "servers.backups.admonition.creating-backup.title": {
-    "defaultMessage": "Vytváření zálohy"
-  },
-  "servers.backups.admonition.fallback-name": {
-    "defaultMessage": "Vaše záloha"
-  },
-  "servers.backups.delete-modal.admonition-header": {
-    "defaultMessage": "Varování před smazáním"
-  },
-  "servers.backups.delete-modal.backups-label": {
-    "defaultMessage": "{count, plural, one {Záloha} other {Zálohy ({count})}}"
-  },
-  "servers.backups.delete-modal.confirm": {
-    "defaultMessage": "Smazat {count, plural, one {zálohu} few {# zálohy} other {# záloh}}"
-  },
-  "servers.backups.delete-modal.header": {
-    "defaultMessage": "Smazat {count, plural, one {zálohu} other {zálohy}}"
-  },
-  "servers.backups.item.auto": {
-    "defaultMessage": "Automaticky"
-  },
-  "servers.backups.toolbar.create-backup": {
-    "defaultMessage": "Vytvořit zálohu"
-  },
-  "servers.grant-access-modal.already-member-tooltip": {
-    "defaultMessage": "Uživatel je již pozván"
-  },
-  "servers.grant-access-modal.invite": {
-    "defaultMessage": "Pozvat"
-  },
-  "servers.grant-access-modal.suggestion-avatar-alt": {
-    "defaultMessage": "Avatar uživatele {username}"
-  },
-  "servers.list-empty.already-have-server-label": {
-    "defaultMessage": "Už máte server?"
-  },
-  "servers.list-empty.modrinth-hosting-label": {
-    "defaultMessage": "Modrinth Hosting"
-  },
-  "servers.list-empty.new-server-button": {
-    "defaultMessage": "Nový server"
-  },
-  "servers.list-empty.no-servers-description": {
-    "defaultMessage": "Instalujte mody, zvěte přátele a hrajte společně, to vše z Modrinth App."
-  },
-  "servers.list-empty.one-click-mod-installs-description": {
-    "defaultMessage": "Vyberte si své oblíbené mody a o zbytek se postaráme."
-  },
-  "servers.list-empty.one-click-mod-installs-title": {
-    "defaultMessage": "Instalace módů jedním klikem"
-  },
-  "servers.list-empty.play-with-friends-title": {
-    "defaultMessage": "Hrajte s přáteli"
-  },
-  "servers.list-empty.simple-setup-description": {
-    "defaultMessage": "Nastavte si server stejně jako svět pro jednoho hráče."
-  },
-  "servers.listing.copied-label": {
-    "defaultMessage": "Zkopírováno"
-  },
-  "servers.listing.copy-id-label": {
-    "defaultMessage": "Kopírovat ID"
-  },
-  "servers.listing.new-label": {
-    "defaultMessage": "Nový"
-  },
-  "servers.listing.owner-avatar-alt": {
-    "defaultMessage": "Avatar uživatele {username}"
-  },
-  "servers.listing.owner-tooltip": {
-    "defaultMessage": "Vlastní {username}"
-  },
-  "servers.listing.resubscribe-label": {
-    "defaultMessage": "Obnovit předplatné"
-  },
-  "servers.listing.server-icon-alt": {
-    "defaultMessage": "Ikona serveru"
-  },
-  "servers.listing.support-label": {
-    "defaultMessage": "Podpora"
-  },
-  "servers.listing.using-project-label": {
-    "defaultMessage": "Používá {projectTitle}"
-  },
-  "servers.manage.confirm-leave.upload-in-progress": {
-    "defaultMessage": "Probíhá nahrávání"
-  },
-  "servers.manage.contact-support-button": {
-    "defaultMessage": "Kontaktovat Modrinth Podporu"
-  },
-  "servers.manage.error.details": {
-    "defaultMessage": "Podrobnosti chyby:"
-  },
-  "servers.manage.handle-error.title": {
-    "defaultMessage": "Došlo k chybě"
-  },
-  "servers.manage.new-server-button": {
-    "defaultMessage": "Nový server"
-  },
-  "servers.manage.no-owned-servers-found": {
-    "defaultMessage": "Žádné servery ve vlastnictví neodpovídají tvému vyhledávání."
-  },
-  "servers.manage.no-shared-servers-found": {
-    "defaultMessage": "Žádné sdílené servery neodpovídají tvému vyhledávání."
-  },
-  "servers.manage.reload-button": {
-    "defaultMessage": "Načíst znovu"
-  },
-  "servers.manage.resubscribe-success.title": {
-    "defaultMessage": "Úspěch"
-  },
-  "servers.manage.servers-title": {
-    "defaultMessage": "Modrinth Hosting"
-  },
-  "servers.medal-listing.new-server-label": {
-    "defaultMessage": "Nový server"
-  },
-  "servers.medal-listing.owner-avatar-alt": {
-    "defaultMessage": "Avatar uživatele {username}"
-  },
-  "servers.medal-listing.owner-tooltip": {
-    "defaultMessage": "Vlastní {username}"
-  },
-  "servers.medal-listing.server-icon-alt": {
-    "defaultMessage": "Ikona serveru"
-  },
-  "servers.medal-listing.upgrade-button": {
-    "defaultMessage": "Upgrade"
-  },
-  "servers.medal-listing.using-project-label": {
-    "defaultMessage": "Používá {projectTitle}"
-  },
-  "servers.notice.dismiss": {
-    "defaultMessage": "Zavřít"
-  },
-  "servers.notice.dismissable": {
-    "defaultMessage": "Zavíratelné"
-  },
-  "servers.notice.heading.attention": {
-    "defaultMessage": "Pozor"
-  },
-  "servers.notice.heading.info": {
-    "defaultMessage": "Info"
-  },
-  "servers.notice.level.critical.name": {
-    "defaultMessage": "Kritické"
-  },
-  "servers.notice.level.info.name": {
-    "defaultMessage": "Info"
-  },
-  "servers.notice.level.survey.name": {
-    "defaultMessage": "Dotazník"
-  },
-  "servers.notice.level.warn.name": {
-    "defaultMessage": "Varování"
-  },
-  "servers.notice.undismissable": {
-    "defaultMessage": "Neuzavíratelné"
-  },
-  "servers.purchase.step.payment.description": {
-    "defaultMessage": "Zatím vám nic nebude účtováno."
-  },
-  "servers.purchase.step.payment.prompt": {
-    "defaultMessage": "Vyberte platební metodu"
-  },
-  "servers.purchase.step.payment.title": {
-    "defaultMessage": "Platební metoda"
-  },
-  "servers.purchase.step.plan.custom.desc": {
-    "defaultMessage": "Vyberte si plán na míru s přesně těmi specifikacemi, které potřebujete."
-  },
-  "servers.purchase.step.plan.get-started": {
-    "defaultMessage": "Začít"
-  },
-  "servers.purchase.step.plan.large": {
-    "defaultMessage": "Velký"
-  },
-  "servers.purchase.step.plan.large.desc": {
-    "defaultMessage": "Ideální pro 15–25 hráčů, modpacky nebo náročné modování."
-  },
-  "servers.purchase.step.plan.medium": {
-    "defaultMessage": "Střední"
-  },
-  "servers.purchase.step.plan.medium.desc": {
-    "defaultMessage": "Skvělé pro 6–15 hráčů a více modů."
-  },
-  "servers.purchase.step.plan.most-popular": {
-    "defaultMessage": "Nejoblíbenější"
-  },
-  "servers.purchase.step.plan.select": {
-    "defaultMessage": "Vyberte si plán"
-  },
-  "servers.purchase.step.plan.small": {
-    "defaultMessage": "Malý"
-  },
-  "servers.purchase.step.plan.small.desc": {
-    "defaultMessage": "Ideální pro 1–5 přátel s pár lehkými módámi."
-  },
-  "servers.purchase.step.plan.title": {
-    "defaultMessage": "Plán"
-  },
-  "servers.purchase.step.plan.your-current-plan": {
-    "defaultMessage": "Stávající plán"
-  },
-  "servers.purchase.step.region.title": {
-    "defaultMessage": "Oblast"
-  },
-  "servers.purchase.step.review.title": {
-    "defaultMessage": "Kontrola"
-  },
-  "servers.region.custom.prompt": {
-    "defaultMessage": "Kolik paměti RAM má mít váš server?"
-  },
-  "servers.region.custom.prompt-ram-only": {
-    "defaultMessage": "RAM"
-  },
-  "servers.region.prompt": {
-    "defaultMessage": "Kde byste chtěl/a mít umístěný svůj server?"
-  },
-  "servers.region.region-unsupported": {
-    "defaultMessage": "Chybí vaše oblast? <link>Dejte nám vědět, kde byste chtěl/a vidět Modrinth Hosting příště!</link>"
-  },
-  "servers.remove-access-modal.added-label": {
-    "defaultMessage": "Přidán/a {time}"
-  },
-  "servers.remove-access-modal.cancel-button": {
-    "defaultMessage": "Zrušit pozvánku"
-  },
-  "servers.remove-access-modal.cancel-header": {
-    "defaultMessage": "Zrušit pozvánku"
-  },
-  "servers.remove-access-modal.header": {
-    "defaultMessage": "Odebrat přístup"
-  },
-  "servers.remove-access-modal.invited-label": {
-    "defaultMessage": "Pozván {time}"
-  },
-  "servers.remove-access-modal.pending-invite-label": {
-    "defaultMessage": "Nevyřízená pozvánka"
-  },
-  "servers.remove-access-modal.remove-button": {
-    "defaultMessage": "Odebrat přístup"
-  },
-  "servers.remove-access-modal.user-avatar-alt": {
-    "defaultMessage": "Avatar uživatele {username}"
-  },
-  "servers.remove-access-modal.what-happens-label": {
-    "defaultMessage": "Co se stane?"
-  },
-  "servers.setup.onboarding.setup-server.button": {
-    "defaultMessage": "Nastavit server"
-  },
-  "servers.setup.onboarding.step.choose.title": {
-    "defaultMessage": "Vyberte si co chcete hrát"
-  },
-  "servers.setup.onboarding.step.configure-world.title": {
-    "defaultMessage": "Nastavte si svůj svět"
-  },
-  "servers.setup.onboarding.step.invite-friends.title": {
-    "defaultMessage": "Pozvat přátele"
-  },
-  "servers.setup.onboarding.steps.heading": {
-    "defaultMessage": "Nastavte si svůj server (~2min)"
-  },
-  "servers.setup.onboarding.welcome.title": {
-    "defaultMessage": "Vítejte v Modrinth Hostingu"
-  },
-  "servers.setup.uploading-modpack.header": {
-    "defaultMessage": "Nahrávání modpacku"
   },
   "settings.account.title": {
     "defaultMessage": "Účet a zabezpečení"
@@ -5095,9 +3340,6 @@
   },
   "tag.loader.waterfall": {
     "defaultMessage": "Waterfall"
-  },
-  "ui.component.unsaved-changes-popup.body": {
-    "defaultMessage": "Máš neuložené změny."
   },
   "ui.confirm-leave-modal.header": {
     "defaultMessage": "Máte neuložené změny"

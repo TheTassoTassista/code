@@ -8,7 +8,6 @@ const cobblemonIcon =
 	'https://cdn.modrinth.com/data/5FFgwNNP/e7f9ee2e9d361623847853fe2ddce42f519ee64f.png'
 const serverIcon =
 	'https://cdn.modrinth.com/data/PEMTFQFO/f4140c3a9042e4a825d47dbb64889dad9fdc066c.png'
-const userAvatar = 'https://cdn.modrinth.com/user/LnK8MbX7/icon.png'
 
 const figmaSummary = [
 	{ type: 'mod', count: 52 },
@@ -38,18 +37,6 @@ const serverCard = {
 		name: 'Modrinth SMP',
 		iconUrl: serverIcon,
 		link: '/server/modrinth-smp',
-	},
-	summary: figmaSummary,
-	syncedAt: fiveMinutesAgo,
-	updateAvailable: true,
-} satisfies ManagedContentCardData
-
-const sharedInstanceCard = {
-	kind: 'shared-instance',
-	manager: {
-		name: 'Fetch',
-		iconUrl: userAvatar,
-		link: '/user/fetch',
 	},
 	summary: figmaSummary,
 	syncedAt: fiveMinutesAgo,
@@ -93,12 +80,6 @@ export const Server: Story = {
 	},
 }
 
-export const SharedInstance: Story = {
-	args: {
-		data: sharedInstanceCard,
-	},
-}
-
 export const NarrowWidth: Story = {
 	args: {
 		data: serverCard,
@@ -117,10 +98,10 @@ export const NarrowWidth: Story = {
 export const LongManagerName: Story = {
 	args: {
 		data: {
-			...sharedInstanceCard,
+			...serverCard,
 			manager: {
-				...sharedInstanceCard.manager,
-				name: 'A shared-instance manager with a very long display name',
+				...serverCard.manager,
+				name: 'A server with a very long display name',
 			},
 		},
 	},
@@ -162,7 +143,7 @@ export const LoadingCounts: Story = {
 export const ZeroContent: Story = {
 	args: {
 		data: {
-			...sharedInstanceCard,
+			...serverCard,
 			summary: [],
 			updateAvailable: false,
 		},
@@ -181,7 +162,7 @@ export const ApplyingUpdate: Story = {
 export const AccountLocked: Story = {
 	args: {
 		data: {
-			...sharedInstanceCard,
+			...serverCard,
 			updateAvailable: false,
 		},
 		showPrimaryAction: false,

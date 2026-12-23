@@ -1,10 +1,5 @@
 <template>
-	<NewModal
-		ref="modal"
-		:header="formatMessage(messages.header)"
-		fade="danger"
-		max-width="560px"
-	>
+	<NewModal ref="modal" :header="formatMessage(messages.header)" fade="danger" max-width="560px">
 		<div class="flex flex-col gap-6">
 			<Admonition
 				class="shadow-none"
@@ -150,7 +145,6 @@ const props = withDefaults(
 		dependents?: ContentDependencyWarningDependent[]
 		itemType: string
 		variant?: 'instance' | 'server'
-		backupTip?: string
 		actionDisabled?: boolean
 		actionDisabledTooltip?: string
 	}>(),
@@ -158,7 +152,6 @@ const props = withDefaults(
 		items: () => [],
 		dependents: () => [],
 		variant: 'instance',
-		backupTip: undefined,
 		actionDisabled: false,
 		actionDisabledTooltip: undefined,
 	},
@@ -242,10 +235,6 @@ const modalContentCardClasses = 'rounded-xl border border-surface-5 p-4 !bg-surf
 
 const contextLabel = computed(() =>
 	formatMessage(props.variant === 'server' ? messages.serverContext : messages.instanceContext),
-)
-
-const backupName = computed(() =>
-	props.backupTip ? `Before deletion (${props.backupTip})` : 'Before deletion',
 )
 
 const deleteButtonLabel = computed(() => {

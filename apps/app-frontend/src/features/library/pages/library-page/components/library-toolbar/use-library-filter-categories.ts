@@ -33,7 +33,9 @@ export function useLibraryFilterCategories() {
 	})
 
 	return computed<DropdownFilterBarCategory[]>(() => {
-		const gameVersions = [...new Set(libraryInstances.value.map((instance) => instance.game_version))]
+		const gameVersions = [
+			...new Set(libraryInstances.value.map((instance) => instance.game_version)),
+		]
 
 		return [
 			...(instanceTypeOptions.value.length > 0

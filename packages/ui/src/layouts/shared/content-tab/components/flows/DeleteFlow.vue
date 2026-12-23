@@ -33,9 +33,6 @@ const {
 })
 
 const variant = computed(() => ctx.target.value.kind)
-const backupTip = computed(() =>
-	pendingItems.value.map((item) => item.project?.title ?? item.file_name).join(', '),
-)
 
 defineExpose({ canRemove, promptDelete })
 </script>
@@ -47,7 +44,6 @@ defineExpose({ canRemove, promptDelete })
 		:item-type="state.itemType.value"
 		:warning="pendingWarning"
 		:variant="variant"
-		:backup-tip="backupTip"
 		:action-disabled="!!ctx.busy.value"
 		:action-disabled-tooltip="ctx.busy.value?.message"
 		@delete="confirmDelete"
@@ -58,7 +54,6 @@ defineExpose({ canRemove, promptDelete })
 		:dependents="dependencyDependents"
 		:item-type="state.itemType.value"
 		:variant="variant"
-		:backup-tip="backupTip"
 		:action-disabled="!!ctx.busy.value"
 		:action-disabled-tooltip="ctx.busy.value?.message"
 		@delete="confirmDependencyWarningDelete"

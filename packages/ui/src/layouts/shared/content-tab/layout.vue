@@ -142,7 +142,6 @@ const {
 	types: ctx.types,
 	persistKey: ctx.persistKey,
 	searchQueryParam: ctx.searchQueryParam,
-	showSharedContentFilter: ctx.showSharedContentFilter,
 	showEnabledFor: !!ctx.setEnabledFor,
 	showEnvironmentWarnings: isServer,
 })
@@ -266,9 +265,7 @@ const isContentOperating = computed(
 	() => isBusy.value || isBulkOperating.value || !!updateAllFlow.value?.loading,
 )
 const busyMessage = computed(() => ctx.busy.value?.message)
-const addTooltip = computed(
-	() => busyMessage.value ?? (ctx.canAdd.value ? undefined : ctx.addDeniedReason),
-)
+const addTooltip = computed(() => busyMessage.value)
 const supportsUpdateAll = computed(() => !!ctx.applyUpdates)
 const rowActions: ContentTableAction[] = ctx.installVersion
 	? ['update', 'switchVersion', 'toggle', 'remove']
@@ -681,7 +678,6 @@ async function setEnabledFor(id: string, side: ContentSide, enabled: boolean) {
 			v-if="ctx.managed.value?.unlink"
 			ref="confirmUnlinkModal"
 			:server="isServer"
-			:backup-tip="ctx.managed.value.card.manager.name"
 			:action-disabled="isBusy"
 			:action-disabled-tooltip="busyMessage"
 			@unlink="ctx.managed.value?.unlink?.()"

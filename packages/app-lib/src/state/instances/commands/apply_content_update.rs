@@ -12,7 +12,6 @@ use crate::state::{
     CacheBehaviour, CachedEntry, CachedFile, Dependency, DependencyType, State,
     Version,
 };
-use crate::util::fetch::DownloadReason;
 use anyhow::bail;
 use futures::stream::{self, StreamExt};
 use std::cmp::Reverse;
@@ -39,7 +38,6 @@ pub(crate) struct BulkUpdatePlan {
 struct PlannedProjectUpdate {
     project_id: String,
     relative_path: String,
-    current_version_id: String,
     update_version_id: String,
     file_size: u64,
     duplicate_paths: Vec<String>,
@@ -48,7 +46,6 @@ struct PlannedProjectUpdate {
 #[derive(Clone, Debug)]
 struct PlannedDependencyInstall {
     version_id: String,
-    parent_version_id: String,
     file_size: u64,
 }
 
@@ -84,7 +81,6 @@ struct InstalledProject {
 struct ResolvedDependency {
     project_id: String,
     version_id: String,
-    parent_version_id: String,
     file_size: u64,
 }
 
@@ -115,14 +111,9 @@ async fn apply_content_update(
     update: &ContentUpdate,
     state: &State,
 ) -> crate::Result<String> {
-    let downloaded = download_project_version(
-        instance_id,
-        &update.update_version_id,
-        DownloadReason::Update,
-        Some(update.current_version_id.clone()),
-        state,
-    )
-    .await?;
+    let downloaded =
+        download_project_version(instance_id, &update.update_version_id, state)
+            .await?;
 
     validate_update_project(&downloaded, &update.project_id)?;
 
@@ -298,17 +289,13 @@ async fn download_planned_projects(
             let reporter = reporter.clone();
             async move {
                 let size = download.file_size();
-                let (version_id, reason, dependent_on) = match &download {
-                    PlannedDownload::ProjectUpdate(update) => (
-                        &update.update_version_id,
-                        DownloadReason::Update,
-                        update.current_version_id.clone(),
-                    ),
-                    PlannedDownload::DependencyAddition(dependency) => (
-                        &dependency.version_id,
-                        DownloadReason::Dependency,
-                        dependency.parent_version_id.clone(),
-                    ),
+                let version_id = match &download {
+                    PlannedDownload::ProjectUpdate(update) => {
+                        &update.update_version_id
+                    }
+                    PlannedDownload::DependencyAddition(dependency) => {
+                        &dependency.version_id
+                    }
                 };
                 let context =
                     InstallErrorContext::new("download content update")
@@ -333,8 +320,6 @@ async fn download_planned_projects(
                 let result = download_project_version_with_progress(
                     instance_id,
                     version_id,
-                    reason,
-                    Some(dependent_on),
                     state,
                     Some(&mut on_progress),
                 )
@@ -538,7 +523,6 @@ pub(crate) async fn plan_bulk_update(
         })
         .map(|dependency| PlannedDependencyInstall {
             version_id: dependency.version_id.clone(),
-            parent_version_id: dependency.parent_version_id.clone(),
             file_size: dependency.file_size,
         })
         .collect::<Vec<_>>();
@@ -553,7 +537,6 @@ pub(crate) async fn plan_bulk_update(
             Ok(PlannedProjectUpdate {
                 project_id: update.project_id,
                 relative_path: update.relative_path,
-                current_version_id: update.current_version_id,
                 update_version_id: update.update_version_id,
                 file_size: selected_file_size(version)?,
                 duplicate_paths,
@@ -728,7 +711,6 @@ async fn dependency_closure(
                 ResolvedDependency {
                     project_id,
                     version_id: dependency_version.id.clone(),
-                    parent_version_id: version.id.clone(),
                     file_size,
                 }
             });

@@ -13,12 +13,8 @@ const emit = defineEmits<{
 
 const { formatMessage } = useVIntl()
 const route = useRoute()
-const {
-	hasCreatedInstance,
-	hasLoggedIntoMinecraft,
-	isReady,
-	showChecklist,
-} = injectOnboardingChecklist()
+const { hasCreatedInstance, hasLoggedIntoMinecraft, isReady, showChecklist } =
+	injectOnboardingChecklist()
 const onLibrary = computed(() => route.path === '/')
 const collapsedCornersVisible = ref(!onLibrary.value)
 let collapseTimer: ReturnType<typeof setTimeout> | undefined

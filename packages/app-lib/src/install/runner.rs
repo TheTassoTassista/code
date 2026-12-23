@@ -25,7 +25,6 @@ use crate::state::{
     CachedEntry, ContentSourceKind, IconConfig, InstanceInstallStage,
     InstanceLink, ModLoader, ProjectType, State,
 };
-use crate::util::fetch::DownloadReason;
 use anyhow::{Context, bail};
 use sqlx::SqlitePool;
 use std::collections::{HashMap, HashSet};
@@ -1203,7 +1202,6 @@ async fn run_request(
                         job_state,
                         location,
                         instance_id.clone(),
-                        DownloadReason::Modpack,
                         false,
                         &state.pool,
                         false,
@@ -1411,7 +1409,6 @@ async fn run_request(
                         job_state,
                         location,
                         instance_id.clone(),
-                        DownloadReason::Modpack,
                         false,
                         &state.pool,
                         false,
@@ -1713,7 +1710,6 @@ pub(super) fn install_pack(
     job_state: &mut InstallJobState,
     location: CreatePackLocation,
     instance_id: String,
-    reason: DownloadReason,
     keep_instance_icon: bool,
     pool: &SqlitePool,
     ignore_modpack_servers: bool,
@@ -1725,7 +1721,6 @@ pub(super) fn install_pack(
             job_state,
             location,
             instance_id,
-            reason,
             keep_instance_icon,
             pool,
             ignore_modpack_servers,
@@ -1739,7 +1734,6 @@ async fn install_pack_inner(
     job_state: &mut InstallJobState,
     location: CreatePackLocation,
     instance_id: String,
-    reason: DownloadReason,
     keep_instance_icon: bool,
     pool: &SqlitePool,
     ignore_modpack_servers: bool,
@@ -1776,7 +1770,6 @@ async fn install_pack_inner(
             title,
             icon_url.filter(|_| !preserve_icon && kept_icon.is_none()),
             instance_id.clone(),
-            reason,
             reporter.clone(),
         )
         .await?
@@ -1801,7 +1794,6 @@ async fn install_pack_inner(
         install_zipped_mrpack_files_with_reporter(
             create_pack,
             false,
-            reason,
             reporter,
             ignore_modpack_servers,
             preserve_icon,
@@ -1943,7 +1935,6 @@ async fn update_backup_scope(
                 title,
                 None,
                 instance_id.clone(),
-                DownloadReason::Modpack,
                 InstallProgressReporter::new(
                     job_id,
                     job_state.clone(),
@@ -1991,7 +1982,6 @@ async fn linked_pack(
         metadata.instance.name.clone(),
         None,
         metadata.instance.id.clone(),
-        DownloadReason::Update,
         InstallProgressReporter::new(
             job_id,
             job_state.clone(),

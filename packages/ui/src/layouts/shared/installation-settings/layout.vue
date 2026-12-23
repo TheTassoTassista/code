@@ -14,7 +14,6 @@ import {
 import { computed, nextTick, onBeforeUnmount, onMounted, onUpdated, ref, watch } from 'vue'
 import { onBeforeRouteLeave } from 'vue-router'
 
-import Admonition from '#ui/components/base/Admonition.vue'
 import AutoLink from '#ui/components/base/AutoLink.vue'
 import Avatar from '#ui/components/base/Avatar.vue'
 import BulletDivider from '#ui/components/base/BulletDivider.vue'
@@ -238,11 +237,7 @@ function handleModpackUpdateRequest(version: Labrinth.Versions.v2.Version, event
 		isUpdateDowngrade.value ||
 		versionChangesGameVersion(version, ctx.updaterModalProps.value.currentGameVersion)
 
-	if (
-		event?.shiftKey ||
-		skipNonEssentialWarnings.value ||
-		!shouldShowWarning
-	) {
+	if (event?.shiftKey || skipNonEssentialWarnings.value || !shouldShowWarning) {
 		debug('handleModpackUpdateRequest: confirming without warning', {
 			isUpdateDowngrade: isUpdateDowngrade.value,
 			shouldShowWarning,
@@ -1070,9 +1065,6 @@ const messages = defineMessages({
 			<ConfirmModpackUpdateModal
 				ref="modpackUpdateModal"
 				:downgrade="isUpdateDowngrade"
-				:backup-tip="
-					[ctx.modpack.value?.title, pendingUpdateVersion?.version_number].filter(Boolean).join(' ')
-				"
 				@confirm="handleModpackUpdateConfirm"
 				@cancel="handleModpackUpdateCancel"
 			/>
@@ -1080,15 +1072,9 @@ const messages = defineMessages({
 			<ConfirmReinstallModal
 				ref="reinstallModal"
 				:server="ctx.isServer"
-				:backup-tip="ctx.modpack.value?.title"
 				@reinstall="handleReinstall"
 			/>
-			<ConfirmUnlinkModal
-				ref="unlinkModal"
-				:server="ctx.isServer"
-				:backup-tip="ctx.modpack.value?.title"
-				@unlink="handleUnlink"
-			/>
+			<ConfirmUnlinkModal ref="unlinkModal" :server="ctx.isServer" @unlink="handleUnlink" />
 			<IncompatibleContentModal
 				v-if="form.incompatibleContentVariant.value"
 				ref="incompatibleContentModal"

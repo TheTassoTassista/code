@@ -12,7 +12,6 @@ import {
 	injectNotificationManager,
 	type ManagedContentModal,
 	type UpdateAllSelection,
-	useDebugLogger,
 	useVIntl,
 } from '@modrinth/ui'
 import { useIsMutating, useMutation, useQuery, useQueryClient } from '@tanstack/vue-query'
@@ -66,7 +65,6 @@ export function useInstanceContentManager() {
 		injectContentInstall()
 	const route = useRoute()
 	const queryClient = useQueryClient()
-	const debug = useDebugLogger('Mods:ContentUpdate')
 	const appSettings = useAppSettings()
 	const skipNonEssentialWarnings = computed(() => appSettings.skipNonEssentialWarnings)
 

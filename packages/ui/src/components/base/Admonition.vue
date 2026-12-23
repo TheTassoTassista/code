@@ -63,9 +63,7 @@
 				v-if="dismissible"
 				type="quiet"
 				:color="
-					buttonColors[type] && buttonColors[type] !== 'standard'
-						? buttonColors[type]
-						: undefined
+					buttonColors[type] && buttonColors[type] !== 'standard' ? buttonColors[type] : undefined
 				"
 				:interaction="dismissHoverClasses[type] ? 'none' : undefined"
 				:class="dismissHoverClasses[type]"

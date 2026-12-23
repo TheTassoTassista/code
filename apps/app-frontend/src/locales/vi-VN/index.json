@@ -2,9 +2,6 @@
   "app.action-bar.downloading-java": {
     "message": "Đang tải Java {version}"
   },
-  "app.action-bar.downloading-update": {
-    "message": "Đang tải xuống bản cập nhật"
-  },
   "app.action-bar.downloads": {
     "message": "Tải xuống"
   },
@@ -89,9 +86,6 @@
   "app.action-bar.install.unknown-instance": {
     "message": "Bản cài đặt không xác định"
   },
-  "app.action-bar.install.updating-shared-content": {
-    "message": "Đang cập nhật nội dung được chia sẻ"
-  },
   "app.action-bar.make-primary-instance": {
     "message": "Đặt làm bản cài đặt chính"
   },
@@ -104,9 +98,6 @@
   "app.action-bar.primary-instance": {
     "message": "Bản cài đặt chính"
   },
-  "app.action-bar.reload-to-update": {
-    "message": "Tải lại để cập nhật"
-  },
   "app.action-bar.show-downloads": {
     "message": "Hiển thị các lượt tải xuống đang hoạt động"
   },
@@ -116,9 +107,6 @@
   "app.action-bar.stop-instance": {
     "message": "Dừng bản cài đặt"
   },
-  "app.action-bar.update": {
-    "message": "Cập nhật"
-  },
   "app.action-bar.view-active-downloads": {
     "message": "Xem các lượt tải xuống đang hoạt động"
   },
@@ -127,21 +115,6 @@
   },
   "app.action-bar.view-logs": {
     "message": "Xem nhật ký"
-  },
-  "app.ads-consent.accept": {
-    "message": "Chấp nhận tất cả"
-  },
-  "app.ads-consent.body": {
-    "message": "Quảng cáo giúp Modrinth duy trì hoạt động và chi trả cho nhà sáng tạo. Các đối tác của chúng tôi có thể lưu trữ hoặc truy cập cookie trong ứng dụng để cá nhân hóa quảng cáo và đo lường hiệu quả."
-  },
-  "app.ads-consent.manage": {
-    "message": "Quản lý tùy chọn"
-  },
-  "app.ads-consent.reject": {
-    "message": "Từ chối tất cả"
-  },
-  "app.ads-consent.title": {
-    "message": "Quyền riêng tư của bạn và cách quảng cáo hỗ trợ Modrinth"
   },
   "app.appearance-settings.compact-mode.description": {
     "message": "Hiển thị các bản cài đặt trong thư viện theo bố cục hàng thu gọn."
@@ -212,9 +185,6 @@
   "app.behavior-settings.hidden-instances.more-options": {
     "message": "Thêm tuỳ chọn"
   },
-  "app.behavior-settings.hidden-instances.not-installed": {
-    "message": "Chưa được cài đặt"
-  },
   "app.behavior-settings.hidden-instances.title": {
     "message": "Các phiên được ẩn"
   },
@@ -226,15 +196,6 @@
   },
   "app.behavior-settings.startup-and-navigation.title": {
     "message": "Khởi động và điều hướng"
-  },
-  "app.behavior-settings.sync-across-devices.description": {
-    "message": "Dùng các cài đặt hành vi này ở mọi nơi bạn đăng nhập. Tắt tùy chọn này để giữ cài đặt riêng trên thiết bị này."
-  },
-  "app.behavior-settings.sync-across-devices.signed-out-tooltip": {
-    "message": "Đăng nhập tài khoản Modrinth để đồng bộ cài đặt."
-  },
-  "app.behavior-settings.sync-across-devices.title": {
-    "message": "Đồng bộ hành vi giữa các thiết bị"
   },
   "app.browse.add-servers-to-instance": {
     "message": "Đang thêm máy chủ vào bản cài đặt"
@@ -280,9 +241,6 @@
   },
   "app.browse.project-type.mods": {
     "message": "Mod"
-  },
-  "app.browse.project-type.plugins": {
-    "message": "Trình cắm"
   },
   "app.browse.project-type.resource-packs": {
     "message": "Gói tài nguyên"
@@ -386,12 +344,6 @@
   "app.download-manager.resume": {
     "message": "Tiếp tục cài đặt"
   },
-  "app.download-manager.shared-instance": {
-    "message": "Bản cài đặt được chia sẻ"
-  },
-  "app.download-manager.shared-instance-update": {
-    "message": "Cập nhật bản cài đặt được chia sẻ"
-  },
   "app.download-manager.show-tasks": {
     "message": "Hiển thị tác vụ"
   },
@@ -473,29 +425,8 @@
   "app.features-settings.sidebar.title": {
     "message": "Thanh bên"
   },
-  "app.features-settings.sync-across-devices.description": {
-    "message": "Dùng các cài đặt tính năng này ở mọi nơi bạn đăng nhập. Tắt tùy chọn này để giữ cài đặt riêng trên thiết bị này."
-  },
-  "app.features-settings.sync-across-devices.signed-out-tooltip": {
-    "message": "Đăng nhập tài khoản Modrinth để đồng bộ cài đặt."
-  },
-  "app.features-settings.sync-across-devices.title": {
-    "message": "Đồng bộ tính năng giữa các thiết bị"
-  },
-  "app.file-download.canceling": {
-    "message": "Đang huỷ tải xuống"
-  },
-  "app.file-download.preparing": {
-    "message": "Đang chuẩn bị tải xuống"
-  },
-  "app.file-download.waiting": {
-    "message": "Đang chờ máy chủ"
-  },
   "app.home.jump-back-in.actions.label": {
     "message": "Thao tác với bản cài đặt"
-  },
-  "app.home.jump-back-in.instance-locked": {
-    "message": "Bản cài đặt này đã bị khóa"
   },
   "app.home.jump-back-in.instance-open": {
     "message": "Bản cài đặt đã được mở"
@@ -511,18 +442,6 @@
   },
   "app.home.jump-back-in.title": {
     "message": "Chơi tiếp"
-  },
-  "app.hosting.update-required.description": {
-    "message": "Bạn cần cập nhật để sử dụng Modrinth Hosting qua Ứng dụng Modrinth"
-  },
-  "app.hosting.update-required.download": {
-    "message": "Tải xuống để cập nhật"
-  },
-  "app.hosting.update-required.rinthbot-alt": {
-    "message": "Bot Modrinth đang phấn khích"
-  },
-  "app.hosting.update-required.title": {
-    "message": "Yêu cầu cập nhật Ứng dụng Modrinth"
   },
   "app.install.phase.downloading_content": {
     "message": "Đang tải nội dung"
@@ -611,51 +530,6 @@
   "app.instance.add-server.title": {
     "message": "Thêm máy chủ vào bản cài đặt"
   },
-  "app.instance.admonitions.shared-instance.added-label": {
-    "message": "Đã thêm"
-  },
-  "app.instance.admonitions.shared-instance.changes-body": {
-    "message": "Bản cài đặt trên máy của bạn có các thay đổi mới hơn bản của những người được chia sẻ."
-  },
-  "app.instance.admonitions.shared-instance.changes-header": {
-    "message": "Các thay đổi của bạn chưa được chia sẻ"
-  },
-  "app.instance.admonitions.shared-instance.owner-update-body": {
-    "message": "Bạn đã tải bản cập nhật cho bản cài đặt được chia sẻ này lên từ một bản cài đặt Modrinth App khác. Hãy tải xuống những thay đổi mới nhất để tiếp tục quản lý bản cài đặt này tại đây."
-  },
-  "app.instance.admonitions.shared-instance.owner-update-button": {
-    "message": "Tải xuống bản cập nhật"
-  },
-  "app.instance.admonitions.shared-instance.owner-update-header": {
-    "message": "Có cập nhật khả dụng"
-  },
-  "app.instance.admonitions.shared-instance.publish-button": {
-    "message": "Gửi bản cập nhật"
-  },
-  "app.instance.admonitions.shared-instance.publishing-button": {
-    "message": "Đang gửi bản cập nhật..."
-  },
-  "app.instance.admonitions.shared-instance.removed-label": {
-    "message": "Đã gỡ"
-  },
-  "app.instance.admonitions.shared-instance.restored-body": {
-    "message": "Bản cài đặt này đã được khôi phục từ phiên bản gần nhất mà bạn tải lên. Những thay đổi chưa được tải lên, chẳng hạn như thay đổi cấu hình hoặc nội dung trên bản cài đặt khác của bạn, sẽ không được khôi phục."
-  },
-  "app.instance.admonitions.shared-instance.restored-header": {
-    "message": "Chỉ đẩy lên nội dung đã được tải"
-  },
-  "app.instance.admonitions.shared-instance.review-admonition-header": {
-    "message": "Gửi bản cập nhật"
-  },
-  "app.instance.admonitions.shared-instance.review-description": {
-    "message": "Xem lại các thay đổi nội dung sẽ được chia sẻ với mọi người đang dùng bản cài đặt này."
-  },
-  "app.instance.admonitions.shared-instance.review-header": {
-    "message": "Xem lại thay đổi"
-  },
-  "app.instance.admonitions.shared-instance.reviewing-button": {
-    "message": "Đang xem lại..."
-  },
   "app.instance.card.icon-alt": {
     "message": "Biểu tượng bản cài đặt"
   },
@@ -743,9 +617,6 @@
   "app.instance.mods.freeze-content": {
     "message": "Cố định phiên bản"
   },
-  "app.instance.mods.locked-content": {
-    "message": "Không thể thay đổi nội dung trong bản cài đặt đã khóa."
-  },
   "app.instance.mods.project-was-added": {
     "message": "Đã thêm \"{name}\""
   },
@@ -757,132 +628,6 @@
   },
   "app.instance.navigation.back-to-instance": {
     "message": "Quay lại bản cài đặt"
-  },
-  "app.instance.server.offline.description": {
-    "message": "Máy chủ hiện đang ngoại tuyến. Bạn vẫn có thể khởi chạy Minecraft, nhưng sẽ không thể kết nối."
-  },
-  "app.instance.server.offline.launch-anyway": {
-    "message": "Vẫn khởi chạy"
-  },
-  "app.instance.server.offline.title": {
-    "message": "Máy chủ đang ngoại tuyến"
-  },
-  "app.instance.server.status.unknown": {
-    "message": "Trạng thái không xác định"
-  },
-  "app.instance.share.empty.description": {
-    "message": "Bạn có thể chia sẻ bản cài đặt này với bạn bè!"
-  },
-  "app.instance.share.empty.heading": {
-    "message": "Chưa mời bạn bè"
-  },
-  "app.instance.share.empty.invite-friends-button": {
-    "message": "Mời bạn bè"
-  },
-  "app.instance.share.invite-friends": {
-    "message": "Mời bạn bè"
-  },
-  "app.instance.share.invite-modal.heading": {
-    "message": "Chia sẻ {name}"
-  },
-  "app.instance.share.invite-modal.user-limit-reached": {
-    "message": "Bản cài đặt này đã đạt giới hạn {limit} người dùng."
-  },
-  "app.instance.share.limit-reached.description": {
-    "message": "Bạn đã đạt giới hạn chia sẻ {limit} phiên bản."
-  },
-  "app.instance.share.limit-reached.heading": {
-    "message": "Số lượng phiên có thể chia sẻ đã đạt giới hạn"
-  },
-  "app.instance.share.limit-reached.manage-button": {
-    "message": "Quản lý các phiên chia sẻ"
-  },
-  "app.instance.share.locked.empty-description-prefix": {
-    "message": "Bạn cần đăng nhập bằng"
-  },
-  "app.instance.share.locked.empty-description-suffix": {
-    "message": "để truy cập trang này."
-  },
-  "app.instance.share.locked.linked-account-fallback": {
-    "message": "tài khoản đã liên kết"
-  },
-  "app.instance.share.locked.signed-out-heading": {
-    "message": "Chưa đăng nhập"
-  },
-  "app.instance.share.locked.wrong-account-heading": {
-    "message": "Sai tài khoản"
-  },
-  "app.instance.share.remove-user-modal.effect-access": {
-    "message": "Họ sẽ không còn nhận được cập nhật cho bản cài đặt được chia sẻ này"
-  },
-  "app.instance.share.remove-user-modal.effect-installed-copy": {
-    "message": "Các bản sao họ đã cài vẫn sẽ ở trên thiết bị của họ"
-  },
-  "app.instance.share.remove-user-modal.effect-invite-again": {
-    "message": "Bạn có thể mời lại họ sau"
-  },
-  "app.instance.share.remove-user-modal.effect-last-user": {
-    "message": "Đây là người dùng cuối cùng; tính năng chia sẻ sẽ bị tắt cho bản cài đặt này"
-  },
-  "app.instance.share.remove-user-modal.effects-label": {
-    "message": "Điều gì sẽ xảy ra?"
-  },
-  "app.instance.share.remove-user-modal.header": {
-    "message": "Thu hồi quyền truy cập"
-  },
-  "app.instance.share.remove-user-modal.remove-button": {
-    "message": "Thu hồi quyền truy cập"
-  },
-  "app.instance.share.remove-user-modal.user-avatar-alt": {
-    "message": "Ảnh đại diện của {username}"
-  },
-  "app.instance.share.remove-user-modal.warning-body": {
-    "message": "Nếu bạn thu hồi quyền truy cập của {username} vào bản cài đặt được chia sẻ này, bạn sẽ phải mời lại họ trước khi họ có thể nhận cập nhật."
-  },
-  "app.instance.share.sign-in.button": {
-    "message": "Đăng nhập"
-  },
-  "app.instance.share.unable-to-connect.description": {
-    "message": "Dịch vụ bản cài đặt được chia sẻ hiện không thể truy cập. Vui lòng thử lại sau"
-  },
-  "app.instance.share.unable-to-connect.heading": {
-    "message": "Không thể kết nối"
-  },
-  "app.instance.share.unlink.body": {
-    "message": "Bạn phải gỡ liên kết modpack này để chia sẻ bản cài đặt của mình"
-  },
-  "app.instance.share.unlink.header": {
-    "message": "Cần gỡ liên kết để chia sẻ"
-  },
-  "app.instance.shared-instance-already-installed.body": {
-    "message": "Bản cài đặt được chia sẻ này đã được cài dưới tên <bold>{instanceName}</bold>. Bạn có chắc muốn cài thêm một bản sao không?"
-  },
-  "app.instance.shared-instance-already-installed.header": {
-    "message": "Bản cài đặt được chia sẻ đã được cài"
-  },
-  "app.instance.shared-instance-already-installed.install-anyway": {
-    "message": "Vẫn cài đặt"
-  },
-  "app.instance.shared-instance-already-installed.instance": {
-    "message": "Bản cài đặt"
-  },
-  "app.instance.shared-instance-wrong-account.fallback-username": {
-    "message": "tài khoản đã liên kết"
-  },
-  "app.instance.shared-instance-wrong-account.owner-admonition-body-v2": {
-    "message": "để quản lý bản cài đặt được chia sẻ này. Bạn sẽ không thể gửi cập nhật cho người dùng."
-  },
-  "app.instance.shared-instance-wrong-account.sign-in-as-label": {
-    "message": "Đăng nhập bằng"
-  },
-  "app.instance.shared-instance-wrong-account.signed-out-header": {
-    "message": "Bạn cần đăng nhập vào Modrinth"
-  },
-  "app.instance.shared-instance-wrong-account.user-admonition-body-v2": {
-    "message": "để nhận cập nhật cho bản cài đặt được chia sẻ này."
-  },
-  "app.instance.shared-instance-wrong-account.warning-header": {
-    "message": "Bạn đang dùng sai tài khoản Modrinth"
   },
   "app.instance.shortcut.created": {
     "message": "Đã tạo lối tắt"
@@ -901,9 +646,6 @@
   },
   "app.instance.tab.screenshots": {
     "message": "Ảnh chụp màn hình"
-  },
-  "app.instance.tab.share": {
-    "message": "Chia sẻ"
   },
   "app.instance.worlds.add-server": {
     "message": "Thêm máy chủ"
@@ -1045,24 +787,6 @@
   },
   "app.library.filter.loader": {
     "message": "Bộ nạp"
-  },
-  "app.library.filter.owner": {
-    "message": "Chủ sở hữu"
-  },
-  "app.library.filter.owner.me": {
-    "message": "Bạn"
-  },
-  "app.library.filter.owner.others": {
-    "message": "Khác"
-  },
-  "app.library.filter.sharing": {
-    "message": "Chia sẻ"
-  },
-  "app.library.filter.sharing.not-shared": {
-    "message": "Không được chia sẻ"
-  },
-  "app.library.filter.sharing.shared": {
-    "message": "Đã chia sẻ"
   },
   "app.library.group-by.custom-group": {
     "message": "Nhóm tùy chỉnh"
@@ -1241,21 +965,6 @@
   "app.library.title": {
     "message": "Thư viện"
   },
-  "app.modal.install-to-play.additional-context": {
-    "message": "Thông tin bổ sung"
-  },
-  "app.modal.install-to-play.additional-context-placeholder": {
-    "message": "Nếu có thể và phù hợp, hãy kèm liên kết và hình ảnh"
-  },
-  "app.modal.install-to-play.block-user": {
-    "message": "Chặn người dùng"
-  },
-  "app.modal.install-to-play.content-you-are-reporting": {
-    "message": "Bản cài đặt bạn đang báo cáo"
-  },
-  "app.modal.install-to-play.delete-instance": {
-    "message": "Xóa bản cài đặt"
-  },
   "app.modal.install-to-play.external-files-dont-install": {
     "message": "Không cài đặt"
   },
@@ -1268,53 +977,14 @@
   "app.modal.install-to-play.install-button": {
     "message": "Cài đặt"
   },
-  "app.modal.install-to-play.invite-warning": {
-    "message": "Lời mời này được tạo bởi một người dùng Modrinth khác, không phải Modrinth. Chỉ chấp nhận lời mời từ những người bạn tin tưởng."
-  },
-  "app.modal.install-to-play.invite-warning-with-creator": {
-    "message": "Lời mời này được tạo bởi <creator>{username}</creator>, không phải Modrinth. Chỉ chấp nhận lời mời từ những người bạn tin tưởng."
-  },
   "app.modal.install-to-play.managed-content.modpack-header": {
     "message": "Nội dung modpack"
   },
   "app.modal.install-to-play.mod-count": {
     "message": "{count, plural, one {# mod} other {# mod}}"
   },
-  "app.modal.install-to-play.report-description": {
-    "message": "Dùng biểu mẫu này để báo cáo các bản cài đặt có thể vi phạm <rules-link>Quy tắc</rules-link> hoặc <terms-link>Điều khoản sử dụng</terms-link> của chúng tôi."
-  },
-  "app.modal.install-to-play.report-image-invalid-type": {
-    "message": "Tệp không thuộc loại hình ảnh được hỗ trợ"
-  },
-  "app.modal.install-to-play.report-image-too-large": {
-    "message": "Tệp vượt quá giới hạn kích thước 1 MiB"
-  },
-  "app.modal.install-to-play.report-legal-claims": {
-    "message": "Đối với thông báo DMCA hoặc các khiếu nại pháp lý khác, hãy xem <copyright-link>Chính sách bản quyền</copyright-link> của chúng tôi."
-  },
-  "app.modal.install-to-play.report-reason": {
-    "message": "Bản cài đặt này vi phạm quy tắc nào?"
-  },
-  "app.modal.install-to-play.report-shared-instance-header": {
-    "message": "Báo cáo bản cài đặt được chia sẻ"
-  },
-  "app.modal.install-to-play.report-submitted": {
-    "message": "Đã gửi báo cáo"
-  },
-  "app.modal.install-to-play.report-support-and-bugs": {
-    "message": "Nếu cần hỗ trợ, hãy liên hệ <support-link>đội ngũ hỗ trợ</support-link> của chúng tôi. Nếu muốn báo lỗi, hãy mở một <github-link>issue trên GitHub</github-link>."
-  },
   "app.modal.install-to-play.reviewed-files": {
     "message": "Các tệp chưa được xuất bản trên Modrinth sẽ không được kiểm duyệt."
-  },
-  "app.modal.install-to-play.shared-instance": {
-    "message": "Bản cài đặt được chia sẻ"
-  },
-  "app.modal.install-to-play.shared-instance-content": {
-    "message": "Nội dung bản cài đặt được chia sẻ"
-  },
-  "app.modal.install-to-play.shared-instance-unknown-files-description": {
-    "message": "Bản cài đặt được chia sẻ này chứa các tệp chưa được xuất bản trên Modrinth. Chúng tôi đặc biệt khuyên bạn chỉ cài tệp từ những nguồn mà bạn tin tưởng."
   },
   "app.modal.install-to-play.unavailable-header": {
     "message": "Modpack của máy chủ này hiện không khả dụng"
@@ -1328,9 +998,6 @@
   "app.modal.install-to-play.unrecognized-files": {
     "message": "Tệp không được nhận dạng"
   },
-  "app.modal.install-to-play.user-blocked": {
-    "message": "Đã chặn người dùng"
-  },
   "app.modal.install-to-play.view-contents": {
     "message": "Xem nội dung"
   },
@@ -1343,50 +1010,14 @@
   "app.modal.update-to-play.server-modpack-unknown-files-description": {
     "message": "Bản cập nhật modpack của máy chủ này chứa các tệp chưa được xuất bản trên Modrinth. Chúng tôi đặc biệt khuyên bạn chỉ cài tệp từ những nguồn mà bạn tin tưởng."
   },
-  "app.modal.update-to-play.shared-instance-added-label": {
-    "message": "Đã thêm"
-  },
-  "app.modal.update-to-play.shared-instance-removed-label": {
-    "message": "Đã gỡ"
-  },
-  "app.modal.update-to-play.shared-instance-unknown-files-description": {
-    "message": "Bản cập nhật của bản cài đặt được chia sẻ này chứa các tệp chưa được xuất bản trên Modrinth. Chúng tôi đặc biệt khuyên bạn chỉ cài tệp từ những nguồn mà bạn tin tưởng."
-  },
-  "app.modal.update-to-play.update-required": {
-    "message": "Yêu cầu cập nhật"
-  },
-  "app.nav.add-account": {
-    "message": "Thêm tài khoản"
-  },
   "app.nav.create-new-instance": {
     "message": "Tạo bản cài đặt mới"
   },
   "app.nav.home": {
     "message": "Trang chủ"
   },
-  "app.nav.loading-profile": {
-    "message": "Đang tải hồ sơ..."
-  },
-  "app.nav.modrinth-account": {
-    "message": "Tài khoản Modrinth"
-  },
-  "app.nav.modrinth-hosting": {
-    "message": "Modrinth Hosting"
-  },
-  "app.nav.remove-account": {
-    "message": "Xóa tài khoản"
-  },
   "app.nav.screenshots": {
     "message": "Ảnh chụp màn hình"
-  },
-  "app.nav.sign-in-to-modrinth-account": {
-    "message": "Đăng nhập vào Modrinth"
-  },
-  "app.nav.upgrade-to-modrinth-plus": {
-    "message": "Nâng cấp lên Modrinth+"
-  },
-  "app.nav.view-profile": {
-    "message": "Xem hồ sơ"
   },
   "app.navigation.go-back": {
     "message": "Quay lại"
@@ -1399,12 +1030,6 @@
   },
   "app.navigation.next-image": {
     "message": "Ảnh tiếp theo"
-  },
-  "app.news.title": {
-    "message": "Tin tức"
-  },
-  "app.news.view-all": {
-    "message": "Xem tất cả tin tức"
   },
   "app.notification.warning": {
     "message": "Cảnh báo"
@@ -1465,9 +1090,6 @@
   },
   "app.quick-instance-switcher.title": {
     "message": "Bản cài đặt gần đây"
-  },
-  "app.restarting": {
-    "message": "Đang khởi động lại..."
   },
   "app.screenshots.copied": {
     "message": "Đã sao chép"
@@ -1666,9 +1288,6 @@
   },
   "app.settings.developer-mode-enabled": {
     "message": "Đã bật chế độ nhà phát triển."
-  },
-  "app.settings.downloading": {
-    "message": "Đang tải v{version}"
   },
   "app.settings.game-options.category.accessibility.description": {
     "message": "Tùy chọn trợ năng"
@@ -2684,18 +2303,6 @@
   "app.settings.operating-system.macos": {
     "message": "macOS"
   },
-  "app.settings.privacy.ads-consent.intro": {
-    "message": "Quảng cáo giúp Modrinth duy trì hoạt động và chi trả cho nhà sáng tạo. Các đối tác của chúng tôi có thể lưu trữ hoặc truy cập cookie trong ứng dụng để cá nhân hóa quảng cáo và đo lường hiệu quả. Bạn có thể từ chối hoặc quản lý tùy chọn bên dưới."
-  },
-  "app.settings.privacy.discord-rich-presence.description": {
-    "message": "Hiển thị Ứng dụng Modrinth là hoạt động hiện tại của bạn trên Discord. Tùy chọn này không ảnh hưởng đến Rich Presence do mod thêm vào bản cài đặt. Cần khởi động lại ứng dụng."
-  },
-  "app.settings.privacy.discord-rich-presence.title": {
-    "message": "Discord Rich Presence"
-  },
-  "app.settings.privacy.telemetry.title": {
-    "message": "Dữ liệu đo từ xa"
-  },
   "app.settings.resource-management.app-cache.confirm.description": {
     "message": "Ứng dụng có thể tải chậm hơn cho tới khi bộ nhớ đệm được tạo lại."
   },
@@ -3005,9 +2612,6 @@
   "app.settings.tabs.language": {
     "message": "Ngôn ngữ"
   },
-  "app.settings.tabs.privacy": {
-    "message": "Quyền riêng tư"
-  },
   "app.sidebar.playing-as": {
     "message": "Đang chơi với tên"
   },
@@ -3137,12 +2741,6 @@
   "app.skins.section.modrinth": {
     "message": "Modrinth"
   },
-  "app.skins.section.modrinth-pride": {
-    "message": "Modrinth Pride"
-  },
-  "app.skins.section.modrinth-pride.tooltip": {
-    "message": "Bạn nhận được các skin này vì đã quyên góp cho chiến dịch gây quỹ Modrinth Pride trong Tháng Tự hào."
-  },
   "app.skins.section.mounts-of-mayhem": {
     "message": "Mounts of Mayhem"
   },
@@ -3175,21 +2773,6 @@
   },
   "app.skins.toggle-ears-features-on": {
     "message": "Bật"
-  },
-  "app.survey.body": {
-    "message": "Bạn có thể dành chút thời gian trả lời vài câu hỏi về trải nghiệm với Ứng dụng Modrinth không?"
-  },
-  "app.survey.footer": {
-    "message": "Phản hồi này sẽ được gửi trực tiếp tới đội ngũ Modrinth và giúp định hướng các bản cập nhật trong tương lai!"
-  },
-  "app.survey.no-thanks": {
-    "message": "Không, cảm ơn"
-  },
-  "app.survey.take-survey": {
-    "message": "Tham gia khảo sát"
-  },
-  "app.survey.title": {
-    "message": "Xin chào người dùng Modrinth!"
   },
   "app.sync-instances-update.choose-source.data-packs": {
     "message": "Chọn bản cài đặt để sao chép các gói dữ liệu. Các gói này chỉ được dùng cho lần đồng bộ đầu tiên và sau đó bạn có thể chỉnh sửa từ bất kỳ bản cài đặt nào."
@@ -3275,39 +2858,6 @@
   "app.synced-packs.resource-packs.title": {
     "message": "Gói tài nguyên đã đồng bộ"
   },
-  "app.update-popup.body.download-complete": {
-    "message": "Ứng dụng Modrinth v{version} đã tải xong. Tải lại để cập nhật ngay hoặc ứng dụng sẽ tự cập nhật khi bạn đóng Modrinth."
-  },
-  "app.update-popup.body.linux": {
-    "message": "Ứng dụng Modrinth v{version} đã có sẵn. Hãy dùng trình quản lý gói để cập nhật và nhận các tính năng cùng bản sửa lỗi mới nhất!"
-  },
-  "app.update-popup.body.metered": {
-    "message": "Ứng dụng Modrinth v{version} hiện đã có sẵn! Vì bạn đang dùng mạng tính phí theo lưu lượng nên chúng tôi không tự động tải xuống."
-  },
-  "app.update-popup.changelog": {
-    "message": "Nhật ký thay đổi"
-  },
-  "app.update-popup.download": {
-    "message": "Tải xuống ({size})"
-  },
-  "app.update-popup.download-complete": {
-    "message": "Tải xuống hoàn tất"
-  },
-  "app.update-popup.reload": {
-    "message": "Tải lại để cập nhật"
-  },
-  "app.update-popup.title": {
-    "message": "Có bản cập nhật"
-  },
-  "app.update.complete-toast.text": {
-    "message": "Nhấp vào đây để xem nhật ký thay đổi."
-  },
-  "app.update.complete-toast.title": {
-    "message": "Đã cài đặt thành công phiên bản {version}!"
-  },
-  "app.update.download-error.missing-version": {
-    "message": "Không thể tải bản cập nhật: không có phiên bản khả dụng"
-  },
   "app.user.project.install-to-instance": {
     "message": "Cài vào bản cài đặt"
   },
@@ -3343,105 +2893,6 @@
   },
   "app.world.world-item.players-online": {
     "message": "{count} đang trực tuyến"
-  },
-  "content.shared-instance.change-version-body": {
-    "message": "Thay đổi phiên bản chỉ ảnh hưởng đến bản sao trên máy của bạn. Các bản cập nhật của bản cài đặt được chia sẻ trong tương lai có thể khôi phục hoặc thay đổi lại."
-  },
-  "content.shared-instance.delete-bulk-body": {
-    "message": "Một số dự án đã chọn là một phần của bản cài đặt được chia sẻ. Xóa chúng chỉ ảnh hưởng đến bản sao trên máy của bạn; các bản cập nhật trong tương lai có thể khôi phục hoặc thay đổi lại."
-  },
-  "content.shared-instance.delete-button": {
-    "message": "Vẫn xóa"
-  },
-  "content.shared-instance.delete-many-button": {
-    "message": "Vẫn xóa {count, number} dự án"
-  },
-  "content.shared-instance.delete-single-body": {
-    "message": "Xóa nội dung này chỉ ảnh hưởng đến bản sao trên máy của bạn. Các bản cập nhật của bản cài đặt được chia sẻ trong tương lai có thể khôi phục hoặc thay đổi lại."
-  },
-  "content.shared-instance.disable-bulk-body": {
-    "message": "Một số dự án đã chọn là một phần của bản cài đặt được chia sẻ. Tắt chúng chỉ ảnh hưởng đến bản sao trên máy của bạn; các bản cập nhật trong tương lai có thể bật lại, khôi phục hoặc thay đổi chúng."
-  },
-  "content.shared-instance.disable-button": {
-    "message": "Vẫn tắt"
-  },
-  "content.shared-instance.disable-many-button": {
-    "message": "Vẫn tắt {count, number} dự án"
-  },
-  "content.shared-instance.disable-single-body": {
-    "message": "Tắt nội dung này chỉ ảnh hưởng đến bản sao trên máy của bạn. Các bản cập nhật của bản cài đặt được chia sẻ trong tương lai có thể bật lại, khôi phục hoặc thay đổi nó."
-  },
-  "content.shared-instance.unlink-body": {
-    "message": "Gỡ liên kết chỉ ảnh hưởng đến bản sao trên máy của bạn. Các bản cập nhật của bản cài đặt được chia sẻ trong tương lai có thể khôi phục hoặc thay đổi lại."
-  },
-  "content.shared-instance.warning-header": {
-    "message": "Nội dung này thuộc bản cài đặt được chia sẻ"
-  },
-  "friends.action.add-friend": {
-    "message": "Thêm bạn"
-  },
-  "friends.add-friends-to-share": {
-    "message": "<link>Thêm bạn</link> để xem họ đang chơi gì!"
-  },
-  "friends.friend.actions.label": {
-    "message": "Thao tác với bạn bè"
-  },
-  "friends.friend.cancel-request": {
-    "message": "Hủy lời mời"
-  },
-  "friends.friend.remove-friend": {
-    "message": "Xóa bạn"
-  },
-  "friends.friend.request-sent": {
-    "message": "Đã gửi lời mời kết bạn"
-  },
-  "friends.friend.view-profile": {
-    "message": "Xem thông tin"
-  },
-  "friends.heading": {
-    "message": "Bạn bè"
-  },
-  "friends.heading.offline": {
-    "message": "Ngoại tuyến"
-  },
-  "friends.heading.online": {
-    "message": "Trực tuyến"
-  },
-  "friends.no-friends-match": {
-    "message": "Không có bạn bè nào khớp với ''{query}''"
-  },
-  "friends.search-friends-placeholder": {
-    "message": "Tìm bạn bè..."
-  },
-  "friends.sign-in-to-add-friends": {
-    "message": "<link>Đăng nhập tài khoản Modrinth</link> để thêm bạn và xem họ đang chơi gì!"
-  },
-  "installation-settings.shared-instance.linked-title": {
-    "message": "Bản cài đặt được chia sẻ đã liên kết"
-  },
-  "installation-settings.shared-instance.unlink-button": {
-    "message": "Gỡ liên kết bản cài đặt được chia sẻ"
-  },
-  "installation-settings.shared-instance.unlink-description": {
-    "message": "Ngắt bản cài đặt trên máy này khỏi các bản cập nhật chia sẻ trong tương lai."
-  },
-  "installation-settings.shared-instance.unlinking-button": {
-    "message": "Đang gỡ liên kết..."
-  },
-  "installation-settings.shared-instance.unpublish-description": {
-    "message": "Xóa bản cài đặt được chia sẻ này khỏi Modrinth và ngừng gửi cập nhật cho những người đang dùng nó. Bản cài đặt trên máy của bạn sẽ không bị ảnh hưởng."
-  },
-  "installation-settings.unlink-shared-instance.modal.admonition-body": {
-    "message": "Thao tác này chỉ ảnh hưởng đến bản cài đặt trên máy của bạn. Nội dung đã cài vẫn được giữ trên thiết bị này; bản cài đặt được chia sẻ và những người khác đang dùng nó sẽ không bị ảnh hưởng."
-  },
-  "installation-settings.unlink-shared-instance.modal.admonition-header": {
-    "message": "Gỡ liên kết bản cài đặt được chia sẻ"
-  },
-  "installation-settings.unlink-shared-instance.modal.header": {
-    "message": "Gỡ liên kết bản cài đặt được chia sẻ"
-  },
-  "installation-settings.unpublish-shared-instance.modal.admonition-body": {
-    "message": "Thao tác này sẽ xóa bản cài đặt được chia sẻ khỏi máy chủ Modrinth. Những người đang dùng nó trong Ứng dụng Modrinth sẽ ngừng nhận cập nhật, nhưng bản cài đặt trên máy và nội dung của bạn vẫn được giữ trên thiết bị này."
   },
   "instance.action.create-shortcut": {
     "message": "Tạo lối tắt"
@@ -3514,12 +2965,6 @@
   },
   "instance.last-played": {
     "message": "Lần chơi gần nhất"
-  },
-  "instance.locked.delete-button": {
-    "message": "Xóa bản cài đặt"
-  },
-  "instance.locked.play-tooltip": {
-    "message": "Bản cài đặt này đã bị khóa"
   },
   "instance.playtime.never-played": {
     "message": "Chưa từng chơi"
@@ -3677,9 +3122,6 @@
   "instance.settings.tabs.installation.loader-version": {
     "message": "Phiên bản {loader}"
   },
-  "instance.settings.tabs.installation.locked": {
-    "message": "Các tùy chọn cài đặt không khả dụng khi bản cài đặt này đang bị khóa."
-  },
   "instance.settings.tabs.java.enter-environment-variables": {
     "message": "Nhập biến môi trường..."
   },
@@ -3691,9 +3133,6 @@
   },
   "instance.settings.tabs.java.java-path-placeholder": {
     "message": "/đường/dẫn/đến/java"
-  },
-  "instance.settings.tabs.sharing": {
-    "message": "Chia sẻ"
   },
   "instance.settings.tabs.synced-options.command-history.disabled-in-app": {
     "message": "Đồng bộ lịch sử lệnh đang bị tắt trong cài đặt ứng dụng."
@@ -3746,39 +3185,6 @@
   "instance.settings.tabs.window.width.enter": {
     "message": "Nhập chiều rộng..."
   },
-  "instance.shared-instance.error.title": {
-    "message": "Đã xảy ra lỗi"
-  },
-  "instance.shared-instance.network-error.text": {
-    "message": "Không thể kết nối tới API bản cài đặt được chia sẻ"
-  },
-  "instance.shared-instance.network-error.title": {
-    "message": "Lỗi mạng"
-  },
-  "instance.shared-instance.owner-tooltip": {
-    "message": "Nội dung của bản cài đặt này đang được chia sẻ với người dùng khác."
-  },
-  "instance.shared-instance.tooltip": {
-    "message": "Nội dung của bản cài đặt này đang được người khác quản lý."
-  },
-  "instance.shared-instance.unavailable.access-revoked-text": {
-    "message": "Quyền truy cập của bạn vào bản cài đặt được chia sẻ đã bị thu hồi. Bản cài đặt này vẫn còn trên máy nhưng không còn liên kết và sẽ không nhận cập nhật nữa."
-  },
-  "instance.shared-instance.unavailable.locked-text": {
-    "message": "Bản cài đặt được chia sẻ này đã bị đội ngũ Kiểm duyệt Nội dung khóa. Nó sẽ không còn nhận cập nhật từ bản cài đặt chính và không thể chơi."
-  },
-  "instance.shared-instance.unavailable.locked-title": {
-    "message": "Bản cài đặt đã bị khóa"
-  },
-  "instance.shared-instance.unavailable.manager-fallback": {
-    "message": "người quản lý bản cài đặt"
-  },
-  "instance.shared-instance.unavailable.text": {
-    "message": "Bản cài đặt trên máy của bạn vẫn còn nhưng không còn liên kết và sẽ không nhận cập nhật."
-  },
-  "instance.shared-instance.unavailable.title": {
-    "message": "Bản cài đặt được chia sẻ không còn khả dụng"
-  },
   "instance.worlds.a_minecraft_server": {
     "message": "Máy chủ Minecraft"
   },
@@ -3814,9 +3220,6 @@
   },
   "instance.worlds.incompatible_server": {
     "message": "Máy chủ không tương thích"
-  },
-  "instance.worlds.instance-locked": {
-    "message": "Bản cài đặt này đã bị khóa"
   },
   "instance.worlds.linked_server": {
     "message": "Được quản lý bởi dự án máy chủ"
@@ -3893,47 +3296,11 @@
   "minecraft-required.sign-in": {
     "message": "Đăng nhập Microsoft"
   },
-  "modal.modrinth-account-required.browser-description": {
-    "message": "Một thẻ mới đã được mở để đăng nhập. Hoàn tất đăng nhập tại đó rồi quay lại ứng dụng."
-  },
-  "modal.modrinth-account-required.continue-in-browser-heading": {
-    "message": "Tiếp tục trong trình duyệt"
-  },
-  "modal.modrinth-account-required.create-account-button": {
-    "message": "Tạo tài khoản"
-  },
-  "modal.modrinth-account-required.description": {
-    "message": "Bạn cần đăng nhập tài khoản Modrinth trước khi có thể dùng tính năng này."
-  },
-  "modal.modrinth-account-required.header": {
-    "message": "Yêu cầu tài khoản"
-  },
-  "modal.modrinth-account-required.open-browser-again-button": {
-    "message": "Mở lại trình duyệt"
-  },
-  "modal.modrinth-account-required.sign-in-button": {
-    "message": "Đăng nhập Modrinth"
-  },
-  "modal.modrinth-account-required.sign-in-heading": {
-    "message": "Đăng nhập tài khoản Modrinth"
-  },
-  "modal.modrinth-account-required.signing-in-header": {
-    "message": "Đang đăng nhập"
-  },
-  "modal.modrinth-account-required.support-prompt": {
-    "message": "Gặp sự cố khi đăng nhập? <support>Nhận hỗ trợ</support>"
-  },
-  "modal.modrinth-account-required.waiting-for-browser": {
-    "message": "Đang chờ xác nhận từ trình duyệt..."
-  },
   "onboarding-checklist.create-instance": {
     "message": "Tạo bản cài đặt đầu tiên"
   },
   "onboarding-checklist.login-minecraft": {
     "message": "Đăng nhập Minecraft"
-  },
-  "onboarding-checklist.login-modrinth": {
-    "message": "Đăng nhập Modrinth"
   },
   "onboarding-checklist.title": {
     "message": "Bắt đầu"
@@ -3952,9 +3319,6 @@
   },
   "search.filter.locked.server-environment.title": {
     "message": "Chỉ có thể thêm mod phía client vào bản cài đặt máy chủ"
-  },
-  "settings.sidebar.label.account": {
-    "message": "Tài khoản"
   },
   "settings.sidebar.label.display": {
     "message": "Hiển thị"

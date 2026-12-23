@@ -1,11 +1,5 @@
 <script setup lang="ts">
-import {
-	defineMessages,
-	injectNotificationManager,
-	Slider,
-	Toggle,
-	useVIntl,
-} from '@modrinth/ui'
+import { defineMessages, injectNotificationManager, Slider, Toggle, useVIntl } from '@modrinth/ui'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/vue-query'
 import { useDebounceFn } from '@vueuse/core'
 import { computed, onBeforeUnmount, ref } from 'vue'

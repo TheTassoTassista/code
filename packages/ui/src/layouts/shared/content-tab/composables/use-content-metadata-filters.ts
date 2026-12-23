@@ -33,7 +33,6 @@ interface MetadataFilterDefinition {
 }
 
 interface ContentMetadataFilterConfig {
-	showSharedContent?: Ref<boolean> | Readonly<Ref<boolean>>
 	showEnvironmentWarnings?: boolean
 	showEnabledFor?: boolean
 	showUpdates?: boolean
@@ -142,10 +141,6 @@ const messages = defineMessages({
 	external: {
 		id: 'content.metadata-filter.source.external',
 		defaultMessage: 'External',
-	},
-	sharedContent: {
-		id: 'content.metadata-filter.shared-content',
-		defaultMessage: 'Shared content',
 	},
 })
 
@@ -297,19 +292,6 @@ export function useContentMetadataFilters(
 			values: (item) =>
 				isExternal(item) ? [option('external', formatMessage(messages.external))] : [],
 		},
-		...(config?.showSharedContent?.value
-			? [
-					{
-						key: 'shared_content',
-						label: formatMessage(messages.sharedContent),
-						direct: true,
-						values: (item: ContentItem) =>
-							['server_project', 'shared_instance'].includes(item.source_kind ?? '')
-								? [option('shared_content', formatMessage(messages.sharedContent))]
-								: [],
-					},
-				]
-			: []),
 	])
 
 	const metadataFilterCategories = computed<DropdownFilterBarCategory[]>(() =>

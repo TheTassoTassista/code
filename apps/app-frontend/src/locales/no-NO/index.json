@@ -2,9 +2,6 @@
   "app.action-bar.downloading-java": {
     "message": "Laster ned Java {version}"
   },
-  "app.action-bar.downloading-update": {
-    "message": "Laster ned oppdatering"
-  },
   "app.action-bar.downloads": {
     "message": "Nedlastninger"
   },
@@ -89,9 +86,6 @@
   "app.action-bar.install.unknown-instance": {
     "message": "Ukjent tilfelle"
   },
-  "app.action-bar.install.updating-shared-content": {
-    "message": "Oppdaterer delt innhold"
-  },
   "app.action-bar.make-primary-instance": {
     "message": "Gjør om til primærtilfelle"
   },
@@ -104,9 +98,6 @@
   "app.action-bar.primary-instance": {
     "message": "Primærtilfelle"
   },
-  "app.action-bar.reload-to-update": {
-    "message": "Last inn på nytt for å oppdatere"
-  },
   "app.action-bar.show-downloads": {
     "message": "Vis aktive nedlastninger"
   },
@@ -116,9 +107,6 @@
   "app.action-bar.stop-instance": {
     "message": "Stopp tilfelle"
   },
-  "app.action-bar.update": {
-    "message": "Oppdater"
-  },
   "app.action-bar.view-active-downloads": {
     "message": "Vis aktive nedlastninger"
   },
@@ -127,21 +115,6 @@
   },
   "app.action-bar.view-logs": {
     "message": "Vis logger"
-  },
-  "app.ads-consent.accept": {
-    "message": "Godta alt"
-  },
-  "app.ads-consent.body": {
-    "message": "Annonser gjør Modrinth mulig og finansierer betalinger til skapere. Partnerne våre kan lagre eller få tilgang til informasjonskapsler i appen for å tilpasse annonser og måle ytelse."
-  },
-  "app.ads-consent.manage": {
-    "message": "Administrer preferanser"
-  },
-  "app.ads-consent.reject": {
-    "message": "Avslå alle"
-  },
-  "app.ads-consent.title": {
-    "message": "Ditt personvern og hvordan annonser støtter Modrinth"
   },
   "app.appearance-settings.compact-mode.description": {
     "message": "Vis instanser i biblioteket i et kompakt radoppsett."
@@ -212,9 +185,6 @@
   "app.behavior-settings.hidden-instances.more-options": {
     "message": "Flere alternativer"
   },
-  "app.behavior-settings.hidden-instances.not-installed": {
-    "message": "Ikke installert"
-  },
   "app.behavior-settings.hidden-instances.title": {
     "message": "Skjulte instanser"
   },
@@ -226,15 +196,6 @@
   },
   "app.behavior-settings.startup-and-navigation.title": {
     "message": "Oppstart og navigasjon"
-  },
-  "app.behavior-settings.sync-across-devices.description": {
-    "message": "Bruk disse oppførselsinnstillingene overalt hvor du er logget in. La denne være av for å beholde separate innstillinger på denne enheten."
-  },
-  "app.behavior-settings.sync-across-devices.signed-out-tooltip": {
-    "message": "Logg inn på en Modrinth-konto for å synkronisere innstillinger."
-  },
-  "app.behavior-settings.sync-across-devices.title": {
-    "message": "Synkroniser oppførsel på tvers av enheter"
   },
   "app.browse.add-servers-to-instance": {
     "message": "Legger til server til tilfelle"
@@ -280,9 +241,6 @@
   },
   "app.browse.project-type.mods": {
     "message": "Mods"
-  },
-  "app.browse.project-type.plugins": {
-    "message": "Tillegg"
   },
   "app.browse.project-type.resource-packs": {
     "message": "Ressurspakker"
@@ -386,12 +344,6 @@
   "app.download-manager.resume": {
     "message": "Gjenoppta innstallasjon"
   },
-  "app.download-manager.shared-instance": {
-    "message": "Delt instans"
-  },
-  "app.download-manager.shared-instance-update": {
-    "message": "Delt instans oppdatering"
-  },
   "app.download-manager.show-tasks": {
     "message": "Vis oppgaver"
   },
@@ -470,26 +422,8 @@
   "app.features-settings.show-skin-selector.title": {
     "message": "Vis hudvelger i sidepanelet"
   },
-  "app.features-settings.sync-across-devices.description": {
-    "message": "Bruk disse oppførselsinnstillingene overalt hvor du er logget in. La denne være av for å beholde separate innstillinger på denne enheten."
-  },
-  "app.features-settings.sync-across-devices.signed-out-tooltip": {
-    "message": "Logg inn på en Modrinth-konto for å synkronisere innstillinger."
-  },
-  "app.features-settings.sync-across-devices.title": {
-    "message": "Synkroniser oppførsel på tvers av enheter"
-  },
-  "app.file-download.canceling": {
-    "message": "Avbryter nedlasting…"
-  },
-  "app.file-download.waiting": {
-    "message": "Venter på server…"
-  },
   "app.home.jump-back-in.actions.label": {
     "message": "Instans handlinger"
-  },
-  "app.home.jump-back-in.instance-locked": {
-    "message": "Denne instansen har blitt låst"
   },
   "app.home.jump-back-in.instance-open": {
     "message": "Instansen er allerede åpen"
@@ -566,17 +500,11 @@
   "app.modal.install-to-play.mod-count": {
     "message": "{count, plural, one {#mod} other {# modder}}"
   },
-  "app.modal.install-to-play.shared-instance": {
-    "message": "Delt tilfelle"
-  },
   "app.modal.update-to-play.header": {
     "message": "Oppdater for å spille"
   },
   "app.settings.developer-mode-enabled": {
     "message": "Utviklermodus aktivert."
-  },
-  "app.settings.downloading": {
-    "message": "Laster ned v{version}"
   },
   "app.settings.tabs.appearance": {
     "message": "Utseende"
@@ -586,51 +514,6 @@
   },
   "app.settings.tabs.language": {
     "message": "Språk"
-  },
-  "app.settings.tabs.privacy": {
-    "message": "Personvern"
-  },
-  "app.update.complete-toast.text": {
-    "message": "Klikk her for å se endringsloggen."
-  },
-  "app.update.complete-toast.title": {
-    "message": "Versjon {version} ble installert!"
-  },
-  "friends.action.add-friend": {
-    "message": "Legg til en venn"
-  },
-  "friends.add-friends-to-share": {
-    "message": "<link>Legg til venner</link> for å se hva de spiller!"
-  },
-  "friends.friend.cancel-request": {
-    "message": "Avbryt forespørsel"
-  },
-  "friends.friend.remove-friend": {
-    "message": "Fjern venn"
-  },
-  "friends.friend.request-sent": {
-    "message": "Venneforespørsel sent"
-  },
-  "friends.friend.view-profile": {
-    "message": "Vis profil"
-  },
-  "friends.heading": {
-    "message": "Venner"
-  },
-  "friends.heading.offline": {
-    "message": "Av"
-  },
-  "friends.heading.online": {
-    "message": "På"
-  },
-  "friends.no-friends-match": {
-    "message": "Ingen venner som samsvarer \"{query}\""
-  },
-  "friends.search-friends-placeholder": {
-    "message": "Søk venner..."
-  },
-  "friends.sign-in-to-add-friends": {
-    "message": "<link>Logg inn til en Modrinth-bruker</link> for å legge til venner og se hva de spiller!"
   },
   "instance.add-server.add-and-play": {
     "message": "Legg til og spill"

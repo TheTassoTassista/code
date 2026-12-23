@@ -144,9 +144,7 @@ onMounted(() => {
 
 const cardOptions = useTemplateRef('cardOptions')
 const showStop = computed(() => playing.value && !loading.value)
-const playDisabled = computed(
-	() => playing.value || loading.value || installing.value,
-)
+const playDisabled = computed(() => playing.value || loading.value || installing.value)
 
 const seeInstance = async () => {
 	if (installing.value) return
@@ -251,11 +249,7 @@ function handleKeydown(event: KeyboardEvent) {
 					</Button>
 					<Button
 						v-else
-						v-tooltip="
-							playing
-									? formatMessage(messages.alreadyOpenTooltip)
-									: null
-						"
+						v-tooltip="playing ? formatMessage(messages.alreadyOpenTooltip) : null"
 						:disabled="playDisabled"
 						type="colored"
 						color="green"

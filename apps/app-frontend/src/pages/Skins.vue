@@ -274,9 +274,7 @@ const authServerQuery = useQuery({
 	refetchOnWindowFocus: false,
 })
 const defaultSkins = computed(() =>
-	filterDefaultSkins(skins.value).filter(
-		(skin) => skin.section !== 'Modrinth Pride',
-	),
+	filterDefaultSkins(skins.value).filter((skin) => skin.section !== 'Modrinth Pride'),
 )
 const defaultSkinSections = computed(() => {
 	const sections = new Map<string, Skin[]>()

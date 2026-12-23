@@ -21,7 +21,6 @@ const {
 	projectIconUrl,
 	actionDisabled,
 	actionDisabledTooltip,
-	backupTip,
 	openUpdate,
 	openSwitch,
 	openModpack,
@@ -59,7 +58,6 @@ defineExpose({ openUpdate, openSwitch, openModpack })
 	<ConfirmModpackUpdateModal
 		ref="confirmModpackUpdateModal"
 		:downgrade="isDowngrade"
-		:backup-tip="backupTip"
 		:action-disabled="!!ctx.managed.value?.disabledReason"
 		:action-disabled-tooltip="ctx.managed.value?.disabledReason"
 		@confirm="installModpackVersion"

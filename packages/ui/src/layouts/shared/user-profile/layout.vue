@@ -177,13 +177,7 @@
 </template>
 
 <script setup lang="ts">
-import type { Labrinth } from '@modrinth/api-client'
-import {
-	BoxesIcon,
-	BoxIcon,
-	LibraryIcon,
-	UserXIcon,
-} from '@modrinth/assets'
+import { BoxesIcon, BoxIcon, LibraryIcon, UserXIcon } from '@modrinth/assets'
 import {
 	getPrimaryProjectType,
 	isModrinthUser as checkIsModrinthUser,
@@ -220,10 +214,6 @@ import { injectUserProfile } from './providers'
 import { hasActivePride26Midas, hasPride26Badge, projectUserSorting } from './utils'
 
 type DisplayMode = 'list' | 'grid' | 'gallery'
-type ModalRef = {
-	show: () => void
-	hide: () => void
-}
 type EarlyAdopterProjectType =
 	| 'modpack'
 	| 'resourcepack'

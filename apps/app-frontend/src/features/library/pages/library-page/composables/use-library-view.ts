@@ -21,7 +21,6 @@ import {
 	getDefaultSortDirection,
 	type LibraryDisplayState,
 	type LibraryFilters,
-	type LibraryGroupBy,
 	libraryGroupOptions,
 	type LibrarySort,
 	librarySortKinds,

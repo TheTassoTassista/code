@@ -152,9 +152,7 @@
 								<Button
 									v-else-if="!showSwitchVersion"
 									key="install"
-									v-tooltip="
-										installed ? formatMessage(messages.alreadyInstalled) : undefined
-									"
+									v-tooltip="installed ? formatMessage(messages.alreadyInstalled) : undefined"
 									type="colored"
 									color="brand"
 									size="xl"
@@ -166,9 +164,9 @@
 									{{
 										installed
 											? formatMessage(commonMessages.installedLabel)
-												: installing
-													? formatMessage(commonMessages.installingLabel)
-														: formatMessage(commonMessages.installButton)
+											: installing
+												? formatMessage(commonMessages.installingLabel)
+												: formatMessage(commonMessages.installButton)
 									}}
 								</Button>
 							</Transition>

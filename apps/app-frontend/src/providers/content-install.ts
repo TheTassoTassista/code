@@ -800,7 +800,7 @@ export function createContentInstall(opts: {
 
 		addInstallingItem(incompatibilityWarningInstance.id, incompatibilityWarningProject, version)
 		try {
-			await add_project_from_version(incompatibilityWarningInstance.id, version.id, 'standalone')
+			await add_project_from_version(incompatibilityWarningInstance.id, version.id)
 		} catch (err) {
 			opts.handleError(err)
 			incompatibilityWarningInstalling.value = false

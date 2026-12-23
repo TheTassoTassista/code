@@ -52,12 +52,7 @@ function openNewGroup(event: MouseEvent) {
 	<div class="flex flex-col gap-4">
 		<div class="flex flex-wrap items-center justify-between gap-2">
 			<div class="ml-auto flex gap-2">
-				<Button
-					v-if="libraryInstances.length > 0"
-					type="outlined"
-					size="lg"
-					@click="openNewGroup"
-				>
+				<Button v-if="libraryInstances.length > 0" type="outlined" size="lg" @click="openNewGroup">
 					<SquarePlusIcon aria-hidden="true" />
 					{{ formatMessage(groupingMessages.newGroup) }}
 				</Button>

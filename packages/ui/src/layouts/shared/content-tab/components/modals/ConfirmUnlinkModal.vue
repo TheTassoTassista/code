@@ -53,7 +53,6 @@ const props = defineProps<{
 	header?: string
 	warning?: { header: string; body: string } | null
 	server?: boolean
-	backupTip?: string
 	actionDisabled?: boolean
 	actionDisabledTooltip?: string
 }>()

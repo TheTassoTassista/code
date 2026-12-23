@@ -36,7 +36,6 @@ import { listen } from '@tauri-apps/api/event'
 import { getCurrentWindow } from '@tauri-apps/api/window'
 import { openUrl } from '@tauri-apps/plugin-opener'
 import { type } from '@tauri-apps/plugin-os'
-import { saveWindowState, StateFlags } from '@tauri-apps/plugin-window-state'
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { RouterView, useRoute, useRouter } from 'vue-router'
 
@@ -197,11 +196,8 @@ const {
 	handleModpackDuplicateGoToInstance,
 	onboardingChecklist,
 	tags,
-} = setupProviders(
-	notificationManager,
-	appEvents,
-	(iconPath) =>
-		creationGeneratedIcon.value?.path === iconPath ? creationGeneratedIcon.value.config : null,
+} = setupProviders(notificationManager, appEvents, (iconPath) =>
+	creationGeneratedIcon.value?.path === iconPath ? creationGeneratedIcon.value.config : null,
 )
 
 async function randomizeCreationIcon() {
@@ -445,13 +441,8 @@ async function setupApp() {
 }
 
 const stateFailed = ref(false)
-const {
-	loading,
-	canNavigateBack,
-	canNavigateForward,
-	onSuspensePending,
-	onSuspenseResolve,
-} = useRouteLoading({ stateInitialized, stateFailed })
+const { loading, canNavigateBack, canNavigateForward, onSuspensePending, onSuspenseResolve } =
+	useRouteLoading({ stateInitialized, stateFailed })
 provideLoadingState(loading)
 
 traceStartupStep('Initialize backend state', () => initialize_state(appEventChannel))
@@ -467,11 +458,6 @@ traceStartupStep('Initialize backend state', () => initialize_state(appEventChan
 		console.error('Failed to initialize app', err)
 		error.showError(err, null, false, 'state_init')
 	})
-
-const handleClose = async () => {
-	await saveWindowState(StateFlags.ALL)
-	await getCurrentWindow().close()
-}
 
 const error = useError()
 const errorModal = ref()

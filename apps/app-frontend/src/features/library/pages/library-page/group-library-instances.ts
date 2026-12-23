@@ -100,17 +100,16 @@ export function groupLibraryInstances({
 		instance.name.toLowerCase().includes(query),
 	)
 
-	const compareInstances: Record<LibrarySort, (a: GameInstance, b: GameInstance) => number> =
-		{
-			Name: (a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }),
-			Loader: (a, b) => formatLoaderName(a.loader).localeCompare(formatLoaderName(b.loader)),
-			'Game version': (a, b) =>
-				a.game_version.localeCompare(b.game_version, undefined, { numeric: true }),
-			'Last played': (a, b) => getTimestamp(a, 'last_played').diff(getTimestamp(b, 'last_played')),
-			'Hours played': (a, b) => getTimePlayed(a) - getTimePlayed(b),
-			'Date created': (a, b) => getTimestamp(a, 'created').diff(getTimestamp(b, 'created')),
-			'Date modified': (a, b) => getTimestamp(a, 'modified').diff(getTimestamp(b, 'modified')),
-		}
+	const compareInstances: Record<LibrarySort, (a: GameInstance, b: GameInstance) => number> = {
+		Name: (a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }),
+		Loader: (a, b) => formatLoaderName(a.loader).localeCompare(formatLoaderName(b.loader)),
+		'Game version': (a, b) =>
+			a.game_version.localeCompare(b.game_version, undefined, { numeric: true }),
+		'Last played': (a, b) => getTimestamp(a, 'last_played').diff(getTimestamp(b, 'last_played')),
+		'Hours played': (a, b) => getTimePlayed(a) - getTimePlayed(b),
+		'Date created': (a, b) => getTimestamp(a, 'created').diff(getTimestamp(b, 'created')),
+		'Date modified': (a, b) => getTimestamp(a, 'modified').diff(getTimestamp(b, 'modified')),
+	}
 	const compare = compareInstances[sort.field]
 	const sign = sort.direction === 'asc' ? 1 : -1
 	visibleInstances.sort((a, b) => sign * compare(a, b))

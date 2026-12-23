@@ -51,8 +51,7 @@ export function useHiddenInstances() {
 			if (context) queryClient.setQueryData(context.key, context.previousIds)
 			handleError(error)
 		},
-		onSettled: () =>
-			queryClient.invalidateQueries({ queryKey: hiddenInstanceIdsKey }),
+		onSettled: () => queryClient.invalidateQueries({ queryKey: hiddenInstanceIdsKey }),
 	})
 
 	const setHidden = (instanceId: string, hidden: boolean) =>

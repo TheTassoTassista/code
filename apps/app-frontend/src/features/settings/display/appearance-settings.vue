@@ -19,11 +19,7 @@ const { handleError } = injectNotificationManager()
 const queryClient = useQueryClient()
 const os = platform()
 
-type AppearanceSettingKey =
-	| 'theme'
-	| 'advanced_rendering'
-	| 'app_zoom'
-	| 'native_decorations'
+type AppearanceSettingKey = 'theme' | 'advanced_rendering' | 'app_zoom' | 'native_decorations'
 
 type AppearanceSettings = Pick<AppSettings, AppearanceSettingKey>
 

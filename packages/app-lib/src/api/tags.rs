@@ -3,7 +3,7 @@ use crate::ErrorKind;
 use crate::state::CachedEntry;
 pub use crate::{
     State,
-    state::{Category, DonationPlatform, GameVersion, Loader},
+    state::{Category, GameVersion, Loader},
 };
 
 /// Get category tags
@@ -16,18 +16,6 @@ pub async fn get_category_tags() -> crate::Result<Vec<Category>> {
             .ok_or(ErrorKind::NoValueFor("category tags".to_string()))?;
 
     Ok(categories)
-}
-
-/// Get report type tags
-#[tracing::instrument]
-pub async fn get_report_type_tags() -> crate::Result<Vec<String>> {
-    let state = State::get().await?;
-    let report_types =
-        CachedEntry::get_report_types(None, &state.pool, &state.api_semaphore)
-            .await?
-            .ok_or(ErrorKind::NoValueFor("report type tags".to_string()))?;
-
-    Ok(report_types)
 }
 
 /// Get loader tags
@@ -52,20 +40,4 @@ pub async fn get_game_version_tags() -> crate::Result<Vec<GameVersion>> {
             .ok_or(ErrorKind::NoValueFor("game version tags".to_string()))?;
 
     Ok(game_versions)
-}
-
-/// Get donation platform tags
-#[tracing::instrument]
-pub async fn get_donation_platform_tags() -> crate::Result<Vec<DonationPlatform>>
-{
-    let state = State::get().await?;
-    let donation_platforms = CachedEntry::get_donation_platforms(
-        None,
-        &state.pool,
-        &state.api_semaphore,
-    )
-    .await?
-    .ok_or(ErrorKind::NoValueFor("donation platform tags".to_string()))?;
-
-    Ok(donation_platforms)
 }

@@ -2,9 +2,6 @@
   "app.action-bar.downloading-java": {
     "message": "Скачивание Java {version}"
   },
-  "app.action-bar.downloading-update": {
-    "message": "Скачивание обновления"
-  },
   "app.action-bar.downloads": {
     "message": "Загрузки"
   },
@@ -89,9 +86,6 @@
   "app.action-bar.install.unknown-instance": {
     "message": "Неизвестная сборка"
   },
-  "app.action-bar.install.updating-shared-content": {
-    "message": "Обновление совместного контента"
-  },
   "app.action-bar.make-primary-instance": {
     "message": "Сделать основной сборкой"
   },
@@ -104,9 +98,6 @@
   "app.action-bar.primary-instance": {
     "message": "Основная сборка"
   },
-  "app.action-bar.reload-to-update": {
-    "message": "Перезапустить и обновить"
-  },
   "app.action-bar.show-downloads": {
     "message": "Показать текущие загрузки"
   },
@@ -116,9 +107,6 @@
   "app.action-bar.stop-instance": {
     "message": "Остановить сборку"
   },
-  "app.action-bar.update": {
-    "message": "Обновить"
-  },
   "app.action-bar.view-active-downloads": {
     "message": "Посмотреть текущие загрузки"
   },
@@ -127,21 +115,6 @@
   },
   "app.action-bar.view-logs": {
     "message": "Посмотреть журнал"
-  },
-  "app.ads-consent.accept": {
-    "message": "Принять всё"
-  },
-  "app.ads-consent.body": {
-    "message": "Реклама обеспечивает работу Modrinth и выплаты авторам. Для персонализации и анализа рекламы наши партнёры могут использовать куки."
-  },
-  "app.ads-consent.manage": {
-    "message": "Настроить"
-  },
-  "app.ads-consent.reject": {
-    "message": "Отклонить всё"
-  },
-  "app.ads-consent.title": {
-    "message": "Конфиденциальность и реклама на Modrinth"
   },
   "app.appearance-settings.compact-mode.description": {
     "message": "Отображать сборки в библиотеке компактным списком."
@@ -212,9 +185,6 @@
   "app.behavior-settings.hidden-instances.more-options": {
     "message": "Дополнительно"
   },
-  "app.behavior-settings.hidden-instances.not-installed": {
-    "message": "Не установлено"
-  },
   "app.behavior-settings.hidden-instances.title": {
     "message": "Скрытые сборки"
   },
@@ -226,15 +196,6 @@
   },
   "app.behavior-settings.startup-and-navigation.title": {
     "message": "Запуск и навигация"
-  },
-  "app.behavior-settings.sync-across-devices.description": {
-    "message": "Применять текущие настройки везде, где вы вошли. Отключите, чтобы настроить это устройство отдельно."
-  },
-  "app.behavior-settings.sync-across-devices.signed-out-tooltip": {
-    "message": "Войдите в аккаунт Modrinth для синхронизации настроек."
-  },
-  "app.behavior-settings.sync-across-devices.title": {
-    "message": "Синхронизация поведения между устройствами"
   },
   "app.browse.add-servers-to-instance": {
     "message": "Добавление серверов в сборку"
@@ -256,9 +217,6 @@
   },
   "app.browse.back-to-instance": {
     "message": "Вернуться к сборке"
-  },
-  "app.browse.breadcrumb.hosting": {
-    "message": "Хостинг"
   },
   "app.browse.discover-project-type": {
     "message": "Поиск {projectType}"
@@ -283,9 +241,6 @@
   },
   "app.browse.project-type.mods": {
     "message": "Моды"
-  },
-  "app.browse.project-type.plugins": {
-    "message": "Плагины"
   },
   "app.browse.project-type.resource-packs": {
     "message": "Наборы ресурсов"
@@ -395,12 +350,6 @@
   "app.download-manager.resume": {
     "message": "Возобновить установку"
   },
-  "app.download-manager.shared-instance": {
-    "message": "Совместная сборка"
-  },
-  "app.download-manager.shared-instance-update": {
-    "message": "Обновление сборки"
-  },
   "app.download-manager.show-tasks": {
     "message": "Показать задачи"
   },
@@ -485,29 +434,8 @@
   "app.features-settings.sidebar.title": {
     "message": "Боковая панель"
   },
-  "app.features-settings.sync-across-devices.description": {
-    "message": "Используйте эти настройки везде, где вы вошли в систему. Отключите эту опцию, чтобы сохранить отдельные настройки на этом устройстве."
-  },
-  "app.features-settings.sync-across-devices.signed-out-tooltip": {
-    "message": "Войдите в аккаунт Modrinth для синхронизации настроек."
-  },
-  "app.features-settings.sync-across-devices.title": {
-    "message": "Синхронизировать настройки между устройствами"
-  },
-  "app.file-download.canceling": {
-    "message": "Отмена скачивания..."
-  },
-  "app.file-download.preparing": {
-    "message": "Подготовка скачивания..."
-  },
-  "app.file-download.waiting": {
-    "message": "Ожидание ответа сервера..."
-  },
   "app.home.jump-back-in.actions.label": {
     "message": "Действия со сборкой"
-  },
-  "app.home.jump-back-in.instance-locked": {
-    "message": "Сборка заблокирована"
   },
   "app.home.jump-back-in.instance-open": {
     "message": "Сборка уже запущена"
@@ -523,18 +451,6 @@
   },
   "app.home.jump-back-in.title": {
     "message": "Недавнее"
-  },
-  "app.hosting.update-required.description": {
-    "message": "Обновитесь, чтобы использовать Modrinth Hosting через Modrinth App"
-  },
-  "app.hosting.update-required.download": {
-    "message": "Скачать и обновить"
-  },
-  "app.hosting.update-required.rinthbot-alt": {
-    "message": "Восторженный Modrinth Bot"
-  },
-  "app.hosting.update-required.title": {
-    "message": "Обновите Modrinth App"
   },
   "app.install.phase.downloading_content": {
     "message": "Скачивание контента"
@@ -623,51 +539,6 @@
   "app.instance.add-server.title": {
     "message": "Добавление сервера в сборку"
   },
-  "app.instance.admonitions.shared-instance.added-label": {
-    "message": "Добавлено"
-  },
-  "app.instance.admonitions.shared-instance.changes-body": {
-    "message": "Локальная сборка опережает версию других участников."
-  },
-  "app.instance.admonitions.shared-instance.changes-header": {
-    "message": "Изменения не отправлены"
-  },
-  "app.instance.admonitions.shared-instance.owner-update-body": {
-    "message": "Вы обновили эту совместную сборку из другой установки Modrinth App. Скачайте последние изменения для продолжения управления отсюда."
-  },
-  "app.instance.admonitions.shared-instance.owner-update-button": {
-    "message": "Скачать обновление"
-  },
-  "app.instance.admonitions.shared-instance.owner-update-header": {
-    "message": "Доступно обновление"
-  },
-  "app.instance.admonitions.shared-instance.publish-button": {
-    "message": "Отправить изменения"
-  },
-  "app.instance.admonitions.shared-instance.publishing-button": {
-    "message": "Отправка..."
-  },
-  "app.instance.admonitions.shared-instance.removed-label": {
-    "message": "Удалён"
-  },
-  "app.instance.admonitions.shared-instance.restored-body": {
-    "message": "Сборка восстановлена из последней отправленной версии. Неотправленные изменения, например, настройки или контент в другой установке, не включены."
-  },
-  "app.instance.admonitions.shared-instance.restored-header": {
-    "message": "Скачен только отправленный контент"
-  },
-  "app.instance.admonitions.shared-instance.review-admonition-header": {
-    "message": "Отправка изменений"
-  },
-  "app.instance.admonitions.shared-instance.review-description": {
-    "message": "Ознакомьтесь с изменениями содержимого, которые будут доступны всем пользователям этого экземпляра."
-  },
-  "app.instance.admonitions.shared-instance.review-header": {
-    "message": "Проверьте изменения"
-  },
-  "app.instance.admonitions.shared-instance.reviewing-button": {
-    "message": "Проверка..."
-  },
   "app.instance.card.icon-alt": {
     "message": "Иконка сборки"
   },
@@ -755,9 +626,6 @@
   "app.instance.mods.freeze-content": {
     "message": "Заморозить версию"
   },
-  "app.instance.mods.locked-content": {
-    "message": "Содержимое заблокированных сборок нельзя изменить."
-  },
   "app.instance.mods.project-was-added": {
     "message": "«{name}» добавлен"
   },
@@ -772,129 +640,6 @@
   },
   "app.instance.navigation.back-to-instance": {
     "message": "Вернуться к сборке"
-  },
-  "app.instance.server.offline.description": {
-    "message": "Этот сервер в настоящее время офлайн. Вы можете запустить Minecraft, но вы не сможете подключиться."
-  },
-  "app.instance.server.offline.launch-anyway": {
-    "message": "Всё равно запустить"
-  },
-  "app.instance.server.offline.title": {
-    "message": "Сервер не в сети"
-  },
-  "app.instance.server.status.unknown": {
-    "message": "Неизвестный статус"
-  },
-  "app.instance.share.empty.description": {
-    "message": "Поделитесь сборкой со своими друзьями!"
-  },
-  "app.instance.share.empty.heading": {
-    "message": "Нет приглашённых друзей"
-  },
-  "app.instance.share.empty.invite-friends-button": {
-    "message": "Пригласить друзей"
-  },
-  "app.instance.share.invite-friends": {
-    "message": "Пригласить друзей"
-  },
-  "app.instance.share.invite-modal.heading": {
-    "message": "Предоставить доступ  {name}"
-  },
-  "app.instance.share.invite-modal.user-limit-reached": {
-    "message": "Достигнут лимит в {limit} пользователей."
-  },
-  "app.instance.share.limit-reached.heading": {
-    "message": "Достигнут лимит совместных сборок"
-  },
-  "app.instance.share.limit-reached.manage-button": {
-    "message": "Управление совместными сборками"
-  },
-  "app.instance.share.locked.empty-description-prefix": {
-    "message": "Необходимо войти как"
-  },
-  "app.instance.share.locked.empty-description-suffix": {
-    "message": "для доступа к этой странице."
-  },
-  "app.instance.share.locked.linked-account-fallback": {
-    "message": "связанный аккаунт"
-  },
-  "app.instance.share.locked.signed-out-heading": {
-    "message": "Вход не выполнен"
-  },
-  "app.instance.share.locked.wrong-account-heading": {
-    "message": "Не тот аккаунт"
-  },
-  "app.instance.share.remove-user-modal.effect-access": {
-    "message": "Пользователь больше не будет получать обновления совместной сборки"
-  },
-  "app.instance.share.remove-user-modal.effect-installed-copy": {
-    "message": "Любая уже установленная копия останется на устройстве"
-  },
-  "app.instance.share.remove-user-modal.effect-invite-again": {
-    "message": "Вы можете пригласить их снова позже"
-  },
-  "app.instance.share.remove-user-modal.effect-last-user": {
-    "message": "Это последний пользователь, в этом случае функция общего доступа будет отключена"
-  },
-  "app.instance.share.remove-user-modal.effects-label": {
-    "message": "Что произойдёт?"
-  },
-  "app.instance.share.remove-user-modal.header": {
-    "message": "Отзыв доступа"
-  },
-  "app.instance.share.remove-user-modal.remove-button": {
-    "message": "Отозвать доступ"
-  },
-  "app.instance.share.remove-user-modal.user-avatar-alt": {
-    "message": "Аватар {username}"
-  },
-  "app.instance.share.remove-user-modal.warning-body": {
-    "message": "Если вы отзовете доступ пользователя {username} к этому общему экземпляру, вам потребуется снова пригласить его, прежде чем он сможет получать обновления."
-  },
-  "app.instance.share.sign-in.button": {
-    "message": "Войти"
-  },
-  "app.instance.share.unable-to-connect.description": {
-    "message": "Сервис сборок недоступен, попробуйте позже"
-  },
-  "app.instance.share.unable-to-connect.heading": {
-    "message": "Не удалось подключиться"
-  },
-  "app.instance.share.unlink.body": {
-    "message": "Отвяжите содержимое, чтобы поделиться сборкой"
-  },
-  "app.instance.share.unlink.header": {
-    "message": "Для открытия доступа требуется отвязка"
-  },
-  "app.instance.shared-instance-already-installed.body": {
-    "message": "Совместный контент уже установлен в сборке <bold>{instanceName}</bold>. Создать копию?"
-  },
-  "app.instance.shared-instance-already-installed.header": {
-    "message": "Сборка уже установлена"
-  },
-  "app.instance.shared-instance-already-installed.install-anyway": {
-    "message": "Всё равно установить"
-  },
-  "app.instance.shared-instance-already-installed.instance": {
-    "message": "Сборка"
-  },
-  "app.instance.shared-instance-wrong-account.fallback-username": {
-    "message": "связанный аккаунт"
-  },
-  "app.instance.shared-instance-wrong-account.owner-admonition-body-v2": {
-    "message": "для управления этим общим экземпляром. Вы не сможете отправлять обновления пользователям."
-  },
-  "app.instance.shared-instance-wrong-account.sign-in-as-label": {
-    "message": "Войдите как"
-  },
-  "app.instance.shared-instance-wrong-account.signed-out-header": {
-    "message": "Необходимо войти в Modrinth"
-  },
-  "app.instance.shared-instance-wrong-account.user-admonition-body-v2": {
-    "message": "для получения обновлений совместной сборки."
-  },
-  "app.instance.shared-instance-wrong-account.warning-header": {
-    "message": "Используется неверный аккаунт Modrinth"
   },
   "app.instance.shortcut.created": {
     "message": "Ярлык создан"
@@ -916,9 +661,6 @@
   },
   "app.instance.tab.screenshots": {
     "message": "Скриншоты"
-  },
-  "app.instance.tab.share": {
-    "message": "Доступ"
   },
   "app.instance.worlds.add-server": {
     "message": "Добавить сервер"
@@ -1082,12 +824,6 @@
   "app.library.drag.duplicate-to-group": {
     "message": "Копировать в группу"
   },
-  "app.library.empty.available.description": {
-    "message": "Неустановленные на это устройство синхронизированные сборки появятся здесь."
-  },
-  "app.library.empty.available.heading": {
-    "message": "Нет доступных совместных сборок"
-  },
   "app.library.empty.description": {
     "message": "Создайте сборку, чтобы начать."
   },
@@ -1111,24 +847,6 @@
   },
   "app.library.filter.loader": {
     "message": "Загрузчик"
-  },
-  "app.library.filter.owner": {
-    "message": "Владелец"
-  },
-  "app.library.filter.owner.me": {
-    "message": "Вы"
-  },
-  "app.library.filter.owner.others": {
-    "message": "Другие"
-  },
-  "app.library.filter.sharing": {
-    "message": "Доступ"
-  },
-  "app.library.filter.sharing.not-shared": {
-    "message": "Локальные"
-  },
-  "app.library.filter.sharing.shared": {
-    "message": "Совместные"
   },
   "app.library.group-by.custom-group": {
     "message": "Своя группа"
@@ -1241,9 +959,6 @@
   "app.library.instance.action.hide-from-library": {
     "message": "Не показывать в библиотеке"
   },
-  "app.library.instance.action.leave": {
-    "message": "Выйти"
-  },
   "app.library.instance.action.open-folder": {
     "message": "Открыть папку"
   },
@@ -1265,12 +980,6 @@
   "app.library.instance.action.stop": {
     "message": "Остановить"
   },
-  "app.library.instance.action.unpublish": {
-    "message": "Закрыть доступ"
-  },
-  "app.library.instance.action.unpublish-and-leave": {
-    "message": "Закрыть доступ и выйти"
-  },
   "app.library.instance.actions.label": {
     "message": "Действия со сборкой"
   },
@@ -1279,12 +988,6 @@
   },
   "app.library.instance.deselect-with-name": {
     "message": "Отменить выбор {name}"
-  },
-  "app.library.instance.install": {
-    "message": "Установить"
-  },
-  "app.library.instance.install-with-name": {
-    "message": "Установить {name}"
   },
   "app.library.instance.installing": {
     "message": "Установка..."
@@ -1310,26 +1013,8 @@
   "app.library.instance.select-with-name": {
     "message": "Выбрать {name}"
   },
-  "app.library.instance.shared-by": {
-    "message": "Доступ от {name}"
-  },
-  "app.library.instance.shared-by-owner": {
-    "message": "Совместная с <owner>{name}</owner>"
-  },
-  "app.library.instance.shared-by-you": {
-    "message": "Доступ от вас"
-  },
   "app.library.instance.stop": {
     "message": "Остановить"
-  },
-  "app.library.leave-shared-instance.modal.admonition-body": {
-    "message": "{count, plural, one {Вы потеряете доступ к этой совместной сборке, и она будет удалена из вашей библиотеки. Чтобы присоединиться к ней снова, вам потребуется новое приглашение.} other {Вы потеряете доступ к этим совместным сборкам, и они будут удалены из вашей библиотеки. Чтобы присоединиться к ним снова, вам потребуется новое приглашение.}}"
-  },
-  "app.library.leave-shared-instance.modal.admonition-header": {
-    "message": "{count, plural, one {Выход из совместной сборки} other {Выход из # совместных сборок}}"
-  },
-  "app.library.leave-shared-instance.modal.header": {
-    "message": "{count, plural, one {Покинуть совместную сборку} other {Покинуть # совместных сборок}}"
   },
   "app.library.search.instances-placeholder": {
     "message": "Поиск по {count, plural, one {# сборке} other {# сборкам}}..."
@@ -1345,9 +1030,6 @@
   },
   "app.library.selection.deleting": {
     "message": "Удаление выбранных сборок"
-  },
-  "app.library.selection.removing-shared-instances": {
-    "message": "Удаление выбранных совместных сборок"
   },
   "app.library.sort.date-created": {
     "message": "Дата создания"
@@ -1370,47 +1052,8 @@
   "app.library.sort.name": {
     "message": "Название"
   },
-  "app.library.tabs.cloud": {
-    "message": "Облако"
-  },
-  "app.library.tabs.label": {
-    "message": "Разделы библиотеки"
-  },
   "app.library.title": {
     "message": "Библиотека"
-  },
-  "app.library.unpublish-and-leave-shared-instances.modal.admonition-body": {
-    "message": "{unpublishCount, plural, one {# совместная сборка будет удалена с серверов Modrinth и у её пользователей} other {# совместной сборки будут удалены с серверов Modrinth, а их пользователи}} перестанут получать изменения. {leaveCount, plural, one {Вы потеряете доступ к другой совместной сборке и вам потребуется новое приглашение для повторного присоединения.} other {Вы потеряете доступ к другим # совместным сборкам и потребуется будет новое приглашение для повторного присоединения.}} Все они удалятся из вашей библиотеки."
-  },
-  "app.library.unpublish-and-leave-shared-instances.modal.admonition-header": {
-    "message": "Закрытие доступа и выход из совместных сборок"
-  },
-  "app.library.unpublish-and-leave-shared-instances.modal.header": {
-    "message": "Закрытие доступа и выход из {count, plural, =1 {совместной сборки} one {# совместной сборки} other {# совместных сборок}}"
-  },
-  "app.library.unpublish-shared-instance.modal.admonition-body": {
-    "message": "{count, plural, =1 {Совместная сборка будет удалена с серверов Modrinth. Её пользователи перестанут получать обновления, и она будет удалена из вашей библиотеки.} other {Совместные сборки будут удалены с серверов Modrinth. Их пользователи перестанут получать обновления, и она будет удалена из вашей библиотеки.}}"
-  },
-  "app.library.unpublish-shared-instance.modal.admonition-header": {
-    "message": "Закрытие доступа к {count, plural, =1 {совместной сборке} one {# совместной сборке} other {# совместным сборкам}}"
-  },
-  "app.library.unpublish-shared-instance.modal.header": {
-    "message": "Закрытие доступа к {count, plural, =1 {совместной сборке} one {# совместной сборке} other {# совместным сборкам}}"
-  },
-  "app.modal.install-to-play.additional-context": {
-    "message": "Подробности"
-  },
-  "app.modal.install-to-play.additional-context-placeholder": {
-    "message": "При желании прикрепите ссылки и изображения"
-  },
-  "app.modal.install-to-play.block-user": {
-    "message": "Заблокировать пользователя"
-  },
-  "app.modal.install-to-play.content-you-are-reporting": {
-    "message": "Сборка с найденным нарушением"
-  },
-  "app.modal.install-to-play.delete-instance": {
-    "message": "Удалить сборку"
   },
   "app.modal.install-to-play.external-files-dont-install": {
     "message": "Отмена"
@@ -1418,20 +1061,11 @@
   "app.modal.install-to-play.header": {
     "message": "Установка перед запуском"
   },
-  "app.modal.install-to-play.install-and-review-next": {
-    "message": "Установить и просмотреть далее"
-  },
   "app.modal.install-to-play.install-anyway": {
     "message": "Всё равно установить"
   },
   "app.modal.install-to-play.install-button": {
     "message": "Установить"
-  },
-  "app.modal.install-to-play.invite-warning": {
-    "message": "Приглашение создано другим пользователем, а не Modrinth. Принимайте приглашения только от тех, кому доверяете."
-  },
-  "app.modal.install-to-play.invite-warning-with-creator": {
-    "message": "Приглашение создано <creator>{username}</creator>, а не Modrinth. Принимайте приглашения только от тех, кому доверяете."
   },
   "app.modal.install-to-play.managed-content.modpack-header": {
     "message": "Контент сборки"
@@ -1439,53 +1073,11 @@
   "app.modal.install-to-play.mod-count": {
     "message": "{count, plural, one {# мод} few {# мода} other {# модов}}"
   },
-  "app.modal.install-to-play.owner-install-note": {
-    "message": "Скачивает последнюю отправленную вами версию. Неотправленные изменения в других установках не будут включены."
-  },
-  "app.modal.install-to-play.queue-header": {
-    "message": "Установка для игры ({current} из {total})"
-  },
-  "app.modal.install-to-play.report-description": {
-    "message": "Это форма для жалобы на нарушения <rules-link>правил</rules-link> и <terms-link>условий использования</terms-link>."
-  },
-  "app.modal.install-to-play.report-image-invalid-type": {
-    "message": "Тип изображения не поддерживается"
-  },
-  "app.modal.install-to-play.report-image-too-large": {
-    "message": "Размер файла превышает 1 МиБ"
-  },
-  "app.modal.install-to-play.report-legal-claims": {
-    "message": "По вопросам DMCA и правовым претензиям изучите <copyright-link>политику авторских прав</copyright-link>."
-  },
-  "app.modal.install-to-play.report-reason": {
-    "message": "Какое правило нарушено этой сборкой?"
-  },
-  "app.modal.install-to-play.report-shared-instance-header": {
-    "message": "Жалоба на совместную сборку"
-  },
-  "app.modal.install-to-play.report-submitted": {
-    "message": "Жалоба отправлена"
-  },
-  "app.modal.install-to-play.report-support-and-bugs": {
-    "message": "За помощью обращайтесь в <support-link>поддержку</support-link>. О найденных ошибках пишите на <github-link>GitHub</github-link>."
-  },
   "app.modal.install-to-play.reviewed-files": {
     "message": "Файлы, не опубликованные на Modrinth, не проходят проверку."
   },
   "app.modal.install-to-play.sandbox-and-install": {
     "message": "Установить в песочнице"
-  },
-  "app.modal.install-to-play.shared-instance": {
-    "message": "Сборка"
-  },
-  "app.modal.install-to-play.shared-instance-content": {
-    "message": "Контент совместной сборки"
-  },
-  "app.modal.install-to-play.shared-instance-unknown-files-description": {
-    "message": "Совместная сборка содержит файлы не с Modrinth. Устанавливайте только проверенные файлы."
-  },
-  "app.modal.install-to-play.skip-button": {
-    "message": "Пропустить"
   },
   "app.modal.install-to-play.unavailable-description": {
     "message": "Версия сборки, который используется этим сервером, не может быть загружена в данный момент. Возможно, она не опубликована или находится на рассмотрении. Повторите попытку позже или обратитесь к владельцу сервера."
@@ -1502,23 +1094,11 @@
   "app.modal.install-to-play.unrecognized-files": {
     "message": "Нераспознанные файлы"
   },
-  "app.modal.install-to-play.user-blocked": {
-    "message": "Пользователь заблокирован"
-  },
   "app.modal.install-to-play.view-contents": {
     "message": "Посмотреть контент"
   },
   "app.modal.update-to-play.header": {
     "message": "Обновление перед запуском"
-  },
-  "app.modal.update-to-play.owner-admonition-header": {
-    "message": "Отправлено из другой установки"
-  },
-  "app.modal.update-to-play.owner-description": {
-    "message": "Эти изменения были отправлены с другой установки Modrinth App. Неотправленные изменения к совместному контенту в этой установке будут заменены."
-  },
-  "app.modal.update-to-play.owner-header": {
-    "message": "Доступно обновление"
   },
   "app.modal.update-to-play.removed": {
     "message": "Удалён"
@@ -1526,23 +1106,8 @@
   "app.modal.update-to-play.server-modpack-unknown-files-description": {
     "message": "Обновление серверной сборки содержит файлы не с Modrinth. Устанавливайте только проверенные файлы."
   },
-  "app.modal.update-to-play.shared-instance-added-label": {
-    "message": "Добавлен"
-  },
-  "app.modal.update-to-play.shared-instance-removed-label": {
-    "message": "Удалён"
-  },
-  "app.modal.update-to-play.shared-instance-unknown-files-description": {
-    "message": "Обновление совместной сборки содержит файлы не с Modrinth. Устанавливайте только проверенные файлы."
-  },
-  "app.modal.update-to-play.update-required": {
-    "message": "Требуется обновление"
-  },
   "app.modal.update-to-play.update-required-description": {
     "message": "Обновите <name>{name}</name> до последней версии, чтобы запустить игру."
-  },
-  "app.nav.add-account": {
-    "message": "Добавить аккаунт"
   },
   "app.nav.create-new-instance": {
     "message": "Создать новую сборку"
@@ -1550,29 +1115,8 @@
   "app.nav.home": {
     "message": "Главная"
   },
-  "app.nav.loading-profile": {
-    "message": "Загрузка профиля..."
-  },
-  "app.nav.modrinth-account": {
-    "message": "Аккаунт Modrinth"
-  },
-  "app.nav.modrinth-hosting": {
-    "message": "Modrinth Hosting"
-  },
-  "app.nav.remove-account": {
-    "message": "Удалить аккаунт"
-  },
   "app.nav.screenshots": {
     "message": "Скриншоты"
-  },
-  "app.nav.sign-in-to-modrinth-account": {
-    "message": "Вход в Modrinth"
-  },
-  "app.nav.upgrade-to-modrinth-plus": {
-    "message": "Перейти на Modrinth+"
-  },
-  "app.nav.view-profile": {
-    "message": "Посмотреть профиль"
   },
   "app.navigation.go-back": {
     "message": "Назад"
@@ -1585,12 +1129,6 @@
   },
   "app.navigation.next-image": {
     "message": "Следующее изображение"
-  },
-  "app.news.title": {
-    "message": "Новости"
-  },
-  "app.news.view-all": {
-    "message": "Посмотреть все новости"
   },
   "app.notification.warning": {
     "message": "Внимание"
@@ -1651,9 +1189,6 @@
   },
   "app.quick-instance-switcher.title": {
     "message": "Недавние сборки"
-  },
-  "app.restarting": {
-    "message": "Перезапуск..."
   },
   "app.screenshots.copied": {
     "message": "Скопировано"
@@ -1778,21 +1313,6 @@
   "app.screenshots.sort.name": {
     "message": "Название"
   },
-  "app.server-sharing-update.notification.description": {
-    "message": "Пригласите друзей играть со сборкой, управляемой вашим сервером."
-  },
-  "app.server-sharing-update.notification.dismiss": {
-    "message": "Закрыть"
-  },
-  "app.server-sharing-update.notification.purchase-description": {
-    "message": "Получите сервер и пригласите друзей поиграть с управляемой им сборкой."
-  },
-  "app.server-sharing-update.notification.view-update": {
-    "message": "Подробнее"
-  },
-  "app.server-sharing-update.title": {
-    "message": "Поделиться серверами с друзьями"
-  },
   "app.settings.app-version": {
     "message": "Modrinth App {version}"
   },
@@ -1876,9 +1396,6 @@
   },
   "app.settings.developer-mode-enabled": {
     "message": "Режим разработчика включён."
-  },
-  "app.settings.downloading": {
-    "message": "Скачивание версии {version}"
   },
   "app.settings.game-options.category.accessibility.description": {
     "message": "Специальные возможности"
@@ -2903,36 +2420,6 @@
   "app.settings.operating-system.macos": {
     "message": "macOS"
   },
-  "app.settings.privacy.ads-consent.intro": {
-    "message": "Реклама обеспечивает работу Modrinth и выплаты авторам. Для персонализации и анализа рекламы наши партнёры могут использовать куки. Отказаться и настроить куки можно ниже."
-  },
-  "app.settings.privacy.discord-rich-presence.description": {
-    "message": "Показывать Modrinth App в текущей активности Discord. Не влияет на Rich Presence модов. Требуется перезапуск."
-  },
-  "app.settings.privacy.discord-rich-presence.title": {
-    "message": "Discord Rich Presence"
-  },
-  "app.settings.privacy.telemetry.description": {
-    "message": "Modrinth собирает аналитические данные и информацию об использовании приложения например, о том, какие функции используются, чтобы помочь нам улучшить приложение. Эти данные не привязаны к вашему имени, адресу электронной почты или учетной записи Modrinth. Отключив эту опцию, вы отказываетесь от участия, и ваши данные больше не будут собираться."
-  },
-  "app.settings.privacy.telemetry.enable.title": {
-    "message": "Включить телеметрию"
-  },
-  "app.settings.privacy.telemetry.installation-id.description": {
-    "message": "ID установки — случайный идентификатор для данной копии Modrinth App. Он не связан с именем, почтой или аккаунтом."
-  },
-  "app.settings.privacy.telemetry.installation-id.title": {
-    "message": "ID установки"
-  },
-  "app.settings.privacy.telemetry.reset-installation-id": {
-    "message": "Сбросить ID установки"
-  },
-  "app.settings.privacy.telemetry.reset-installation-id.success.title": {
-    "message": "Сброс ID установки"
-  },
-  "app.settings.privacy.telemetry.title": {
-    "message": "Телеметрия"
-  },
   "app.settings.resource-management.always-show-copy-details.description": {
     "message": "Показывать кнопку «Посмотреть сведения» на всех этапах установки. Для прерванных установок кнопка видна всегда."
   },
@@ -3434,9 +2921,6 @@
   "app.settings.tabs.launch-hooks": {
     "message": "Команды запуска"
   },
-  "app.settings.tabs.privacy": {
-    "message": "Приватность"
-  },
   "app.settings.tabs.resources": {
     "message": "Ресурсы"
   },
@@ -3457,45 +2941,6 @@
   },
   "app.settings.troubleshooting.clear-cache.confirm.title": {
     "message": "Очистить кеш приложения?"
-  },
-  "app.settings.troubleshooting.report-ad.copied": {
-    "message": "Скопировано"
-  },
-  "app.settings.troubleshooting.report-ad.copy": {
-    "message": "Скопировать рекламные данные"
-  },
-  "app.settings.troubleshooting.report-ad.description": {
-    "message": "Заметили неприемлемую или оскорбительную рекламу? Скопируйте её данные, пока она показывается, и отправьте в <support>поддержку Modrinth</support>. Мы проверим и удалим её."
-  },
-  "app.settings.troubleshooting.report-ad.no-ad.text": {
-    "message": "Дождитесь загрузки рекламы и попробуйте снова."
-  },
-  "app.settings.troubleshooting.report-ad.no-ad.title": {
-    "message": "Реклама не найдена"
-  },
-  "app.settings.troubleshooting.report-ad.title": {
-    "message": "Пожаловаться на рекламу"
-  },
-  "app.shared-instance-publish.preparing": {
-    "message": "Подготовка изменений..."
-  },
-  "app.shared-instance-publish.pushed": {
-    "message": "Изменения отправлены"
-  },
-  "app.shared-instance-publish.uploading": {
-    "message": "Отправка изменений..."
-  },
-  "app.shared-instance.lock-notice.delete-instance": {
-    "message": "Удалить сборку"
-  },
-  "app.shared-instance.lock-notice.more-actions": {
-    "message": "Дополнительно"
-  },
-  "app.shared-instance.lock-notice.reason": {
-    "message": "Причина"
-  },
-  "app.shared-instance.lock-notice.title": {
-    "message": "Совместная сборка заблокирована"
   },
   "app.sidebar.playing-as": {
     "message": "Сейчас играет"
@@ -3632,12 +3077,6 @@
   "app.skins.section.modrinth": {
     "message": "Modrinth"
   },
-  "app.skins.section.modrinth-pride": {
-    "message": "Modrinth Pride"
-  },
-  "app.skins.section.modrinth-pride.tooltip": {
-    "message": "Эти скины получены за участие в сборе средств Modrinth Pride в месяц гордости."
-  },
   "app.skins.section.mounts-of-mayhem": {
     "message": "Mounts of Mayhem"
   },
@@ -3673,21 +3112,6 @@
   },
   "app.splash.moving-app-directory": {
     "message": "Перемещаем каталог приложения..."
-  },
-  "app.survey.body": {
-    "message": "Не хотите ответить на несколько вопросов о вашем опыте с Modrinth App?"
-  },
-  "app.survey.footer": {
-    "message": "Этот отзыв будет доставлен напрямую команде Modrinth и поможет разрабатывать будущие обновления!"
-  },
-  "app.survey.no-thanks": {
-    "message": "Нет, спасибо"
-  },
-  "app.survey.take-survey": {
-    "message": "Пройти опрос"
-  },
-  "app.survey.title": {
-    "message": "Привет, пользователь Modrinth!"
   },
   "app.sync-instances-update.choose-source.data-packs": {
     "message": "Выберете, из какой сборки копировать наборы данных. Эти наборы нужны только для первоначальной синхронизации, после чего их можно изменить."
@@ -3773,39 +3197,6 @@
   "app.synced-packs.resource-packs.title": {
     "message": "Синхронизированные наборы ресурсов"
   },
-  "app.update-popup.body.download-complete": {
-    "message": "Скачивание версии Modrinth App {version} завершено. Перезапустите приложение, чтобы обновить его, или оно обновится автоматически после закрытия."
-  },
-  "app.update-popup.body.linux": {
-    "message": "Доступна версия Modrinth App {version}. Обновите приложение через менеджер пакетов, чтобы получить последние улучшения и исправления!"
-  },
-  "app.update-popup.body.metered": {
-    "message": "Версия Modrinth App {version} доступна для скачивания! Используется сеть с лимитным тарифным планом, поэтому скачивание не началось автоматически."
-  },
-  "app.update-popup.changelog": {
-    "message": "Список изменений"
-  },
-  "app.update-popup.download": {
-    "message": "Скачать ({size})"
-  },
-  "app.update-popup.download-complete": {
-    "message": "Скачивание завершено"
-  },
-  "app.update-popup.reload": {
-    "message": "Перезапустить"
-  },
-  "app.update-popup.title": {
-    "message": "Доступно обновление"
-  },
-  "app.update.complete-toast.text": {
-    "message": "Нажмите, чтобы посмотреть список изменений."
-  },
-  "app.update.complete-toast.title": {
-    "message": "Версия {version} успешно установлена!"
-  },
-  "app.update.download-error.missing-version": {
-    "message": "Не удалось загрузить обновление: нет доступных версий"
-  },
   "app.user.project.install-to-instance": {
     "message": "Установить в сборку"
   },
@@ -3841,237 +3232,6 @@
   },
   "app.world.world-item.players-online": {
     "message": "{count} в игре"
-  },
-  "content.shared-instance.change-version-body": {
-    "message": "Изменение версии меняет только локальную копию. Будущие обновления совместной сборки могут восстановить или изменить её снова."
-  },
-  "content.shared-instance.delete-bulk-body": {
-    "message": "Некоторые выбранные проекты являются частью совместной сборки. Их удаление затрагивает только вашу локальную копию, и будущие обновления могут восстановить или изменить их снова."
-  },
-  "content.shared-instance.delete-button": {
-    "message": "Всё равно удалить"
-  },
-  "content.shared-instance.delete-many-button": {
-    "message": "Всё равно удалить {count, plural, one {# проект} few {# проекта} other {# проектов}}"
-  },
-  "content.shared-instance.delete-single-body": {
-    "message": "Удаление меняет только локальную копию. В Будущие обновления совместной сборки могут восстановить или изменить её снова."
-  },
-  "content.shared-instance.disable-bulk-body": {
-    "message": "Некоторые выбранные проекты являются частью общего экземпляра. Отключение этих проектов затрагивает только вашу локальную копию, и будущие обновления общего экземпляра могут снова включить, восстановить или изменить их."
-  },
-  "content.shared-instance.disable-button": {
-    "message": "Всё равно отключить"
-  },
-  "content.shared-instance.disable-many-button": {
-    "message": "Всё равно отключить {count, plural, one {# проект} few {# проекта} other {# проектов}}"
-  },
-  "content.shared-instance.disable-single-body": {
-    "message": "Отключение меняет только локальную копию. Будущие обновления совместной сборки могут включить, восстановить или изменить её снова."
-  },
-  "content.shared-instance.unlink-body": {
-    "message": "Отвязка меняет только локальную копию. Будущие обновления совместной сборки могут восстановить или изменить её снова."
-  },
-  "content.shared-instance.warning-header": {
-    "message": "Это часть сборки"
-  },
-  "friends.action.add-friend": {
-    "message": "Добавить в друзья"
-  },
-  "friends.add-friend.description": {
-    "message": "Узнайте, когда ваши друзья в сети и во что они играют."
-  },
-  "friends.add-friend.heading": {
-    "message": "Не отставайте от друзей"
-  },
-  "friends.add-friend.helper": {
-    "message": "Ищите по имени пользователя в Modrinth, которое может отличаться от Minecraft."
-  },
-  "friends.add-friend.inline.no-results": {
-    "message": "Пользователи не найдены"
-  },
-  "friends.add-friend.inline.placeholder": {
-    "message": "Имя с Modrinth"
-  },
-  "friends.add-friend.inline.remove-user": {
-    "message": "Удалить {username}"
-  },
-  "friends.add-friend.inline.send": {
-    "message": "Отправить {count, plural, one {запрос} other {запросы}} дружбы"
-  },
-  "friends.add-friend.inline.send-short": {
-    "message": "Отправить"
-  },
-  "friends.add-friend.title": {
-    "message": "Добавление в друзья"
-  },
-  "friends.add-friends-to-share": {
-    "message": "<link>Добавьте друзей</link> и следите за ними!"
-  },
-  "friends.friend.actions.label": {
-    "message": "Действия с другом"
-  },
-  "friends.friend.cancel-request": {
-    "message": "Отменить запрос"
-  },
-  "friends.friend.ignore-request": {
-    "message": "Игнорировать"
-  },
-  "friends.friend.remove-friend": {
-    "message": "Удалить из друзей"
-  },
-  "friends.friend.request-received": {
-    "message": "Хочет дружить"
-  },
-  "friends.friend.request-sent": {
-    "message": "Отправлен запрос дружбы"
-  },
-  "friends.friend.status.last-online": {
-    "message": "Был онлайн {time}"
-  },
-  "friends.friend.status.offline": {
-    "message": "Офлайн"
-  },
-  "friends.friend.status.online": {
-    "message": "Онлайн"
-  },
-  "friends.friend.status.playing": {
-    "message": "Играет в {instance}"
-  },
-  "friends.friend.view-profile": {
-    "message": "Посмотреть профиль"
-  },
-  "friends.heading": {
-    "message": "Друзья"
-  },
-  "friends.heading.active": {
-    "message": "Играет в"
-  },
-  "friends.heading.offline": {
-    "message": "Не в сети"
-  },
-  "friends.heading.online": {
-    "message": "В сети"
-  },
-  "friends.heading.pending": {
-    "message": "Отправлено"
-  },
-  "friends.heading.requests": {
-    "message": "Запросы"
-  },
-  "friends.no-friends-match": {
-    "message": "Нет друзей по запросу «{query}»"
-  },
-  "friends.profile-card.friends-since": {
-    "message": "Друзья с {date}"
-  },
-  "friends.profile-card.joined": {
-    "message": "На Modrinth с {date}"
-  },
-  "friends.profile-card.label": {
-    "message": "Профиль {username}"
-  },
-  "friends.search-friends-placeholder": {
-    "message": "Поиск по друзьям..."
-  },
-  "friends.sign-in-to-add-friends": {
-    "message": "<link>Войдите в аккаунт Modrinth</link>, чтобы добавлять друзей и следить за ними!"
-  },
-  "hosting.play.account-changed": {
-    "message": "Вы сменили аккаунт Modrinth. Нажмите Play server, чтобы продолжить"
-  },
-  "hosting.play.no-address": {
-    "message": "У этого сервера еще нет адреса подключения."
-  },
-  "hosting.play.not-ready": {
-    "message": "Эта сборка недоступна для запуска. Проверьте статус её установки в вашей библиотеке."
-  },
-  "hosting.play.update-description": {
-    "message": "Обновите контент в сборке до последнего совместного перед игрой."
-  },
-  "hosting.play.update-to-play": {
-    "message": "Обновление перед запуском"
-  },
-  "hosting.play.world-changed": {
-    "message": "Этот мир больше не активен или не совместный. Откройте панель сервера и запустите его."
-  },
-  "installation-settings.relink-shared-instance.button": {
-    "message": "Повторно связать совместную сборку"
-  },
-  "installation-settings.relink-shared-instance.description": {
-    "message": "Переподключите к совместной сборке эту отвязанную от неё сборку через ссылку или ID."
-  },
-  "installation-settings.relink-shared-instance.modal.already-linked": {
-    "message": "Сборка «{name}» уже связана с совместной сборкой."
-  },
-  "installation-settings.relink-shared-instance.modal.blocked-header": {
-    "message": "Сборку невозможно повторно связать"
-  },
-  "installation-settings.relink-shared-instance.modal.confirm-body": {
-    "message": "Эта сборка снова становится источником совместной. Участники получат изменения после публикации обновления."
-  },
-  "installation-settings.relink-shared-instance.modal.description": {
-    "message": "Переподключите эту сборку к вашей совместной сборке."
-  },
-  "installation-settings.relink-shared-instance.modal.find-button": {
-    "message": "Найти совместные сборки"
-  },
-  "installation-settings.relink-shared-instance.modal.header": {
-    "message": "Перевязка совместной сборки"
-  },
-  "installation-settings.relink-shared-instance.modal.input-label": {
-    "message": "Ссылка или ID совместной сборки"
-  },
-  "installation-settings.relink-shared-instance.modal.input-placeholder": {
-    "message": "https://modrinth.com/share/..."
-  },
-  "installation-settings.relink-shared-instance.modal.mismatch-body": {
-    "message": "Эта сборка использует {localLoader} {localGameVersion}, но совместная — {loader} {gameVersion}. Следующая публикация изменит совместную сборку в соответствии с этой сборкой."
-  },
-  "installation-settings.relink-shared-instance.modal.mismatch-header": {
-    "message": "Другая версия игры или загрузчика"
-  },
-  "installation-settings.relink-shared-instance.modal.not-owner": {
-    "message": "Повторно связать совместную сборку может только владелец. Переустановите её из библиотеки, чтобы получать изменения."
-  },
-  "installation-settings.relink-shared-instance.modal.relink-button": {
-    "message": "Повторно связать"
-  },
-  "installation-settings.relink-shared-instance.modal.server-managed": {
-    "message": "Эта совместная сборка управляется сервером и не может быть перепривязана."
-  },
-  "installation-settings.relink-shared-instance.modal.version-summary": {
-    "message": "{loader} {gameVersion} · Версия {version}"
-  },
-  "installation-settings.relink-shared-instance.title": {
-    "message": "Повторная связка совместной сборки"
-  },
-  "installation-settings.shared-instance.linked-title": {
-    "message": "Отвязка совместной сборки"
-  },
-  "installation-settings.shared-instance.unlink-button": {
-    "message": "Отвязать совместную сборку"
-  },
-  "installation-settings.shared-instance.unlink-description": {
-    "message": "Отключает от обновлений совместной сборки."
-  },
-  "installation-settings.shared-instance.unlinking-button": {
-    "message": "Отвязка..."
-  },
-  "installation-settings.shared-instance.unpublish-description": {
-    "message": "Удаляет сборку с серверов Modrinth и прекращает отправку обновлений. Локальная сборка останется нетронутой."
-  },
-  "installation-settings.unlink-shared-instance.modal.admonition-body": {
-    "message": "Будет затронута только локальная сборка. Весь контент останется на устройстве, а совместная сборка у других участников не изменится."
-  },
-  "installation-settings.unlink-shared-instance.modal.admonition-header": {
-    "message": "Отвязка совместной сборки"
-  },
-  "installation-settings.unlink-shared-instance.modal.header": {
-    "message": "Отвязка совместной сборки"
-  },
-  "installation-settings.unpublish-shared-instance.modal.admonition-body": {
-    "message": "Сборка будет удалена с серверов Modrinth. Локальная копия и её контент останутся на устройстве, а другие участники перестанут получать обновления."
   },
   "instance.action.create-shortcut": {
     "message": "Создать ярлык"
@@ -4139,26 +3299,8 @@
   "instance.files.save-as": {
     "message": "Сохранить как..."
   },
-  "instance.header-badge.locked": {
-    "message": "Заблокированная"
-  },
-  "instance.header-badge.locked-label": {
-    "message": "Сведения о заблокированной сборке"
-  },
-  "instance.header-badge.shared": {
-    "message": "Совместная"
-  },
-  "instance.header-badge.shared-label": {
-    "message": "Сведения о совместной сборке"
-  },
   "instance.last-played": {
     "message": "Последний запуск"
-  },
-  "instance.locked.delete-button": {
-    "message": "Удалить сборку"
-  },
-  "instance.locked.play-tooltip": {
-    "message": "Сборка заблокирована"
   },
   "instance.metadata.loader-tooltip": {
     "message": "Загрузчик и версия Minecraft"
@@ -4243,9 +3385,6 @@
   },
   "instance.settings.tabs.general.duplicate-button.tooltip.installing": {
     "message": "Создание копии невозможно во время установки."
-  },
-  "instance.settings.tabs.general.duplicate-button.tooltip.locked": {
-    "message": "Заблокированные сборки нельзя копировать."
   },
   "instance.settings.tabs.general.duplicate-instance": {
     "message": "Создание копии"
@@ -4358,9 +3497,6 @@
   "instance.settings.tabs.installation.loader-version": {
     "message": "Версия {loader}"
   },
-  "instance.settings.tabs.installation.locked": {
-    "message": "Параметры установки недоступны, пока сборка заблокирована."
-  },
   "instance.settings.tabs.java.enter-environment-variables": {
     "message": "Введите переменные среды..."
   },
@@ -4399,9 +3535,6 @@
   },
   "instance.settings.tabs.sandbox.settings-heading": {
     "message": "Настройки изоляции"
-  },
-  "instance.settings.tabs.sharing": {
-    "message": "Доступ"
   },
   "instance.settings.tabs.synced-options.command-history.disabled-in-app": {
     "message": "Синхронизация истории команд отключена в настройках приложения."
@@ -4571,66 +3704,6 @@
   "instance.settings.tabs.window.width.enter": {
     "message": "Введите ширину..."
   },
-  "instance.shared-instance.error.title": {
-    "message": "Произошла ошибка"
-  },
-  "instance.shared-instance.file-not-allowed.title": {
-    "message": "Запрещённый тип файла"
-  },
-  "instance.shared-instance.limit-reached.text": {
-    "message": "Вы больше не можете делиться сборками."
-  },
-  "instance.shared-instance.limit-reached.title": {
-    "message": "Достигнут лимит совместных сборок"
-  },
-  "instance.shared-instance.network-error.text": {
-    "message": "Не удалось подключиться к API сборок"
-  },
-  "instance.shared-instance.network-error.title": {
-    "message": "Ошибка сети"
-  },
-  "instance.shared-instance.owner-behind.text": {
-    "message": "Версия новее отправлена с другой установки Modrinth App. Скачайте её и повторите попытку."
-  },
-  "instance.shared-instance.owner-behind.title": {
-    "message": "Не удалось отправить изменения"
-  },
-  "instance.shared-instance.owner-tooltip": {
-    "message": "Контент сборки доступен другим пользователям."
-  },
-  "instance.shared-instance.tooltip": {
-    "message": "Контент сборки управляется другим пользователем."
-  },
-  "instance.shared-instance.unavailable.access-revoked-text": {
-    "message": "Доступ к сборке отозван. Сборка всё ещё доступна, но она не будет связана и не будет обновляться."
-  },
-  "instance.shared-instance.unavailable.locked-owner-text": {
-    "message": "Совместная сборка заблокирована модерацией Modrinth. Вы больше не можете отправлять изменения и повторно делиться сборкой."
-  },
-  "instance.shared-instance.unavailable.locked-owner-title": {
-    "message": "Сборка больше не может быть совместной"
-  },
-  "instance.shared-instance.unavailable.locked-text": {
-    "message": "Совместная сборка заблокирована модерацией Modrinth. Она больше не будет получать обновления от основной сборки и недоступна для игры."
-  },
-  "instance.shared-instance.unavailable.locked-title": {
-    "message": "Сборка заблокирована"
-  },
-  "instance.shared-instance.unavailable.manager-fallback": {
-    "message": "менеджер сборки"
-  },
-  "instance.shared-instance.unavailable.not-found-text": {
-    "message": "Мы не смогли найти эту общую сборку. Ваш установленный контент все еще находится на этом устройстве."
-  },
-  "instance.shared-instance.unavailable.not-found-title": {
-    "message": "Совместная сборка недоступна"
-  },
-  "instance.shared-instance.unavailable.text": {
-    "message": "Локальная сборка всё доступна, но она теперь не связана и не будет получать обновления."
-  },
-  "instance.shared-instance.unavailable.title": {
-    "message": "Совместная сборка больше не доступна"
-  },
   "instance.worlds.a_minecraft_server": {
     "message": "Сервер Minecraft"
   },
@@ -4672,9 +3745,6 @@
   },
   "instance.worlds.incompatible_server": {
     "message": "Сервер несовместим"
-  },
-  "instance.worlds.instance-locked": {
-    "message": "Сборка заблокирована"
   },
   "instance.worlds.linked_server": {
     "message": "Управляется серверным проектом"
@@ -4751,47 +3821,11 @@
   "minecraft-required.sign-in": {
     "message": "Войти в Microsoft"
   },
-  "modal.modrinth-account-required.browser-description": {
-    "message": "Открылась вкладка для входа. Завершите вход и вернитесь в приложение."
-  },
-  "modal.modrinth-account-required.continue-in-browser-heading": {
-    "message": "Продолжите в браузере"
-  },
-  "modal.modrinth-account-required.create-account-button": {
-    "message": "Создать аккаунт"
-  },
-  "modal.modrinth-account-required.description": {
-    "message": "Войдите в аккаунт Modrinth, чтобы использовать эту функцию."
-  },
-  "modal.modrinth-account-required.header": {
-    "message": "Требуется аккаунт"
-  },
-  "modal.modrinth-account-required.open-browser-again-button": {
-    "message": "Открыть браузер снова"
-  },
-  "modal.modrinth-account-required.sign-in-button": {
-    "message": "Войти в Modrinth"
-  },
-  "modal.modrinth-account-required.sign-in-heading": {
-    "message": "Войдите в аккаунт Modrinth"
-  },
-  "modal.modrinth-account-required.signing-in-header": {
-    "message": "Вход"
-  },
-  "modal.modrinth-account-required.support-prompt": {
-    "message": "Проблемы с входом? <support>Обратитесь в поддержку</support>"
-  },
-  "modal.modrinth-account-required.waiting-for-browser": {
-    "message": "Ожидание подтверждения браузера..."
-  },
   "onboarding-checklist.create-instance": {
     "message": "Создайте сборку"
   },
   "onboarding-checklist.login-minecraft": {
     "message": "Войдите в Minecraft"
-  },
-  "onboarding-checklist.login-modrinth": {
-    "message": "Войдите в Modrinth"
   },
   "onboarding-checklist.title": {
     "message": "Начало работы"
@@ -4804,12 +3838,6 @@
   },
   "project.creators.card.view-organization": {
     "message": "Посмотреть организацию"
-  },
-  "project.server.status.offline": {
-    "message": "Офлайн"
-  },
-  "project.server.status.online": {
-    "message": "Онлайн"
   },
   "search.filter.locked.instance": {
     "message": "Управляется сборкой"
@@ -4825,9 +3853,6 @@
   },
   "search.filter.locked.server-environment.title": {
     "message": "В серверной сборке доступны только клиентские моды"
-  },
-  "settings.sidebar.label.account": {
-    "message": "Аккаунт"
   },
   "settings.sidebar.label.display": {
     "message": "Отображение"

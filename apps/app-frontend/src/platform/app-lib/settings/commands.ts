@@ -7,4 +7,3 @@ export function getDefaultAppDirectory(): Promise<string> {
 export function getSandboxUnavailableReason(): Promise<string | null> {
 	return invoke('plugin:settings|settings_sandbox_unavailable_reason')
 }
-

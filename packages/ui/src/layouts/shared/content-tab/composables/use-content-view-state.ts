@@ -35,7 +35,6 @@ export interface ContentViewStateOptions {
 	types: Readonly<Ref<ContentType[]>>
 	persistKey?: string
 	searchQueryParam?: string
-	showSharedContentFilter?: Readonly<Ref<boolean>>
 	showEnabledFor: boolean
 	showEnvironmentWarnings: Readonly<Ref<boolean>>
 }
@@ -130,7 +129,6 @@ export function useContentViewState(options: ContentViewStateOptions) {
 
 	const { metadataFilterCategories, quickFilters, applyMetadataFilters } =
 		useContentMetadataFilters(typeItems, filters, {
-			showSharedContent: options.showSharedContentFilter,
 			showEnabledFor: options.showEnabledFor,
 			showEnvironmentWarnings: options.showEnvironmentWarnings.value,
 		})

@@ -69,13 +69,7 @@ export { default as I18nDebugPanel } from './I18nDebugPanel.vue'
 export * from './icon-editor-modal'
 export { default as InlineEditableText } from './InlineEditableText.vue'
 export type { InputAppearance, InputSize } from './inputs'
-export {
-	ColorPicker,
-	Input,
-	InputClearButton,
-	InputFrame,
-	Textarea,
-} from './inputs'
+export { ColorPicker, Input, InputClearButton, InputFrame, Textarea } from './inputs'
 export { default as InstanceIconPicker } from './InstanceIconPicker.vue'
 export { default as IntlFormatted } from './IntlFormatted.vue'
 export type { ListToolbarValue } from './ListToolbar.vue'

@@ -7,7 +7,7 @@ use crate::state::{
     CacheBehaviour, CachedEntry, Dependency, DependencyType, DirectoryInfo,
     ModLoader, ProjectType, ReleaseChannel, State, Version,
 };
-use crate::util::fetch::{self, DownloadMeta, DownloadReason};
+use crate::util::fetch::{self};
 use crate::util::io;
 use anyhow::bail;
 use async_trait::async_trait;
@@ -230,25 +230,10 @@ pub(crate) async fn install_resolved_content_plan(
     plan: &ResolveContentPlan,
     state: &State,
 ) -> crate::Result<Vec<String>> {
-    let mut paths = vec![
-        add_resolved_content(
-            instance_id,
-            &plan.primary,
-            DownloadReason::Standalone,
-            state,
-        )
-        .await?,
-    ];
+    let mut paths =
+        vec![add_resolved_content(instance_id, &plan.primary, state).await?];
     for dependency in &plan.dependencies {
-        paths.push(
-            add_resolved_content(
-                instance_id,
-                dependency,
-                DownloadReason::Dependency,
-                state,
-            )
-            .await?,
-        );
+        paths.push(add_resolved_content(instance_id, dependency, state).await?);
     }
 
     Ok(paths)
@@ -295,14 +280,9 @@ pub(crate) async fn switch_project_version_with_dependencies(
     )
     .await?;
 
-    let downloaded = download_project_version(
-        instance_id,
-        &plan.primary.version_id,
-        DownloadReason::Update,
-        None,
-        state,
-    )
-    .await?;
+    let downloaded =
+        download_project_version(instance_id, &plan.primary.version_id, state)
+            .await?;
     let new_path = add_downloaded_project_version_with_enabled(
         instance_id,
         downloaded,
@@ -314,13 +294,7 @@ pub(crate) async fn switch_project_version_with_dependencies(
     .await?;
 
     for dependency in &plan.dependencies {
-        add_resolved_content(
-            instance_id,
-            dependency,
-            DownloadReason::Dependency,
-            state,
-        )
-        .await?;
+        add_resolved_content(instance_id, dependency, state).await?;
     }
 
     if new_path != project_path {
@@ -339,14 +313,11 @@ pub(crate) async fn switch_project_version_with_dependencies(
 async fn add_resolved_content(
     instance_id: &str,
     content: &ResolvedContent,
-    reason: DownloadReason,
     state: &State,
 ) -> crate::Result<String> {
     add_project_from_version(
         instance_id,
         &content.version_id,
-        reason,
-        content.dependent_on_version_id.clone(),
         ContentSourceKind::Local,
         state,
     )
@@ -380,19 +351,11 @@ pub(crate) async fn resolve_content_scope(
 pub(crate) async fn add_project_from_version(
     instance_id: &str,
     version_id: &str,
-    reason: DownloadReason,
-    dependent_on_version_id: Option<String>,
     source_kind: ContentSourceKind,
     state: &State,
 ) -> crate::Result<String> {
-    let downloaded = download_project_version(
-        instance_id,
-        version_id,
-        reason,
-        dependent_on_version_id,
-        state,
-    )
-    .await?;
+    let downloaded =
+        download_project_version(instance_id, version_id, state).await?;
 
     add_downloaded_project_version(instance_id, downloaded, source_kind, state)
         .await
@@ -401,37 +364,19 @@ pub(crate) async fn add_project_from_version(
 pub(crate) async fn download_project_version(
     instance_id: &str,
     version_id: &str,
-    reason: DownloadReason,
-    dependent_on_version_id: Option<String>,
     state: &State,
 ) -> crate::Result<DownloadedProjectVersion> {
-    download_project_version_with_progress(
-        instance_id,
-        version_id,
-        reason,
-        dependent_on_version_id,
-        state,
-        None,
-    )
-    .await
+    download_project_version_with_progress(instance_id, version_id, state, None)
+        .await
 }
 
 pub(crate) async fn download_project_version_with_progress(
     instance_id: &str,
     version_id: &str,
-    reason: DownloadReason,
-    dependent_on_version_id: Option<String>,
     state: &State,
     progress: Option<&mut fetch::FetchProgressFn<'_>>,
 ) -> crate::Result<DownloadedProjectVersion> {
-    let scope = resolve_content_scope(instance_id, None, &state.pool).await?;
-    let content_set =
-        content_rows::get_content_set(&scope.content_set_id, &state.pool)
-            .await?
-            .ok_or(ErrorKind::InputError(format!(
-                "unknown content set {}",
-                scope.content_set_id
-            )))?;
+    resolve_content_scope(instance_id, None, &state.pool).await?;
     let version = CachedEntry::get_version(
         version_id,
         None,
@@ -450,18 +395,11 @@ pub(crate) async fn download_project_version_with_progress(
         .ok_or(ErrorKind::InputError(
             "no files for input version present".to_string(),
         ))?;
-    let download_meta = DownloadMeta {
-        reason,
-        game_version: content_set.game_version,
-        loader: content_set.loader.as_str().to_string(),
-        dependent_on: dependent_on_version_id,
-    };
     let downloaded_file = fetch::fetch_content_file(
         state,
         &[&file.url],
         file.hashes.get("sha512").map(String::as_str),
         Some(u64::from(file.size)),
-        Some(&download_meta),
         progress,
     )
     .await?;

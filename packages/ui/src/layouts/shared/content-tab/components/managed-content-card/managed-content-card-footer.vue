@@ -1,10 +1,5 @@
 <script setup lang="ts">
-import {
-	ArrowLeftRightIcon,
-	ClockIcon,
-	LockIcon,
-	SpinnerIcon,
-} from '@modrinth/assets'
+import { ArrowLeftRightIcon, ClockIcon, LockIcon, SpinnerIcon } from '@modrinth/assets'
 import { computed, ref } from 'vue'
 
 import AutoLink from '#ui/components/base/AutoLink.vue'
@@ -77,9 +72,7 @@ const versionNumber = computed(() =>
 	props.data.kind === 'modpack' ? props.data.versionNumber : undefined,
 )
 
-const timestamp = computed(() =>
-	props.data.kind === 'modpack' ? props.data.updatedAt : undefined,
-)
+const timestamp = computed(() => (props.data.kind === 'modpack' ? props.data.updatedAt : undefined))
 
 const timestampLabel = computed(() => {
 	if (!timestamp.value) return null

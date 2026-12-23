@@ -245,10 +245,7 @@ const openContextMenu = (event: MouseEvent) =>
 					</IconButton>
 					<IconButton
 						v-else-if="
-							!modLoading &&
-							!installing &&
-							!isLibraryInstanceSelectionActive &&
-							!installed
+							!modLoading && !installing && !isLibraryInstanceSelectionActive && !installed
 						"
 						v-tooltip="formatMessage(messages.repair)"
 						:label="formatMessage(messages.repair)"

@@ -125,11 +125,7 @@ function openPageContextMenu(event: MouseEvent) {
 			v-if="recentInstances.length > 0 && appSettings.showJumpIn"
 			:recent-instances="recentInstances"
 		/>
-		<LibrarySection
-			ref="librarySection"
-			:instances="instances"
-			@ready="restoreScroll"
-		/>
+		<LibrarySection ref="librarySection" :instances="instances" @ready="restoreScroll" />
 		<ContextMenu ref="pageOptions" :label="formatMessage(messages.libraryActionsLabel)" />
 	</div>
 </template>

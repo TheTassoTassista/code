@@ -49,8 +49,6 @@ pub async fn update_project(
 pub async fn add_project_from_version(
     instance_id: &str,
     version_id: &str,
-    reason: fetch::DownloadReason,
-    dependent_on_version_id: Option<String>,
 ) -> crate::Result<String> {
     let state = State::get().await?;
     ensure_instance_content_unlocked(instance_id, &state).await?;
@@ -58,8 +56,6 @@ pub async fn add_project_from_version(
         crate::state::instances::commands::add_project_from_version(
             instance_id,
             version_id,
-            reason,
-            dependent_on_version_id,
             crate::state::ContentSourceKind::Local,
             &state,
         )

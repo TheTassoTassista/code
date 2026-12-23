@@ -195,7 +195,7 @@ watch(recentWorldsQuery.error, (error) => {
 	if (error) handleError(error)
 })
 
-async function joinWorld(world: WorldWithInstance, instance?: GameInstance) {
+async function joinWorld(world: WorldWithInstance) {
 	if (world.type === 'server') {
 		await startJoinServer(world.instance_id, world.address).catch(handleError)
 	} else if (world.type === 'singleplayer') {
@@ -299,7 +299,7 @@ useAppEvent('process', () => {
 							() => {
 								currentInstance = item.instance.id
 								currentWorld = getWorldIdentifier(item.world)
-								joinWorld(item.world, item.instance)
+								joinWorld(item.world)
 							}
 						"
 						@play-instance="

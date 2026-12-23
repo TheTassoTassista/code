@@ -14,8 +14,6 @@ publicHoistPattern:
   - 'typescript-eslint'
   - 'vue-eslint-parser'
   - 'globals'
-patchedDependencies:
-  obscenity@0.4.6: patches/obscenity@0.4.6.patch
 peerDependencyRules:
   allowedVersions:
     vite: '8'
