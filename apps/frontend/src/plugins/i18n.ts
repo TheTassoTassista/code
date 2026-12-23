@@ -210,9 +210,9 @@ export default defineNuxtPlugin({
 			}
 		}
 
-		// Detect initial locale (cookie > Accept-Language > default)
+		// Detect initial locale (cookie > Accept-Language > default); the client starts from the locale the server rendered
 		const cookieLocale = useCookie('locale').value
-		let detectedLocale = DEFAULT_LOCALE
+		let detectedLocale = locale.value
 		if (cookieLocale && LOCALES.some((l) => l.code === cookieLocale)) {
 			detectedLocale = cookieLocale
 			debug('init: locale from cookie', detectedLocale)
