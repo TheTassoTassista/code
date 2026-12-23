@@ -1,2 +1,0 @@
-ALTER TABLE project_flag_rules
-    ADD COLUMN enabled BOOLEAN NOT NULL DEFAULT TRUE;

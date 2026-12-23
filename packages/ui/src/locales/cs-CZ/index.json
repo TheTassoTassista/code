@@ -347,18 +347,6 @@
   "button.upload-image": {
     "defaultMessage": "Nahrát obrázek"
   },
-  "changelog.justNow": {
-    "defaultMessage": "Právě teď"
-  },
-  "changelog.product.app": {
-    "defaultMessage": "Aplikace"
-  },
-  "changelog.product.hosting": {
-    "defaultMessage": "Hosting"
-  },
-  "changelog.product.web": {
-    "defaultMessage": "Platforma"
-  },
   "collection-widget.empty-collection": {
     "defaultMessage": "Tato kolekce je prázdná."
   },
@@ -4730,9 +4718,6 @@
   "settings.language.coverage.label": {
     "defaultMessage": "{percentage}% podporováno"
   },
-  "settings.language.coverage.website-tooltip": {
-    "defaultMessage": "Přibližně {percentage}% webu je k dispozici v tomto jazyce."
-  },
   "settings.language.description": {
     "defaultMessage": "Vyberte svůj preferovaný jazyk pro {platform}. Překlady jsou vytvářeny dobrovolníky na <crowdin-link>Crowdin</crowdin-link>."
   },
@@ -4747,9 +4732,6 @@
   },
   "settings.language.platform.app": {
     "defaultMessage": "aplikace"
-  },
-  "settings.language.platform.site": {
-    "defaultMessage": "stránka"
   },
   "settings.language.title": {
     "defaultMessage": "Jazyk"
@@ -5235,4 +5217,3 @@
     "defaultMessage": "Typ"
   }
 }
-

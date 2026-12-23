@@ -350,18 +350,6 @@
   "button.upload-image": {
     "defaultMessage": "Kép feltöltése"
   },
-  "changelog.justNow": {
-    "defaultMessage": "Éppen most"
-  },
-  "changelog.product.app": {
-    "defaultMessage": "Alkalmazás"
-  },
-  "changelog.product.hosting": {
-    "defaultMessage": "Hosting"
-  },
-  "changelog.product.web": {
-    "defaultMessage": "Platform"
-  },
   "collection-widget.empty-collection": {
     "defaultMessage": "Ez a gyűjtemény üres."
   },
@@ -6356,9 +6344,6 @@
   "settings.language.coverage.label": {
     "defaultMessage": "{percentage}% támogatott"
   },
-  "settings.language.coverage.website-tooltip": {
-    "defaultMessage": "A weboldal körülbelül {percentage}%-a érhető el ezen a nyelven."
-  },
   "settings.language.description": {
     "defaultMessage": "Válaszd ki az {platform} nyelvét. A fordításokat önkéntesek készítik <crowdin-link>a Crowdinon</crowdin-link>."
   },
@@ -6373,9 +6358,6 @@
   },
   "settings.language.platform.app": {
     "defaultMessage": "alkalmazás"
-  },
-  "settings.language.platform.site": {
-    "defaultMessage": "oldal"
   },
   "settings.language.title": {
     "defaultMessage": "Nyelv"

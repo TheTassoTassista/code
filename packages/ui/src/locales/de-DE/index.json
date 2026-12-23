@@ -437,18 +437,6 @@
   "button.upload-image": {
     "defaultMessage": "Bild hochladen"
   },
-  "changelog.justNow": {
-    "defaultMessage": "Gerade eben"
-  },
-  "changelog.product.app": {
-    "defaultMessage": "App"
-  },
-  "changelog.product.hosting": {
-    "defaultMessage": "Hosting"
-  },
-  "changelog.product.web": {
-    "defaultMessage": "Plattform"
-  },
   "collection-widget.empty-collection": {
     "defaultMessage": "Diese Kollektion ist leer."
   },
@@ -7721,9 +7709,6 @@
   "settings.language.coverage.label": {
     "defaultMessage": "{percentage}% unterstützt"
   },
-  "settings.language.coverage.website-tooltip": {
-    "defaultMessage": "Etwa {percentage}% der Website ist in dieser Sprache verfügbar."
-  },
   "settings.language.description": {
     "defaultMessage": "Wähle deine bevorzugte Sprache für die {platform}. Übersetzungen werden von Freiwilligen <crowdin-link>auf Crowdin</crowdin-link> beigetragen."
   },
@@ -7738,9 +7723,6 @@
   },
   "settings.language.platform.app": {
     "defaultMessage": "App"
-  },
-  "settings.language.platform.site": {
-    "defaultMessage": "Seite"
   },
   "settings.language.title": {
     "defaultMessage": "Sprache"
@@ -8931,4 +8913,3 @@
     "defaultMessage": "Typ"
   }
 }
-

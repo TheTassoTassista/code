@@ -425,18 +425,6 @@
   "button.upload-image": {
     "defaultMessage": "上傳圖片"
   },
-  "changelog.justNow": {
-    "defaultMessage": "現在"
-  },
-  "changelog.product.app": {
-    "defaultMessage": "App"
-  },
-  "changelog.product.hosting": {
-    "defaultMessage": "Hosting"
-  },
-  "changelog.product.web": {
-    "defaultMessage": "平臺"
-  },
   "collection-widget.empty-collection": {
     "defaultMessage": "這個收藏是空的。"
   },
@@ -7622,9 +7610,6 @@
   "settings.language.coverage.label": {
     "defaultMessage": "翻譯完成度 {percentage}%"
   },
-  "settings.language.coverage.website-tooltip": {
-    "defaultMessage": "本網站在這個語言的翻譯完成度約為 {percentage}%。"
-  },
   "settings.language.description": {
     "defaultMessage": "選擇你偏好的{platform}語言。翻譯由 <crowdin-link>Crowdin</crowdin-link> 上的志願者所貢獻。"
   },
@@ -7639,9 +7624,6 @@
   },
   "settings.language.platform.app": {
     "defaultMessage": "應用程式"
-  },
-  "settings.language.platform.site": {
-    "defaultMessage": "網站"
   },
   "settings.language.title": {
     "defaultMessage": "語言"

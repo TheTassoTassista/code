@@ -347,18 +347,6 @@
   "button.upload-image": {
     "defaultMessage": "העלה תמונה"
   },
-  "changelog.justNow": {
-    "defaultMessage": "רק לעכשיו"
-  },
-  "changelog.product.app": {
-    "defaultMessage": "אפליקציה"
-  },
-  "changelog.product.hosting": {
-    "defaultMessage": "ארח"
-  },
-  "changelog.product.web": {
-    "defaultMessage": "פלטפורמה"
-  },
   "collection-widget.empty-collection": {
     "defaultMessage": "האוסף הזה ריק."
   },
@@ -3878,9 +3866,6 @@
   "settings.language.coverage.label": {
     "defaultMessage": "נתמכים {percentage}%"
   },
-  "settings.language.coverage.website-tooltip": {
-    "defaultMessage": "כ-{percentage}% מהאתר זמין בשפה זו."
-  },
   "settings.language.description": {
     "defaultMessage": "בחרו את השפה המועדפת עליכם עבור {platform}. תרגומים נתרמים על ידי מתנדבים <crowdin-link>ב-Crowdin</crowdin-link>."
   },
@@ -3895,9 +3880,6 @@
   },
   "settings.language.platform.app": {
     "defaultMessage": "אפליקציה"
-  },
-  "settings.language.platform.site": {
-    "defaultMessage": "אתר"
   },
   "settings.language.title": {
     "defaultMessage": "שפה"

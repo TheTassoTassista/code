@@ -9,7 +9,6 @@
 		- [2. Use an abstract class for complex logic](#2-use-an-abstract-class-for-complex-logic)
 	- [Connect providers](#connect-providers)
 		- [App frontend](#app-frontend)
-		- [Website frontend](#website-frontend)
 	- [Use providers](#use-providers)
 	- [When not to use DI](#when-not-to-use-di)
 	- [Existing providers](#existing-providers)
@@ -51,15 +50,15 @@ Use DI in these conditions:
 
 ### Platform Abstraction
 
-Components in `packages/ui` can need capabilities that each frontend implements differently:
+Components in `packages/ui` can need capabilities that the app frontend implements:
 
-| Provider      | App frontend                       | Website frontend                |
-| ------------- | ---------------------------------- | ------------------------------- |
-| API client    | Tauri HTTP client                  | REST fetch client               |
-| Notifications | `ref()` state and window control   | `useState()` for SSR hydration  |
-| File picker   | Native Tauri dialogs               | Browser file inputs             |
-| Tags          | Tauri commands                     | Nuxt server state               |
-| Page context  | Sidebar and advertisement hooks    | No sidebar and no advertisements |
+| Provider      | App frontend                       |
+| ------------- | ---------------------------------- |
+| API client    | Tauri HTTP client                  |
+| Notifications | `ref()` state and window control   |
+| File picker   | Native Tauri dialogs               |
+| Tags          | Tauri commands                     |
+| Page context  | Sidebar and advertisement hooks    |
 
 ### Page Context
 
@@ -128,25 +127,9 @@ Refer to `AbstractWebNotificationManager` in `packages/ui/src/providers/web-noti
 
 Follow [App Dependency Injection](app-frontend/APP_FRONTEND_DEPENDENCY_INJECTION.md) for desktop provider setup and context placement. [App Structure](app-frontend/APP_FRONTEND_STRUCTURE.md) explains where that code belongs.
 
-### Website Frontend
-
-Provide the context in `apps/frontend/src/app.vue`. Use Nuxt `useState()` when the state needs SSR hydration:
-
-```ts
-provideMyFeature({
-	items: useState<Item[]>('my-feature-items', () => []),
-	addItem: async (item) => {
-		await $fetch('/api/items', { method: 'POST', body: item })
-	},
-	removeItem: async (id) => {
-		await $fetch(`/api/items/${id}`, { method: 'DELETE' })
-	},
-})
-```
-
 ## Use Providers
 
-Inject the provider in a component in `packages/ui`, `apps/frontend`, or `apps/app-frontend`:
+Inject the provider in a component in `packages/ui` or `apps/app-frontend`:
 
 ```vue
 <script setup lang="ts">
@@ -185,7 +168,6 @@ Use props and emits by default. DI adds an indirect layer, so use it only for a 
 
 - `packages/ui/src/providers/index.ts`: Contains the `createContext` factory and provider exports.
 - `packages/ui/src/providers/*.ts`: Contains provider definitions.
-- `apps/frontend/src/app.vue`: Contains the Nuxt root-provider setup.
 - `apps/app-frontend/src/App.vue`: Contains the desktop application entry component.
 - `apps/app-frontend/src/components/app-shell/index.vue`: Contains root-provider setup before migration to `app/`.
 - `apps/app-frontend/src/providers/setup/`: Contains existing provider setup functions before migration.

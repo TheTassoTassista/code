@@ -16,7 +16,7 @@ permissions: {}
 
 jobs:
   zizmor:
-    runs-on: namespace-profile-untrusted-tiny-arm64
+    runs-on: ubuntu-latest
     permissions:
       contents: read
     steps:

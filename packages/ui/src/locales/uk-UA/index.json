@@ -347,18 +347,6 @@
   "button.upload-image": {
     "defaultMessage": "Завантажити зображення"
   },
-  "changelog.justNow": {
-    "defaultMessage": "Щойно"
-  },
-  "changelog.product.app": {
-    "defaultMessage": "App"
-  },
-  "changelog.product.hosting": {
-    "defaultMessage": "Hosting"
-  },
-  "changelog.product.web": {
-    "defaultMessage": "Платформа"
-  },
   "collection-widget.empty-collection": {
     "defaultMessage": "Ця добірка порожня."
   },
@@ -7373,9 +7361,6 @@
   "settings.language.coverage.label": {
     "defaultMessage": "Підтримується на {percentage}%"
   },
-  "settings.language.coverage.website-tooltip": {
-    "defaultMessage": "Близько {percentage}% вебсайту доступно цією мовою."
-  },
   "settings.language.description": {
     "defaultMessage": "Виберіть бажану мову {platform}. Переклади виконуються добровольцями <crowdin-link>на Crowdin</crowdin-link>."
   },
@@ -7390,9 +7375,6 @@
   },
   "settings.language.platform.app": {
     "defaultMessage": "застосунку"
-  },
-  "settings.language.platform.site": {
-    "defaultMessage": "сайту"
   },
   "settings.language.title": {
     "defaultMessage": "Мова"
@@ -8568,4 +8550,3 @@
     "defaultMessage": "Тип"
   }
 }
-

@@ -254,18 +254,6 @@
   "button.upload-image": {
     "defaultMessage": "Last opp bilde"
   },
-  "changelog.justNow": {
-    "defaultMessage": "Akkurat nå"
-  },
-  "changelog.product.app": {
-    "defaultMessage": "App"
-  },
-  "changelog.product.hosting": {
-    "defaultMessage": "Hosting"
-  },
-  "changelog.product.web": {
-    "defaultMessage": "Plattform"
-  },
   "collection-widget.empty-collection": {
     "defaultMessage": "Denne samlinga er tom."
   },
@@ -2291,9 +2279,6 @@
   "settings.language.platform.app": {
     "defaultMessage": "app"
   },
-  "settings.language.platform.site": {
-    "defaultMessage": "sted"
-  },
   "settings.language.title": {
     "defaultMessage": "Språk"
   },
@@ -2658,4 +2643,3 @@
     "defaultMessage": "Du har ulagrede endringer."
   }
 }
-

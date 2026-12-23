@@ -80,7 +80,6 @@ Please follow these rules precisely:
 
 Use existing patterns from our codebase:
 
-- Variables/plurals: see `apps/frontend/src/pages/frog.vue`
-- Rich-text link tags: see `apps/frontend/src/error.vue`
+- See `packages/ui/src/layouts/wrapped/settings/language-settings/index.vue`
 
 When you finish, there should be no hard-coded English strings left in the template—everything comes from `formatMessage` or `<IntlFormatted>`.

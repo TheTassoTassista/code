@@ -15,7 +15,7 @@ permissions: {}
 jobs:
   shear:
     if: ${{ !github.event.pull_request.draft }}
-    runs-on: namespace-profile-untrusted-tiny-arm64
+    runs-on: ubuntu-latest
     permissions:
       contents: read
     steps:

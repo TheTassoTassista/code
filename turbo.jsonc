@@ -24,26 +24,9 @@
 		"build": {
 			"dependsOn": ["//#i18n:coverage", "^build"],
 			"inputs": ["$TURBO_DEFAULT$", ".env*"],
-			"outputs": [".nuxt/**", "dist/**", ".output/**"],
+			"outputs": ["dist/**"],
 			"env": [
 				"NODE_ENV",
-				"SITE_URL",
-				"BASE_URL",
-				"PREVIEW",
-				"BUILD_ENV",
-				"FLAG_OVERRIDES",
-				"BROWSER_BASE_URL",
-				"RATE_LIMIT_IGNORE_KEY",
-				"VERCEL_*",
-				"CF_PAGES_*",
-				"HEROKU_APP_NAME",
-				"STRIPE_PUBLISHABLE_KEY",
-				"INTERCOM_APP_ID",
-				"INTERCOM_IDENTITY_SECRET",
-				"PYRO_BASE_URL",
-				"PROD_OVERRIDE",
-				"PYRO_MASTER_KEY",
-				"PORT",
 				"SQLX_OFFLINE",
 				"DATABASE_URL",
 				"CARGO_*",
@@ -76,10 +59,6 @@
 				"scripts/i18n-icu-contract.ts",
 				"apps/app-frontend/src/**/*.vue",
 				"apps/app-frontend/src/locales/**/*.json",
-				"apps/frontend/src/**/*.vue",
-				"apps/frontend/src/locales/**/*.json",
-				"packages/moderation/src/**/*.vue",
-				"packages/moderation/src/locales/**/*.json",
 				"packages/ui/src/**/*.vue",
 				"packages/ui/src/locales/**/*.json"
 			],
@@ -101,7 +80,6 @@
 			"env": [
 				"SQLX_OFFLINE",
 				"DATABASE_URL",
-				"REDIS_*",
 				"CARGO_*",
 				"RUST_*",
 				"RUSTFLAGS",
@@ -131,7 +109,6 @@
 			"env": [
 				"SQLX_OFFLINE",
 				"DATABASE_URL",
-				"REDIS_*",
 				"CARGO_*",
 				"RUST_*",
 				"RUSTFLAGS",
@@ -164,11 +141,7 @@
 				"exec",
 				"prettier",
 				"--check",
-				"apps/labrinth",
-				"apps/app-playground",
-				"apps/meta-generator",
 				"packages/app-lib",
-				"packages/minecraft-meta-model",
 				"packages/minecraft-meta-manifest"
 			]
 		},
@@ -179,19 +152,9 @@
 				"exec",
 				"prettier",
 				"--write",
-				"apps/labrinth",
-				"apps/app-playground",
-				"apps/meta-generator",
 				"packages/app-lib",
-				"packages/minecraft-meta-model",
 				"packages/minecraft-meta-manifest"
 			]
-		},
-		"labrinth#dev": {
-			"cache": false,
-			"persistent": true,
-			"env": ["CARGO_*", "RUST_*", "RUSTFLAGS", "FORCE_COLOR"],
-			"command": ["cargo", "run", "--package=labrinth"]
 		},
 		"fix:ancillary": {
 			"cache": false

@@ -338,18 +338,6 @@
   "button.upload-image": {
     "defaultMessage": "Görsel yükle"
   },
-  "changelog.justNow": {
-    "defaultMessage": "Şimdi"
-  },
-  "changelog.product.app": {
-    "defaultMessage": "Uygulama"
-  },
-  "changelog.product.hosting": {
-    "defaultMessage": "Hosting"
-  },
-  "changelog.product.web": {
-    "defaultMessage": "Platform"
-  },
   "collection-widget.empty-collection": {
     "defaultMessage": "Bu koleksiyon boş."
   },
@@ -5708,9 +5696,6 @@
   "settings.language.coverage.label": {
     "defaultMessage": "{percentage}% destekleniyor"
   },
-  "settings.language.coverage.website-tooltip": {
-    "defaultMessage": "Web sitesinin yaklaşık %{percentage} kadarı bu dilde mevcuttur."
-  },
   "settings.language.description": {
     "defaultMessage": "{platform} için tercih ettiğiniz dili seçin. Çeviriler, gönüllüler tarafından <crowdin-link>Crowdin</crowdin-link> üzerinde katkı sağlanarak yapılmaktadır."
   },
@@ -5725,9 +5710,6 @@
   },
   "settings.language.platform.app": {
     "defaultMessage": "uygulama"
-  },
-  "settings.language.platform.site": {
-    "defaultMessage": "site"
   },
   "settings.language.title": {
     "defaultMessage": "Dil"

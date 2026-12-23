@@ -5,7 +5,7 @@
 
 # @modrinth/ui
 
-The shared Vue 3 component library used by both the [Modrinth Website](../../apps/frontend) and the [Modrinth App](../../apps/app-frontend). Components are platform-agnostic, with platform-specific behavior provided through dependency injection.
+The shared Vue 3 component library used by the [Modrinth App](../../apps/app-frontend). Components are platform-agnostic, with platform-specific behavior provided through dependency injection.
 
 ## Structure
 
@@ -13,7 +13,7 @@ The shared Vue 3 component library used by both the [Modrinth Website](../../app
 src/
 ├── components/   # Vue components, grouped by feature
 ├── composables/  # Composition API hooks
-├── layouts/      # Page layouts shared between the website and app
+├── layouts/      # Shared page layouts
 ├── providers/    # Dependency injection contexts
 ├── utils/        # Utility functions and constants
 ├── locales/      # Translations
