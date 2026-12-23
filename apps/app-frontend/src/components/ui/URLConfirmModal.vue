@@ -1,5 +1,5 @@
 <script setup>
-import { Button, injectNotificationManager, MarkdownBody, ProjectCard } from '@modrinth/ui'
+import { Button, injectNotificationManager, MarkdownBody, ProjectCard } from '@icarus/ui'
 import { ref } from 'vue'
 
 import ModalWrapper from '@/components/ui/modal/ModalWrapper.vue'

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { ShieldOffIcon, XIcon } from '@modrinth/assets'
-import { Button, Checkbox, commonMessages, defineMessages, NewModal, useVIntl } from '@modrinth/ui'
+import { ShieldOffIcon, XIcon } from '@icarus/assets'
+import { Button, Checkbox, commonMessages, defineMessages, NewModal, useVIntl } from '@icarus/ui'
 import { computed, ref } from 'vue'
 
 const emit = defineEmits<{ confirm: [] }>()

@@ -240,14 +240,14 @@ fn installed_loader_version(
 
     Some(LoaderVersion {
         id: loader_version.to_string(),
-        url: url::Url::parse("modrinth-local:installed")
+        url: url::Url::parse("icarus-local:installed")
             .expect("valid local loader URL"),
         stable: false,
     })
 }
 
 pub(super) fn is_locally_installed_loader(loader: &LoaderVersion) -> bool {
-    loader.url.scheme() == "modrinth-local"
+    loader.url.scheme() == "icarus-local"
 }
 
 fn concrete_loader_version_id(loader_version: &str) -> Option<&str> {
@@ -1217,10 +1217,10 @@ pub async fn launch_minecraft(
 
     let launcher_files_dir = state.directories.launcher_files_dir();
     let main_class_path = tokio::task::spawn_blocking(move || {
-        modrinth_sandbox::minecraft::create_launcher_jar(
+        icarus_sandbox::minecraft::create_launcher_jar(
             &launcher_files_dir,
-            "theseus",
-            include_bytes!(concat!(env!("JAVA_JARS_DIR"), "/theseus.jar")),
+            "icarus",
+            include_bytes!(concat!(env!("JAVA_JARS_DIR"), "/icarus.jar")),
         )
     })
     .await?
@@ -1428,16 +1428,13 @@ pub async fn launch_minecraft(
                 let (link_project_id, link_version_id) =
                     link_project_and_version(&context.link);
                 let system_properties = [
-                    ("modrinth.process.startTime", Some(&process_start_time)),
-                    ("modrinth.profile.created", Some(&instance_created_time)),
-                    ("modrinth.profile.icon", instance.icon_path.as_ref()),
-                    ("modrinth.profile.link.project", link_project_id),
-                    ("modrinth.profile.link.version", link_version_id),
-                    (
-                        "modrinth.profile.modified",
-                        Some(&instance_modified_time),
-                    ),
-                    ("modrinth.profile.name", Some(&instance.name)),
+                    ("icarus.process.startTime", Some(&process_start_time)),
+                    ("icarus.profile.created", Some(&instance_created_time)),
+                    ("icarus.profile.icon", instance.icon_path.as_ref()),
+                    ("icarus.profile.link.project", link_project_id),
+                    ("icarus.profile.link.version", link_version_id),
+                    ("icarus.profile.modified", Some(&instance_modified_time)),
+                    ("icarus.profile.name", Some(&instance.name)),
                 ];
                 for (key, value) in system_properties {
                     let Some(value) = value else {
@@ -1452,4 +1449,27 @@ pub async fn launch_minecraft(
             },
         )
         .await
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn finds_loaders_under_the_served_placeholder() {
+        let manifest: Manifest = serde_json::from_str(
+            r#"{"gameVersions":[
+                {"id":"${modrinth.gameVersion}","stable":true,"loaders":[
+                    {"id":"0.20.1","stable":true,"url":"https://example.com/0.20.1.json"}
+                ]},
+                {"id":"1.21.1","stable":true,"loaders":[]}
+            ]}"#,
+        )
+        .unwrap();
+
+        let loaders =
+            loader_versions_for_game_version(&manifest, "1.21.1").unwrap();
+
+        assert_eq!(loaders[0].id, "0.20.1");
+    }
 }

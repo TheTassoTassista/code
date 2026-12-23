@@ -1,4 +1,4 @@
-import type { Labrinth } from '@modrinth/api-client'
+import type { Labrinth } from '@icarus/api-client'
 
 export * from './version-sort'
 export { default as VersionChannelIndicator } from './VersionChannelIndicator.vue'

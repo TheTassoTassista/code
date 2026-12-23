@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { SpinnerIcon } from '@modrinth/assets'
-import { Button, commonMessages, defineMessages, Input, useVIntl } from '@modrinth/ui'
+import { SpinnerIcon } from '@icarus/assets'
+import { Button, commonMessages, defineMessages, Input, useVIntl } from '@icarus/ui'
 
 import { useDefaultInstanceSettings } from './use-default-instance-settings'
 

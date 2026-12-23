@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { MinusIcon, PlusIcon } from '@modrinth/assets'
+import { MinusIcon, PlusIcon } from '@icarus/assets'
 import { ref, watch } from 'vue'
 
 import { IconButton } from '#ui/components/base/buttons'

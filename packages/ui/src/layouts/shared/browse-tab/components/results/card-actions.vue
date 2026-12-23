@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { MoreHorizontalIcon } from '@modrinth/assets'
+import { MoreHorizontalIcon } from '@icarus/assets'
 
 import { Button, ButtonGroup, IconButton } from '#ui/components/base/buttons'
 

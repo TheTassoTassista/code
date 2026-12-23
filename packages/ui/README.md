@@ -1,4 +1,4 @@
-# @modrinth/ui
+# @icarus/ui
 
 The shared Vue 3 component library used by the [Icarus app](../../apps/app-frontend). Components are platform-agnostic, with platform-specific behavior provided through dependency injection.
 

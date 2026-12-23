@@ -1,9 +1,9 @@
 use std::path::PathBuf;
 
 use crate::api::Result;
-use theseus::pack::import::ImportLauncherType;
+use icarus::pack::import::ImportLauncherType;
 
-use theseus::pack::import;
+use icarus::pack::import;
 
 pub fn init<R: tauri::Runtime>() -> tauri::plugin::TauriPlugin<R> {
     tauri::plugin::Builder::new("import")

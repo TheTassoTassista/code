@@ -10,19 +10,19 @@ use crate::state::instances::adapters::sqlite::content_rows;
 use crate::state::{
     DirectoryInfo, JavaVersion, SandboxMode, SandboxSettings, State,
 };
-use minecraft_meta_manifest::minecraft::{LoggingConfiguration, LoggingSide};
-use modrinth_sandbox::{
+use icarus_sandbox::{
     PathRule, SandboxStdio,
     api::{SandboxApiChild, SandboxApiLauncher, SandboxApiService},
     minecraft::{MinecraftCommand, MinecraftLoggingConfig},
 };
+use minecraft_meta_manifest::minecraft::{LoggingConfiguration, LoggingSide};
 use parking_lot::Mutex;
 use sqlx::SqlitePool;
 use tokio::sync::oneshot;
 use uuid::Uuid;
 
-const THESEUS_MINECRAFT_LAUNCHER_MAIN_CLASS: &str =
-    "com.modrinth.theseus.MinecraftLaunch";
+const ICARUS_MINECRAFT_LAUNCHER_MAIN_CLASS: &str =
+    "com.icarus.launcher.MinecraftLaunch";
 const SANDBOX_API_PORT: u16 = 28881;
 
 static LOGIN_HANDLER: LazyLock<Arc<SimpleLoginHandler>> =
@@ -151,7 +151,7 @@ pub(super) fn granted_paths(settings: &SandboxSettings) -> GrantedPaths {
 pub(super) fn select_env(
     state: &State,
     sandboxed: bool,
-) -> crate::Result<modrinth_sandbox::SandboxEnv> {
+) -> crate::Result<icarus_sandbox::SandboxEnv> {
     if !sandboxed {
         return Ok(state.sandbox_env_noop.clone());
     }
@@ -202,17 +202,17 @@ pub(super) fn prepare_command(
 
     let mut jvm_args = input.jvm_args;
     jvm_args.extend([
-        format!("-Dmodrinth.internal.ipc.host={}", input.rpc_address.ip()),
-        format!("-Dmodrinth.internal.ipc.port={}", input.rpc_address.port()),
+        format!("-Dicarus.internal.ipc.host={}", input.rpc_address.ip()),
+        format!("-Dicarus.internal.ipc.port={}", input.rpc_address.port()),
     ]);
 
-    // Theseus needs reflective access to the game's main class across modules.
+    // Icarus needs reflective access to the game's main class across modules.
     if input.java.parsed_version >= 9 {
         jvm_args.push(
             "--add-opens=java.base/java.lang.reflect=ALL-UNNAMED".to_owned(),
         );
     }
-    // Theseus uses internal JDK APIs to support JEP 512 on Java 25+.
+    // Icarus uses internal JDK APIs to support JEP 512 on Java 25+.
     if input.java.parsed_version >= 25 {
         jvm_args.push(
             "--add-opens=jdk.internal/jdk.internal.misc=ALL-UNNAMED".to_owned(),
@@ -269,7 +269,7 @@ pub(super) fn prepare_command(
         PathRule::UnblockRead(input.directories.instances_dir()),
     ];
     command.jvm_args = jvm_args.into_iter().map(Into::into).collect();
-    command.main_class = THESEUS_MINECRAFT_LAUNCHER_MAIN_CLASS.into();
+    command.main_class = ICARUS_MINECRAFT_LAUNCHER_MAIN_CLASS.into();
     command.main_class_args = launcher_args;
     command.extra_environment = env_args
         .iter()

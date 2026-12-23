@@ -1,4 +1,4 @@
-import { provideFileDrop } from '@modrinth/ui'
+import { provideFileDrop } from '@icarus/ui'
 import { invoke } from '@tauri-apps/api/core'
 
 import { listenNativeDragDrop } from '@/helpers/native-drag-drop'

@@ -74,7 +74,7 @@
 </template>
 
 <script setup lang="ts">
-import { CheckIcon, SearchIcon, XIcon } from '@modrinth/assets'
+import { CheckIcon, SearchIcon, XIcon } from '@icarus/assets'
 import {
 	Avatar,
 	Button,
@@ -83,7 +83,7 @@ import {
 	Input,
 	NewModal,
 	useVIntl,
-} from '@modrinth/ui'
+} from '@icarus/ui'
 import { computed, ref } from 'vue'
 
 import { libraryGroupMessages } from '@/features/library/messages'

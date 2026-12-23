@@ -1,4 +1,4 @@
-import { defineMessages } from '@modrinth/ui'
+import { defineMessages } from '@icarus/ui'
 
 export const libraryInstanceMessages = defineMessages({
 	installing: { id: 'app.library.instance.installing', defaultMessage: 'Installing...' },

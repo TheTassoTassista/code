@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Labrinth } from '@modrinth/api-client'
+import type { Labrinth } from '@icarus/api-client'
 import {
 	BugIcon,
 	CodeIcon,
@@ -9,7 +9,7 @@ import {
 	ShieldIcon,
 	WindowIcon,
 	WrenchIcon,
-} from '@modrinth/assets'
+} from '@icarus/assets'
 import {
 	commonMessages,
 	defineMessage,
@@ -17,8 +17,8 @@ import {
 	TabbedModal,
 	type TabbedModalTab,
 	useVIntl,
-} from '@modrinth/ui'
-import type { PlatformTag } from '@modrinth/utils'
+} from '@icarus/ui'
+import type { PlatformTag } from '@icarus/utils'
 import { useQuery, useQueryClient } from '@tanstack/vue-query'
 import { computed, ref, watch } from 'vue'
 

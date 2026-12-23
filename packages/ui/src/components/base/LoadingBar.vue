@@ -109,7 +109,7 @@ onBeforeUnmount(clearTimers)
 
 <template>
 	<div
-		class="modrinth-loading-bar"
+		class="icarus-loading-bar"
 		:style="{
 			position: props.position,
 			top: props.offsetTop,
@@ -128,7 +128,7 @@ onBeforeUnmount(clearTimers)
 </template>
 
 <style scoped>
-.modrinth-loading-bar {
+.icarus-loading-bar {
 	z-index: 999999;
 
 	&::before {

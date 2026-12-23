@@ -1,6 +1,6 @@
-<!-- @deprecated Use ConfirmModal from @modrinth/ui directly. -->
+<!-- @deprecated Use ConfirmModal from @icarus/ui directly. -->
 <script setup lang="ts">
-import { ConfirmModal } from '@modrinth/ui'
+import { ConfirmModal } from '@icarus/ui'
 import { useTemplateRef } from 'vue'
 
 defineProps({

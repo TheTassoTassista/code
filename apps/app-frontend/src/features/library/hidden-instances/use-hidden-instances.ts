@@ -1,10 +1,10 @@
-import { EyeIcon, EyeOffIcon } from '@modrinth/assets'
+import { EyeIcon, EyeOffIcon } from '@icarus/assets'
 import {
 	type ButtonMenuLeafOption,
 	defineMessages,
 	injectNotificationManager,
 	useVIntl,
-} from '@modrinth/ui'
+} from '@icarus/ui'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/vue-query'
 import { computed } from 'vue'
 

@@ -130,7 +130,7 @@
 </template>
 
 <script setup lang="ts">
-import type { Labrinth } from '@modrinth/api-client'
+import type { Labrinth } from '@icarus/api-client'
 import {
 	DownloadIcon,
 	MoreVerticalIcon,
@@ -138,8 +138,8 @@ import {
 	PlayIcon,
 	SettingsIcon,
 	StopCircleIcon,
-} from '@modrinth/assets'
-import { Button, IconButton, SplitButton, TeleportOverflowMenu } from '@modrinth/ui'
+} from '@icarus/assets'
+import { Button, IconButton, SplitButton, TeleportOverflowMenu } from '@icarus/ui'
 import {
 	Avatar,
 	type ButtonMenuOption,
@@ -152,7 +152,7 @@ import {
 	PageHeaderMetadataFadeItem,
 	type RouteLinkTransition,
 	useVIntl,
-} from '@modrinth/ui'
+} from '@icarus/ui'
 import { computed } from 'vue'
 
 import { instanceBrowseHeadingMessage } from '@/features/browse/use-instance-browse-target'

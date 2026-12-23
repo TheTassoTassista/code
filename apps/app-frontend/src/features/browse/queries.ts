@@ -1,4 +1,4 @@
-import type { Labrinth } from '@modrinth/api-client'
+import type { Labrinth } from '@icarus/api-client'
 import { queryOptions, type UseQueryReturnType } from '@tanstack/vue-query'
 
 import { instanceKeys } from '@/features/instances/queries'

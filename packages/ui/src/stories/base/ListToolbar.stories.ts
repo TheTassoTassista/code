@@ -1,4 +1,4 @@
-import { RefreshCwIcon } from '@modrinth/assets'
+import { RefreshCwIcon } from '@icarus/assets'
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import { ref } from 'vue'
 

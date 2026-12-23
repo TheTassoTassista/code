@@ -51,7 +51,7 @@
 </template>
 
 <script setup lang="ts">
-import { MinusIcon, SquarePlusIcon, TrashIcon } from '@modrinth/assets'
+import { MinusIcon, SquarePlusIcon, TrashIcon } from '@icarus/assets'
 import {
 	Button,
 	commonMessages,
@@ -61,7 +61,7 @@ import {
 	groupingMessages,
 	injectNotificationManager,
 	useVIntl,
-} from '@modrinth/ui'
+} from '@icarus/ui'
 import { useMutation, useQueryClient } from '@tanstack/vue-query'
 import { computed, ref } from 'vue'
 

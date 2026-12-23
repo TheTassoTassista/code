@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { FileItem, UploadState } from '@modrinth/ui'
+import type { FileItem, UploadState } from '@icarus/ui'
 import {
 	commonMessages,
 	defineMessages,
@@ -10,7 +10,7 @@ import {
 	useDebugLogger,
 	useFileRouteState,
 	useVIntl,
-} from '@modrinth/ui'
+} from '@icarus/ui'
 import { useQuery, useQueryClient } from '@tanstack/vue-query'
 import { invoke } from '@tauri-apps/api/core'
 import { computed, ref, watch } from 'vue'

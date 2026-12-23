@@ -14,7 +14,7 @@ use crate::state::{
 };
 use crate::util::fetch;
 use anyhow::bail;
-use modrinth_content_management::ResolutionPreferences;
+use icarus_content_management::ResolutionPreferences;
 use std::collections::BTreeMap;
 
 use super::super::synced_options::{

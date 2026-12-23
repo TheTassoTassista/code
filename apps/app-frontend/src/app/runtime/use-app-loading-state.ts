@@ -1,4 +1,4 @@
-import { createLoadingStateCore, type LoadingStateProvider } from '@modrinth/ui'
+import { createLoadingStateCore, type LoadingStateProvider } from '@icarus/ui'
 import { useQueryClient } from '@tanstack/vue-query'
 import { getCurrentInstance, onScopeDispose } from 'vue'
 

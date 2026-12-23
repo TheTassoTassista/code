@@ -8,7 +8,7 @@ import {
 	LinkIcon,
 	LoaderCircleIcon,
 	TextCursorInputIcon,
-} from '@modrinth/assets'
+} from '@icarus/assets'
 import {
 	Button,
 	type ButtonMenuOption,
@@ -16,7 +16,7 @@ import {
 	injectNotificationManager,
 	SplitButton,
 	useVIntl,
-} from '@modrinth/ui'
+} from '@icarus/ui'
 import { useMutation } from '@tanstack/vue-query'
 import { computed, ref } from 'vue'
 

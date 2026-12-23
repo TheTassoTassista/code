@@ -1,15 +1,15 @@
 use crate::api::Result;
 use either::Either;
 use enumset::EnumSet;
-use tauri::{AppHandle, Manager, Runtime};
-use theseus::instance::{self, QuickPlayType, get_full_path};
-use theseus::prelude::ProcessMetadata;
-use theseus::server_address::ServerAddress;
-use theseus::worlds;
-use theseus::worlds::{
+use icarus::instance::{self, QuickPlayType, get_full_path};
+use icarus::prelude::ProcessMetadata;
+use icarus::server_address::ServerAddress;
+use icarus::worlds;
+use icarus::worlds::{
     DisplayStatus, ProtocolVersion, ServerPackStatus, ServerStatus, World,
     WorldType, WorldWithInstance,
 };
+use tauri::{AppHandle, Manager, Runtime};
 
 pub fn init<R: Runtime>() -> tauri::plugin::TauriPlugin<R> {
     tauri::plugin::Builder::new("worlds")
@@ -211,9 +211,9 @@ pub async fn remove_server_from_instance(
 pub async fn desync_server(
     instance_id: &str,
     server_id: &str,
-    mode: theseus::instance::DesyncServerMode,
+    mode: icarus::instance::DesyncServerMode,
 ) -> Result<()> {
-    Ok(theseus::instance::desync_server(instance_id, server_id, mode).await?)
+    Ok(icarus::instance::desync_server(instance_id, server_id, mode).await?)
 }
 
 #[tauri::command]

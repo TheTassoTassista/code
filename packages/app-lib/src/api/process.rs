@@ -1,4 +1,4 @@
-//! Theseus process management interface
+//! Icarus process management interface
 
 use crate::ErrorKind;
 use crate::state::ProcessMetadata;

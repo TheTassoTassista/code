@@ -1,4 +1,4 @@
-//! Theseus settings file
+//! Icarus settings file
 
 use anyhow::bail;
 use serde::{Deserialize, Serialize};
@@ -6,7 +6,7 @@ use sqlx::{Pool, Sqlite};
 use std::collections::HashMap;
 
 // Types
-/// Global Theseus settings
+/// Global Icarus settings
 #[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct Settings {
     pub max_concurrent_downloads: usize,
@@ -422,7 +422,7 @@ impl Settings {
     }
 }
 
-/// Theseus theme
+/// Icarus theme
 #[derive(Debug, Clone, Copy, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Theme {

@@ -21,7 +21,7 @@
 	</div>
 </template>
 <script setup lang="ts">
-import { getCategoryIcon, SERVER_CATEGORY_ICON_MAP } from '@modrinth/assets'
+import { getCategoryIcon, SERVER_CATEGORY_ICON_MAP } from '@icarus/assets'
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 

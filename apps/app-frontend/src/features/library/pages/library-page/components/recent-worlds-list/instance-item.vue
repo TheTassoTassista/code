@@ -5,7 +5,7 @@ import {
 	SparklesIcon,
 	SpinnerIcon,
 	StopCircleIcon,
-} from '@modrinth/assets'
+} from '@icarus/assets'
 import {
 	Avatar,
 	BulletDivider,
@@ -22,8 +22,8 @@ import {
 	useFormatDateTime,
 	useRelativeTime,
 	useVIntl,
-} from '@modrinth/ui'
-import { capitalizeString } from '@modrinth/utils/utils'
+} from '@icarus/ui'
+import { capitalizeString } from '@icarus/utils/utils'
 import type { Dayjs } from 'dayjs'
 import { computed, onMounted, ref, useTemplateRef } from 'vue'
 import { useRouter } from 'vue-router'

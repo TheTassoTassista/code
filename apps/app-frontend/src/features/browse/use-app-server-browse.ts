@@ -1,4 +1,4 @@
-import type { Labrinth } from '@modrinth/api-client'
+import type { Labrinth } from '@icarus/api-client'
 import {
 	CheckIcon,
 	ClipboardCopyIcon,
@@ -7,9 +7,9 @@ import {
 	PlusIcon,
 	SpinnerIcon,
 	StopCircleIcon,
-} from '@modrinth/assets'
-import type { ButtonMenuOption, CardAction } from '@modrinth/ui'
-import { commonMessages, defineMessages, useDebugLogger, useVIntl } from '@modrinth/ui'
+} from '@icarus/assets'
+import type { ButtonMenuOption, CardAction } from '@icarus/ui'
+import { commonMessages, defineMessages, useDebugLogger, useVIntl } from '@icarus/ui'
 import { useQuery, useQueryClient } from '@tanstack/vue-query'
 import type { Ref } from 'vue'
 import { onUnmounted, ref, shallowRef } from 'vue'

@@ -56,7 +56,7 @@
 </template>
 
 <script setup lang="ts">
-import { ChevronDownIcon, SpinnerIcon, UserIcon, WindowsIcon, XIcon } from '@modrinth/assets'
+import { ChevronDownIcon, SpinnerIcon, UserIcon, WindowsIcon, XIcon } from '@icarus/assets'
 import {
 	Avatar,
 	Button,
@@ -66,7 +66,7 @@ import {
 	injectNotificationManager,
 	TeleportOverflowMenu,
 	useVIntl,
-} from '@modrinth/ui'
+} from '@icarus/ui'
 import type { Ref } from 'vue'
 import { computed, onUnmounted, ref } from 'vue'
 

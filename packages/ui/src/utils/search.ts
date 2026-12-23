@@ -1,4 +1,4 @@
-import type { Labrinth } from '@modrinth/api-client'
+import type { Labrinth } from '@icarus/api-client'
 import {
 	ArchiveIcon,
 	BrainCogIcon,
@@ -15,8 +15,8 @@ import {
 	ScaleIcon,
 	ServerIcon,
 	SparklesIcon,
-} from '@modrinth/assets'
-import { sortedCategories } from '@modrinth/utils'
+} from '@icarus/assets'
+import { sortedCategories } from '@icarus/utils'
 import { type Component, computed, readonly, type Ref, ref } from 'vue'
 import { type LocationQueryRaw, type LocationQueryValue, useRoute } from 'vue-router'
 

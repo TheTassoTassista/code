@@ -1,4 +1,4 @@
-//! Theseus state management system
+//! Icarus state management system
 use dashmap::DashMap;
 #[cfg(feature = "tauri")]
 use parking_lot::RwLock;

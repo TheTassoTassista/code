@@ -1,4 +1,4 @@
-import { defineMessages, type FilterPillOption, useVIntl } from '@modrinth/ui'
+import { defineMessages, type FilterPillOption, useVIntl } from '@icarus/ui'
 import { computed, type MaybeRefOrGetter, type Ref, ref, toValue, watch } from 'vue'
 
 import { getWorldIdentifier, worldNameMatchesQuery } from '@/features/worlds/world-utils'

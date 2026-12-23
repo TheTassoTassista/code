@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { EditIcon, RotateClockwiseIcon, RotateCounterClockwiseIcon, XIcon } from '@modrinth/assets'
+import { EditIcon, RotateClockwiseIcon, RotateCounterClockwiseIcon, XIcon } from '@icarus/assets'
 import {
 	Admonition,
 	Button,
@@ -11,7 +11,7 @@ import {
 	NewModal,
 	Toggle,
 	useVIntl,
-} from '@modrinth/ui'
+} from '@icarus/ui'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/vue-query'
 import { computed, ref } from 'vue'
 

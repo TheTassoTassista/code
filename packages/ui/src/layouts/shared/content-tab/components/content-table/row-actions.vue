@@ -7,7 +7,7 @@ import {
 	MoreVerticalIcon,
 	TrashExclamationIcon,
 	TrashIcon,
-} from '@modrinth/assets'
+} from '@icarus/assets'
 import { useMagicKeys } from '@vueuse/core'
 import { computed, ref } from 'vue'
 

@@ -4,9 +4,9 @@ members = [
   "apps/app",
   "packages/app-lib",
   "packages/minecraft-meta-manifest",
-  "packages/modrinth-content-management",
-  "packages/modrinth-sandbox",
-  "packages/modrinth-skin-rendering",
+  "packages/icarus-content-management",
+  "packages/icarus-sandbox",
+  "packages/icarus-skin-rendering",
   "packages/path-util",
   "packages/serde-binhum",
 ]
@@ -71,9 +71,9 @@ libc = "0.2.191"
 libseccomp = "0.4.0"
 md-5 = "0.11.0"
 minecraft-meta-manifest = { path = "packages/minecraft-meta-manifest" }
-modrinth-content-management = { path = "packages/modrinth-content-management" }
-modrinth-sandbox = { path = "packages/modrinth-sandbox" }
-modrinth-skin-rendering = { path = "packages/modrinth-skin-rendering" }
+icarus-content-management = { path = "packages/icarus-content-management" }
+icarus-sandbox = { path = "packages/icarus-sandbox" }
+icarus-skin-rendering = { path = "packages/icarus-skin-rendering" }
 native-dialog = "0.9.7"
 notify = { version = "8.2.0", default-features = false }
 notify-debouncer-full = { version = "0.6.0", default-features = false }
@@ -134,7 +134,7 @@ tauri-plugin-os = "=2.3.1"
 tauri-plugin-single-instance = "=2.3.4"
 tauri-plugin-window-state = "=2.4.0"
 tempfile = "3.27.0"
-theseus = { path = "packages/app-lib" }
+icarus = { path = "packages/app-lib" }
 thiserror = "2.0.21"
 tokio = "1.54.0"
 tokio-util = "0.7.20"
@@ -220,7 +220,7 @@ unnested_or_patterns = "warn"
 wildcard_dependencies = "warn"
 
 [workspace.metadata]
-name = "modrinth-rust"
+name = "icarus-rust"
 
 # Pin the upstream Tao 0.36 upgrade until a Tauri release includes the Windows input deadlock fix.
 # https://github.com/tauri-apps/tauri/pull/15307
@@ -243,7 +243,7 @@ opt-level = 3
 opt-level = 3
 
 # Unoptimized, rendering one skin preview takes over a second
-[profile.dev.package.modrinth-skin-rendering]
+[profile.dev.package.icarus-skin-rendering]
 opt-level = 3
 
 [profile.dev.package.png]

@@ -1,4 +1,4 @@
-import { EditIcon, TrashIcon } from '@modrinth/assets'
+import { EditIcon, TrashIcon } from '@icarus/assets'
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import { ref } from 'vue'
 

@@ -17,7 +17,7 @@
 </template>
 
 <script setup lang="ts">
-import { EyeIcon, EyeOffIcon } from '@modrinth/assets'
+import { EyeIcon, EyeOffIcon } from '@icarus/assets'
 
 import { useVIntl } from '../../composables/i18n'
 import { commonMessages } from '../../utils/common-messages'

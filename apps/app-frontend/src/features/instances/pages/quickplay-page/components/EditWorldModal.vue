@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { SaveIcon, UndoIcon, XIcon } from '@modrinth/assets'
+import { SaveIcon, UndoIcon, XIcon } from '@icarus/assets'
 import {
 	Avatar,
 	Button,
@@ -8,7 +8,7 @@ import {
 	Input,
 	NewModal,
 	useVIntl,
-} from '@modrinth/ui'
+} from '@icarus/ui'
 import { ref, shallowRef, useId } from 'vue'
 
 import type { SingleplayerWorld } from '@/platform/app-lib/worlds/types'

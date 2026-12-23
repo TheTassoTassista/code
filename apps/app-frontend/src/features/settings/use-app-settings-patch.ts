@@ -1,4 +1,4 @@
-import { injectNotificationManager } from '@modrinth/ui'
+import { injectNotificationManager } from '@icarus/ui'
 import { useMutation, useQueryClient } from '@tanstack/vue-query'
 
 import { type AppSettings, appSettingsKeys, get, set } from '@/helpers/settings.ts'

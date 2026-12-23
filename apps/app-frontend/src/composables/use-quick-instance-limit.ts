@@ -1,6 +1,6 @@
 import { readonly, ref } from 'vue'
 
-const STORAGE_KEY = 'modrinth-quick-instance-count'
+const STORAGE_KEY = 'icarus-quick-instance-count'
 
 export const QUICK_INSTANCE_LIMIT_MAX = 20
 

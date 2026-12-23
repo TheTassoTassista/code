@@ -16,7 +16,7 @@ function defaultFileName(instance: DebugInfoExportInstance | null) {
 		.toLowerCase()
 		.replace(/[^a-z0-9]+/g, '-')
 		.replace(/^-+|-+$/g, '')
-	return `modrinth-debug-${name ? `${name}-` : ''}${timestamp}.zip`
+	return `icarus-debug-${name ? `${name}-` : ''}${timestamp}.zip`
 }
 
 export function createDebugInfoExports(): DebugInfoExportsContext {

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { IcarusIcon, ImportIcon, PlusIcon } from '@modrinth/assets'
-import { Button, defineMessages, IntlFormatted, useVIntl } from '@modrinth/ui'
+import { IcarusIcon, ImportIcon, PlusIcon } from '@icarus/assets'
+import { Button, defineMessages, IntlFormatted, useVIntl } from '@icarus/ui'
 import { useEventListener, useOnline } from '@vueuse/core'
 
 import { injectInstanceCreation } from '@/features/instances/instance-creation-context'

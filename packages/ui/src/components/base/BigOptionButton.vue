@@ -32,7 +32,7 @@
 </template>
 
 <script setup lang="ts">
-import { ChevronRightIcon } from '@modrinth/assets'
+import { ChevronRightIcon } from '@icarus/assets'
 import type { Component } from 'vue'
 
 defineProps<{

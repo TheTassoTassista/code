@@ -1,10 +1,10 @@
-import type { Labrinth } from '@modrinth/api-client'
+import type { Labrinth } from '@icarus/api-client'
 import {
 	type ContentItem,
 	contentVersionQueryOptions,
 	injectModrinthClient,
 	injectNotificationManager,
-} from '@modrinth/ui'
+} from '@icarus/ui'
 import { useMutation, useQueryClient } from '@tanstack/vue-query'
 import type { Ref } from 'vue'
 

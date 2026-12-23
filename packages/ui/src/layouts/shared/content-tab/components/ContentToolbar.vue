@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { DownloadIcon, PlusIcon, RefreshCwIcon, SquarePlusIcon, UploadIcon } from '@modrinth/assets'
+import { DownloadIcon, PlusIcon, RefreshCwIcon, SquarePlusIcon, UploadIcon } from '@icarus/assets'
 import { computed } from 'vue'
 
 import { Button, type ButtonMenuOption, IconButton, SplitButton } from '#ui/components/base/buttons'

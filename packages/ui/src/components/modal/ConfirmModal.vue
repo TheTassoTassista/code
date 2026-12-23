@@ -48,8 +48,8 @@
 </template>
 
 <script setup>
-import { TrashIcon, XIcon } from '@modrinth/assets'
-import { renderString } from '@modrinth/utils'
+import { TrashIcon, XIcon } from '@icarus/assets'
+import { renderString } from '@icarus/utils'
 import { computed, ref } from 'vue'
 
 import { Button } from '#ui/components/base/buttons'

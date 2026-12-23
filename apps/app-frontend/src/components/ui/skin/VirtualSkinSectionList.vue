@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { DropdownIcon, EditIcon, TrashIcon } from '@modrinth/assets'
+import { DropdownIcon, EditIcon, TrashIcon } from '@icarus/assets'
 import {
 	Accordion,
 	Button,
@@ -8,7 +8,7 @@ import {
 	IconButton,
 	useScrollViewport,
 	useVIntl,
-} from '@modrinth/ui'
+} from '@icarus/ui'
 import { useElementSize, useWindowSize } from '@vueuse/core'
 import { computed, nextTick, onUnmounted, ref, watch } from 'vue'
 import Draggable from 'vuedraggable'

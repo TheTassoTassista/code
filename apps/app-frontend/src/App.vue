@@ -1,13 +1,6 @@
 <script setup>
-import { ModrinthApiError } from '@modrinth/api-client'
-import {
-	CompassIcon,
-	ImageIcon,
-	PlayIcon,
-	PlusIcon,
-	SettingsIcon,
-	ShirtIcon,
-} from '@modrinth/assets'
+import { ModrinthApiError } from '@icarus/api-client'
+import { CompassIcon, ImageIcon, PlayIcon, PlusIcon, SettingsIcon, ShirtIcon } from '@icarus/assets'
 import {
 	Admonition,
 	commonMessages,
@@ -29,7 +22,7 @@ import {
 	TooltipDirective,
 	useDebugLogger,
 	useVIntl,
-} from '@modrinth/ui'
+} from '@icarus/ui'
 import { useQueries, useQuery } from '@tanstack/vue-query'
 import { convertFileSrc, invoke } from '@tauri-apps/api/core'
 import { listen } from '@tauri-apps/api/event'

@@ -45,8 +45,8 @@
 </template>
 
 <script setup lang="ts">
-import { SpinnerIcon, UserIcon, WindowsIcon } from '@modrinth/assets'
-import { Button, defineMessages, NewModal, useVIntl } from '@modrinth/ui'
+import { SpinnerIcon, UserIcon, WindowsIcon } from '@icarus/assets'
+import { Button, defineMessages, NewModal, useVIntl } from '@icarus/ui'
 import { ref } from 'vue'
 
 import steveImage from '@/assets/steve-look-up-left.webp'

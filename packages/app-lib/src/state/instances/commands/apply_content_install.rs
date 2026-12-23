@@ -11,7 +11,7 @@ use crate::util::fetch::{self};
 use crate::util::io;
 use anyhow::bail;
 use async_trait::async_trait;
-use modrinth_content_management::{
+use icarus_content_management::{
     ContentMetadataProvider, ContentType, Error as ResolveError,
     ResolutionPreferences, ResolveContentPlan, ResolveContentRequest,
     ResolvedContent,
@@ -59,8 +59,7 @@ impl ContentMetadataProvider for CachedEntryContentProvider<'_> {
     async fn get_version(
         &mut self,
         version_id: &str,
-    ) -> Result<Option<modrinth_content_management::Version>, ResolveError>
-    {
+    ) -> Result<Option<icarus_content_management::Version>, ResolveError> {
         let version = CachedEntry::get_version(
             version_id,
             self.cache_behaviour,
@@ -76,7 +75,7 @@ impl ContentMetadataProvider for CachedEntryContentProvider<'_> {
     async fn get_project_versions(
         &mut self,
         project_id: &str,
-    ) -> Result<Vec<modrinth_content_management::Version>, ResolveError> {
+    ) -> Result<Vec<icarus_content_management::Version>, ResolveError> {
         let versions = CachedEntry::get_project_versions(
             project_id,
             self.cache_behaviour,
@@ -102,10 +101,8 @@ fn resolver_error(error: ResolveError) -> crate::Error {
     crate::ErrorKind::InputError(error.to_string()).into()
 }
 
-fn version_to_resolver(
-    version: Version,
-) -> modrinth_content_management::Version {
-    modrinth_content_management::Version {
+fn version_to_resolver(version: Version) -> icarus_content_management::Version {
+    icarus_content_management::Version {
         id: version.id,
         project_id: version.project_id,
         date_published: version.date_published,
@@ -124,37 +121,35 @@ fn version_to_resolver(
 
 fn release_channel_to_resolver(
     channel: ReleaseChannel,
-) -> modrinth_content_management::VersionType {
+) -> icarus_content_management::VersionType {
     match channel {
         ReleaseChannel::Release => {
-            modrinth_content_management::VersionType::Release
+            icarus_content_management::VersionType::Release
         }
-        ReleaseChannel::Beta => modrinth_content_management::VersionType::Beta,
-        ReleaseChannel::Alpha => {
-            modrinth_content_management::VersionType::Alpha
-        }
+        ReleaseChannel::Beta => icarus_content_management::VersionType::Beta,
+        ReleaseChannel::Alpha => icarus_content_management::VersionType::Alpha,
     }
 }
 
 fn dependency_to_resolver(
     dependency: Dependency,
-) -> modrinth_content_management::Dependency {
-    modrinth_content_management::Dependency {
+) -> icarus_content_management::Dependency {
+    icarus_content_management::Dependency {
         version_id: dependency.version_id,
         project_id: dependency.project_id,
         file_name: dependency.file_name,
         dependency_type: match dependency.dependency_type {
             DependencyType::Required => {
-                modrinth_content_management::DependencyType::Required
+                icarus_content_management::DependencyType::Required
             }
             DependencyType::Optional => {
-                modrinth_content_management::DependencyType::Optional
+                icarus_content_management::DependencyType::Optional
             }
             DependencyType::Incompatible => {
-                modrinth_content_management::DependencyType::Incompatible
+                icarus_content_management::DependencyType::Incompatible
             }
             DependencyType::Embedded => {
-                modrinth_content_management::DependencyType::Embedded
+                icarus_content_management::DependencyType::Embedded
             }
         },
     }
@@ -220,7 +215,7 @@ pub(crate) async fn resolve_install_plan(
         )),
     };
 
-    modrinth_content_management::resolve_content(provider, request)
+    icarus_content_management::resolve_content(provider, request)
         .await
         .map_err(resolver_error)
 }

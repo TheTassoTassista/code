@@ -1,9 +1,9 @@
 use crate::api::Result;
 
-use std::path::Path;
-use theseus::minecraft_skins::{
+use icarus::minecraft_skins::{
     self, Bytes, Cape, MinecraftSkinVariant, Skin, SkinEars, UrlOrBlob,
 };
+use std::path::Path;
 use url::Url;
 
 use super::utils::tauri_convert_file_src;

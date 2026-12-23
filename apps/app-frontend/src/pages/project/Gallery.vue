@@ -29,8 +29,8 @@
 </template>
 
 <script setup>
-import { CalendarIcon, ExternalIcon } from '@modrinth/assets'
-import { Button, Card, ImageViewerEditor, useFormatDateTime } from '@modrinth/ui'
+import { CalendarIcon, ExternalIcon } from '@icarus/assets'
+import { Button, Card, ImageViewerEditor, useFormatDateTime } from '@icarus/ui'
 import { openUrl } from '@tauri-apps/plugin-opener'
 import { computed, ref } from 'vue'
 

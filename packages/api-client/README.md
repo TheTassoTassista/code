@@ -1,4 +1,4 @@
-# @modrinth/api-client
+# @icarus/api-client
 
 TypeScript client for the Modrinth API, used by the desktop app and Storybook.
 
@@ -7,7 +7,7 @@ TypeScript client for the Modrinth API, used by the desktop app and Storybook.
 ### Generic Node.js or Browser Client
 
 ```ts
-import { AuthFeature, GenericModrinthClient, type Labrinth } from '@modrinth/api-client'
+import { AuthFeature, GenericModrinthClient, type Labrinth } from '@icarus/api-client'
 
 const client = new GenericModrinthClient({
 	userAgent: 'my-app/1.0.0',
@@ -30,10 +30,10 @@ const project = await client.request<Labrinth.Projects.v2.Project>('/project/sod
 
 ```ts
 import { getVersion } from '@tauri-apps/api/app'
-import { AuthFeature, TauriModrinthClient } from '@modrinth/api-client'
+import { AuthFeature, TauriModrinthClient } from '@icarus/api-client'
 
 const client = new TauriModrinthClient({
-	userAgent: async () => `modrinth/theseus/${await getVersion()} (support@modrinth.com)`,
+	userAgent: async () => `icarus-launcher/${await getVersion()}`,
 	features: [new AuthFeature({ token: process.env.MODRINTH_TOKEN })],
 })
 
@@ -53,7 +53,7 @@ client.labrinth.versions_v3
 Types are exported from the package root:
 
 ```ts
-import type { Labrinth } from '@modrinth/api-client'
+import type { Labrinth } from '@icarus/api-client'
 
 const project: Labrinth.Projects.v2.Project = await client.labrinth.projects_v2.get('sodium')
 ```
@@ -88,7 +88,7 @@ await client.request('/endpoint', {
 Features wrap requests before they reach the platform implementation:
 
 ```ts
-import { AuthFeature, CircuitBreakerFeature, RetryFeature } from '@modrinth/api-client'
+import { AuthFeature, CircuitBreakerFeature, RetryFeature } from '@icarus/api-client'
 
 const client = new GenericModrinthClient({
 	features: [new AuthFeature({ token: async () => process.env.MODRINTH_TOKEN }), new RetryFeature({ maxAttempts: 3, backoffStrategy: 'exponential' }), new CircuitBreakerFeature({ maxFailures: 3, resetTimeout: 30_000 })],
@@ -100,8 +100,8 @@ Built-in features include authentication, retries, circuit breaking, and verbose
 ## Development
 
 ```bash
-pnpm --filter @modrinth/api-client build
-pnpm --filter @modrinth/api-client lint
+pnpm --filter @icarus/api-client build
+pnpm --filter @icarus/api-client lint
 # or pnpm prepr:frontend:lib in turborepo root.
 ```
 

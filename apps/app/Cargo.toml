@@ -1,6 +1,6 @@
 [package]
-name = "theseus_gui"
-# The actual version is set by the theseus-build workflow on tagging
+name = "icarus_gui"
+# The actual version is set by the icarus-build workflow on tagging
 version = "1.0.0-local"
 edition.workspace = true
 description = "Icarus, a personal Minecraft launcher"
@@ -14,7 +14,7 @@ dashmap = { workspace = true }
 either = { workspace = true }
 enumset = { workspace = true, features = ["serde"] }
 image = { workspace = true, features = ["gif", "jpeg", "png", "webp"] }
-modrinth-sandbox = { workspace = true }
+icarus-sandbox = { workspace = true }
 native-dialog = { workspace = true }
 paste = { workspace = true }
 path-util = { workspace = true }
@@ -30,7 +30,7 @@ tauri-plugin-opener = { workspace = true }
 tauri-plugin-os = { workspace = true }
 tauri-plugin-single-instance = { workspace = true }
 tauri-plugin-window-state = { workspace = true }
-theseus = { workspace = true, features = ["tauri"] }
+icarus = { workspace = true, features = ["tauri"] }
 tokio = { workspace = true, features = ["time"] }
 tokio-util = { workspace = true, features = ["rt"] }
 tracing = { workspace = true }
@@ -65,7 +65,7 @@ default = ["custom-protocol"]
 # this feature is used for production builds where `devPath` points to the filesystem
 # DO NOT remove this
 custom-protocol = ["tauri/custom-protocol"]
-export-app-events = ["theseus/export-ts"]
+export-app-events = ["icarus/export-ts"]
 
 [lints]
 workspace = true

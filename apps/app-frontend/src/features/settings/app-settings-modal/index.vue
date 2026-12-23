@@ -13,7 +13,7 @@ import {
 	ToggleRightIcon,
 	WindowIcon,
 	WrenchIcon,
-} from '@modrinth/assets'
+} from '@icarus/assets'
 import {
 	commonMessages,
 	commonSettingsMessages,
@@ -22,7 +22,7 @@ import {
 	injectNotificationManager,
 	TabbedModal,
 	useVIntl,
-} from '@modrinth/ui'
+} from '@icarus/ui'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/vue-query'
 import { getVersion } from '@tauri-apps/api/app'
 import { platform as getOsPlatform, version as getOsVersion } from '@tauri-apps/plugin-os'

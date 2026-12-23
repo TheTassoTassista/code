@@ -1,5 +1,5 @@
-import type { BrowseTarget, FilterValue, MessageDescriptor } from '@modrinth/ui'
-import { commonMessages, defineMessages, injectNotificationManager, useVIntl } from '@modrinth/ui'
+import type { BrowseTarget, FilterValue, MessageDescriptor } from '@icarus/ui'
+import { commonMessages, defineMessages, injectNotificationManager, useVIntl } from '@icarus/ui'
 import { useQuery, useQueryClient } from '@tanstack/vue-query'
 import type { Ref } from 'vue'
 import { computed, ref, watch } from 'vue'

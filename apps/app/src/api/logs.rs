@@ -1,6 +1,6 @@
 use crate::api::Result;
-use theseus::logs::LogType;
-use theseus::logs::{self, CensoredString, LatestLogCursor, Logs};
+use icarus::logs::LogType;
+use icarus::logs::{self, CensoredString, LatestLogCursor, Logs};
 
 /*
 A log is a struct containing the filename string, stdout, and stderr, as follows:

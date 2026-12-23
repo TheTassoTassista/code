@@ -20,7 +20,7 @@
 </template>
 
 <script setup lang="ts">
-import { TrashIcon, XIcon } from '@modrinth/assets'
+import { TrashIcon, XIcon } from '@icarus/assets'
 import { ref } from 'vue'
 
 import { Button } from '#ui/components/base/buttons'

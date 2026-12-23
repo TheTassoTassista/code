@@ -299,7 +299,7 @@ async fn copy_file(
         "invalid migration target".to_string(),
     ))?;
     let temporary =
-        parent.join(format!(".modrinth-move-{}.tmp", uuid::Uuid::new_v4()));
+        parent.join(format!(".icarus-move-{}.tmp", uuid::Uuid::new_v4()));
     let modified = metadata.modified()?;
     let mut output = fs::File::create(&temporary).await?;
     let hashes =

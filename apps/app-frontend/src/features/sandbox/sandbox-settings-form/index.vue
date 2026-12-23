@@ -1,11 +1,5 @@
 <script setup lang="ts">
-import {
-	CheckIcon,
-	ClipboardCopyIcon,
-	FolderSearchIcon,
-	PlusIcon,
-	TrashIcon,
-} from '@modrinth/assets'
+import { CheckIcon, ClipboardCopyIcon, FolderSearchIcon, PlusIcon, TrashIcon } from '@icarus/assets'
 import {
 	Admonition,
 	Button,
@@ -15,7 +9,7 @@ import {
 	Input,
 	Toggle,
 	useVIntl,
-} from '@modrinth/ui'
+} from '@icarus/ui'
 import { computed, onBeforeUnmount, ref, useId } from 'vue'
 
 import type { SandboxSettings } from '@/helpers/types'

@@ -209,7 +209,7 @@
 </template>
 
 <script setup lang="ts">
-import { CheckIcon, EyeIcon, SpinnerIcon, XIcon } from '@modrinth/assets'
+import { CheckIcon, EyeIcon, SpinnerIcon, XIcon } from '@icarus/assets'
 import { computed, ref } from 'vue'
 
 import { Button, type ButtonColor, IconButton } from '#ui/components/base/buttons'

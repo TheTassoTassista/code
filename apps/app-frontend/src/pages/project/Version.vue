@@ -68,15 +68,15 @@
 </template>
 
 <script setup lang="ts">
-import type { Labrinth } from '@modrinth/api-client'
+import type { Labrinth } from '@icarus/api-client'
 import {
 	CheckIcon,
 	DownloadIcon,
 	ExternalIcon,
 	MoreVerticalIcon,
 	VersionIcon,
-} from '@modrinth/assets'
-import { BackToParentLink, Button, ButtonLink, TeleportOverflowMenu } from '@modrinth/ui'
+} from '@icarus/assets'
+import { BackToParentLink, Button, ButtonLink, TeleportOverflowMenu } from '@icarus/ui'
 import {
 	commonMessages,
 	defineMessages,
@@ -84,7 +84,7 @@ import {
 	useFormatBytes,
 	useVIntl,
 	VersionPage,
-} from '@modrinth/ui'
+} from '@icarus/ui'
 import { computed, ref, shallowRef, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 

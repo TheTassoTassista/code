@@ -97,7 +97,7 @@ impl ContentStore {
                     .await?;
                     if shared {
                         let temporary = path.with_file_name(format!(
-                            ".modrinth-rollback-{}.tmp",
+                            ".icarus-rollback-{}.tmp",
                             uuid::Uuid::new_v4()
                         ));
                         self.create_instance_file(&stored_file, &temporary)

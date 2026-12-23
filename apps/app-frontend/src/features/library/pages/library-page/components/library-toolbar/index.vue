@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { PlusIcon, SquarePlusIcon } from '@modrinth/assets'
+import { PlusIcon, SquarePlusIcon } from '@icarus/assets'
 import {
 	Button,
 	commonMessages,
@@ -7,7 +7,7 @@ import {
 	groupingMessages,
 	ListToolbar,
 	useVIntl,
-} from '@modrinth/ui'
+} from '@icarus/ui'
 import { computed } from 'vue'
 
 import { injectInstanceCreation } from '@/features/instances/instance-creation-context'

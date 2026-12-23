@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { defineMessages, useScrollIndicator, useVIntl } from '@modrinth/ui'
+import { defineMessages, useScrollIndicator, useVIntl } from '@icarus/ui'
 import { OverlayScrollbars } from 'overlayscrollbars'
 import { computed, onMounted, onScopeDispose, ref } from 'vue'
 

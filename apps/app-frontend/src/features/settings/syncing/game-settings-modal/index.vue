@@ -13,7 +13,7 @@ import {
 	TagCategoryGamepad2Icon,
 	UnlinkIcon,
 	WrenchIcon,
-} from '@modrinth/assets'
+} from '@icarus/assets'
 import {
 	Button,
 	defineMessages,
@@ -21,7 +21,7 @@ import {
 	TabbedModal,
 	type TabbedModalTab,
 	useVIntl,
-} from '@modrinth/ui'
+} from '@icarus/ui'
 import type { Component } from 'vue'
 import { computed, ref, watch } from 'vue'
 import { type RouteLocationRaw, useRouter } from 'vue-router'

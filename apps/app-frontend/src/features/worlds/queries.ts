@@ -1,4 +1,4 @@
-import type { GameVersion } from '@modrinth/ui'
+import type { GameVersion } from '@icarus/ui'
 import { queryOptions } from '@tanstack/vue-query'
 
 import { traceStartupStep } from '@/helpers/startup-debug'

@@ -1,5 +1,5 @@
-@import '@modrinth/ui/src/styles/tailwind-utilities.css';
-@import '@modrinth/assets/omorphia.css';
+@import '@icarus/ui/src/styles/tailwind-utilities.css';
+@import '@icarus/assets/omorphia.css';
 
 @tailwind base;
 @tailwind components;

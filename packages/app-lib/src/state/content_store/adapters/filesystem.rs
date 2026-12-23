@@ -212,7 +212,7 @@ pub(crate) async fn create_instance_file(
         ));
     }
     let temporary =
-        parent.join(format!(".modrinth-{}.tmp", uuid::Uuid::new_v4()));
+        parent.join(format!(".icarus-{}.tmp", uuid::Uuid::new_v4()));
     let result = async {
         writable_copy(source, &temporary).await?;
         fs::File::options()

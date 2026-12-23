@@ -1,1 +1,1 @@
-module.exports = require('@modrinth/tooling-config/app-lib.prettier.config.cjs')
+module.exports = require('@icarus/tooling-config/app-lib.prettier.config.cjs')

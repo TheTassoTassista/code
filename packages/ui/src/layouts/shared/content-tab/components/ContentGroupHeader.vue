@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowDownIcon, ArrowUpIcon, DropdownIcon, EditIcon, TrashIcon } from '@modrinth/assets'
+import { ArrowDownIcon, ArrowUpIcon, DropdownIcon, EditIcon, TrashIcon } from '@icarus/assets'
 import { nextTick, ref, watch } from 'vue'
 
 import { IconButton } from '#ui/components/base/buttons'

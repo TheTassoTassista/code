@@ -16,7 +16,7 @@
 </template>
 
 <script setup lang="ts">
-import { FileIcon, HomeIcon, RefreshCwIcon } from '@modrinth/assets'
+import { FileIcon, HomeIcon, RefreshCwIcon } from '@icarus/assets'
 
 import { Button } from '#ui/components/base/buttons'
 import EmptyState from '#ui/components/base/EmptyState.vue'

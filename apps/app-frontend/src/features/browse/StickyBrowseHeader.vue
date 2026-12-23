@@ -14,7 +14,7 @@
 </template>
 
 <script setup lang="ts">
-import { useStickyObserver } from '@modrinth/ui'
+import { useStickyObserver } from '@icarus/ui'
 import { ref } from 'vue'
 
 const root = ref<HTMLElement | null>(null)

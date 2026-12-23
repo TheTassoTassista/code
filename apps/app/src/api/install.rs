@@ -1,13 +1,13 @@
 use crate::api::Result;
 use crate::api::instance::InstanceLink;
-use serde::Deserialize;
-use std::path::PathBuf;
-use theseus::data::ModLoader;
-use theseus::install::{
+use icarus::data::ModLoader;
+use icarus::install::{
     InstallJobSnapshot, InstallModpackPreview, InstallPostInstallEdit,
 };
-use theseus::pack::import::ImportLauncherType;
-use theseus::pack::install_from::CreatePackLocation;
+use icarus::pack::import::ImportLauncherType;
+use icarus::pack::install_from::CreatePackLocation;
+use serde::Deserialize;
+use std::path::PathBuf;
 use uuid::Uuid;
 
 pub fn init<R: tauri::Runtime>() -> tauri::plugin::TauriPlugin<R> {
@@ -41,7 +41,7 @@ pub struct InstallCreateInstanceRequest {
     pub loader: ModLoader,
     pub loader_version: Option<String>,
     pub icon_path: Option<String>,
-    pub icon_config: Option<theseus::data::IconConfig>,
+    pub icon_config: Option<icarus::data::IconConfig>,
     pub link: Option<InstanceLink>,
 }
 
@@ -72,14 +72,14 @@ impl InstallPostInstallEditRequest {
 pub async fn install_get_modpack_preview(
     location: CreatePackLocation,
 ) -> Result<InstallModpackPreview> {
-    Ok(theseus::pack::install_from::get_instance_from_pack(location).await?)
+    Ok(icarus::pack::install_from::get_instance_from_pack(location).await?)
 }
 
 #[tauri::command]
 pub async fn install_create_instance(
     request: InstallCreateInstanceRequest,
 ) -> Result<InstallJobSnapshot> {
-    Ok(theseus::install::create_instance(
+    Ok(icarus::install::create_instance(
         request.name.trim().to_string(),
         request.game_version,
         request.loader,
@@ -88,7 +88,7 @@ pub async fn install_create_instance(
         request.icon_config,
         match request.link {
             Some(link) => link.into_core()?,
-            None => theseus::data::InstanceLink::Unmanaged,
+            None => icarus::data::InstanceLink::Unmanaged,
         },
     )
     .await?)
@@ -99,7 +99,7 @@ pub async fn install_create_modpack_instance(
     location: CreatePackLocation,
     post_install_edit: Option<InstallPostInstallEditRequest>,
 ) -> Result<InstallJobSnapshot> {
-    Ok(theseus::install::create_modpack_instance(
+    Ok(icarus::install::create_modpack_instance(
         location,
         post_install_edit.map(|edit| edit.into_core()).transpose()?,
     )
@@ -109,9 +109,9 @@ pub async fn install_create_modpack_instance(
 #[tauri::command]
 pub async fn install_bulk_update_content(
     instance_id: String,
-    updates: Vec<theseus::install::ContentUpdateSelection>,
+    updates: Vec<icarus::install::ContentUpdateSelection>,
 ) -> Result<InstallJobSnapshot> {
-    Ok(theseus::install::bulk_update_content(instance_id, updates).await?)
+    Ok(icarus::install::bulk_update_content(instance_id, updates).await?)
 }
 
 #[tauri::command]
@@ -120,7 +120,7 @@ pub async fn install_import_instance(
     base_path: PathBuf,
     instance_folder: String,
 ) -> Result<InstallJobSnapshot> {
-    Ok(theseus::install::import_instance(
+    Ok(icarus::install::import_instance(
         launcher_type,
         base_path,
         instance_folder,
@@ -132,7 +132,7 @@ pub async fn install_import_instance(
 #[serde(rename_all = "camelCase")]
 pub struct InstallDuplicateInstanceIcon {
     pub path: Option<String>,
-    pub config: Option<theseus::data::IconConfig>,
+    pub config: Option<icarus::data::IconConfig>,
 }
 
 #[derive(Deserialize)]
@@ -148,12 +148,12 @@ pub struct InstallDuplicateInstanceRequest {
 pub async fn install_duplicate_instance(
     request: InstallDuplicateInstanceRequest,
 ) -> Result<InstallJobSnapshot> {
-    Ok(theseus::install::duplicate_instance(
+    Ok(icarus::install::duplicate_instance(
         request.source_instance_id,
         request.name,
         request
             .icon
-            .map(|icon| theseus::install::InstallInstanceIcon {
+            .map(|icon| icarus::install::InstallInstanceIcon {
                 path: icon.path,
                 config: icon.config,
             }),
@@ -166,7 +166,7 @@ pub async fn install_existing_instance(
     instance_id: String,
     force: bool,
 ) -> Result<InstallJobSnapshot> {
-    Ok(theseus::install::install_existing_instance(instance_id, force).await?)
+    Ok(icarus::install::install_existing_instance(instance_id, force).await?)
 }
 
 #[tauri::command]
@@ -175,7 +175,7 @@ pub async fn install_pack_to_existing_instance(
     location: CreatePackLocation,
     post_install_edit: Option<InstallPostInstallEditRequest>,
 ) -> Result<InstallJobSnapshot> {
-    Ok(theseus::install::install_pack_to_existing_instance(
+    Ok(icarus::install::install_pack_to_existing_instance(
         instance_id,
         location,
         post_install_edit.map(|edit| edit.into_core()).transpose()?,
@@ -187,40 +187,40 @@ pub async fn install_pack_to_existing_instance(
 pub async fn install_job_list(
     include_finished: bool,
 ) -> Result<Vec<InstallJobSnapshot>> {
-    Ok(theseus::install::list_jobs(include_finished).await?)
+    Ok(icarus::install::list_jobs(include_finished).await?)
 }
 
 #[tauri::command]
 pub async fn install_job_get(job_id: Uuid) -> Result<InstallJobSnapshot> {
-    Ok(theseus::install::get_job(job_id).await?)
+    Ok(icarus::install::get_job(job_id).await?)
 }
 
 #[tauri::command]
 pub async fn install_job_retry(job_id: Uuid) -> Result<InstallJobSnapshot> {
-    Ok(theseus::install::retry_job(job_id).await?)
+    Ok(icarus::install::retry_job(job_id).await?)
 }
 
 #[tauri::command]
 pub async fn install_job_pause(job_id: Uuid) -> Result<InstallJobSnapshot> {
-    Ok(theseus::install::pause_job(job_id).await?)
+    Ok(icarus::install::pause_job(job_id).await?)
 }
 
 #[tauri::command]
 pub async fn install_job_resume(job_id: Uuid) -> Result<InstallJobSnapshot> {
-    Ok(theseus::install::resume_job(job_id).await?)
+    Ok(icarus::install::resume_job(job_id).await?)
 }
 
 #[tauri::command]
 pub async fn install_job_cancel(job_id: Uuid) -> Result<InstallJobSnapshot> {
-    Ok(theseus::install::cancel_job(job_id).await?)
+    Ok(icarus::install::cancel_job(job_id).await?)
 }
 
 #[tauri::command]
 pub async fn install_job_dismiss(job_id: Uuid) -> Result<()> {
-    Ok(theseus::install::dismiss_job(job_id).await?)
+    Ok(icarus::install::dismiss_job(job_id).await?)
 }
 
 #[tauri::command]
 pub async fn install_job_support_details(job_id: Uuid) -> Result<String> {
-    Ok(theseus::install::job_support_details(job_id).await?)
+    Ok(icarus::install::job_support_details(job_id).await?)
 }

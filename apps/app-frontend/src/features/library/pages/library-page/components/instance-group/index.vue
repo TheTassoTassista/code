@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useDroppable } from '@dnd-kit/vue'
-import { EditIcon, PlusIcon, SquarePlusIcon, TrashIcon, XIcon } from '@modrinth/assets'
+import { EditIcon, PlusIcon, SquarePlusIcon, TrashIcon, XIcon } from '@icarus/assets'
 import {
 	Accordion,
 	Button,
@@ -15,7 +15,7 @@ import {
 	useDebugLogger,
 	useScrollViewport,
 	useVIntl,
-} from '@modrinth/ui'
+} from '@icarus/ui'
 import { useElementSize, useWindowSize } from '@vueuse/core'
 import { computed, nextTick, onErrorCaptured, onMounted, onUnmounted, ref, watch } from 'vue'
 

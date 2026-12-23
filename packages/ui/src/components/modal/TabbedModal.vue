@@ -7,7 +7,7 @@ import {
 	PanelLeftOpenIcon,
 	RightArrowIcon,
 	XIcon,
-} from '@modrinth/assets'
+} from '@icarus/assets'
 import { useElementSize, useEventListener } from '@vueuse/core'
 import {
 	type Component,

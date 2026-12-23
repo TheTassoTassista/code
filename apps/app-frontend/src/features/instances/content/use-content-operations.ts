@@ -1,4 +1,4 @@
-import type { ContentItem } from '@modrinth/ui'
+import type { ContentItem } from '@icarus/ui'
 import { computed, ref } from 'vue'
 
 import { contentKey } from './content-items'

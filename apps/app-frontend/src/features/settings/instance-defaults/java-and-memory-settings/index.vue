@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { SpinnerIcon } from '@modrinth/assets'
-import { Button, commonMessages, defineMessages, Input, useVIntl } from '@modrinth/ui'
+import { SpinnerIcon } from '@icarus/assets'
+import { Button, commonMessages, defineMessages, Input, useVIntl } from '@icarus/ui'
 
 import MemorySlider from '@/features/java/memory-slider.vue'
 import { parseEnvVars, serializeEnvVars } from '@/helpers/settings'

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { SaveIcon, XIcon } from '@modrinth/assets'
-import { Button, commonMessages, NewModal, useVIntl } from '@modrinth/ui'
+import { SaveIcon, XIcon } from '@icarus/assets'
+import { Button, commonMessages, NewModal, useVIntl } from '@icarus/ui'
 import { ref, shallowRef } from 'vue'
 
 import type { ServerPackStatus, ServerWorld } from '@/platform/app-lib/worlds/types'

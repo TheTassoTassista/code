@@ -6,7 +6,7 @@ import {
 	ArrowUpZAIcon,
 	ClockArrowDownIcon,
 	ClockArrowUpIcon,
-} from '@modrinth/assets'
+} from '@icarus/assets'
 import { computed } from 'vue'
 
 import SelectMenu, { type SelectMenuOption } from '#ui/components/base/SelectMenu.vue'

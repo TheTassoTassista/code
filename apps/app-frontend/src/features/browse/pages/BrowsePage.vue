@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ExternalIcon, GlobeIcon } from '@modrinth/assets'
+import { ExternalIcon, GlobeIcon } from '@icarus/assets'
 import {
 	BrowseInstallHeader,
 	BrowsePageLayout,
@@ -8,7 +8,7 @@ import {
 	defineMessages,
 	LegacyBrowseSidebar,
 	useVIntl,
-} from '@modrinth/ui'
+} from '@icarus/ui'
 
 import { useAppSettings } from '@/composables/use-app-settings.ts'
 import InstanceMetadataItems from '@/features/instances/InstanceMetadataItems.vue'

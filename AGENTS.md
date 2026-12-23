@@ -18,16 +18,16 @@ Icarus is a personal Minecraft launcher based on the open source Modrinth app. T
 
 ### Packages (`packages/`)
 
-| Package          | Description                                           |
-| ---------------- | ----------------------------------------------------- |
-| `ui`             | Shared Vue component library (`@modrinth/ui`)         |
-| `assets`         | Styling and auto-generated icons (`@modrinth/assets`) |
-| `api-client`     | API client                                            |
-| `app-lib`        | Shared app library                                    |
-| `utils`          | Shared utility functions (mostly deprecated)          |
-| `tooling-config` | ESLint, Prettier, TypeScript configs                  |
-| `ariadne`        | Analytics library                                     |
-| `path-util`      | Path utilities                                        |
+| Package          | Description                                         |
+| ---------------- | --------------------------------------------------- |
+| `ui`             | Shared Vue component library (`@icarus/ui`)         |
+| `assets`         | Styling and auto-generated icons (`@icarus/assets`) |
+| `api-client`     | API client                                          |
+| `app-lib`        | Shared app library                                  |
+| `utils`          | Shared utility functions (mostly deprecated)        |
+| `tooling-config` | ESLint, Prettier, TypeScript configs                |
+| `ariadne`        | Analytics library                                   |
+| `path-util`      | Path utilities                                      |
 
 ## Pre-PR Commands
 
@@ -49,7 +49,7 @@ Do not run Storybook or launch the frontend unless explicitly asked to.
 Each project may have its own file with detailed instructions:
 
 - [`apps/app-frontend/AGENTS.md`](apps/app-frontend/AGENTS.md) — Desktop app frontend
-- [`packages/app-lib/AGENTS.md`](packages/app-lib/AGENTS.md) — Desktop app library (Rust, `theseus`)
+- [`packages/app-lib/AGENTS.md`](packages/app-lib/AGENTS.md) — Desktop app library (Rust, `icarus`)
 - [`packages/ui/AGENTS.md`](packages/ui/AGENTS.md) — Shared UI components
 - [`packages/api-client/AGENTS.md`](packages/api-client/AGENTS.md) — API client
 
@@ -94,7 +94,7 @@ Task-specific instructions live in `.agents/skills/<name>/SKILL.md`. When a task
 
 - Do not create new non-source code files (e.g. Bash scripts, SQL scripts) unless explicitly prompted to
 - For Frontend, when doing lint checks, only use the `prepr` commands, do not use `typecheck` or `tsc` etc.
-- Types in `@modrinth/utils` are considered highly outdated, if a component needs them, check if you can switch said component to use types from `packages/api-client`
+- Types in `@icarus/utils` are considered highly outdated, if a component needs them, check if you can switch said component to use types from `packages/api-client`
 - When provided problems, do not say "I didn't introduce these problems" (shifting the blame/effort) - just fix them.
 
 ## Standards

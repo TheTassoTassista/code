@@ -3,7 +3,7 @@ import {
 	AppearanceSettingsLayout,
 	injectNotificationManager,
 	provideAppearanceSettings,
-} from '@modrinth/ui'
+} from '@icarus/ui'
 import { useMutation, useQueryClient } from '@tanstack/vue-query'
 import { platform } from '@tauri-apps/plugin-os'
 import { watchDebounced } from '@vueuse/core'

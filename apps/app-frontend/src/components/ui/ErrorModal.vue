@@ -9,7 +9,7 @@ import {
 	UpdatedIcon,
 	WrenchIcon,
 	XIcon,
-} from '@modrinth/assets'
+} from '@icarus/assets'
 import {
 	Button,
 	Collapsible,
@@ -17,7 +17,7 @@ import {
 	injectNotificationManager,
 	MarkdownBody,
 	useVIntl,
-} from '@modrinth/ui'
+} from '@icarus/ui'
 import { computed, ref } from 'vue'
 
 import ModalWrapper from '@/components/ui/modal/ModalWrapper.vue'

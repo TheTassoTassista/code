@@ -53,7 +53,7 @@
 </template>
 
 <script setup lang="ts">
-import { DropdownIcon } from '@modrinth/assets'
+import { DropdownIcon } from '@icarus/assets'
 import { computed, ref, useSlots, watch } from 'vue'
 
 import Collapsible from './Collapsible.vue'

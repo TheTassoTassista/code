@@ -1,4 +1,4 @@
-# `@modrinth/ui`
+# `@icarus/ui`
 
 The shared UI package used by `apps/app-frontend` (Vue 3 + Tauri).
 

@@ -129,7 +129,7 @@ import {
 	StopCircleIcon,
 	TerminalSquareIcon,
 	UnplugIcon,
-} from '@modrinth/assets'
+} from '@icarus/assets'
 import {
 	defineMessages,
 	FloatingMenu,
@@ -139,7 +139,7 @@ import {
 	type PopupNotificationProgressItem,
 	type PopupNotificationStandard,
 	useVIntl,
-} from '@modrinth/ui'
+} from '@icarus/ui'
 import { convertFileSrc } from '@tauri-apps/api/core'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'

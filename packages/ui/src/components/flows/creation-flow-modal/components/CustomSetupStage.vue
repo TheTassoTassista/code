@@ -170,8 +170,8 @@
 </template>
 
 <script setup lang="ts">
-import { LockIcon } from '@modrinth/assets'
-import { commonMessages, defineMessages, useVIntl } from '@modrinth/ui'
+import { LockIcon } from '@icarus/assets'
+import { commonMessages, defineMessages, useVIntl } from '@icarus/ui'
 import { computed, onMounted, ref, watch } from 'vue'
 
 import { useDebugLogger } from '#ui/composables/debug-logger'

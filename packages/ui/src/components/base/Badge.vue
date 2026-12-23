@@ -97,8 +97,8 @@ import {
 	ShieldCheckIcon,
 	UpdatedIcon,
 	XIcon,
-} from '@modrinth/assets'
-import { capitalizeString } from '@modrinth/utils'
+} from '@icarus/assets'
+import { capitalizeString } from '@icarus/utils'
 
 import { defineMessages, useVIntl } from '../../composables/i18n'
 

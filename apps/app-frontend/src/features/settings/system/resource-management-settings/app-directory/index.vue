@@ -6,7 +6,7 @@ import {
 	RefreshCwIcon,
 	UndoIcon,
 	XIcon,
-} from '@modrinth/assets'
+} from '@icarus/assets'
 import {
 	Admonition,
 	Button,
@@ -15,7 +15,7 @@ import {
 	injectNotificationManager,
 	SplitButton,
 	useVIntl,
-} from '@modrinth/ui'
+} from '@icarus/ui'
 import { computed, onMounted, ref } from 'vue'
 
 import { getOS, openPath } from '@/helpers/utils.js'

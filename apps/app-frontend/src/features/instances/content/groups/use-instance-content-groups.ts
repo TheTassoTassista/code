@@ -4,7 +4,7 @@ import {
 	type ContentType,
 	injectNotificationManager,
 	useContentGroupMutations,
-} from '@modrinth/ui'
+} from '@icarus/ui'
 import { useQuery } from '@tanstack/vue-query'
 import { computed, type MaybeRefOrGetter, toValue } from 'vue'
 

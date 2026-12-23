@@ -40,7 +40,7 @@ onMounted(() => {
 	const instance = ace.edit(container.value, {
 		value: model.value,
 		mode: `ace/mode/${props.lang}`,
-		theme: 'ace/theme/modrinth',
+		theme: 'ace/theme/icarus',
 		readOnly: props.readonly,
 		printMargin: false,
 		useWorker: false,

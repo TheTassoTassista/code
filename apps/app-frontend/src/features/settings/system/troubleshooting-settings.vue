@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { DownloadIcon, FolderOpenIcon, LoaderCircleIcon, TrashIcon } from '@modrinth/assets'
-import { Button, defineMessages, injectNotificationManager, Toggle, useVIntl } from '@modrinth/ui'
+import { DownloadIcon, FolderOpenIcon, LoaderCircleIcon, TrashIcon } from '@icarus/assets'
+import { Button, defineMessages, injectNotificationManager, Toggle, useVIntl } from '@icarus/ui'
 import { useMutation, useQueryClient } from '@tanstack/vue-query'
 import { computed, ref } from 'vue'
 

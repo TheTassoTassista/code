@@ -7,7 +7,7 @@ import {
 	DragOverlay,
 	type DragStartEvent,
 } from '@dnd-kit/vue'
-import { DragGather, DragPreviewStack, useDragGather } from '@modrinth/ui'
+import { DragGather, DragPreviewStack, useDragGather } from '@icarus/ui'
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 
 import type { GameInstance } from '@/helpers/types'

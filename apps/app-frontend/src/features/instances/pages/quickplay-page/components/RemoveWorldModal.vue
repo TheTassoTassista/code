@@ -1,13 +1,6 @@
 <script setup lang="ts">
-import { ShredderIcon, TrashIcon, XIcon } from '@modrinth/assets'
-import {
-	Admonition,
-	Button,
-	commonMessages,
-	defineMessages,
-	NewModal,
-	useVIntl,
-} from '@modrinth/ui'
+import { ShredderIcon, TrashIcon, XIcon } from '@icarus/assets'
+import { Admonition, Button, commonMessages, defineMessages, NewModal, useVIntl } from '@icarus/ui'
 import { computed, ref, shallowRef } from 'vue'
 
 import { getWorldDisplayName } from '@/features/worlds/world-utils'

@@ -25,8 +25,8 @@
 </template>
 
 <script setup lang="ts">
-import type { Labrinth } from '@modrinth/api-client'
-import { SpinnerIcon, TimerIcon } from '@modrinth/assets'
+import type { Labrinth } from '@icarus/api-client'
+import { SpinnerIcon, TimerIcon } from '@icarus/assets'
 import {
 	commonMessages,
 	PageHeaderMetadata,
@@ -35,7 +35,7 @@ import {
 	ServerPing,
 	ServerRegion,
 	useVIntl,
-} from '@modrinth/ui'
+} from '@icarus/ui'
 
 const { formatMessage } = useVIntl()
 

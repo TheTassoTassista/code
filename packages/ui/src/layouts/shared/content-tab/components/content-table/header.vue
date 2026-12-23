@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { InfoIcon } from '@modrinth/assets'
+import { InfoIcon } from '@icarus/assets'
 import { ref } from 'vue'
 
 import Checkbox from '#ui/components/base/Checkbox.vue'

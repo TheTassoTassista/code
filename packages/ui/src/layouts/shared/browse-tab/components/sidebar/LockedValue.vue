@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { LockIcon, LockOpenIcon } from '@modrinth/assets'
+import { LockIcon, LockOpenIcon } from '@icarus/assets'
 
 import { defineMessages, useVIntl } from '#ui/composables/i18n'
 

@@ -1,6 +1,6 @@
-import type { Labrinth } from '@modrinth/api-client'
-import { PlusIcon, RefreshCwIcon } from '@modrinth/assets'
-import type { GameVersionTag } from '@modrinth/utils'
+import type { Labrinth } from '@icarus/api-client'
+import { PlusIcon, RefreshCwIcon } from '@icarus/assets'
+import type { GameVersionTag } from '@icarus/utils'
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import { ref } from 'vue'
 

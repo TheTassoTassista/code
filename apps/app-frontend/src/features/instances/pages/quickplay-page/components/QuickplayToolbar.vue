@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { CompassIcon, PlusIcon, RefreshCwIcon } from '@modrinth/assets'
+import { CompassIcon, PlusIcon, RefreshCwIcon } from '@icarus/assets'
 import {
 	Button,
 	commonMessages,
@@ -11,7 +11,7 @@ import {
 	type ToolbarTab,
 	ToolbarTabs,
 	useVIntl,
-} from '@modrinth/ui'
+} from '@icarus/ui'
 import { computed } from 'vue'
 
 import { quickplayMessages } from '../messages'

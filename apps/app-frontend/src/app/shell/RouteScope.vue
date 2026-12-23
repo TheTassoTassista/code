@@ -3,7 +3,7 @@
 </template>
 
 <script setup lang="ts">
-import { provideRouteScope, useRouteScope } from '@modrinth/ui'
+import { provideRouteScope, useRouteScope } from '@icarus/ui'
 import { computed, provide, shallowReactive, toRef } from 'vue'
 import {
 	matchedRouteKey,

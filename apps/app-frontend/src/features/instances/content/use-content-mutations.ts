@@ -1,5 +1,5 @@
-import type { ContentItem, ManagedContentModal } from '@modrinth/ui'
-import { injectNotificationManager } from '@modrinth/ui'
+import type { ContentItem, ManagedContentModal } from '@icarus/ui'
+import { injectNotificationManager } from '@icarus/ui'
 import { useMutation, useQueryClient } from '@tanstack/vue-query'
 import type { Ref } from 'vue'
 

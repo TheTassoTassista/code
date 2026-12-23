@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { OrganizationIcon } from '@modrinth/assets'
-import { Avatar, ButtonLink, useVIntl } from '@modrinth/ui'
+import { OrganizationIcon } from '@icarus/assets'
+import { Avatar, ButtonLink, useVIntl } from '@icarus/ui'
 
 import { projectCreatorMessages } from './messages'
 import type { ProjectCreatorOrganization } from './types'

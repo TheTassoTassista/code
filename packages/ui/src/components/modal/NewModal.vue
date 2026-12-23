@@ -173,7 +173,7 @@
 </template>
 
 <script setup lang="ts">
-import { XIcon } from '@modrinth/assets'
+import { XIcon } from '@icarus/assets'
 import { useEventListener, useMediaQuery, useResizeObserver } from '@vueuse/core'
 import { computed, nextTick, onUnmounted, ref, shallowRef, watch } from 'vue'
 
@@ -903,7 +903,7 @@ defineOptions({
 	}
 }
 
-.modrinth-parent__no-modal-blurs {
+.icarus-parent__no-modal-blurs {
 	.modal-overlay {
 		backdrop-filter: none;
 	}

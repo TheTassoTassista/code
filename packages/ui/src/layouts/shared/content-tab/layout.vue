@@ -7,7 +7,7 @@ import {
 	MinusIcon,
 	SquarePlusIcon,
 	TrashIcon,
-} from '@modrinth/assets'
+} from '@icarus/assets'
 import { computed, ref, watch } from 'vue'
 
 import { Button } from '#ui/components/base/buttons'

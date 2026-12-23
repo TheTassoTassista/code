@@ -39,7 +39,7 @@ import {
 	provideContentManager,
 	ReadyTransition,
 	UnknownFileWarningModal,
-} from '@modrinth/ui'
+} from '@icarus/ui'
 import { ref } from 'vue'
 
 import ExportModal from '@/components/ui/ExportModal.vue'

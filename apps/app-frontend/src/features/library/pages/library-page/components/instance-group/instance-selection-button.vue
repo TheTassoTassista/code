@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { CheckIcon } from '@modrinth/assets'
-import { defineMessages, useVIntl } from '@modrinth/ui'
+import { CheckIcon } from '@icarus/assets'
+import { defineMessages, useVIntl } from '@icarus/ui'
 import { useMagicKeys } from '@vueuse/core'
 import { computed } from 'vue'
 

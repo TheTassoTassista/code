@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { IconConfig } from '@modrinth/api-client'
-import { getIconSymbolAsset, IconEditorModal, injectNotificationManager } from '@modrinth/ui'
+import type { IconConfig } from '@icarus/api-client'
+import { getIconSymbolAsset, IconEditorModal, injectNotificationManager } from '@icarus/ui'
 import { ref } from 'vue'
 
 import { toError } from '@/helpers/errors'

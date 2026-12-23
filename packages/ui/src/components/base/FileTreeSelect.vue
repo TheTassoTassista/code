@@ -194,7 +194,7 @@ import {
 	ChevronUpIcon,
 	FileIcon,
 	UndoIcon,
-} from '@modrinth/assets'
+} from '@icarus/assets'
 import { type Component, type ComponentPublicInstance, computed, ref, watch } from 'vue'
 
 import { commonMessages } from '#ui/utils/common-messages'

@@ -22,7 +22,7 @@ const meta = {
 				v-model="value"
 				:lang="args.lang"
 				:readonly="args.readonly"
-				class="ace-modrinth rounded-[20px]"
+				class="ace-icarus rounded-[20px]"
 				style="height: 16rem; font-size: 0.875rem"
 			/>
 		`,

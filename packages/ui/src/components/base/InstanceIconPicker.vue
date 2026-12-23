@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { PaletteIcon, RefreshCwIcon, SpinnerIcon, UploadIcon, XIcon } from '@modrinth/assets'
+import { PaletteIcon, RefreshCwIcon, SpinnerIcon, UploadIcon, XIcon } from '@icarus/assets'
 
 import { defineMessages, useVIntl } from '#ui/composables/i18n'
 import { commonMessages } from '#ui/utils/common-messages'

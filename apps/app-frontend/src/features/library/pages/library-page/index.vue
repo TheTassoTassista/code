@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { PlayIcon, PlusIcon, SquarePlusIcon } from '@modrinth/assets'
+import { PlayIcon, PlusIcon, SquarePlusIcon } from '@icarus/assets'
 import {
 	commonMessages,
 	ContextMenu,
@@ -7,7 +7,7 @@ import {
 	groupingMessages,
 	injectNotificationManager,
 	useVIntl,
-} from '@modrinth/ui'
+} from '@icarus/ui'
 import { useQuery } from '@tanstack/vue-query'
 import { useSessionStorage } from '@vueuse/core'
 import dayjs from 'dayjs'

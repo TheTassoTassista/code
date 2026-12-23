@@ -1,9 +1,4 @@
-import {
-	defineMessages,
-	type DropdownFilterBarCategory,
-	formatLoader,
-	useVIntl,
-} from '@modrinth/ui'
+import { defineMessages, type DropdownFilterBarCategory, formatLoader, useVIntl } from '@icarus/ui'
 import { computed } from 'vue'
 
 import { libraryInstanceTypeMessages } from '@/features/library/messages'

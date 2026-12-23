@@ -33,8 +33,8 @@ import {
 	USDCColorIcon,
 	XCircleIcon,
 	XIcon,
-} from '@modrinth/assets'
-import type { ProjectStatus, ProjectType } from '@modrinth/utils'
+} from '@icarus/assets'
+import type { ProjectStatus, ProjectType } from '@icarus/utils'
 import type { Component } from 'vue'
 
 import {

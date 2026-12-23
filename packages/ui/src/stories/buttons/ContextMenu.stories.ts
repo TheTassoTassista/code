@@ -5,7 +5,7 @@ import {
 	PlayIcon,
 	SettingsIcon,
 	TrashIcon,
-} from '@modrinth/assets'
+} from '@icarus/assets'
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import { useMagicKeys } from '@vueuse/core'
 import { fn } from 'storybook/test'

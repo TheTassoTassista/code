@@ -153,13 +153,13 @@
 </template>
 
 <script setup lang="ts">
-import { BoxesIcon, BoxIcon, LibraryIcon, UserXIcon } from '@modrinth/assets'
+import { BoxesIcon, BoxIcon, LibraryIcon, UserXIcon } from '@icarus/assets'
 import {
 	getPrimaryProjectType,
 	isModrinthUser as checkIsModrinthUser,
 	isOfficialAccount as checkIsOfficialAccount,
 	UserBadge,
-} from '@modrinth/utils'
+} from '@icarus/utils'
 import { useQuery, useQueryClient } from '@tanstack/vue-query'
 import { computed, watch } from 'vue'
 

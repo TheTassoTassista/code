@@ -1,5 +1,5 @@
-import type { IconConfig } from '@modrinth/api-client'
-import type { ModrinthId } from '@modrinth/utils'
+import type { IconConfig } from '@icarus/api-client'
+import type { ModrinthId } from '@icarus/utils'
 
 export type GameInstance = {
 	id: string

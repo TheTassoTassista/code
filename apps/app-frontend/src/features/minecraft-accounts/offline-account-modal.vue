@@ -50,7 +50,7 @@
 </template>
 
 <script setup lang="ts">
-import { CheckIcon, SpinnerIcon, XIcon } from '@modrinth/assets'
+import { CheckIcon, SpinnerIcon, XIcon } from '@icarus/assets'
 import {
 	Button,
 	commonMessages,
@@ -59,7 +59,7 @@ import {
 	Input,
 	NewModal,
 	useVIntl,
-} from '@modrinth/ui'
+} from '@icarus/ui'
 import { computed, ref } from 'vue'
 
 import { create_offline_account } from '@/helpers/auth'

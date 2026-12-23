@@ -1,10 +1,10 @@
 /**
- * All theseus API calls return serialized values (both return values and errors);
+ * All icarus API calls return serialized values (both return values and errors);
  * So, for example, addDefaultInstance creates a blank instance object, where the Rust struct is serialized,
  *  and deserialized into a usable JS object.
  */
-import type { IconConfig, Labrinth } from '@modrinth/api-client'
-import type { ContentItem, ContentOwner } from '@modrinth/ui'
+import type { IconConfig, Labrinth } from '@icarus/api-client'
+import type { ContentItem, ContentOwner } from '@icarus/ui'
 import { convertFileSrc, invoke } from '@tauri-apps/api/core'
 
 import type { InstallJobSnapshot } from './install'

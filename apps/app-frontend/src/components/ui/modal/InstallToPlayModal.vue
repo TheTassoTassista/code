@@ -136,9 +136,9 @@
 </template>
 
 <script setup lang="ts">
-import type { Labrinth } from '@modrinth/api-client'
-import { BanIcon, DownloadIcon, EyeIcon, ShieldCheckIcon, XIcon } from '@modrinth/assets'
-import { Button } from '@modrinth/ui'
+import type { Labrinth } from '@icarus/api-client'
+import { BanIcon, DownloadIcon, EyeIcon, ShieldCheckIcon, XIcon } from '@icarus/assets'
+import { Button } from '@icarus/ui'
 import {
 	Admonition,
 	Avatar,
@@ -153,7 +153,7 @@ import {
 	type TableColumn,
 	UnknownFileSandboxNotice,
 	useVIntl,
-} from '@modrinth/ui'
+} from '@icarus/ui'
 import { computed, ref } from 'vue'
 
 import { useOfferSandbox } from '@/features/sandbox/use-offer-sandbox'

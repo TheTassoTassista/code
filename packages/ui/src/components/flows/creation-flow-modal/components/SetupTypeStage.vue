@@ -89,8 +89,8 @@ import {
 	DownloadIcon,
 	RightArrowIcon,
 	UploadIcon,
-} from '@modrinth/assets'
-import { commonMessages, defineMessages, useVIntl } from '@modrinth/ui'
+} from '@icarus/assets'
+import { commonMessages, defineMessages, useVIntl } from '@icarus/ui'
 import { h, markRaw, onMounted, ref, watch } from 'vue'
 
 import { useDebugLogger } from '#ui/composables/debug-logger'

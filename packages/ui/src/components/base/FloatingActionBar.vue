@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { XIcon } from '@modrinth/assets'
+import { XIcon } from '@icarus/assets'
 import { computed, nextTick, onUnmounted, ref, watch } from 'vue'
 
 import { defineMessages, useVIntl } from '../../composables/i18n'

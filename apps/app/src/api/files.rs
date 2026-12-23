@@ -1,10 +1,10 @@
 use crate::api::Result;
 use anyhow::{Context, anyhow};
+use icarus::ErrorKind;
 use serde::Serialize;
 use std::io::{Cursor, Read};
 use tauri::Runtime;
 use tauri_plugin_dialog::DialogExt;
-use theseus::ErrorKind;
 
 pub fn init<R: Runtime>() -> tauri::plugin::TauriPlugin<R> {
     tauri::plugin::Builder::new("files")
@@ -69,14 +69,14 @@ pub async fn file_extract_zip(
     override_conflicts: bool,
     dry_run: bool,
 ) -> Result<Option<ExtractDryRunResult>> {
-    theseus::instance::validate_instance_file_write(instance_id, file_path)
+    icarus::instance::validate_instance_file_write(instance_id, file_path)
         .await?;
     let parent = file_path
         .trim_start_matches('/')
         .rsplit_once('/')
         .map_or("", |(parent, _)| parent);
     let file_bytes =
-        theseus::instance::read_instance_file(instance_id, file_path).await?;
+        icarus::instance::read_instance_file(instance_id, file_path).await?;
     let (mut zip_reader, names) = tokio::task::spawn_blocking(move || {
         let mut archive = zip::ZipArchive::new(Cursor::new(file_bytes))
             .context("failed to read zip file")?;
@@ -113,7 +113,7 @@ pub async fn file_extract_zip(
         } else {
             format!("{parent}/{name}")
         };
-        let resolved = theseus::instance::validate_instance_file_write(
+        let resolved = icarus::instance::validate_instance_file_write(
             instance_id,
             &target,
         )
@@ -153,7 +153,7 @@ pub async fn file_extract_zip(
         .await
         .with_context(|| format!("failed to read archive entry {path}"))??;
         zip_reader = archive;
-        theseus::instance::write_instance_file(
+        icarus::instance::write_instance_file(
             instance_id,
             &path,
             &bytes,
@@ -168,13 +168,13 @@ pub async fn file_extract_zip(
 pub async fn file_list(
     instance_id: &str,
     path: &str,
-) -> Result<Vec<theseus::instance::InstanceFileItem>> {
-    Ok(theseus::instance::list_instance_files(instance_id, path).await?)
+) -> Result<Vec<icarus::instance::InstanceFileItem>> {
+    Ok(icarus::instance::list_instance_files(instance_id, path).await?)
 }
 
 #[tauri::command]
 pub async fn file_read(instance_id: &str, path: &str) -> Result<Vec<u8>> {
-    Ok(theseus::instance::read_instance_file(instance_id, path).await?)
+    Ok(icarus::instance::read_instance_file(instance_id, path).await?)
 }
 
 #[tauri::command]
@@ -184,7 +184,7 @@ pub async fn file_write(
     bytes: Vec<u8>,
     create_only: bool,
 ) -> Result<()> {
-    Ok(theseus::instance::write_instance_file(
+    Ok(icarus::instance::write_instance_file(
         instance_id,
         path,
         &bytes,
@@ -198,7 +198,7 @@ pub async fn file_create_directory(
     instance_id: &str,
     path: &str,
 ) -> Result<()> {
-    Ok(theseus::instance::create_instance_directory(instance_id, path).await?)
+    Ok(icarus::instance::create_instance_directory(instance_id, path).await?)
 }
 
 #[tauri::command]
@@ -207,12 +207,14 @@ pub async fn file_rename(
     source: &str,
     destination: &str,
 ) -> Result<()> {
-    Ok(theseus::instance::rename_instance_file(
-        instance_id,
-        source,
-        destination,
+    Ok(
+        icarus::instance::rename_instance_file(
+            instance_id,
+            source,
+            destination,
+        )
+        .await?,
     )
-    .await?)
 }
 
 #[tauri::command]
@@ -222,7 +224,7 @@ pub async fn file_delete(
     recursive: bool,
 ) -> Result<()> {
     Ok(
-        theseus::instance::delete_instance_file(instance_id, path, recursive)
+        icarus::instance::delete_instance_file(instance_id, path, recursive)
             .await?,
     )
 }
@@ -251,7 +253,7 @@ pub async fn file_save_as<R: Runtime>(
     if let Some(dest) = rx.await.unwrap_or(None) {
         let dest_path =
             std::path::PathBuf::try_from(dest).context("invalid save path")?;
-        theseus::instance::save_instance_file_as(
+        icarus::instance::save_instance_file_as(
             instance_id,
             file_path,
             &dest_path,

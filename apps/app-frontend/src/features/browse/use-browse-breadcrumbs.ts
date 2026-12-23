@@ -1,5 +1,5 @@
-import { CompassIcon } from '@modrinth/assets'
-import { commonMessages, defineMessages, formatProjectTypeSentence, useVIntl } from '@modrinth/ui'
+import { CompassIcon } from '@icarus/assets'
+import { commonMessages, defineMessages, formatProjectTypeSentence, useVIntl } from '@icarus/ui'
 import type { Ref } from 'vue'
 import { computed, shallowRef, watch } from 'vue'
 import { useRouter } from 'vue-router'

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { DropdownIcon, InfoIcon, RefreshCwIcon, TriangleAlertIcon } from '@modrinth/assets'
+import { DropdownIcon, InfoIcon, RefreshCwIcon, TriangleAlertIcon } from '@icarus/assets'
 import { computed, ref } from 'vue'
 
 import Accordion from '#ui/components/base/Accordion.vue'

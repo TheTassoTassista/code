@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { CheckIcon, InfoIcon, RefreshCwIcon, SaveIcon, SpinnerIcon, XIcon } from '@modrinth/assets'
+import { CheckIcon, InfoIcon, RefreshCwIcon, SaveIcon, SpinnerIcon, XIcon } from '@icarus/assets'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 
 import Avatar from '#ui/components/base/Avatar.vue'

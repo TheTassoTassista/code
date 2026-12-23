@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { LibraryIcon, PlusIcon, StarIcon } from '@modrinth/assets'
+import { LibraryIcon, PlusIcon, StarIcon } from '@icarus/assets'
 import {
 	Button,
 	commonMessages,
@@ -7,7 +7,7 @@ import {
 	defineMessages,
 	EmptyState,
 	useVIntl,
-} from '@modrinth/ui'
+} from '@icarus/ui'
 import { computed, nextTick, onUnmounted, ref, watch } from 'vue'
 import Draggable from 'vuedraggable'
 

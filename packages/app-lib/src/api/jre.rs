@@ -234,7 +234,7 @@ fn macos_java_executable(install_dir: &Path) -> crate::Result<PathBuf> {
     ))
 }
 
-const INCOMPLETE_INSTALL_MARKER: &str = ".modrinth-incomplete";
+const INCOMPLETE_INSTALL_MARKER: &str = ".icarus-incomplete";
 
 /// Extracts a Java archive into place unless a complete, working copy of the
 /// same package is already installed.

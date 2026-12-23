@@ -1,9 +1,9 @@
-import type { IconConfig } from '@modrinth/api-client'
+import type { IconConfig } from '@icarus/api-client'
 import type {
 	AbstractWebNotificationManager,
 	CreationFlowContextValue,
 	CreationFlowModal,
-} from '@modrinth/ui'
+} from '@icarus/ui'
 import { ref, useTemplateRef } from 'vue'
 import type { ComponentExposed } from 'vue-component-type-helpers'
 import { useRouter } from 'vue-router'

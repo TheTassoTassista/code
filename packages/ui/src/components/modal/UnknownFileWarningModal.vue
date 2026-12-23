@@ -91,7 +91,7 @@
 </template>
 
 <script setup lang="ts">
-import { BanIcon, ShieldCheckIcon } from '@modrinth/assets'
+import { BanIcon, ShieldCheckIcon } from '@icarus/assets'
 import { computed, ref, useTemplateRef } from 'vue'
 
 import { Button } from '#ui/components/base/buttons'

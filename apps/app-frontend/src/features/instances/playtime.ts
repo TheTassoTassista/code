@@ -1,4 +1,4 @@
-import { defineMessages, durationMessages, type useVIntl } from '@modrinth/ui'
+import { defineMessages, durationMessages, type useVIntl } from '@icarus/ui'
 
 export const playtimeMessages = defineMessages({
 	neverPlayed: {

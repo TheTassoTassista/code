@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { TriangleAlertIcon } from '@modrinth/assets'
-import { Button, defineMessages, useVIntl } from '@modrinth/ui'
+import { TriangleAlertIcon } from '@icarus/assets'
+import { Button, defineMessages, useVIntl } from '@icarus/ui'
 import { computed, onBeforeUnmount, ref, useId, watch } from 'vue'
 
 import {

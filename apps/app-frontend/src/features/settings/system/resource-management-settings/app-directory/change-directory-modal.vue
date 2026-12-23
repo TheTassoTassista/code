@@ -5,7 +5,7 @@ import {
 	FolderSearchIcon,
 	RefreshCwIcon,
 	XIcon,
-} from '@modrinth/assets'
+} from '@icarus/assets'
 import {
 	Admonition,
 	Button,
@@ -15,7 +15,7 @@ import {
 	NewModal,
 	SplitButton,
 	useVIntl,
-} from '@modrinth/ui'
+} from '@icarus/ui'
 import { useQuery } from '@tanstack/vue-query'
 import { computed, ref } from 'vue'
 
