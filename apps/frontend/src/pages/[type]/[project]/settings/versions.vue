@@ -327,9 +327,8 @@ import {
 	TeleportOverflowMenu,
 	useVIntl,
 } from '@modrinth/ui'
-import { useTemplateRef, watch } from 'vue'
+import { defineAsyncComponent, useTemplateRef, watch } from 'vue'
 
-import CreateProjectVersionModal from '~/components/ui/create-project-version/CreateProjectVersionModal.vue'
 import EditVersionMenu from '~/components/ui/create-project-version/EditVersionMenu.vue'
 import ProjectIssueCard from '~/components/ui/project-issue-card/index.vue'
 import ValidationMessage from '~/components/ValidationMessage.vue'
@@ -337,6 +336,10 @@ import { getSignInRouteObj } from '~/composables/auth.ts'
 import { promptAuth } from '~/composables/auth-modal.ts'
 import { useProjectNagMessages } from '~/composables/project-nag-validation'
 import { reportVersion } from '~/utils/report-helpers.ts'
+
+const CreateProjectVersionModal = defineAsyncComponent(
+	() => import('~/components/ui/create-project-version/CreateProjectVersionModal.vue'),
+)
 
 const route = useRoute()
 

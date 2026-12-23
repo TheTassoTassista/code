@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { GitGraphIcon, RssIcon } from '@modrinth/assets'
-import { articles as rawArticles } from '@modrinth/blog'
+import { articles as rawArticles } from '@modrinth/blog/compiled'
 import {
 	ArticleBody,
 	Avatar,

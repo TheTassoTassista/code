@@ -1,5 +1,3 @@
-import JSZip from 'jszip'
-
 export type DownloadableFile = {
 	href: string
 	filename: string
@@ -35,6 +33,7 @@ export async function downloadFiles(files: DownloadableFile[]) {
 }
 
 export async function downloadFilesAsZip(files: DownloadableFile[], zipFilename: string) {
+	const { default: JSZip } = await import('jszip')
 	const zip = new JSZip()
 	const usedFilenames = new Set<string>()
 	const downloadedFiles = await Promise.all(files.map((file) => downloadFileBlob(file)))

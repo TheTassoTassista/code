@@ -573,9 +573,8 @@ import {
 } from '@modrinth/ui'
 import { isStaff } from '@modrinth/utils'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/vue-query'
-import { onServerPrefetch } from 'vue'
+import { defineAsyncComponent, onServerPrefetch } from 'vue'
 
-import CreateProjectVersionModal from '~/components/ui/create-project-version/CreateProjectVersionModal.vue'
 import ProjectDownloadModal from '~/components/ui/ProjectDownloadModal/index.vue'
 import { getSignInRouteObj } from '~/composables/auth.ts'
 import { promptAuth } from '~/composables/auth-modal.ts'
@@ -583,12 +582,15 @@ import { projectQueryOptions, STALE_TIME } from '~/composables/queries/project'
 import { versionQueryOptions } from '~/composables/queries/version'
 import { useVersionDownload } from '~/composables/version-download'
 import { downloadFiles } from '~/helpers/download-files'
-import { createDataPackVersion } from '~/helpers/package.js'
 import { reportVersion } from '~/utils/report-helpers.ts'
 
 const emit = defineEmits<{
 	onDownload: []
 }>()
+
+const CreateProjectVersionModal = defineAsyncComponent(
+	() => import('~/components/ui/create-project-version/CreateProjectVersionModal.vue'),
+)
 
 const data = useNuxtApp()
 const route = useNativeRoute()
@@ -913,6 +915,7 @@ const createDataPackVersionMutation = useMutation({
 			throw new Error('Version data is not available')
 		}
 
+		const { createDataPackVersion } = await import('~/helpers/package.js')
 		const blob = await createDataPackVersion(
 			project.value,
 			version.value,

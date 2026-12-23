@@ -84,8 +84,12 @@ export const initUserProjects = async () => {
 
 	if (auth.user && auth.user.id) {
 		try {
-			user.projects = await useBaseFetch(`user/${auth.user.id}/projects`)
-			user.projectsV3 = await useBaseFetch(`user/${auth.user.id}/projects`, { apiVersion: 3 })
+			const [projects, projectsV3] = await Promise.all([
+				useBaseFetch(`user/${auth.user.id}/projects`),
+				useBaseFetch(`user/${auth.user.id}/projects`, { apiVersion: 3 }),
+			])
+			user.projects = projects
+			user.projectsV3 = projectsV3
 		} catch (err) {
 			console.error(err)
 		}
@@ -124,27 +128,23 @@ export const userCollectProject = async (collection, projectId) => {
 
 export const userFollowProject = async (project) => {
 	const user = (await useUser()).value
+	const follow = !user.follows.some((x) => x.id === project.id)
 
-	if (user.follows.find((x) => x.id === project.id)) {
+	const apply = (following) => {
 		user.follows = user.follows.filter((x) => x.id !== project.id)
-		project.followers--
+		if (following) user.follows.push(toFollowRef(project))
+		project.followers += following ? 1 : -1
+	}
 
-		setTimeout(() => {
-			useBaseFetch(`project/${project.id}/follow`, {
-				method: 'DELETE',
-			})
-		})
-	} else {
-		user.follows = user.follows.concat(toFollowRef(project))
-		project.followers++
-
-		setTimeout(() => {
-			useBaseFetch(`project/${project.id}/follow`, {
-				method: 'POST',
-			})
-		})
+	apply(follow)
+	try {
+		await useBaseFetch(`project/${project.id}/follow`, { method: follow ? 'POST' : 'DELETE' })
+	} catch (err) {
+		apply(!follow)
+		throw err
 	}
 }
+
 export const resendVerifyEmail = async () => {
 	await useBaseFetch('auth/email/resend_verify', {
 		method: 'POST',

@@ -6,15 +6,16 @@ import docs from '~/templates/docs'
 
 export default defineEventHandler(async (event) => {
 	const template = event.context.params?.template as string
-	try {
-		const component = (await docs[template]()).default as Component | undefined
 
-		if (!component) {
-			throw createError({
-				statusCode: 404,
-				message: 'Document template not found',
-			})
-		}
+	if (!Object.hasOwn(docs, template)) {
+		throw createError({
+			statusCode: 404,
+			message: 'Document template not found',
+		})
+	}
+
+	try {
+		const component = (await docs[template]()).default as Component
 
 		const html = await render(component, {})
 

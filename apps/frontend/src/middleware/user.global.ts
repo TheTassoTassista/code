@@ -19,12 +19,22 @@ export default defineNuxtRouteMiddleware(async (to) => {
 		const user = await queryClient.fetchQuery({
 			queryKey: ['user', userId],
 			queryFn: () => client.labrinth.users_v3.get(userId),
+			staleTime: 30_000,
 		})
 
 		if (!user) return
 
 		if (user.username !== userId) {
-			return navigateTo(`/user/${user.username}`, { redirectCode: 301 })
+			const remainder = to.path.split('/').slice(3).filter(Boolean).join('/')
+
+			return navigateTo(
+				{
+					path: `/user/${user.username}${remainder ? `/${remainder}` : ''}`,
+					query: to.query,
+					hash: to.hash,
+				},
+				{ redirectCode: 301 },
+			)
 		}
 	} catch {
 		// Let the page handle 404s and other errors

@@ -835,8 +835,12 @@ const {
 )
 
 async function unfollowProject(project) {
-	await userFollowProject(project)
-	await refetchFollowedProjects()
+	try {
+		await userFollowProject(project)
+		await refetchFollowedProjects()
+	} catch (err) {
+		handleError(err)
+	}
 }
 
 async function removeProject(project) {
