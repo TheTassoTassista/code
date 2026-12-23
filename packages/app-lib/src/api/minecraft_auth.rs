@@ -36,7 +36,24 @@ pub async fn finish_login(
 
     let credentials =
         crate::state::login_finish(code, flow, &state.pool).await?;
+    mark_logged_in().await;
 
+    Ok(credentials)
+}
+
+/// Creates an account that plays under `name` without signing in, or selects it if it exists.
+#[tracing::instrument]
+pub async fn create_offline_account(name: &str) -> crate::Result<Credentials> {
+    let state = State::get().await?;
+
+    let credentials = Credentials::offline(name)?;
+    credentials.upsert(&state.pool).await?;
+    mark_logged_in().await;
+
+    Ok(credentials)
+}
+
+async fn mark_logged_in() {
     if let Err(error) =
         crate::onboarding_checklist::mark_logged_into_minecraft().await
     {
@@ -44,8 +61,6 @@ pub async fn finish_login(
             "Failed to mark Minecraft login in onboarding checklist: {error}"
         );
     }
-
-    Ok(credentials)
 }
 
 #[tracing::instrument]

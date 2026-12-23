@@ -234,6 +234,7 @@ pub fn get_minecraft_arguments(
     arguments: Option<&[Argument]>,
     legacy_arguments: Option<&str>,
     access_token: &str,
+    user_type: &str,
     username: &str,
     uuid: Uuid,
     version: &str,
@@ -256,6 +257,7 @@ pub fn get_minecraft_arguments(
                 parse_minecraft_argument(
                     arg,
                     access_token,
+                    user_type,
                     username,
                     uuid,
                     version,
@@ -275,6 +277,7 @@ pub fn get_minecraft_arguments(
             parsed_arguments.push(parse_minecraft_argument(
                 &x.replace(' ', TEMPORARY_REPLACE_CHAR),
                 access_token,
+                user_type,
                 username,
                 uuid,
                 version,
@@ -307,6 +310,7 @@ pub fn get_minecraft_arguments(
 fn parse_minecraft_argument(
     argument: &str,
     access_token: &str,
+    user_type: &str,
     username: &str,
     uuid: Uuid,
     version: &str,
@@ -328,7 +332,7 @@ fn parse_minecraft_argument(
         .replace("${uuid}", &uuid.simple().to_string())
         .replace("${clientid}", "c4502edb-87c6-40cb-b595-64a280cf8906")
         .replace("${user_properties}", "{}")
-        .replace("${user_type}", "msa")
+        .replace("${user_type}", user_type)
         .replace("${version_name}", version)
         .replace("${assets_index_name}", asset_index_name)
         .replace("${game_directory}", &game_directory.to_string_lossy())
@@ -549,6 +553,44 @@ mod tests {
         }));
         assert!(!parsed.iter().any(|arg| arg == "-cp"));
         assert!(!parsed.iter().any(|arg| arg.contains("${classpath}")));
+
+        Ok(())
+    }
+
+    #[test]
+    fn account_details_reach_the_game() -> crate::Result<()> {
+        let uuid = Uuid::from_u128(1);
+        let folder = Path::new("game");
+
+        for (token, user_type) in [("secret", "msa"), ("0", "legacy")] {
+            let parsed = get_minecraft_arguments(
+                None,
+                Some(
+                    "${auth_player_name} ${auth_uuid} ${auth_access_token} ${user_type}",
+                ),
+                token,
+                user_type,
+                "Banana_1",
+                uuid,
+                "1.21.1",
+                "17",
+                folder,
+                folder,
+                &VersionType::Release,
+                WindowSize(854, 480),
+                "amd64",
+                &QuickPlayType::None,
+                QuickPlayVersion {
+                    server: QuickPlayServerVersion::Builtin,
+                    singleplayer: QuickPlaySingleplayerVersion::Builtin,
+                },
+            )?;
+
+            assert_eq!(
+                parsed,
+                ["Banana_1", &uuid.simple().to_string(), token, user_type]
+            );
+        }
 
         Ok(())
     }

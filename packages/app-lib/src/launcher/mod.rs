@@ -1334,17 +1334,20 @@ pub async fn launch_minecraft(
     tracing::info!(instance_id = %instance.id, sandboxed, "Resolved sandbox for launch");
 
     let profile = credentials.maybe_online_profile().await;
-    let sandbox_session = sandbox::prepare_session(
-        profile.id,
-        credentials.access_token.clone(),
-        sandboxed,
-    );
+    let (access_token, user_type) = if credentials.is_offline() {
+        ("0".to_string(), "legacy")
+    } else {
+        (credentials.access_token.clone(), "msa")
+    };
+    let sandbox_session =
+        sandbox::prepare_session(profile.id, access_token, sandboxed);
 
     let game_args = args::get_minecraft_arguments(
         args.get(&d::minecraft::ArgumentType::Game)
             .map(|x| x.as_slice()),
         version_info.minecraft_arguments.as_deref(),
         &sandbox_session.access_token,
+        user_type,
         &profile.name,
         profile.id,
         &version.id,

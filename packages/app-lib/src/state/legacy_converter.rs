@@ -7,9 +7,9 @@ use crate::state::instances::{
     InstanceTabVisibility, playtime_to_storage,
 };
 use crate::state::{
-    CacheValue, CachedEntry, CachedFile, CachedFileHash, CachedFileUpdate,
-    Credentials, DefaultPage, DependencyType, DeviceToken, DeviceTokenKey,
-    DeviceTokenPair, FileType, Hooks, InstanceInstallStage,
+    AccountType, CacheValue, CachedEntry, CachedFile, CachedFileHash,
+    CachedFileUpdate, Credentials, DefaultPage, DependencyType, DeviceToken,
+    DeviceTokenKey, DeviceTokenPair, FileType, Hooks, InstanceInstallStage,
     LauncherFeatureVersion, MemorySettings, ReleaseChannel, SandboxOverrides,
     TeamMember, Theme, VersionFile, WindowSize,
 };
@@ -113,6 +113,7 @@ where
                     expires: legacy_credentials.expires,
                     active: minecraft_auth.default_user == Some(uuid)
                         || minecraft_users_len == 1,
+                    account_type: AccountType::Microsoft,
                 }
                 .upsert(exec)
                 .await?;

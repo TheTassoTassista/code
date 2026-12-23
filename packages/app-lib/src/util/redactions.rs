@@ -30,8 +30,12 @@ impl CensoredString {
             // Use the offline profile to guarantee that this function does not cause
             // Mojang API request, and is never delayed by a network request. The offline
             // profile is optimistically updated on upsert from time to time anyway
+            replace_nonempty(
+                &mut s,
+                &credentials.access_token,
+                "{MINECRAFT_ACCESS_TOKEN}",
+            );
             s = s
-                .replace(&credentials.access_token, "{MINECRAFT_ACCESS_TOKEN}")
                 .replace(
                     &credentials.offline_profile.name,
                     "{MINECRAFT_USERNAME}",

@@ -7812,6 +7812,7 @@ dependencies = [
  "infer",
  "itertools 0.15.0",
  "json5",
+ "md-5",
  "minecraft-meta-manifest",
  "modrinth-content-management",
  "modrinth-sandbox",
