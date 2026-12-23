@@ -77,7 +77,6 @@ struct InstalledProject {
     relative_path: String,
     project_id: Option<String>,
     version_id: Option<String>,
-    source_kind: ContentSourceKind,
     enabled: bool,
 }
 
@@ -683,8 +682,6 @@ fn installed_project_from_row(
         relative_path: file.relative_path.clone(),
         project_id,
         version_id,
-        source_kind: entry
-            .map_or(ContentSourceKind::Local, |entry| entry.source_kind),
         enabled: entry.is_none_or(|entry| entry.enabled) && file.enabled,
     })
 }

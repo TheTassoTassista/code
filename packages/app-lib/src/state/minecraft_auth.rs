@@ -156,20 +156,6 @@ impl MinecraftAuthenticationError {
         }
     }
 
-    pub(crate) fn related_authentication_flow_step(
-        &self,
-    ) -> Option<MinecraftAuthStep> {
-        match self {
-            Self::SerializeBody { step, .. }
-            | Self::DeserializeResponse { step, .. }
-            | Self::Request { step, .. } => Some(*step),
-            Self::ReadingPublicKey
-            | Self::PEMSerialize(_)
-            | Self::NoSessionId
-            | Self::NoUserHash => None,
-        }
-    }
-
     pub(crate) fn error_code(&self) -> MinecraftAuthErrorCode {
         match self {
             Self::DeserializeResponse {

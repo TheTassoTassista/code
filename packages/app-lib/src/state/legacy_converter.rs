@@ -659,8 +659,6 @@ struct LegacySettings {
     pub max_concurrent_writes: usize,
     pub collapsed_navigation: bool,
     #[serde(default)]
-    pub disable_discord_rpc: bool,
-    #[serde(default)]
     pub hide_on_process: bool,
     #[serde(default)]
     pub native_decorations: bool,
@@ -668,8 +666,6 @@ struct LegacySettings {
     pub default_page: LegacyDefaultPage,
     #[serde(default)]
     pub developer_mode: bool,
-    #[serde(default)]
-    pub opt_out_analytics: bool,
     #[serde(default)]
     pub advanced_rendering: bool,
     #[serde(default = "default_settings_dir")]

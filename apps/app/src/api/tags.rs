@@ -1,5 +1,5 @@
 use crate::api::Result;
-use theseus::tags::{Category, DonationPlatform, GameVersion, Loader};
+use theseus::tags::{Category, GameVersion, Loader};
 
 pub fn init<R: tauri::Runtime>() -> tauri::plugin::TauriPlugin<R> {
     tauri::plugin::Builder::new("tags")

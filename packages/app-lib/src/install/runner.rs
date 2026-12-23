@@ -4,8 +4,7 @@ use super::model::{
     InstallJobDisplay, InstallJobEventKind, InstallJobSnapshot,
     InstallJobState, InstallJobStatus, InstallJobSupportDetails,
     InstallPhaseDetails, InstallPhaseId, InstallPostInstallEdit,
-    InstallProgress, InstallProgressSecondary, InstallRequest,
-    InstallRollbackState, InstallTarget,
+    InstallRequest, InstallRollbackState, InstallTarget,
 };
 use super::{diagnostics, recovery, store};
 use crate::ErrorKind;
@@ -1520,20 +1519,6 @@ async fn apply_post_install_edit(
     Ok(())
 }
 
-async fn disabled_project_ids(
-    instance_id: &str,
-    state: &State,
-) -> crate::Result<HashSet<String>> {
-    Ok(crate::state::instances::commands::list_project_files(
-        instance_id,
-        state,
-    )
-    .await?
-    .into_iter()
-    .filter_map(|file| (!file.enabled).then_some(file.project_id?))
-    .collect())
-}
-
 async fn remove_existing_pack_content(
     job_id: Uuid,
     job_state: &InstallJobState,
@@ -2110,77 +2095,6 @@ pub(super) async fn update_progress(
     let record = store::update_state(job_id, job_state, pool).await?;
     emit_install_job(&record.snapshot()).await?;
     Ok(())
-}
-
-pub(super) async fn update_content_progress(
-    job_id: Uuid,
-    job_state: &mut InstallJobState,
-    pool: &SqlitePool,
-    current: u64,
-    total: u64,
-) -> crate::Result<()> {
-    update_content_progress_with_bytes(
-        job_id, job_state, pool, current, total, None,
-    )
-    .await
-}
-
-pub(super) async fn update_content_progress_with_bytes(
-    job_id: Uuid,
-    job_state: &mut InstallJobState,
-    pool: &SqlitePool,
-    current: u64,
-    total: u64,
-    bytes: Option<InstallProgressSecondary>,
-) -> crate::Result<()> {
-    super::control::checkpoint(job_id).await?;
-    let phase_started =
-        job_state.progress.phase != InstallPhaseId::DownloadingContent;
-    job_state.progress.phase = InstallPhaseId::DownloadingContent;
-    job_state.progress.progress = Some(InstallProgress {
-        current,
-        total,
-        secondary: bytes,
-    });
-    job_state.progress.details = InstallPhaseDetails::Empty;
-    if !phase_started
-        && let Some(snapshot) = store::update_live_progress(job_id, job_state)
-    {
-        return emit_install_job(&snapshot).await;
-    }
-    let record = store::update_state(job_id, job_state, pool).await?;
-    emit_install_job(&record.snapshot()).await?;
-    Ok(())
-}
-
-/// Reports content progress without touching the database or waiting on
-/// install controls.
-///
-/// Use this while concurrent content installs are in flight on the same task.
-/// Those installs can be paused between `BEGIN IMMEDIATE` and `COMMIT`, so any
-/// awaited database write here would wait on a write lock that only this task
-/// can release, deadlocking until SQLite's busy timeout fails the job with
-/// "database is locked". Waiting on a paused checkpoint here would likewise
-/// keep that lock held for the whole pause. Persist the phase with
-/// [`update_content_progress_with_bytes`] before starting the installs.
-pub(super) async fn update_live_content_progress(
-    job_id: Uuid,
-    job_state: &mut InstallJobState,
-    current: u64,
-    total: u64,
-    bytes: Option<InstallProgressSecondary>,
-) -> crate::Result<()> {
-    job_state.progress.phase = InstallPhaseId::DownloadingContent;
-    job_state.progress.progress = Some(InstallProgress {
-        current,
-        total,
-        secondary: bytes,
-    });
-    job_state.progress.details = InstallPhaseDetails::Empty;
-    match store::update_live_progress(job_id, job_state) {
-        Some(snapshot) => emit_install_job(&snapshot).await,
-        None => Ok(()),
-    }
 }
 
 fn set_instance_id(job_state: &mut InstallJobState, instance_id: String) {

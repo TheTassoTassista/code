@@ -1,16 +1,10 @@
 use crate::api::Result;
 use anyhow::{Context, anyhow};
-use serde::{Deserialize, Serialize};
-use std::collections::HashMap;
+use serde::Serialize;
 use std::io::{Cursor, Read};
-use std::path::PathBuf;
-use std::sync::Arc;
-use std::time::{Duration, Instant};
-use tauri::{Manager, Runtime};
+use tauri::Runtime;
 use tauri_plugin_dialog::DialogExt;
 use theseus::ErrorKind;
-use tokio::io::AsyncWriteExt;
-use tokio_util::sync::CancellationToken;
 
 pub fn init<R: Runtime>() -> tauri::plugin::TauriPlugin<R> {
     tauri::plugin::Builder::new("files")

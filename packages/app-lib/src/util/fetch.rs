@@ -196,16 +196,6 @@ static GLOBAL_FETCH_FENCE: LazyLock<FetchFence> =
 const API_RETRY_AFTER_FALLBACK: Duration = Duration::from_secs(60);
 const LOCAL_API_RATE_LIMIT_WAIT: Duration = Duration::from_secs(30);
 
-tokio::task_local! {
-    static WAIT_FOR_LOCAL_API_RATE_LIMIT: ();
-}
-
-pub(crate) async fn wait_for_local_api_rate_limit<F: Future>(
-    future: F,
-) -> F::Output {
-    WAIT_FOR_LOCAL_API_RATE_LIMIT.scope((), future).await
-}
-
 // This means the unit recovery time will be:
 // replenish one unit time in seconds = (60 / (units recovered per minute))
 // smooth recovery time = replenish one unit time in seconds * API_RATE_LIMIT_RECOVERY_SIZE.
@@ -359,21 +349,6 @@ pub static REQWEST_CLIENT: LazyLock<reqwest::Client> = LazyLock::new(|| {
         .build()
         .expect("client configuration should be valid")
 });
-
-pub static INSECURE_NO_TIMEOUT_REQWEST_CLIENT: LazyLock<reqwest::Client> =
-    LazyLock::new(|| {
-        reqwest_client_builder()
-            .build()
-            .expect("client configuration should be valid")
-    });
-
-pub static NO_TIMEOUT_REQWEST_CLIENT: LazyLock<reqwest::Client> =
-    LazyLock::new(|| {
-        reqwest_client_builder()
-            .https_only(true)
-            .build()
-            .expect("client configuration should be valid")
-    });
 
 const FETCH_ATTEMPTS: usize = 2;
 
@@ -914,17 +889,6 @@ async fn fetch_advanced_with_client_and_progress(
     }
 }
 
-/// Whether `url` points at the Modrinth CDN, compared by scheme and exact
-/// domain so that look-alike hosts such as `cdn.modrinth.com.example.com`
-/// never receive the user's credentials.
-fn is_modrinth_cdn_url(url: &str) -> bool {
-    let url = url::Url::parse(url);
-
-    url.is_ok_and(|url| {
-        url.domain() == Some("cdn.modrinth.com") && url.scheme() == "https"
-    })
-}
-
 async fn fetch_advanced_with_target(
     method: Method,
     url: &str,
@@ -948,8 +912,7 @@ async fn fetch_advanced_with_target(
     let wait_for_local_rate_limit = is_api_url
         && (crate::install::control::CURRENT_INSTALL
             .try_with(|_| ())
-            .is_ok()
-            || WAIT_FOR_LOCAL_API_RATE_LIMIT.try_with(|_| ()).is_ok());
+            .is_ok());
     let mut rate_limit_deadline = None;
 
     let download_meta_header = download_meta
@@ -1189,28 +1152,6 @@ where
     Ok(json)
 }
 
-#[tracing::instrument(skip(bytes, semaphore))]
-pub async fn write(
-    path: &Path,
-    bytes: &[u8],
-    semaphore: &IoSemaphore,
-) -> crate::Result<()> {
-    let _permit = semaphore.0.acquire().await?;
-
-    if let Some(parent) = path.parent() {
-        io::create_dir_all(parent).await?;
-    }
-
-    let mut file = File::create(path)
-        .await
-        .map_err(|e| IOError::with_path(e, path))?;
-    file.write_all(bytes)
-        .await
-        .map_err(|e| IOError::with_path(e, path))?;
-    tracing::trace!("Done writing file {}", path.display());
-    Ok(())
-}
-
 pub async fn write_atomic(
     path: &Path,
     bytes: &[u8],
@@ -1318,25 +1259,6 @@ pub async fn sha1_file_async_with_progress(
 mod tests {
     use super::*;
     use chrono::{TimeDelta, Utc};
-
-    #[test]
-    fn test_modrinth_cdn_url_matches_exact_domain() {
-        assert!(is_modrinth_cdn_url(
-            "https://cdn.modrinth.com/data/AANobbMI/versions/1/sodium.jar"
-        ));
-        assert!(is_modrinth_cdn_url("https://cdn.modrinth.com:443/data/x"));
-        assert!(is_modrinth_cdn_url("https://CDN.modrinth.com/data/x"));
-
-        assert!(!is_modrinth_cdn_url(
-            "https://cdn.modrinth.com.example.com/data/x"
-        ));
-        assert!(!is_modrinth_cdn_url(
-            "https://cdn.modrinth.com@example.com/"
-        ));
-        assert!(!is_modrinth_cdn_url("https://cdn.modrinth.comexample.com/"));
-        assert!(!is_modrinth_cdn_url("http://cdn.modrinth.com/data/x"));
-        assert!(!is_modrinth_cdn_url("not a url"));
-    }
 
     #[test]
     fn test_fence_block_after_4_fails() {
