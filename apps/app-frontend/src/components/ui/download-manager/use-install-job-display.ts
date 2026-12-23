@@ -1,4 +1,4 @@
-import { commonMessages, defineMessages, useFormatNumber, useVIntl } from '@modrinth/ui'
+import { commonMessages, defineMessages, useFormatNumber, useVIntl } from '@icarus/ui'
 import { computed } from 'vue'
 
 import type { InstallJobSnapshot, InstallProgress } from '@/helpers/install'

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { ChevronLeftIcon, ChevronRightIcon, RightArrowIcon } from '@modrinth/assets'
-import { defineMessages, IconButton, TextLogo, useVIntl } from '@modrinth/ui'
+import { ChevronLeftIcon, ChevronRightIcon, RightArrowIcon } from '@icarus/assets'
+import { defineMessages, IconButton, TextLogo, useVIntl } from '@icarus/ui'
 import { useRouter } from 'vue-router'
 
 import AppActionBar from './action-bar.vue'

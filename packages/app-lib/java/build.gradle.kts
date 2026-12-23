@@ -40,14 +40,14 @@ tasks.jar {
 }
 
 tasks.shadowJar {
-    archiveFileName = "theseus.jar"
+    archiveFileName = "icarus.jar"
     manifest {
-        attributes["Premain-Class"] = "com.modrinth.theseus.agent.TheseusAgent"
+        attributes["Premain-Class"] = "com.icarus.launcher.agent.LauncherAgent"
     }
 
     addMultiReleaseAttribute = false
     enableAutoRelocation = true
-    relocationPrefix = "com.modrinth.theseus.shadow"
+    relocationPrefix = "com.icarus.launcher.shadow"
 }
 
 tasks.named<Test>("test") {

@@ -4,12 +4,12 @@
 		<modules>
 			<module fileurl="file://$PROJECT_DIR$/.idea/code.iml"
 					filepath="$PROJECT_DIR$/.idea/code.iml"/>
-			<module fileurl="file://$PROJECT_DIR$/.idea/modules/theseus.iml"
-					filepath="$PROJECT_DIR$/.idea/modules/theseus.iml"/>
-			<module fileurl="file://$PROJECT_DIR$/.idea/modules/theseus.main.iml"
-					filepath="$PROJECT_DIR$/.idea/modules/theseus.main.iml"/>
-			<module fileurl="file://$PROJECT_DIR$/.idea/modules/theseus.test.iml"
-					filepath="$PROJECT_DIR$/.idea/modules/theseus.test.iml"/>
+			<module fileurl="file://$PROJECT_DIR$/.idea/modules/icarus.iml"
+					filepath="$PROJECT_DIR$/.idea/modules/icarus.iml"/>
+			<module fileurl="file://$PROJECT_DIR$/.idea/modules/icarus.main.iml"
+					filepath="$PROJECT_DIR$/.idea/modules/icarus.main.iml"/>
+			<module fileurl="file://$PROJECT_DIR$/.idea/modules/icarus.test.iml"
+					filepath="$PROJECT_DIR$/.idea/modules/icarus.test.iml"/>
 		</modules>
 	</component>
 </project>

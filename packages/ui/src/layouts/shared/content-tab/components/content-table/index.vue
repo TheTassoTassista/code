@@ -7,7 +7,7 @@ import {
 	DragOverlay,
 	type DragStartEvent,
 } from '@dnd-kit/vue'
-import { InfoIcon } from '@modrinth/assets'
+import { InfoIcon } from '@icarus/assets'
 import { computed, ref, watch } from 'vue'
 
 import DragGather from '#ui/components/base/DragGather.vue'

@@ -10,7 +10,7 @@ type ModalStackState = {
 	stackSizeRef: Ref<number>
 }
 
-const MODAL_STACK_STATE_KEY = '__modrinth_ui_document_modal_stacks__' as const
+const MODAL_STACK_STATE_KEY = '__icarus_ui_document_modal_stacks__' as const
 const globalScope = globalThis as typeof globalThis & {
 	[MODAL_STACK_STATE_KEY]?: WeakMap<Document, ModalStackState>
 }

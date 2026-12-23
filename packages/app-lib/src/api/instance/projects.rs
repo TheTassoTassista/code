@@ -4,7 +4,7 @@ use crate::event::emit::emit_instance;
 use crate::state::{CacheBehaviour, CachedEntry, ProjectType, State};
 use crate::util::fetch;
 use anyhow::bail;
-use modrinth_content_management::{
+use icarus_content_management::{
     ContentType, ResolutionPreferences, ResolveContentPlan,
 };
 use std::path::Path;

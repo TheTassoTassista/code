@@ -96,7 +96,7 @@
 </template>
 
 <script setup lang="ts">
-import { ClockIcon, XIcon } from '@modrinth/assets'
+import { ClockIcon, XIcon } from '@icarus/assets'
 import { useIntervalFn, useNow } from '@vueuse/core'
 import { computed } from 'vue'
 

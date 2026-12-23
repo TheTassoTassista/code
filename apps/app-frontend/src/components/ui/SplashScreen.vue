@@ -14,7 +14,7 @@
 </template>
 
 <script setup>
-import { defineMessages, injectLoadingState, TextLogo, useVIntl } from '@modrinth/ui'
+import { defineMessages, injectLoadingState, TextLogo, useVIntl } from '@icarus/ui'
 import { computed, onMounted, ref, watch } from 'vue'
 
 import ProgressBar from '@/components/ui/ProgressBar.vue'

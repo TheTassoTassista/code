@@ -1,4 +1,4 @@
-import type { SkinEarsData } from '@modrinth/ui'
+import type { SkinEarsData } from '@icarus/ui'
 import { invoke } from '@tauri-apps/api/core'
 
 import type { Skin } from '@/helpers/skins'

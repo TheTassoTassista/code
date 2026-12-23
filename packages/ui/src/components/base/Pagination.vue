@@ -120,7 +120,7 @@
 	</div>
 </template>
 <script setup lang="ts">
-import { ChevronLeftIcon, ChevronRightIcon, EllipsisVerticalIcon } from '@modrinth/assets'
+import { ChevronLeftIcon, ChevronRightIcon, EllipsisVerticalIcon } from '@icarus/assets'
 import { type ComponentPublicInstance, computed, ref } from 'vue'
 
 import { useAnimatedWidth } from '#ui/composables/animated-width'

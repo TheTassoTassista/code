@@ -101,7 +101,7 @@
 </template>
 
 <script setup lang="ts">
-import { CheckIcon, SaveIcon, SpinnerIcon, UploadIcon, XIcon } from '@modrinth/assets'
+import { CheckIcon, SaveIcon, SpinnerIcon, UploadIcon, XIcon } from '@icarus/assets'
 import {
 	Button,
 	CapeButton,
@@ -114,8 +114,8 @@ import {
 	ScrollFade,
 	SkinPreviewRenderer,
 	useVIntl,
-} from '@modrinth/ui'
-import { arrayBufferToBase64 } from '@modrinth/utils'
+} from '@icarus/ui'
+import { arrayBufferToBase64 } from '@icarus/utils'
 import { computed, nextTick, ref, useTemplateRef, watch } from 'vue'
 
 import { skinMessages } from '@/components/ui/skin/messages'

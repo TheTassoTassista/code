@@ -3,14 +3,14 @@
 import ace from './ace-core'
 import 'ace-builds/esm-resolver'
 
-import cssText from '@modrinth/assets/styles/ace.css?raw'
+import cssText from '@icarus/assets/styles/ace.css?raw'
 
 ace['define'](
-	'ace/theme/modrinth',
+	'ace/theme/icarus',
 	['require', 'exports', 'module', 'ace/lib/dom'],
 	function (require, exports, _module) {
 		exports.isDark = false
-		exports.cssClass = 'ace-modrinth'
+		exports.cssClass = 'ace-icarus'
 		exports.cssText = cssText
 
 		const dom = require('ace/lib/dom')

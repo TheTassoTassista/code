@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { defineMessages, useVIntl } from '@modrinth/ui'
+import { defineMessages, useVIntl } from '@icarus/ui'
 
 import { useHiddenLibraryInstances } from '@/features/library/hidden-instances/use-hidden-library-instances'
 

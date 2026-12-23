@@ -1,4 +1,4 @@
-import type { Labrinth } from '@modrinth/api-client'
+import type { Labrinth } from '@icarus/api-client'
 import { invoke } from '@tauri-apps/api/core'
 
 import type { CacheBehaviour } from '@/helpers/types'

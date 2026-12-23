@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { defineMessages, injectNotificationManager, Toggle, useVIntl } from '@modrinth/ui'
+import { defineMessages, injectNotificationManager, Toggle, useVIntl } from '@icarus/ui'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/vue-query'
 import { computed } from 'vue'
 

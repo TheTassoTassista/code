@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { CheckIcon, PlusIcon, SpinnerIcon, XIcon } from '@modrinth/assets'
+import { CheckIcon, PlusIcon, SpinnerIcon, XIcon } from '@icarus/assets'
 import {
 	Button,
 	commonMessages,
@@ -8,7 +8,7 @@ import {
 	Table,
 	type TableColumn,
 	useVIntl,
-} from '@modrinth/ui'
+} from '@icarus/ui'
 import { useQuery } from '@tanstack/vue-query'
 import { computed, ref } from 'vue'
 

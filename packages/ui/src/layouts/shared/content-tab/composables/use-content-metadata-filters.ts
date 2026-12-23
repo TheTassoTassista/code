@@ -1,4 +1,4 @@
-import { DownloadIcon, HistoryIcon } from '@modrinth/assets'
+import { DownloadIcon, HistoryIcon } from '@icarus/assets'
 import type { Ref } from 'vue'
 import { computed, watch } from 'vue'
 

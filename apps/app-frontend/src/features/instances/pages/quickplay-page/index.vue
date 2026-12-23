@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { CompassIcon, PlusIcon, ServerIcon, WorldIcon } from '@modrinth/assets'
+import { CompassIcon, PlusIcon, ServerIcon, WorldIcon } from '@icarus/assets'
 import {
 	Button,
 	defineMessages,
@@ -8,7 +8,7 @@ import {
 	ReadyTransition,
 	useReadyState,
 	useVIntl,
-} from '@modrinth/ui'
+} from '@icarus/ui'
 import { useQuery } from '@tanstack/vue-query'
 import { computed, ref } from 'vue'
 import { useRoute } from 'vue-router'

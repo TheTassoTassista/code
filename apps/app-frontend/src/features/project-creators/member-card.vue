@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { CalendarIcon, UserIcon } from '@modrinth/assets'
-import { ButtonLink, defineMessages, useFormatDateTime, UserAvatar, useVIntl } from '@modrinth/ui'
+import { CalendarIcon, UserIcon } from '@icarus/assets'
+import { ButtonLink, defineMessages, useFormatDateTime, UserAvatar, useVIntl } from '@icarus/ui'
 import { computed } from 'vue'
 
 import type { ProjectCreatorMember } from './types'

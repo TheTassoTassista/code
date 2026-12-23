@@ -1,5 +1,5 @@
 <script setup>
-import { SpinnerIcon } from '@modrinth/assets'
+import { SpinnerIcon } from '@icarus/assets'
 import {
 	Avatar,
 	ContextMenu,
@@ -7,7 +7,7 @@ import {
 	defineMessages,
 	injectNotificationManager,
 	useVIntl,
-} from '@modrinth/ui'
+} from '@icarus/ui'
 import { useQuery } from '@tanstack/vue-query'
 import dayjs from 'dayjs'
 import { computed, onMounted, onUnmounted, ref } from 'vue'

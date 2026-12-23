@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { ArrowDownIcon, ArrowUpIcon, EditIcon, SquarePlusIcon, TrashIcon } from '@modrinth/assets'
-import { groupingMessages, IconButton, useVIntl } from '@modrinth/ui'
+import { ArrowDownIcon, ArrowUpIcon, EditIcon, SquarePlusIcon, TrashIcon } from '@icarus/assets'
+import { groupingMessages, IconButton, useVIntl } from '@icarus/ui'
 
 import { libraryGroupMessages } from '@/features/library/messages'
 

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { EditIcon, RotateClockwiseIcon, SettingsIcon } from '@modrinth/assets'
-import { Button, defineMessages, useVIntl } from '@modrinth/ui'
+import { EditIcon, RotateClockwiseIcon, SettingsIcon } from '@icarus/assets'
+import { Button, defineMessages, useVIntl } from '@icarus/ui'
 
 import {
 	injectSettingsActions,

@@ -34,8 +34,8 @@
 </template>
 
 <script setup lang="ts">
-import type { Labrinth } from '@modrinth/api-client'
-import type { GameVersionTag } from '@modrinth/utils'
+import type { Labrinth } from '@icarus/api-client'
+import type { GameVersionTag } from '@icarus/utils'
 import { computed, ref } from 'vue'
 import type { LocationQueryValue } from 'vue-router'
 import { useRoute } from 'vue-router'

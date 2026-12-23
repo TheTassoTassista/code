@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { DropdownIcon } from '@modrinth/assets'
+import { DropdownIcon } from '@icarus/assets'
 import { computed, ref, watch } from 'vue'
 
 import { useVIntl } from '../../composables/i18n'

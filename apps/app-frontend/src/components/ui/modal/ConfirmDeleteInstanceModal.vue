@@ -56,7 +56,7 @@
 </template>
 
 <script setup lang="ts">
-import { TrashIcon, XIcon } from '@modrinth/assets'
+import { TrashIcon, XIcon } from '@icarus/assets'
 import {
 	Admonition,
 	Avatar,
@@ -67,7 +67,7 @@ import {
 	NewModal,
 	ScrollFade,
 	useVIntl,
-} from '@modrinth/ui'
+} from '@icarus/ui'
 import { computed, ref } from 'vue'
 
 import { getInstanceIconUrl } from '@/helpers/instance'

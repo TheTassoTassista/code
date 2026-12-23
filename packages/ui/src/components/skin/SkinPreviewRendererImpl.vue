@@ -60,7 +60,7 @@
 </template>
 
 <script setup lang="ts">
-import { ClassicPlayerModel, SlimPlayerModel, UnfoldHorizontalIcon } from '@modrinth/assets'
+import { ClassicPlayerModel, SlimPlayerModel, UnfoldHorizontalIcon } from '@icarus/assets'
 import {
 	computed,
 	nextTick,

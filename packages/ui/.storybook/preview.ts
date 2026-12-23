@@ -2,8 +2,8 @@ import '../../assets/styles/defaults.css'
 import '../../../apps/app-frontend/src/assets/stylesheets/global.css'
 import './preview.css'
 
-import type { Labrinth } from '@modrinth/api-client'
-import { GenericModrinthClient } from '@modrinth/api-client'
+import type { Labrinth } from '@icarus/api-client'
+import { GenericModrinthClient } from '@icarus/api-client'
 import { withThemeByClassName } from '@storybook/addon-themes'
 import type { Preview } from '@storybook/vue3-vite'
 import { setup } from '@storybook/vue3-vite'
@@ -199,7 +199,7 @@ const StorybookProvider = defineComponent({
 		providePopupNotificationManager(new StorybookPopupNotificationManager())
 
 		const modrinthClient = new GenericModrinthClient({
-			userAgent: 'modrinth-storybook/1.0.0',
+			userAgent: 'icarus-storybook/1.0.0',
 		})
 		provideModrinthClient(modrinthClient)
 

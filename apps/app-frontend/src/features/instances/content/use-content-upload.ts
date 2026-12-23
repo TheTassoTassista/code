@@ -5,7 +5,7 @@ import {
 	type UnknownFileWarningModal,
 	useFileDropTarget,
 	useVIntl,
-} from '@modrinth/ui'
+} from '@icarus/ui'
 import { useMutation, useQueryClient } from '@tanstack/vue-query'
 import { type ComputedRef, nextTick, type Ref, ref } from 'vue'
 

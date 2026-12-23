@@ -5,8 +5,8 @@ import {
 	DownloadIcon,
 	LoaderSpinnerIcon,
 	PauseIcon,
-} from '@modrinth/assets'
-import { defineMessages, truncatedTooltip, useFormatNumber, useVIntl } from '@modrinth/ui'
+} from '@icarus/assets'
+import { defineMessages, truncatedTooltip, useFormatNumber, useVIntl } from '@icarus/ui'
 import {
 	refDebounced,
 	usePreferredReducedMotion,

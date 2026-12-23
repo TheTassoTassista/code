@@ -10,13 +10,13 @@ use crate::{
 
 use anyhow::Context;
 use dunce::canonicalize;
+use icarus_sandbox::minecraft::JVM_ARGUMENTS;
 use itertools::Itertools;
 use minecraft_meta_manifest::{
     minecraft::{Argument, ArgumentValue, Library, VersionType},
     profile::SidedDataEntry,
     util::get_path_from_artifact,
 };
-use modrinth_sandbox::minecraft::JVM_ARGUMENTS;
 use std::io::{BufRead, BufReader, ErrorKind};
 
 use std::path::{Path, PathBuf};
@@ -25,10 +25,8 @@ use uuid::Uuid;
 // Replaces the space separator with a newline character, as to not split the arguments
 const TEMPORARY_REPLACE_CHAR: &str = "\n";
 
-const LAUNCHER_MANAGED_JVM_ARGUMENTS: &[&str] = &[
-    "-Dmodrinth.internal.ipc.host",
-    "-Dmodrinth.internal.ipc.port",
-];
+const LAUNCHER_MANAGED_JVM_ARGUMENTS: &[&str] =
+    &["-Dicarus.internal.ipc.host", "-Dicarus.internal.ipc.port"];
 
 pub fn get_class_paths(
     libraries_path: &Path,
@@ -137,7 +135,7 @@ pub fn get_jvm_arguments(
 
     parsed_arguments.push(format!("-Xmx{}M", memory.maximum));
     parsed_arguments.push(format!(
-        "-Dmodrinth.internal.quickPlay.serverVersion={}",
+        "-Dicarus.internal.quickPlay.serverVersion={}",
         serde_json::to_value(quick_play_version.server)?
             .as_str()
             .unwrap()
@@ -147,8 +145,8 @@ pub fn get_jvm_arguments(
     {
         let (host, port) = server.require_resolved()?;
         parsed_arguments.extend_from_slice(&[
-            format!("-Dmodrinth.internal.quickPlay.host={host}"),
-            format!("-Dmodrinth.internal.quickPlay.port={port}"),
+            format!("-Dicarus.internal.quickPlay.host={host}"),
+            format!("-Dicarus.internal.quickPlay.port={port}"),
         ]);
     }
 
@@ -208,7 +206,7 @@ fn parse_jvm_argument(
                 .to_string_lossy(),
         )
         .replace("${classpath_separator}", classpath_separator(java_arch))
-        .replace("${launcher_name}", "theseus")
+        .replace("${launcher_name}", "icarus")
         .replace("${launcher_version}", env!("CARGO_PKG_VERSION"))
         .replace("${version_name}", version_name))
 }

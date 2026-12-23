@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Labrinth } from '@modrinth/api-client'
+import type { Labrinth } from '@icarus/api-client'
 import {
 	commonMessages,
 	defineMessages,
@@ -10,8 +10,8 @@ import {
 	provideInstallationSettings,
 	useDebugLogger,
 	useVIntl,
-} from '@modrinth/ui'
-import type { GameVersionTag, PlatformTag } from '@modrinth/utils'
+} from '@icarus/ui'
+import type { GameVersionTag, PlatformTag } from '@icarus/utils'
 import { useQuery, useQueryClient } from '@tanstack/vue-query'
 import { computed, ref } from 'vue'
 
@@ -268,7 +268,7 @@ provideInstallationSettings({
 			})
 			return result
 		}
-		const placeholder = manifest.gameVersions?.find((item) => item.id === '${modrinth.gameVersion}')
+		const placeholder = manifest.gameVersions?.find((item) => item.id === '${icarus.gameVersion}')
 		if (placeholder) {
 			const result = manifest.gameVersions?.some((item) => item.id === gameVersion)
 				? placeholder.loaders

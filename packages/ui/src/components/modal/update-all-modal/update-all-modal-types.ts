@@ -1,4 +1,4 @@
-import type { Labrinth } from '@modrinth/api-client'
+import type { Labrinth } from '@icarus/api-client'
 
 export type UpdateAllVersion = Pick<Labrinth.Versions.v2.Version, 'id' | 'version_number'> &
 	Partial<Pick<Labrinth.Versions.v2.Version, 'version_type' | 'changelog'>>

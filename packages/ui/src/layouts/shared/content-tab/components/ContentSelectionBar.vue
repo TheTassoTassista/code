@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { PowerIcon, PowerOffIcon } from '@modrinth/assets'
+import { PowerIcon, PowerOffIcon } from '@icarus/assets'
 import { computed } from 'vue'
 
 import { Button } from '#ui/components/base/buttons'

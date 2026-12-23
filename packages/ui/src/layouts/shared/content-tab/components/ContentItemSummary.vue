@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Link2Icon, SpinnerIcon, TriangleAlertIcon, UploadIcon } from '@modrinth/assets'
+import { Link2Icon, SpinnerIcon, TriangleAlertIcon, UploadIcon } from '@icarus/assets'
 import { computed, ref } from 'vue'
 import type { RouteLocationRaw } from 'vue-router'
 

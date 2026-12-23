@@ -123,7 +123,7 @@ import {
 	IssuesIcon,
 	XCircleIcon,
 	XIcon,
-} from '@modrinth/assets'
+} from '@icarus/assets'
 import { computed, ref } from 'vue'
 
 import { Button, IconButton } from '#ui/components/base/buttons'

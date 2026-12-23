@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Accordion, CollapsibleGroupHeader, useDebugLogger } from '@modrinth/ui'
+import { Accordion, CollapsibleGroupHeader, useDebugLogger } from '@icarus/ui'
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
 const props = withDefaults(

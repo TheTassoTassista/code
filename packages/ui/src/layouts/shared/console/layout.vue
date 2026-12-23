@@ -104,7 +104,7 @@
 </template>
 
 <script setup lang="ts">
-import { SearchIcon, TrashIcon, XIcon } from '@modrinth/assets'
+import { SearchIcon, TrashIcon, XIcon } from '@icarus/assets'
 import type { Terminal } from '@xterm/xterm'
 import { computed, isRef, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
@@ -166,7 +166,7 @@ const deleteModal = ref<InstanceType<typeof NewModal> | null>(null)
 const isDeleting = ref(false)
 const searchQuery = ref('')
 const isFullscreen = ref(false)
-const fullscreenBodyClass = 'modrinth-console-fullscreen-active'
+const fullscreenBodyClass = 'icarus-console-fullscreen-active'
 const isApp =
 	typeof window !== 'undefined' && !!(window as Record<string, unknown>).__TAURI_INTERNALS__
 const isSharing = ref(false)
@@ -455,13 +455,13 @@ async function handleShare() {
 </script>
 
 <style>
-.modrinth-console-fullscreen-active .loading-indicator-container,
-.modrinth-console-fullscreen-active .app-contents::before {
+.icarus-console-fullscreen-active .loading-indicator-container,
+.icarus-console-fullscreen-active .app-contents::before {
 	z-index: 14 !important;
 }
 
-.modrinth-console-fullscreen-active .app-grid-navbar,
-.modrinth-console-fullscreen-active .app-title-bar {
+.icarus-console-fullscreen-active .app-grid-navbar,
+.icarus-console-fullscreen-active .app-title-bar {
 	z-index: 0 !important;
 }
 </style>

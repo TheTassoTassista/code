@@ -266,7 +266,7 @@
 </template>
 
 <script setup lang="ts">
-import type { Labrinth } from '@modrinth/api-client'
+import type { Labrinth } from '@icarus/api-client'
 import {
 	CircleAlertIcon,
 	DownloadIcon,
@@ -277,8 +277,8 @@ import {
 	SpinnerIcon,
 	TriangleAlertIcon,
 	XIcon,
-} from '@modrinth/assets'
-import { capitalizeString, formatVersionsForDisplay, type GameVersionTag } from '@modrinth/utils'
+} from '@icarus/assets'
+import { capitalizeString, formatVersionsForDisplay, type GameVersionTag } from '@icarus/utils'
 import { useTimeoutFn } from '@vueuse/core'
 import { computed, ref, toRef } from 'vue'
 

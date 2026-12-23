@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useDroppable } from '@dnd-kit/vue'
-import { DropdownIcon } from '@modrinth/assets'
+import { DropdownIcon } from '@icarus/assets'
 import { ref } from 'vue'
 
 import { useVIntl } from '#ui/composables/i18n'

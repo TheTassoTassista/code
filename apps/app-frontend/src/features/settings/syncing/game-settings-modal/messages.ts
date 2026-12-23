@@ -1,4 +1,4 @@
-import { defineMessages, type MessageDescriptor, type VIntlFormatters } from '@modrinth/ui'
+import { defineMessages, type MessageDescriptor, type VIntlFormatters } from '@icarus/ui'
 
 import type {
 	EditableGameSetting,

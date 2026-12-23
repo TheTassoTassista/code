@@ -55,7 +55,7 @@ Vue's [guide to extracting composables](https://vuejs.org/guide/reusability/comp
 
 Desktop route views belong in the feature's `pages/` folder, with their routes registered in `app/router.ts`. For example, the skins route renders `features/skins/pages/SkinsPage.vue`, with skin previews and queries beside the page folder. A feature used only in the sidebar does not need a page.
 
-A page can also render an existing layout from `@modrinth/ui`. Keep the route component in its feature and the shared layout in `packages/ui`. The adapters entry in the tree refers to the desktop implementations of the contracts those pages use.
+A page can also render an existing layout from `@icarus/ui`. Keep the route component in its feature and the shared layout in `packages/ui`. The adapters entry in the tree refers to the desktop implementations of the contracts those pages use.
 
 ## Let app connect the pieces
 

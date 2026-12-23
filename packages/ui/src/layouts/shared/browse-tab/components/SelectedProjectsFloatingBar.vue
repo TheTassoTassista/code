@@ -28,7 +28,7 @@
 </template>
 
 <script setup lang="ts">
-import { PlusIcon } from '@modrinth/assets'
+import { PlusIcon } from '@icarus/assets'
 import { computed } from 'vue'
 
 import AvatarStack from '#ui/components/base/AvatarStack.vue'

@@ -1,4 +1,4 @@
-//! API for interacting with Theseus
+//! API for interacting with Icarus
 pub mod cache;
 pub mod debug_info;
 pub mod handler;
@@ -32,7 +32,7 @@ pub mod data {
         SearchResultsV3, Settings, TeamMember, Theme, User, Version,
         WindowSize,
     };
-    pub use modrinth_content_management::{
+    pub use icarus_content_management::{
         ContentType, ResolutionPreferences, ResolveContentPlan,
         ResolveContentRequest,
     };

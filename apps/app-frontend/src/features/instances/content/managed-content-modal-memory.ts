@@ -1,4 +1,4 @@
-import { createContext, type ManagedContentModalState } from '@modrinth/ui'
+import { createContext, type ManagedContentModalState } from '@icarus/ui'
 import { type ShallowRef, shallowRef } from 'vue'
 
 export interface SavedManagedContentModalState {

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { renderHighlightedString, renderString } from '@modrinth/utils'
+import { renderHighlightedString, renderString } from '@icarus/utils'
 import { computed } from 'vue'
 
 defineOptions({ inheritAttrs: false })

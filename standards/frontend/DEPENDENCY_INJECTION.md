@@ -27,7 +27,7 @@ Define all providers with `createContext` from `packages/ui/src/providers/index.
 The factory returns a typed `[inject, provide]` tuple:
 
 ```ts
-import { createContext } from '@modrinth/ui'
+import { createContext } from '@icarus/ui'
 
 interface MyContext {
 	someValue: Ref<string>
@@ -132,7 +132,7 @@ Inject the provider in a component in `packages/ui` or `apps/app-frontend`:
 
 ```vue
 <script setup lang="ts">
-import { injectMyFeature } from '@modrinth/ui'
+import { injectMyFeature } from '@icarus/ui'
 
 const { items, addItem } = injectMyFeature()
 </script>

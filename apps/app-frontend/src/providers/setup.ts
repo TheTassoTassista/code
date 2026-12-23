@@ -1,5 +1,5 @@
-import type { IconConfig } from '@modrinth/api-client'
-import type { AbstractWebNotificationManager } from '@modrinth/ui'
+import type { IconConfig } from '@icarus/api-client'
+import type { AbstractWebNotificationManager } from '@icarus/ui'
 
 import { provideDebugInfoExports } from '@/features/debug-info/context'
 import { createDebugInfoExports } from '@/features/debug-info/debug-info-exports'

@@ -1,5 +1,5 @@
-import type { Labrinth } from '@modrinth/api-client'
-import { ClipboardCopyIcon, FolderOpenIcon, LockIcon, LockOpenIcon } from '@modrinth/assets'
+import type { Labrinth } from '@icarus/api-client'
+import { ClipboardCopyIcon, FolderOpenIcon, LockIcon, LockOpenIcon } from '@icarus/assets'
 import {
 	type ButtonMenuOption,
 	commonMessages,
@@ -13,7 +13,7 @@ import {
 	type ManagedContentModal,
 	type UpdateAllSelection,
 	useVIntl,
-} from '@modrinth/ui'
+} from '@icarus/ui'
 import { useIsMutating, useMutation, useQuery, useQueryClient } from '@tanstack/vue-query'
 import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'

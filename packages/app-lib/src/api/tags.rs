@@ -1,4 +1,4 @@
-//! Theseus tag management interface
+//! Icarus tag management interface
 use crate::ErrorKind;
 use crate::state::CachedEntry;
 pub use crate::{

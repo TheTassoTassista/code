@@ -1,5 +1,5 @@
-import { SettingsIcon } from '@modrinth/assets'
-import { type ButtonMenuLeafOption, defineMessage, useVIntl } from '@modrinth/ui'
+import { SettingsIcon } from '@icarus/assets'
+import { type ButtonMenuLeafOption, defineMessage, useVIntl } from '@icarus/ui'
 
 import { injectInstanceActions } from '@/features/instances/instance-actions/context'
 import type { GameInstance } from '@/helpers/types'

@@ -1,7 +1,7 @@
 /*!
-# Theseus
+# Icarus
 
-Theseus is a library which provides utilities for launching minecraft, creating Modrinth mod packs,
+Icarus is a library which provides utilities for launching minecraft, creating Modrinth mod packs,
 and launching Modrinth mod packs
 */
 #![warn(unused_import_braces)]
@@ -40,11 +40,7 @@ pub fn install_crypto_provider() {
 
 pub fn launcher_user_agent() -> String {
     const LAUNCHER_BASE_USER_AGENT: &str =
-        concat!("modrinth/theseus/", env!("CARGO_PKG_VERSION"),);
+        concat!("icarus-launcher/", env!("CARGO_PKG_VERSION"),);
 
-    format!(
-        "{} ({}; support@modrinth.com)",
-        LAUNCHER_BASE_USER_AGENT,
-        std::env::consts::OS
-    )
+    format!("{} ({})", LAUNCHER_BASE_USER_AGENT, std::env::consts::OS)
 }

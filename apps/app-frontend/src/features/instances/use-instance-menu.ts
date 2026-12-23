@@ -11,7 +11,7 @@ import {
 	StopCircleIcon,
 	TrashIcon,
 	UploadIcon,
-} from '@modrinth/assets'
+} from '@icarus/assets'
 import {
 	type ButtonMenuLeafOption,
 	type ButtonMenuOption,
@@ -19,7 +19,7 @@ import {
 	injectFilePicker,
 	injectNotificationManager,
 	useVIntl,
-} from '@modrinth/ui'
+} from '@icarus/ui'
 import { useMagicKeys } from '@vueuse/core'
 import { computed } from 'vue'
 

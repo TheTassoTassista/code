@@ -1,4 +1,4 @@
-import { createContext } from '@modrinth/ui'
+import { createContext } from '@icarus/ui'
 
 import type { AppEvent } from '@/generated/app-events/AppEvent'
 

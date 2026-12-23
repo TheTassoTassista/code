@@ -49,7 +49,7 @@
 </template>
 
 <script setup>
-import { CheckIcon, DownloadIcon, ExternalIcon } from '@modrinth/assets'
+import { CheckIcon, DownloadIcon, ExternalIcon } from '@icarus/assets'
 import {
 	ButtonLink,
 	commonMessages,
@@ -57,7 +57,7 @@ import {
 	IconButton,
 	ProjectPageVersions,
 	useVIntl,
-} from '@modrinth/ui'
+} from '@icarus/ui'
 import { useRoute } from 'vue-router'
 
 import { SwapIcon } from '@/assets/icons/index.js'

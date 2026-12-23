@@ -1,9 +1,9 @@
 use crate::api::Result;
 use dashmap::DashMap;
+use icarus::prelude::JavaVersion;
+use icarus::prelude::*;
 use std::path::PathBuf;
 use tauri::plugin::TauriPlugin;
-use theseus::prelude::JavaVersion;
-use theseus::prelude::*;
 
 pub fn init<R: tauri::Runtime>() -> TauriPlugin<R> {
     tauri::plugin::Builder::new("jre")

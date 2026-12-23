@@ -128,7 +128,7 @@
 </template>
 
 <script lang="ts">
-import { ChevronRightIcon, SpinnerIcon } from '@modrinth/assets'
+import { ChevronRightIcon, SpinnerIcon } from '@icarus/assets'
 import type { Component } from 'vue'
 import { computed, nextTick, ref, shallowRef, useTemplateRef, watch } from 'vue'
 

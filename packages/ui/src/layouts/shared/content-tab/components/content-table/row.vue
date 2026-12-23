@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { GripVerticalIcon } from '@modrinth/assets'
+import { GripVerticalIcon } from '@icarus/assets'
 import { computed, onMounted, ref, watch } from 'vue'
 
 import AutoLink from '#ui/components/base/AutoLink.vue'

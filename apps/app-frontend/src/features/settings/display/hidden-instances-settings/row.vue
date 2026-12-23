@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { MoreVerticalIcon, SpinnerIcon } from '@modrinth/assets'
+import { MoreVerticalIcon, SpinnerIcon } from '@icarus/assets'
 import {
 	Avatar,
 	type ButtonMenuOption,
@@ -7,7 +7,7 @@ import {
 	formatLoader,
 	TeleportOverflowMenu,
 	useVIntl,
-} from '@modrinth/ui'
+} from '@icarus/ui'
 
 import { libraryInstanceMessages } from '@/features/library/messages'
 import { getInstanceIconUrl } from '@/helpers/instance'

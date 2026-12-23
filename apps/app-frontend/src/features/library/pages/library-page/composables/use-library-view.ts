@@ -1,4 +1,4 @@
-import { formatLoader, type SortMode, useVIntl } from '@modrinth/ui'
+import { formatLoader, type SortMode, useVIntl } from '@icarus/ui'
 import { keepPreviousData, useQuery } from '@tanstack/vue-query'
 import { useSessionStorage, useStorage } from '@vueuse/core'
 import { computed, type MaybeRefOrGetter, toValue } from 'vue'

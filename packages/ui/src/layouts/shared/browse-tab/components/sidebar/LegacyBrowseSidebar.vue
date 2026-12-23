@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { InfoIcon } from '@modrinth/assets'
+import { InfoIcon } from '@icarus/assets'
 import { computed, ref } from 'vue'
 
 import Toggle from '#ui/components/base/Toggle.vue'

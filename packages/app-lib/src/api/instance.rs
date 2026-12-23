@@ -1,4 +1,4 @@
-//! Theseus instance management interface
+//! Icarus instance management interface
 
 mod content;
 mod content_groups;

@@ -83,7 +83,7 @@ import {
 	SearchIcon,
 	SpinnerIcon,
 	XCircleIcon,
-} from '@modrinth/assets'
+} from '@icarus/assets'
 import {
 	Button,
 	type ButtonMenuOption,
@@ -92,7 +92,7 @@ import {
 	Input,
 	SplitButton,
 	useVIntl,
-} from '@modrinth/ui'
+} from '@icarus/ui'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/vue-query'
 import { computed, nextTick, ref } from 'vue'
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { defineMessages, type SortField, SortMenu, useVIntl } from '@modrinth/ui'
+import { defineMessages, type SortField, SortMenu, useVIntl } from '@icarus/ui'
 import { computed } from 'vue'
 
 import { injectLibraryView } from '../../library-context'

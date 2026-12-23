@@ -12,7 +12,7 @@
 </template>
 
 <script setup lang="ts">
-import { injectNotificationManager, UnknownFileWarningModal } from '@modrinth/ui'
+import { injectNotificationManager, UnknownFileWarningModal } from '@icarus/ui'
 import { ref, useTemplateRef } from 'vue'
 
 import { useAppSettings } from '@/composables/use-app-settings.ts'

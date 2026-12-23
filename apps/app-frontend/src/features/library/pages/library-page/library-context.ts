@@ -1,4 +1,4 @@
-import { createContext } from '@modrinth/ui'
+import { createContext } from '@icarus/ui'
 
 import type { InstanceCard } from '@/features/instances/use-instance-actions'
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { FunnelPlusIcon, SearchIcon } from '@modrinth/assets'
+import { FunnelPlusIcon, SearchIcon } from '@icarus/assets'
 import { computed, useSlots } from 'vue'
 
 import Collapsible from '#ui/components/base/Collapsible.vue'

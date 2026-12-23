@@ -124,7 +124,7 @@ import {
 	MinusIcon,
 	PlusIcon,
 	RefreshCwIcon,
-} from '@modrinth/assets'
+} from '@icarus/assets'
 import { computed, ref } from 'vue'
 
 import { defineMessages, useVIntl } from '#ui/composables/i18n'

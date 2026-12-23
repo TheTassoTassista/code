@@ -1,5 +1,5 @@
 <script setup lang="ts" generic="T extends string">
-import { ListTreeIcon } from '@modrinth/assets'
+import { ListTreeIcon } from '@icarus/assets'
 
 import SelectMenu, { type SelectMenuOption } from '#ui/components/base/SelectMenu.vue'
 import { defineMessages, useVIntl } from '#ui/composables/i18n'

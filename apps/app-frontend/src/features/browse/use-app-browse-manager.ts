@@ -1,4 +1,4 @@
-import type { Labrinth } from '@modrinth/api-client'
+import type { Labrinth } from '@icarus/api-client'
 import type {
 	BrowseHit,
 	BrowseInstallCapability,
@@ -7,7 +7,7 @@ import type {
 	BrowseProjectTypeLink,
 	BrowseTags,
 	BrowseToggle,
-} from '@modrinth/ui'
+} from '@icarus/ui'
 import {
 	commonMessages,
 	defineMessages,
@@ -21,7 +21,7 @@ import {
 	resolveInstallPlan,
 	useBrowseViewState,
 	useVIntl,
-} from '@modrinth/ui'
+} from '@icarus/ui'
 import { useQuery, useQueryClient } from '@tanstack/vue-query'
 import { useEventListener } from '@vueuse/core'
 import type { Ref } from 'vue'

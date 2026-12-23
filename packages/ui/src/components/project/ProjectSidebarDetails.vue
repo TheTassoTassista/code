@@ -247,7 +247,7 @@
 	</div>
 </template>
 <script setup lang="ts">
-import type { Labrinth } from '@modrinth/api-client'
+import type { Labrinth } from '@icarus/api-client'
 import {
 	BookTextIcon,
 	BrainCogIcon,
@@ -264,8 +264,8 @@ import {
 	ScaleIcon,
 	SparklesIcon,
 	VersionIcon,
-} from '@modrinth/assets'
-import { capitalizeString, renderString } from '@modrinth/utils'
+} from '@icarus/assets'
+import { capitalizeString, renderString } from '@icarus/utils'
 import { useQuery } from '@tanstack/vue-query'
 import { computed, ref, useTemplateRef } from 'vue'
 

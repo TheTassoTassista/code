@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { CheckIcon, CopyIcon, DropdownIcon, LogInIcon, WrenchIcon } from '@modrinth/assets'
-import { Admonition, Button, Collapsible, NewModal } from '@modrinth/ui'
+import { CheckIcon, CopyIcon, DropdownIcon, LogInIcon, WrenchIcon } from '@icarus/assets'
+import { Admonition, Button, Collapsible, NewModal } from '@icarus/ui'
 import { computed, ref } from 'vue'
 
 import { handleSevereError } from '@/composables/use-error.js'

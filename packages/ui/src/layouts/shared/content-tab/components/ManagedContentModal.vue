@@ -7,7 +7,7 @@ import {
 	GlassesIcon,
 	PaintbrushIcon,
 	SpinnerIcon,
-} from '@modrinth/assets'
+} from '@icarus/assets'
 import Fuse from 'fuse.js'
 import { computed, nextTick, ref, watch } from 'vue'
 

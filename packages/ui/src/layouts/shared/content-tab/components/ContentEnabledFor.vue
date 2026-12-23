@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { TriangleAlertIcon } from '@modrinth/assets'
+import { TriangleAlertIcon } from '@icarus/assets'
 import { computed } from 'vue'
 
 import { defineMessages, useVIntl } from '#ui/composables/i18n'

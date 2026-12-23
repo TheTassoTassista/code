@@ -1,5 +1,5 @@
 <script setup lang="ts" generic="T extends string | number">
-import { ChevronsUpDownIcon } from '@modrinth/assets'
+import { ChevronsUpDownIcon } from '@icarus/assets'
 import { type Component, computed } from 'vue'
 
 import { type ButtonMenuOption, TeleportOverflowMenu } from '#ui/components/base/buttons'

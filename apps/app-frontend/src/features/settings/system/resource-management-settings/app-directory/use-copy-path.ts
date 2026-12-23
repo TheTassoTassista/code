@@ -1,4 +1,4 @@
-import { defineMessages, injectNotificationManager, useVIntl } from '@modrinth/ui'
+import { defineMessages, injectNotificationManager, useVIntl } from '@icarus/ui'
 
 const messages = defineMessages({
 	copiedTitle: {

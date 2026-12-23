@@ -1,4 +1,4 @@
-import { CheckIcon, PlusIcon, SpinnerIcon } from '@modrinth/assets'
+import { CheckIcon, PlusIcon, SpinnerIcon } from '@icarus/assets'
 
 import { defineMessages, useVIntl } from '#ui/composables/i18n'
 import { commonMessages } from '#ui/utils/common-messages'

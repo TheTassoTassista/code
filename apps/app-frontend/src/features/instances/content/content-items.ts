@@ -1,5 +1,5 @@
-import type { Labrinth } from '@modrinth/api-client'
-import type { ContentItem, ContentType } from '@modrinth/ui'
+import type { Labrinth } from '@icarus/api-client'
+import type { ContentItem, ContentType } from '@icarus/ui'
 
 export function contentKey(
 	item: Pick<ContentItem, 'file_path' | 'file_name' | 'id'> | null | undefined,

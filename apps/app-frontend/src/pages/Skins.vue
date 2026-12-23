@@ -11,7 +11,7 @@ import {
 	SpinnerIcon,
 	UploadIcon,
 	WindowsIcon,
-} from '@modrinth/assets'
+} from '@icarus/assets'
 import {
 	Button,
 	commonMessages,
@@ -23,8 +23,8 @@ import {
 	Toggle,
 	useFileDropTarget,
 	useVIntl,
-} from '@modrinth/ui'
-import { arrayBufferToBase64 } from '@modrinth/utils'
+} from '@icarus/ui'
+import { arrayBufferToBase64 } from '@icarus/utils'
 import { useQuery } from '@tanstack/vue-query'
 import { open } from '@tauri-apps/plugin-dialog'
 import { computedAsync } from '@vueuse/core'

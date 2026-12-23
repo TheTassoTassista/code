@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { DragPreviewStack } from '@modrinth/ui'
+import { DragPreviewStack } from '@icarus/ui'
 
 import { useImageThumbnail } from '@/composables/use-image-thumbnail'
 import type { InstanceScreenshot } from '@/helpers/instance'

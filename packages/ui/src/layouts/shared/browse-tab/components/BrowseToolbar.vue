@@ -8,7 +8,7 @@ import {
 	ListOrderedIcon,
 	RotateCounterClockwiseIcon,
 	SearchIcon,
-} from '@modrinth/assets'
+} from '@icarus/assets'
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 

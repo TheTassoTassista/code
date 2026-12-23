@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { BanIcon, CheckIcon, ChevronDownIcon } from '@modrinth/assets'
+import { BanIcon, CheckIcon, ChevronDownIcon } from '@icarus/assets'
 import { useMediaQuery } from '@vueuse/core'
 import type { ComponentPublicInstance } from 'vue'
 import { computed, nextTick, ref } from 'vue'

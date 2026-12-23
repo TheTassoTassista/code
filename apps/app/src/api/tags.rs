@@ -1,5 +1,5 @@
 use crate::api::Result;
-use theseus::tags::{Category, GameVersion, Loader};
+use icarus::tags::{Category, GameVersion, Loader};
 
 pub fn init<R: tauri::Runtime>() -> tauri::plugin::TauriPlugin<R> {
     tauri::plugin::Builder::new("tags")
@@ -14,17 +14,17 @@ pub fn init<R: tauri::Runtime>() -> tauri::plugin::TauriPlugin<R> {
 /// Gets cached category tags from the database
 #[tauri::command]
 pub async fn tags_get_categories() -> Result<Vec<Category>> {
-    Ok(theseus::tags::get_category_tags().await?)
+    Ok(icarus::tags::get_category_tags().await?)
 }
 
 /// Gets cached loader tags from the database
 #[tauri::command]
 pub async fn tags_get_loaders() -> Result<Vec<Loader>> {
-    Ok(theseus::tags::get_loader_tags().await?)
+    Ok(icarus::tags::get_loader_tags().await?)
 }
 
 /// Gets cached game version tags from the database
 #[tauri::command]
 pub async fn tags_get_game_versions() -> Result<Vec<GameVersion>> {
-    Ok(theseus::tags::get_game_version_tags().await?)
+    Ok(icarus::tags::get_game_version_tags().await?)
 }

@@ -246,7 +246,7 @@ import {
 	PlusIcon,
 	SpinnerIcon,
 	StopCircleIcon,
-} from '@modrinth/assets'
+} from '@icarus/assets'
 import {
 	BrowseInstallHeader,
 	Button,
@@ -266,7 +266,7 @@ import {
 	ProjectSidebarTags,
 	TeleportOverflowMenu,
 	useVIntl,
-} from '@modrinth/ui'
+} from '@icarus/ui'
 import { useQueryClient } from '@tanstack/vue-query'
 import { openUrl } from '@tauri-apps/plugin-opener'
 import dayjs from 'dayjs'

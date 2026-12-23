@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { PointerActivationConstraints } from '@dnd-kit/dom'
 import { KeyboardSensor, PointerSensor, useDraggable } from '@dnd-kit/vue'
-import { DownloadIcon, PlayIcon, SpinnerIcon, StopCircleIcon } from '@modrinth/assets'
-import { defineMessages, IconButton, injectNotificationManager, useVIntl } from '@modrinth/ui'
+import { DownloadIcon, PlayIcon, SpinnerIcon, StopCircleIcon } from '@icarus/assets'
+import { defineMessages, IconButton, injectNotificationManager, useVIntl } from '@icarus/ui'
 import { useEventListener } from '@vueuse/core'
 import { computed, ref, watch } from 'vue'
 

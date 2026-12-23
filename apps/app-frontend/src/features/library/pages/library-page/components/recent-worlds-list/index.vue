@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import { LoaderCircleIcon } from '@modrinth/assets'
+import { LoaderCircleIcon } from '@icarus/assets'
 import {
 	Accordion,
 	defineMessages,
 	GAME_MODES,
 	injectNotificationManager,
 	useVIntl,
-} from '@modrinth/ui'
+} from '@icarus/ui'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/vue-query'
 import type { Dayjs } from 'dayjs'
 import dayjs from 'dayjs'

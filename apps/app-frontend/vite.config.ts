@@ -32,7 +32,7 @@ export default defineConfig({
 		dedupe: ['vue-router'],
 		alias: [
 			{
-				find: '@modrinth/api-client',
+				find: '@icarus/api-client',
 				replacement: apiClientSource,
 			},
 			{

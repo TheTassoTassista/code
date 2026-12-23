@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { defineMessages, injectNotificationManager, useVIntl } from '@modrinth/ui'
+import { defineMessages, injectNotificationManager, useVIntl } from '@icarus/ui'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/vue-query'
 
 import JavaSelector from '@/features/java/java-selector/index.vue'

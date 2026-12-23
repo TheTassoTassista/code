@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { LinkIcon, TrashIcon, XIcon } from '@modrinth/assets'
-import { Button, commonMessages, defineMessages, NewModal, useVIntl } from '@modrinth/ui'
+import { LinkIcon, TrashIcon, XIcon } from '@icarus/assets'
+import { Button, commonMessages, defineMessages, NewModal, useVIntl } from '@icarus/ui'
 import { ref, shallowRef } from 'vue'
 
 import type { DesyncServerMode, ServerWorld } from '@/platform/app-lib/worlds/types'

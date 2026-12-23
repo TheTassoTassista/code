@@ -1,4 +1,4 @@
-import { BoxIcon, DatabaseBackupIcon, PlusIcon, ReceiptTextIcon } from '@modrinth/assets'
+import { BoxIcon, DatabaseBackupIcon, PlusIcon, ReceiptTextIcon } from '@icarus/assets'
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
 
 import { Button } from '../../components/base/buttons'

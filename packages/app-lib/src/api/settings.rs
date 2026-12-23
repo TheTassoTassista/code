@@ -1,4 +1,4 @@
-//! Theseus settings management interface
+//! Icarus settings management interface
 
 pub use crate::state::content_store::StoreUsage;
 pub use crate::{

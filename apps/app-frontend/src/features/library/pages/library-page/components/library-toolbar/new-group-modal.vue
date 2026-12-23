@@ -102,8 +102,8 @@
 </template>
 
 <script setup lang="ts">
-import { CheckIcon, PlusIcon, SearchIcon, XIcon } from '@modrinth/assets'
-import { Avatar, Button, defineMessages, Input, NewModal, TagItem, useVIntl } from '@modrinth/ui'
+import { CheckIcon, PlusIcon, SearchIcon, XIcon } from '@icarus/assets'
+import { Avatar, Button, defineMessages, Input, NewModal, TagItem, useVIntl } from '@icarus/ui'
 import { computed, ref } from 'vue'
 
 import { libraryGroupMessages } from '@/features/library/messages'

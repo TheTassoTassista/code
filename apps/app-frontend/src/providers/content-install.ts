@@ -1,4 +1,4 @@
-import type { Labrinth } from '@modrinth/api-client'
+import type { Labrinth } from '@icarus/api-client'
 import {
 	type ContentInstallInstance,
 	type ContentInstallProjectInfo,
@@ -8,7 +8,7 @@ import {
 	getLatestMatchingInstallVersion,
 	newestVersionForChannel,
 	useVIntl,
-} from '@modrinth/ui'
+} from '@icarus/ui'
 import { openUrl } from '@tauri-apps/plugin-opener'
 import dayjs from 'dayjs'
 import { nextTick, type Ref, ref } from 'vue'

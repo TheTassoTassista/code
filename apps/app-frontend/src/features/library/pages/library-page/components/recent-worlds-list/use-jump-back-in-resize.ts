@@ -20,7 +20,7 @@ export function useJumpBackInResize({
 		columnCount.value = getComputedStyle(grid.value).gridTemplateColumns.split(' ').length
 	})
 
-	const storedLimit = useStorage<number | null>('modrinth-jump-back-in-count', null, localStorage, {
+	const storedLimit = useStorage<number | null>('icarus-jump-back-in-count', null, localStorage, {
 		serializer: StorageSerializers.number,
 	})
 	const visibleItemLimit = computed(() =>

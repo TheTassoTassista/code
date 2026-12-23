@@ -1,15 +1,15 @@
-use serde::{Deserialize, Serialize};
-use tauri::{Manager, Runtime};
-use tauri_plugin_opener::OpenerExt;
-use theseus::{
+use icarus::{
     handler,
     prelude::{CommandPayload, DirectoryInfo, app_db_backup_dir},
 };
+use serde::{Deserialize, Serialize};
+use tauri::{Manager, Runtime};
+use tauri_plugin_opener::OpenerExt;
 
 use crate::api::Result;
 use dashmap::DashMap;
+use icarus::prelude::canonicalize;
 use std::path::{Path, PathBuf};
-use theseus::prelude::canonicalize;
 use tokio_util::sync::CancellationToken;
 use url::Url;
 
@@ -56,7 +56,7 @@ pub fn init<R: Runtime>() -> tauri::plugin::TauriPlugin<R> {
 
 #[tauri::command]
 pub async fn cache_remote_icon(source: &str) -> Result<String> {
-    let path = theseus::instance::cache_remote_icon(source).await?;
+    let path = icarus::instance::cache_remote_icon(source).await?;
     Ok(tauri_convert_file_src(&path)?.to_string())
 }
 
@@ -82,7 +82,7 @@ pub fn get_os() -> OS {
 
 #[tauri::command]
 pub async fn is_network_metered() -> Result<bool> {
-    Ok(theseus::prelude::is_network_metered().await?)
+    Ok(icarus::prelude::is_network_metered().await?)
 }
 
 // Lists active progress bars
@@ -90,8 +90,8 @@ pub async fn is_network_metered() -> Result<bool> {
 // Values provided should not be used directly, as they are not guaranteed to be up-to-date
 #[tauri::command]
 pub async fn progress_bars_list()
--> Result<DashMap<uuid::Uuid, theseus::LoadingBar>> {
-    let res = theseus::EventState::list_progress_bars().await?;
+-> Result<DashMap<uuid::Uuid, icarus::LoadingBar>> {
+    let res = icarus::EventState::list_progress_bars().await?;
     Ok(res)
 }
 
@@ -170,7 +170,7 @@ pub async fn export_debug_info<R: Runtime>(
     path: PathBuf,
     instance_id: Option<String>,
     on_progress: tauri::ipc::Channel<
-        theseus::debug_info::DebugInfoExportProgress,
+        icarus::debug_info::DebugInfoExportProgress,
     >,
 ) -> Result<bool> {
     let key = (window.label().to_string(), id);
@@ -187,12 +187,12 @@ pub async fn export_debug_info<R: Runtime>(
         }
     }
     let send_progress =
-        move |progress: theseus::debug_info::DebugInfoExportProgress| {
+        move |progress: icarus::debug_info::DebugInfoExportProgress| {
             let _ = on_progress.send(progress);
         };
     let result = match instance_id {
         Some(instance_id) => {
-            theseus::debug_info::export_instance_debug_info(
+            icarus::debug_info::export_instance_debug_info(
                 &instance_id,
                 path,
                 cancel,
@@ -201,7 +201,7 @@ pub async fn export_debug_info<R: Runtime>(
             .await
         }
         None => {
-            theseus::debug_info::export_debug_info(path, cancel, send_progress)
+            icarus::debug_info::export_debug_info(path, cancel, send_progress)
                 .await
         }
     };
@@ -261,7 +261,7 @@ pub async fn get_opening_command() -> Result<Option<CommandPayload>> {
 pub async fn handle_command(command: String) -> Result<()> {
     let command = normalize_deep_link_command(&command);
     tracing::info!("handle command: {command}");
-    Ok(theseus::handler::parse_and_emit_command(&command).await?)
+    Ok(icarus::handler::parse_and_emit_command(&command).await?)
 }
 
 async fn opening_command(command: &str) -> Result<Option<CommandPayload>> {

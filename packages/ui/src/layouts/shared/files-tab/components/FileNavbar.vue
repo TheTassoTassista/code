@@ -172,7 +172,7 @@ import {
 	SearchIcon,
 	ShareIcon,
 	UploadIcon,
-} from '@modrinth/assets'
+} from '@icarus/assets'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
 import { Button, type ButtonMenuOption, IconButton, SplitButton } from '#ui/components/base/buttons'

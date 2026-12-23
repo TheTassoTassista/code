@@ -1,6 +1,6 @@
 [package]
-name = "theseus"
-# The actual version is set by the theseus-build workflow on tagging
+name = "icarus"
+# The actual version is set by the icarus-build workflow on tagging
 version = "1.0.0-local"
 edition.workspace = true
 
@@ -44,9 +44,9 @@ itertools = { workspace = true }
 md-5 = { workspace = true }
 json5 = { workspace = true }
 minecraft-meta-manifest = { workspace = true }
-modrinth-content-management = { workspace = true }
-modrinth-sandbox = { workspace = true }
-modrinth-skin-rendering = { workspace = true, features = ["serde"] }
+icarus-content-management = { workspace = true }
+icarus-sandbox = { workspace = true }
+icarus-skin-rendering = { workspace = true, features = ["serde"] }
 notify = { workspace = true }
 notify-debouncer-full = { workspace = true }
 p256 = { workspace = true, features = ["ecdsa"] }

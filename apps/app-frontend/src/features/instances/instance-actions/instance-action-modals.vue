@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { injectNotificationManager } from '@modrinth/ui'
+import { injectNotificationManager } from '@icarus/ui'
 import { useQuery, useQueryClient } from '@tanstack/vue-query'
 import { useOnline } from '@vueuse/core'
 import { computed, nextTick, ref } from 'vue'

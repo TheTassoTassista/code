@@ -1,4 +1,4 @@
-import { injectNotificationManager } from '@modrinth/ui'
+import { injectNotificationManager } from '@icarus/ui'
 import { type QueryKey, useMutation, useQueryClient } from '@tanstack/vue-query'
 
 import { instanceKeys } from '@/features/instances/queries'

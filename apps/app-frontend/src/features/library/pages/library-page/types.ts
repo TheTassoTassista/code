@@ -1,4 +1,4 @@
-import type { SortDirection, SortKind } from '@modrinth/ui'
+import type { SortDirection, SortKind } from '@icarus/ui'
 
 import type { GameInstance } from '@/helpers/types'
 

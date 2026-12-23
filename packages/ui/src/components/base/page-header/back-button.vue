@@ -16,7 +16,7 @@
 </template>
 
 <script setup lang="ts">
-import { LeftArrowIcon } from '@modrinth/assets'
+import { LeftArrowIcon } from '@icarus/assets'
 
 import { IconButton } from '#ui/components/base/buttons'
 

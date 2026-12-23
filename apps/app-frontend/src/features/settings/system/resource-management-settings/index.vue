@@ -1,5 +1,5 @@
 <script setup>
-import { defineMessages, injectNotificationManager, Slider, useVIntl } from '@modrinth/ui'
+import { defineMessages, injectNotificationManager, Slider, useVIntl } from '@icarus/ui'
 import { useMutation, useQueryClient } from '@tanstack/vue-query'
 import { ref, watch } from 'vue'
 

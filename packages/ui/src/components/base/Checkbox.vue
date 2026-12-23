@@ -42,7 +42,7 @@
 	</button>
 </template>
 <script setup lang="ts">
-import { CheckIcon, MinusIcon } from '@modrinth/assets'
+import { CheckIcon, MinusIcon } from '@icarus/assets'
 import type { HTMLAttributes } from 'vue'
 
 const emit = defineEmits<{

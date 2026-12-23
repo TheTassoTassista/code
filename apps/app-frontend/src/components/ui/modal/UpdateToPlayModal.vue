@@ -28,8 +28,8 @@
 </template>
 
 <script setup lang="ts">
-import type { Labrinth } from '@modrinth/api-client'
-import { DownloadIcon } from '@modrinth/assets'
+import type { Labrinth } from '@icarus/api-client'
+import { DownloadIcon } from '@icarus/assets'
 import {
 	commonMessages,
 	type ContentDiffItem,
@@ -37,7 +37,7 @@ import {
 	defineMessages,
 	IntlFormatted,
 	useVIntl,
-} from '@modrinth/ui'
+} from '@icarus/ui'
 import dayjs from 'dayjs'
 import { computed, ref } from 'vue'
 

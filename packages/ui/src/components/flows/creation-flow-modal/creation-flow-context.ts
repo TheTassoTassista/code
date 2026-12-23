@@ -1,4 +1,4 @@
-import type { LauncherMeta } from '@modrinth/api-client'
+import type { LauncherMeta } from '@icarus/api-client'
 import { useQueryClient } from '@tanstack/vue-query'
 import { computed, type ComputedRef, nextTick, type Ref, ref, type ShallowRef, watch } from 'vue'
 import type { ComponentExposed } from 'vue-component-type-helpers'

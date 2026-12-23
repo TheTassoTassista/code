@@ -1,4 +1,4 @@
-//! Theseus error type
+//! Icarus error type
 use crate::data::ModLoader;
 use crate::state::MinecraftAuthenticationError;
 use crate::util;

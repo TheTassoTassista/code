@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ProjectSidebarCreators } from '@modrinth/ui'
+import { ProjectSidebarCreators } from '@icarus/ui'
 
 import MemberCard from './member-card.vue'
 import OrganizationCard from './organization-card.vue'

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button, commonMessages, Slider, useVIntl } from '@modrinth/ui'
+import { Button, commonMessages, Slider, useVIntl } from '@icarus/ui'
 import { useQuery } from '@tanstack/vue-query'
 import { computed } from 'vue'
 

@@ -1,9 +1,9 @@
 use crate::api::Result;
 use anyhow::Context;
 use chrono::{Duration, Utc};
+use icarus::prelude::*;
 use tauri::plugin::TauriPlugin;
 use tauri::{Manager, Runtime, UserAttentionType};
-use theseus::prelude::*;
 
 pub fn init<R: Runtime>() -> TauriPlugin<R> {
     tauri::plugin::Builder::<R>::new("auth")
@@ -37,7 +37,7 @@ pub async fn login<R: Runtime>(
 
 async fn sign_in<R: Runtime>(
     app: &tauri::AppHandle<R>,
-) -> theseus::Result<Option<Credentials>> {
+) -> icarus::Result<Option<Credentials>> {
     let flow = minecraft_auth::begin_login().await?;
 
     let start = Utc::now();

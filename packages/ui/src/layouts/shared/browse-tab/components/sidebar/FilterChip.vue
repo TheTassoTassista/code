@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { BanIcon, CheckIcon } from '@modrinth/assets'
+import { BanIcon, CheckIcon } from '@icarus/assets'
 import type { Component } from 'vue'
 import { computed } from 'vue'
 

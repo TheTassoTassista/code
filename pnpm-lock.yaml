@@ -194,7 +194,7 @@ importers:
       '@formatjs/icu-messageformat-parser':
         specifier: ^2.11.4
         version: 2.11.4
-      '@modrinth/tooling-config':
+      '@icarus/tooling-config':
         specifier: workspace:*
         version: link:packages/tooling-config
       '@tailwindcss/container-queries':
@@ -227,7 +227,7 @@ importers:
 
   apps/app:
     dependencies:
-      '@modrinth/app-frontend':
+      '@icarus/app-frontend':
         specifier: workspace:*
         version: link:../app-frontend
     devDependencies:
@@ -246,16 +246,16 @@ importers:
       '@floating-ui/vue':
         specifier: ^2.0.1
         version: 2.0.1(vue@3.5.47(typescript@5.9.3))
-      '@modrinth/api-client':
+      '@icarus/api-client':
         specifier: workspace:^
         version: link:../../packages/api-client
-      '@modrinth/assets':
+      '@icarus/assets':
         specifier: workspace:*
         version: link:../../packages/assets
-      '@modrinth/ui':
+      '@icarus/ui':
         specifier: workspace:*
         version: link:../../packages/ui
-      '@modrinth/utils':
+      '@icarus/utils':
         specifier: workspace:*
         version: link:../../packages/utils
       '@sentry/vue':
@@ -337,7 +337,7 @@ importers:
       '@formatjs/cli':
         specifier: ^6.23.2
         version: 6.23.2(@vue/compiler-core@3.5.27)(vue@3.5.47(typescript@5.9.3))
-      '@modrinth/tooling-config':
+      '@icarus/tooling-config':
         specifier: workspace:*
         version: link:../../packages/tooling-config
       '@nuxt/eslint-config':
@@ -389,12 +389,12 @@ importers:
         specifier: ^1.4.1
         version: 1.5.1
     devDependencies:
+      '@icarus/tooling-config':
+        specifier: workspace:*
+        version: link:../tooling-config
       '@microsoft/api-extractor':
         specifier: ^7.58.9
         version: 7.58.9(@types/node@24.12.2)
-      '@modrinth/tooling-config':
-        specifier: workspace:*
-        version: link:../tooling-config
       '@tauri-apps/plugin-http':
         specifier: ^2.0.0
         version: 2.5.7
@@ -410,7 +410,7 @@ importers:
 
   packages/assets:
     devDependencies:
-      '@modrinth/tooling-config':
+      '@icarus/tooling-config':
         specifier: workspace:*
         version: link:../tooling-config
       '@types/node':
@@ -495,13 +495,13 @@ importers:
       '@floating-ui/vue':
         specifier: ^2.0.1
         version: 2.0.1(vue@3.5.47(typescript@5.9.3))
-      '@modrinth/api-client':
+      '@icarus/api-client':
         specifier: workspace:*
         version: link:../api-client
-      '@modrinth/assets':
+      '@icarus/assets':
         specifier: workspace:*
         version: link:../assets
-      '@modrinth/utils':
+      '@icarus/utils':
         specifier: workspace:*
         version: link:../utils
       '@tanstack/vue-query':
@@ -589,7 +589,7 @@ importers:
       '@formatjs/cli':
         specifier: ^6.23.2
         version: 6.23.2(@vue/compiler-core@3.5.27)(vue@3.5.47(typescript@5.9.3))
-      '@modrinth/tooling-config':
+      '@icarus/tooling-config':
         specifier: workspace:*
         version: link:../tooling-config
       '@storybook/addon-a11y':
@@ -686,10 +686,10 @@ importers:
         specifier: ^1.0.14
         version: 1.0.15
     devDependencies:
-      '@modrinth/api-client':
+      '@icarus/api-client':
         specifier: workspace:*
         version: link:../api-client
-      '@modrinth/tooling-config':
+      '@icarus/tooling-config':
         specifier: workspace:*
         version: link:../tooling-config
 

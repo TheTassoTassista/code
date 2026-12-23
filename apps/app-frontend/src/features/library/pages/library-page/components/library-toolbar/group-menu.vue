@@ -1,11 +1,5 @@
 <script setup lang="ts">
-import {
-	defineMessages,
-	groupingMessages,
-	GroupMenu,
-	type GroupOption,
-	useVIntl,
-} from '@modrinth/ui'
+import { defineMessages, groupingMessages, GroupMenu, type GroupOption, useVIntl } from '@icarus/ui'
 import { computed } from 'vue'
 
 import { injectLibraryView } from '../../library-context'

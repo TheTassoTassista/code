@@ -1,30 +1,30 @@
 {
-	"name": "@modrinth/monorepo",
+	"name": "@icarus/monorepo",
 	"version": "0.0.0",
 	"private": true,
 	"scripts": {
-		"app:dev": "turbo run dev --filter=@modrinth/app",
-		"app:build": "turbo run build --filter=@modrinth/app",
+		"app:dev": "turbo run dev --filter=@icarus/app",
+		"app:build": "turbo run build --filter=@icarus/app",
 		"build": "turbo run build --continue",
 		"lint": "turbo run lint lint:ancillary --continue",
 		"lint:ancillary": "prettier --check .github *.*",
 		"test": "turbo run test --continue",
 		"fix": "turbo run fix format fix:ancillary --continue",
 		"fix:ancillary": "prettier --write .github *.*",
-		"ci": "turbo run lint test --filter=!modrinth-rust --continue",
+		"ci": "turbo run lint test --filter=!icarus --continue",
 		"prepr": "turbo run prepr --continue",
 		"prepr:frontend": "pnpm prepr:frontend:lib && pnpm prepr:frontend:app",
-		"prepr:frontend:lib": "turbo run prepr --filter=@modrinth/ui --filter=@modrinth/assets --filter=@modrinth/api-client --filter=@modrinth/utils --filter=@modrinth/tooling-config",
-		"prepr:frontend:app": "turbo run prepr --filter=@modrinth/app-frontend",
-		"storybook": "pnpm i18n:coverage && pnpm --filter @modrinth/ui storybook",
-		"build-storybook": "pnpm i18n:coverage && pnpm --filter @modrinth/ui build-storybook",
-		"icons:add": "pnpm --filter @modrinth/assets icons:add",
+		"prepr:frontend:lib": "turbo run prepr --filter=@icarus/ui --filter=@icarus/assets --filter=@icarus/api-client --filter=@icarus/utils --filter=@icarus/tooling-config",
+		"prepr:frontend:app": "turbo run prepr --filter=@icarus/app-frontend",
+		"storybook": "pnpm i18n:coverage && pnpm --filter @icarus/ui storybook",
+		"build-storybook": "pnpm i18n:coverage && pnpm --filter @icarus/ui build-storybook",
+		"icons:add": "pnpm --filter @icarus/assets icons:add",
 		"i18n:coverage": "node scripts/run.mjs coverage-i18n --write packages/ui/src/layouts/wrapped/settings/language-settings/language-settings-coverage.generated.ts --quiet",
 		"scripts": "node scripts/run.mjs"
 	},
 	"devDependencies": {
 		"@formatjs/icu-messageformat-parser": "^2.11.4",
-		"@modrinth/tooling-config": "workspace:*",
+		"@icarus/tooling-config": "workspace:*",
 		"@tailwindcss/container-queries": "^0.1.1",
 		"@types/node": "^24",
 		"@typescript-eslint/typescript-estree": "^8.64.0",
@@ -39,5 +39,5 @@
 	"engines": {
 		"node": ">=24.15.0"
 	},
-	"prettier": "@modrinth/tooling-config/prettier.config.cjs"
+	"prettier": "@icarus/tooling-config/prettier.config.cjs"
 }

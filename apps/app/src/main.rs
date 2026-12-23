@@ -5,10 +5,10 @@
 #![recursion_limit = "256"]
 
 use anyhow::Context;
+use icarus::prelude::*;
 use native_dialog::{DialogBuilder, MessageLevel};
 use tauri::{Listener, Manager};
 use tauri_plugin_fs::FsExt;
-use theseus::prelude::*;
 
 mod api;
 
@@ -23,7 +23,7 @@ async fn initialize_state(
     events: tauri::ipc::Channel<tauri::ipc::InvokeResponseBody>,
 ) -> api::Result<()> {
     tracing::info!("Initializing app event state...");
-    theseus::EventState::init(app.clone(), events).await?;
+    icarus::EventState::init(app.clone(), events).await?;
 
     tracing::info!("Initializing app state...");
     State::init(app.config().identifier.clone()).await?;
@@ -40,7 +40,7 @@ async fn initialize_state(
 
     tauri::async_runtime::spawn(async {
         if let Err(error) =
-            theseus::minecraft_skins::prewarm_skin_previews().await
+            icarus::minecraft_skins::prewarm_skin_previews().await
         {
             tracing::warn!("Failed to prewarm skin previews: {error}");
         }
@@ -92,7 +92,7 @@ fn restart_app(app: tauri::AppHandle) {
 // if Tauri app is called with arguments, then those arguments will be treated as commands
 // ie: deep links or filepaths for .mrpacks
 fn main() {
-    match modrinth_sandbox::helper::run_default() {
+    match icarus_sandbox::helper::run_default() {
         Ok(true) => return,
         Ok(false) => {}
         Err(error) => {
@@ -101,7 +101,7 @@ fn main() {
         }
     }
 
-    theseus::install_crypto_provider();
+    icarus::install_crypto_provider();
 
     let runtime = tokio::runtime::Builder::new_multi_thread()
         .enable_all()
@@ -110,7 +110,7 @@ fn main() {
     tauri::async_runtime::set(runtime.handle().clone());
 
     #[cfg(feature = "export-app-events")]
-    theseus::export_app_event_bindings(
+    icarus::export_app_event_bindings(
         std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
             .join("../app-frontend/src/generated/app-events"),
     )
@@ -120,20 +120,20 @@ fn main() {
         tracing is set based on the environment variable RUST_LOG=xxx, depending on the amount of logs to show
             ERROR > WARN > INFO > DEBUG > TRACE
         eg. RUST_LOG=info will show info, warn, and error logs
-            RUST_LOG="theseus=trace" will show *all* messages but from theseus only (and not dependencies using similar crates)
-            RUST_LOG="theseus=trace" will show *all* messages but from theseus only (and not dependencies using similar crates)
+            RUST_LOG="icarus=trace" will show *all* messages but from icarus only (and not dependencies using similar crates)
+            RUST_LOG="icarus=trace" will show *all* messages but from icarus only (and not dependencies using similar crates)
 
         Error messages returned to Tauri will display as traced error logs if they return an error.
         This will also include an attached span trace if the error is from a tracing error, and the level is set to info, debug, or trace
 
         on unix:
-            RUST_LOG="theseus=trace" {run command}
+            RUST_LOG="icarus=trace" {run command}
 
     */
 
     let tauri_context = tauri::generate_context!();
 
-    let _log_guard = theseus::start_logger(&tauri_context.config().identifier);
+    let _log_guard = icarus::start_logger(&tauri_context.config().identifier);
 
     tracing::info!("Initialized tracing subscriber. Loading Icarus!");
 
@@ -315,7 +315,7 @@ fn main() {
 
                 if matches!(&event, tauri::RunEvent::ExitRequested { .. })
                     && let Err(error) = tauri::async_runtime::block_on(
-                        theseus::minecraft_skins::flush_pending_skin_change(),
+                        icarus::minecraft_skins::flush_pending_skin_change(),
                     )
                 {
                     tracing::warn!(

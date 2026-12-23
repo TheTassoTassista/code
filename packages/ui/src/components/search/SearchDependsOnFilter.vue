@@ -137,7 +137,7 @@
 </template>
 
 <script setup lang="ts">
-import { BanIcon, DropdownIcon, PackageIcon, XIcon } from '@modrinth/assets'
+import { BanIcon, DropdownIcon, PackageIcon, XIcon } from '@icarus/assets'
 import { useQuery } from '@tanstack/vue-query'
 import { computed, ref } from 'vue'
 

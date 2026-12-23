@@ -84,7 +84,7 @@
 </template>
 
 <script setup lang="ts">
-import { CheckIcon, MinusIcon, SpinnerIcon, XIcon } from '@modrinth/assets'
+import { CheckIcon, MinusIcon, SpinnerIcon, XIcon } from '@icarus/assets'
 import { computed, onBeforeUnmount, ref } from 'vue'
 
 import Admonition from '#ui/components/base/Admonition.vue'

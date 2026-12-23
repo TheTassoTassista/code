@@ -1,4 +1,4 @@
-# `@modrinth/assets`
+# `@icarus/assets`
 
 This package contains various assets used across Icarus, including icons, images, and branding materials.
 

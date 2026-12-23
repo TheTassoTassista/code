@@ -7,7 +7,7 @@ import {
 	RightArrowIcon,
 	SpinnerIcon,
 	XIcon,
-} from '@modrinth/assets'
+} from '@icarus/assets'
 import { useElementSize, useMediaQuery } from '@vueuse/core'
 import { AnimatePresence, Motion, useReducedMotion } from 'motion-v'
 import { computed, nextTick, ref, useId, watch } from 'vue'

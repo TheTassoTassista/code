@@ -1,4 +1,4 @@
-import { groupingMessages, useVIntl } from '@modrinth/ui'
+import { groupingMessages, useVIntl } from '@icarus/ui'
 import { computed, ref } from 'vue'
 
 import { useInstanceGroupMutations } from '@/features/instances/groups/use-instance-group-mutations'

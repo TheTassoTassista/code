@@ -139,7 +139,7 @@ pub async fn normalize_skin_texture(
     let is_legacy_skin = png_reader.info().height == 32;
     let mut texture_buf =
         get_skin_texture_buffer(&mut png_reader, is_legacy_skin)?;
-    modrinth_skin_rendering::normalize_skin_pixels(
+    icarus_skin_rendering::normalize_skin_pixels(
         bytemuck::cast_slice_mut(&mut texture_buf),
         is_legacy_skin,
     );

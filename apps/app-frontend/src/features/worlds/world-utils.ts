@@ -1,4 +1,4 @@
-import type { GameVersion } from '@modrinth/ui'
+import type { GameVersion } from '@icarus/ui'
 import dayjs from 'dayjs'
 
 import type { ServerWorld, SingleplayerWorld, World } from '@/platform/app-lib/worlds/types'

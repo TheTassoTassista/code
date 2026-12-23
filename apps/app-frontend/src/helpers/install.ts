@@ -1,4 +1,4 @@
-import type { IconConfig } from '@modrinth/api-client'
+import type { IconConfig } from '@icarus/api-client'
 import { invoke } from '@tauri-apps/api/core'
 
 import type { InstallErrorView } from '@/generated/app-events/InstallErrorView'

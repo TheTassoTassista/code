@@ -57,4 +57,4 @@ pub const CURRENT_QUILT_FORMAT_VERSION: usize = 1;
 pub const CURRENT_NEOFORGE_FORMAT_VERSION: usize = 0;
 
 /// The dummy replace string library names, inheritsFrom, and version names should be replaced with
-pub const DUMMY_REPLACE_STRING: &str = "${modrinth.gameVersion}";
+pub const DUMMY_REPLACE_STRING: &str = "${icarus.gameVersion}";

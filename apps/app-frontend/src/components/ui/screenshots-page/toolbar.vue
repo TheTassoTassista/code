@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { SquarePlusIcon } from '@modrinth/assets'
+import { SquarePlusIcon } from '@icarus/assets'
 import {
 	Button,
 	defineMessages,
@@ -11,7 +11,7 @@ import {
 	SortMenu,
 	type SortMode,
 	useVIntl,
-} from '@modrinth/ui'
+} from '@icarus/ui'
 import { computed } from 'vue'
 
 import type { ScreenshotGroupBy, ScreenshotSortField } from './types'

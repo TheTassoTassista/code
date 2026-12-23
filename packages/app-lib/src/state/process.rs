@@ -9,7 +9,7 @@ use crate::util::rpc::RpcServer;
 use anyhow::Context;
 use chrono::{DateTime, NaiveDateTime, TimeZone, Utc};
 use dashmap::DashMap;
-use modrinth_sandbox::{
+use icarus_sandbox::{
     SandboxChild, SandboxEnv, SandboxExitStatus, minecraft::MinecraftCommand,
 };
 use quick_xml::Reader;
@@ -259,7 +259,7 @@ impl ProcessManager {
         .ok();
 
         let mut command =
-            modrinth_sandbox::minecraft::setup_minecraft_command(mc_command)
+            icarus_sandbox::minecraft::setup_minecraft_command(mc_command)
                 .await
                 .map_err(|error| anyhow::Error::from_boxed(error.into()))?;
         let synced_options_dir = state.directories.synced_options_dir();

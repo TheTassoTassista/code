@@ -461,7 +461,7 @@
 	</div>
 </template>
 <script setup lang="ts">
-import type { Labrinth } from '@modrinth/api-client'
+import type { Labrinth } from '@icarus/api-client'
 import {
 	CalendarIcon,
 	CircleAlertIcon,
@@ -471,7 +471,7 @@ import {
 	RefreshCwIcon,
 	SearchXIcon,
 	StarIcon,
-} from '@modrinth/assets'
+} from '@icarus/assets'
 import {
 	AutoLink,
 	EmptyState,
@@ -485,12 +485,12 @@ import {
 	useFormatDateTime,
 	VersionChannelIndicator,
 	VersionFilterControl,
-} from '@modrinth/ui'
+} from '@icarus/ui'
 import {
 	type GameVersionTag,
 	getVersionGroupsForDisplay,
 	type VersionDisplayGroup,
-} from '@modrinth/utils'
+} from '@icarus/utils'
 import { computed, type Ref, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 

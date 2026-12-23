@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { IconConfig } from '@modrinth/api-client'
+import type { IconConfig } from '@icarus/api-client'
 import {
 	CopyIcon,
 	PaletteIcon,
@@ -7,7 +7,7 @@ import {
 	SpinnerIcon,
 	UploadIcon,
 	XIcon,
-} from '@modrinth/assets'
+} from '@icarus/assets'
 import {
 	Avatar,
 	Button,
@@ -18,7 +18,7 @@ import {
 	Input,
 	NewModal,
 	useVIntl,
-} from '@modrinth/ui'
+} from '@icarus/ui'
 import { computed, nextTick, ref } from 'vue'
 
 import IconEditorModal from '@/components/ui/instance_settings/InstanceIconEditorModal.vue'

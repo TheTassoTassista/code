@@ -1,4 +1,4 @@
-import { setMarkdownIframeSourceRewriter } from '@modrinth/utils'
+import { setMarkdownIframeSourceRewriter } from '@icarus/utils'
 
 import { useAppSettings } from '@/composables/use-app-settings.ts'
 import { config } from '@/config.ts'

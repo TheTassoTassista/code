@@ -1,4 +1,4 @@
-import { ClientIcon, getLoaderIcon } from '@modrinth/assets'
+import { ClientIcon, getLoaderIcon } from '@icarus/assets'
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
 
 import Chip from '../../components/base/Chip.vue'

@@ -1,4 +1,4 @@
-import { ArrowUpDownIcon, ListOrderedIcon, ListTreeIcon } from '@modrinth/assets'
+import { ArrowUpDownIcon, ListOrderedIcon, ListTreeIcon } from '@icarus/assets'
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import { ref } from 'vue'
 

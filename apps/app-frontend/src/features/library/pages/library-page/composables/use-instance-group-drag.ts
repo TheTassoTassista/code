@@ -1,4 +1,4 @@
-import { defineMessages, useVIntl } from '@modrinth/ui'
+import { defineMessages, useVIntl } from '@icarus/ui'
 import { useEventListener } from '@vueuse/core'
 import { computed, ref } from 'vue'
 

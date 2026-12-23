@@ -9,7 +9,7 @@ import {
 	TrashIcon,
 	UpdatedIcon,
 	XIcon,
-} from '@modrinth/assets'
+} from '@icarus/assets'
 import {
 	Avatar,
 	BulletDivider,
@@ -21,7 +21,7 @@ import {
 	truncatedTooltip,
 	useRelativeTime,
 	useVIntl,
-} from '@modrinth/ui'
+} from '@icarus/ui'
 import { computed, useTemplateRef } from 'vue'
 import { RouterLink } from 'vue-router'
 

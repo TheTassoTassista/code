@@ -126,7 +126,7 @@ The repository does not contain the script that generated the README. Edit the f
 
 ## 6. Verify and Report
 
-1. Run `SQLX_OFFLINE=true cargo clippy -p theseus --all-targets` and `cargo fmt --all --check`.
+1. Run `SQLX_OFFLINE=true cargo clippy -p icarus --all-targets` and `cargo fmt --all --check`.
 2. Report your results to the user.
    - Include a table that shows each changed key, the change, and the catalog update for it.
    - Name the builds that you compared, and identify the checks that you did not complete.

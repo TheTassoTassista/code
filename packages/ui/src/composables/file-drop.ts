@@ -1,4 +1,4 @@
-import type { LocalFile } from '@modrinth/api-client'
+import type { LocalFile } from '@icarus/api-client'
 import type { ComputedRef, Ref } from 'vue'
 import { computed, onMounted, onUnmounted, ref, unref } from 'vue'
 

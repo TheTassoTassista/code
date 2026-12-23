@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { CheckIcon, RadioButtonIcon } from '@modrinth/assets'
-import { Accordion, defineMessages, useVIntl } from '@modrinth/ui'
+import { CheckIcon, RadioButtonIcon } from '@icarus/assets'
+import { Accordion, defineMessages, useVIntl } from '@icarus/ui'
 import { computed, onUnmounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 

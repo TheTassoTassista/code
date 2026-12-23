@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { SegmentedControl } from '@modrinth/ui'
+import { SegmentedControl } from '@icarus/ui'
 
 const props = defineProps<{
 	modelValue?: boolean

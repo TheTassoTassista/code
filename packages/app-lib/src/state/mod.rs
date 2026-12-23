@@ -1,8 +1,8 @@
-//! Theseus state management system
+//! Icarus state management system
 use crate::ErrorKind;
 use crate::util::fetch::{FetchSemaphore, IoSemaphore};
 use anyhow::anyhow;
-use modrinth_sandbox::SandboxEnv;
+use icarus_sandbox::SandboxEnv;
 use std::sync::atomic::AtomicBool;
 use std::sync::{Arc, LazyLock};
 use tokio::sync::watch::Sender;

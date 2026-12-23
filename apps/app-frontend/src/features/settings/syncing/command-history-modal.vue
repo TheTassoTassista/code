@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { SaveIcon, XIcon } from '@modrinth/assets'
+import { SaveIcon, XIcon } from '@icarus/assets'
 import {
 	Button,
 	commonMessages,
@@ -7,7 +7,7 @@ import {
 	injectNotificationManager,
 	NewModal,
 	useVIntl,
-} from '@modrinth/ui'
+} from '@icarus/ui'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/vue-query'
 import { defineAsyncComponent, nextTick, ref } from 'vue'
 
@@ -22,8 +22,8 @@ const commandHistory = ref('')
 const historyQuery = useQuery({ ...commandHistoryQueryOptions(), enabled: false })
 const CommandHistoryEditor = defineAsyncComponent(async () => {
 	const [editor] = await Promise.all([
-		import('@modrinth/ui/src/components/base/AceEditor.vue'),
-		import('@modrinth/ui/src/utils/ace-mode-mcfunction'),
+		import('@icarus/ui/src/components/base/AceEditor.vue'),
+		import('@icarus/ui/src/utils/ace-mode-mcfunction'),
 	])
 	return editor.default
 })
@@ -81,7 +81,7 @@ defineExpose({ show })
 		<CommandHistoryEditor
 			v-model="commandHistory"
 			lang="mcfunction"
-			class="command-history-editor ace-modrinth"
+			class="command-history-editor ace-icarus"
 			style="height: 420px; font-size: 0.875rem"
 		/>
 		<template #actions>
@@ -100,23 +100,23 @@ defineExpose({ show })
 </template>
 
 <style>
-.command-history-editor.ace-modrinth {
+.command-history-editor.ace-icarus {
 	background-color: var(--surface-2);
 }
 
-.command-history-editor.ace-modrinth .ace_gutter {
+.command-history-editor.ace-icarus .ace_gutter {
 	background: var(--surface-1);
 }
 
-.command-history-editor.ace-modrinth .ace_marker-layer .ace_active-line {
+.command-history-editor.ace-icarus .ace_marker-layer .ace_active-line {
 	background: var(--surface-2-5);
 }
 
-.command-history-editor.ace-modrinth .ace_gutter-active-line {
+.command-history-editor.ace-icarus .ace_gutter-active-line {
 	background-color: var(--surface-1-5);
 }
 
-.command-history-editor.ace-modrinth.ace_multiselect .ace_selection.ace_start {
+.command-history-editor.ace-icarus.ace_multiselect .ace_selection.ace_start {
 	box-shadow: 0 0 3px 0 var(--surface-2);
 }
 </style>

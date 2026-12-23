@@ -70,7 +70,7 @@ import {
 	PlayIcon,
 	StopCircleIcon,
 	TerminalSquareIcon,
-} from '@modrinth/assets'
+} from '@icarus/assets'
 import {
 	Collapsible,
 	commonMessages,
@@ -82,7 +82,7 @@ import {
 	useContentHeaderHost,
 	useLoadingBarToken,
 	useVIntl,
-} from '@modrinth/ui'
+} from '@icarus/ui'
 import { useQuery, useQueryClient } from '@tanstack/vue-query'
 import { useOnline } from '@vueuse/core'
 import dayjs from 'dayjs'

@@ -161,7 +161,7 @@ import {
 	ReportIcon,
 	ShieldCheckIcon,
 	XIcon,
-} from '@modrinth/assets'
+} from '@icarus/assets'
 import { type Component, computed, ref } from 'vue'
 
 import Admonition from '#ui/components/base/Admonition.vue'

@@ -4,7 +4,7 @@ use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::SystemTime;
 
-use modrinth_skin_rendering::RENDERER_VERSION;
+use icarus_skin_rendering::RENDERER_VERSION;
 use sha2::{Digest, Sha256};
 
 /// A hash of its fields and [`RENDERER_VERSION`].
@@ -151,7 +151,7 @@ mod tests {
 
     fn scratch_directory(name: &str) -> PathBuf {
         let directory = std::env::temp_dir().join(format!(
-            "modrinth-skin-render-cache-{name}-{}",
+            "icarus-skin-render-cache-{name}-{}",
             std::process::id()
         ));
         let _ = std::fs::remove_dir_all(&directory);

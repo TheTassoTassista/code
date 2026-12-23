@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Combobox, defineMessages, Input, type MessageDescriptor, useVIntl } from '@modrinth/ui'
+import { Combobox, defineMessages, Input, type MessageDescriptor, useVIntl } from '@icarus/ui'
 import { computed, useId } from 'vue'
 
 import type { ServerPackStatus } from '@/platform/app-lib/worlds/types'

@@ -67,7 +67,7 @@
 </template>
 
 <script setup lang="ts">
-import type { Labrinth } from '@modrinth/api-client'
+import type { Labrinth } from '@icarus/api-client'
 import {
 	BadgeCheckIcon,
 	BoxIcon,
@@ -75,7 +75,7 @@ import {
 	ClipboardCopyIcon,
 	DownloadIcon,
 	MoreVerticalIcon,
-} from '@modrinth/assets'
+} from '@icarus/assets'
 import { computed } from 'vue'
 
 import Avatar from '#ui/components/base/Avatar.vue'

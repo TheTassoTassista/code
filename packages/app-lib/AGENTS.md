@@ -1,10 +1,10 @@
-# packages/app-lib - Icarus App Library (`theseus`)
+# packages/app-lib - Icarus App Library (`icarus`)
 
-Rust crate holding the core logic of Icarus: instances, installs, launching, and the SQLite state. `apps/app` (crate `theseus_gui`) wraps it as Tauri commands in `apps/app/src/api/`, and `apps/app-frontend` calls those commands with `invoke`.
+Rust crate holding the core logic of Icarus: instances, installs, launching, and the SQLite state. `apps/app` (crate `icarus_gui`) wraps it as Tauri commands in `apps/app/src/api/`, and `apps/app-frontend` calls those commands with `invoke`.
 
 ## Checks
 
-- Use `cargo clippy -p theseus -p theseus_gui --all-targets` instead of `cargo check`. CI runs `cargo clippy --all-targets --locked`.
+- Use `cargo clippy -p icarus -p icarus_gui --all-targets` instead of `cargo check`. CI runs `cargo clippy --all-targets --locked`.
 - Format with `cargo fmt --all`. CI runs `cargo fmt --all --check`.
 - If a change adds or renames frontend strings in the app, also run `pnpm intl:extract` in `apps/app-frontend`.
 
@@ -16,7 +16,7 @@ After changing a query or adding a migration, regenerate the offline data agains
 
 ```bash
 cd packages/app-lib
-export DATABASE_URL="sqlite://$TMPDIR/theseus-sqlx.db"
+export DATABASE_URL="sqlite://$TMPDIR/icarus-sqlx.db"
 cargo sqlx database setup
 cargo sqlx prepare
 ```
@@ -29,8 +29,8 @@ Add new migrations to `migrations/`. Never edit an existing migration, since use
 
 ## Logging
 
-Use `tracing`. In dev builds, the default filter is `theseus=info,theseus_gui=info,webview=trace`. Override it with `RUST_LOG`:
+Use `tracing`. In dev builds, the default filter is `icarus=info,icarus_gui=info,webview=trace`. Override it with `RUST_LOG`:
 
 ```bash
-RUST_LOG=theseus=debug pnpm app:dev
+RUST_LOG=icarus=debug pnpm app:dev
 ```

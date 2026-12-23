@@ -29,7 +29,7 @@
 </template>
 
 <script setup lang="ts">
-import { ClockIcon, TimerIcon } from '@modrinth/assets'
+import { ClockIcon, TimerIcon } from '@icarus/assets'
 import {
 	defineMessages,
 	formatLoaderLabel,
@@ -37,7 +37,7 @@ import {
 	PageHeaderMetadataTimeItem,
 	TagIcon,
 	useVIntl,
-} from '@modrinth/ui'
+} from '@icarus/ui'
 import { computed } from 'vue'
 
 import { formatPlaytime, playtimeMessages } from '@/features/instances/playtime'

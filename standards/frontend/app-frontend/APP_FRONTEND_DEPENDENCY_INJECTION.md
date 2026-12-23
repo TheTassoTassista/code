@@ -17,7 +17,7 @@ Keep registration visible in root setup rather than hiding it inside another fea
 Creating a value and providing it are separate steps. The client factory belongs in `platform/modrinth-client.ts`; root setup provides its result:
 
 ```ts
-import { provideModrinthClient } from '@modrinth/ui'
+import { provideModrinthClient } from '@icarus/ui'
 
 import { createAppClient } from '@/platform/modrinth-client'
 

@@ -18,8 +18,8 @@
 </template>
 
 <script lang="ts" setup>
-import { getApiErrorMessage } from '@modrinth/api-client'
-import { PackageIcon } from '@modrinth/assets'
+import { getApiErrorMessage } from '@icarus/api-client'
+import { PackageIcon } from '@icarus/assets'
 import { useDebounceFn } from '@vueuse/core'
 import { defineAsyncComponent, h, markRaw, ref, watch } from 'vue'
 

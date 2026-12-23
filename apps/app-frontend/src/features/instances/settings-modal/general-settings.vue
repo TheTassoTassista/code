@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { IconConfig } from '@modrinth/api-client'
-import { CopyIcon, SpinnerIcon, TrashIcon } from '@modrinth/assets'
+import type { IconConfig } from '@icarus/api-client'
+import { CopyIcon, SpinnerIcon, TrashIcon } from '@icarus/assets'
 import {
 	Button,
 	defineMessages,
@@ -10,7 +10,7 @@ import {
 	InstanceIconPicker,
 	SegmentedControl,
 	useVIntl,
-} from '@modrinth/ui'
+} from '@icarus/ui'
 import { useQueryClient } from '@tanstack/vue-query'
 import { computed, type Ref, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
