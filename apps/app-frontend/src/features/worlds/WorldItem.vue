@@ -92,7 +92,6 @@ const props = withDefaults(
 		startingInstance?: boolean
 		supportsServerQuickPlay?: boolean
 		supportsWorldQuickPlay?: boolean
-		launchBlocked?: boolean
 		currentProtocol?: ProtocolVersion | null
 		highlighted?: boolean
 		refreshing?: boolean
@@ -115,7 +114,6 @@ const props = withDefaults(
 		startingInstance: false,
 		supportsServerQuickPlay: true,
 		supportsWorldQuickPlay: false,
-		launchBlocked: false,
 		currentProtocol: null,
 
 		refreshing: false,
@@ -151,7 +149,7 @@ const managed = computed(() => props.managed)
 const shortcutInstanceId = computed(() => props.shortcutInstanceId ?? props.instanceId)
 
 async function createShortcut() {
-	if (!shortcutInstanceId.value || props.launchBlocked) return
+	if (!shortcutInstanceId.value) return
 
 	try {
 		const shortcutPath = await createInstanceShortcut(
@@ -186,10 +184,6 @@ const messages = defineMessages({
 		defaultMessage: 'Failed to create shortcut',
 	},
 	moreOptions: { id: 'instance.worlds.more-options', defaultMessage: 'More options' },
-	instanceLocked: {
-		id: 'instance.worlds.instance-locked',
-		defaultMessage: 'This instance has been locked',
-	},
 	hardcore: {
 		id: 'instance.worlds.hardcore',
 		defaultMessage: 'Hardcore mode',
@@ -301,14 +295,12 @@ const showStop = computed(
 )
 const playDisabled = computed(
 	() =>
-		props.launchBlocked ||
 		playingOtherWorld.value ||
 		props.startingInstance ||
 		(props.world.type === 'server' && !props.supportsServerQuickPlay) ||
 		(props.world.type === 'singleplayer' && !props.supportsWorldQuickPlay),
 )
 const playTooltip = computed(() => {
-	if (props.launchBlocked) return formatMessage(messages.instanceLocked)
 	if (props.world.type === 'server') {
 		if (!props.supportsServerQuickPlay) return formatMessage(messages.noServerQuickPlay)
 		if (playingOtherWorld.value) return formatMessage(messages.gameAlreadyOpen)
@@ -327,7 +319,7 @@ const overflowOptions = computed((): ButtonMenuOption[] => [
 		label: formatMessage(messages.playInstance),
 		icon: PlayIcon,
 		shown: !!props.instanceId,
-		disabled: props.playingInstance || props.launchBlocked,
+		disabled: props.playingInstance,
 		action: () => emit('play-instance'),
 	},
 	{
@@ -400,7 +392,7 @@ const overflowOptions = computed((): ButtonMenuOption[] => [
 		id: 'create-shortcut',
 		label: formatMessage(messages.createShortcut),
 		icon: ExternalIcon,
-		shown: !!shortcutInstanceId.value && !props.launchBlocked,
+		shown: !!shortcutInstanceId.value,
 		action: () => createShortcut(),
 	},
 	{

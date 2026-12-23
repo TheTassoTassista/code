@@ -3,13 +3,11 @@ import {
 	BoxIcon,
 	CheckIcon,
 	DownloadIcon,
-	MinecraftServerIcon,
 	PauseIcon,
 	PlayIcon,
 	TextSearchIcon,
 	TrashIcon,
 	UpdatedIcon,
-	UploadIcon,
 	XIcon,
 } from '@modrinth/assets'
 import {
@@ -21,9 +19,7 @@ import {
 	IconButton,
 	ProgressBar,
 	truncatedTooltip,
-	useGeneratedIconSrc,
 	useRelativeTime,
-	useServerIcon,
 	useVIntl,
 } from '@modrinth/ui'
 import { computed, useTemplateRef } from 'vue'
@@ -32,14 +28,6 @@ import { RouterLink } from 'vue-router'
 import type { DownloadManagerJob } from './use-download-manager'
 
 const props = defineProps<{ job: DownloadManagerJob }>()
-const { config: serverIconConfig, image: serverIconImage } = useServerIcon(
-	() => props.job.serverId ?? '',
-)
-const serverIconGeneratedSrc = useGeneratedIconSrc(serverIconConfig)
-const serverIcon = computed(() => serverIconGeneratedSrc.value ?? serverIconImage.value)
-const displayIcon = computed(() =>
-	props.job.serverId ? (serverIcon.value ?? MinecraftServerIcon) : props.job.iconUrl,
-)
 defineEmits<{
 	retry: [id: string]
 	cancel: [id: string]
@@ -88,7 +76,7 @@ const cancelLabel = computed(() =>
 	formatMessage(
 		needsAttention.value
 			? messages.dismiss
-			: props.job.kind === 'external-file' || props.job.kind === 'debug-export'
+			: props.job.kind === 'debug-export'
 				? commonMessages.cancelButton
 				: messages.cancel,
 	),
@@ -124,8 +112,8 @@ const rowLabel = computed(() =>
 				@click="instanceLink ? $emit('open') : job.revealPath && $emit('reveal', job.id)"
 			>
 				<Avatar
-					v-if="displayIcon"
-					:src="displayIcon"
+					v-if="job.iconUrl"
+					:src="job.iconUrl"
 					size="36px"
 					no-shadow
 					class="!rounded-xl border border-surface-5"
@@ -135,13 +123,7 @@ const rowLabel = computed(() =>
 					class="flex size-9 shrink-0 items-center justify-center rounded-xl border border-surface-5 bg-purple/10"
 				>
 					<component
-						:is="
-							job.kind === 'shared-instance-publish'
-								? UploadIcon
-								: job.kind === 'external-file' || job.kind === 'debug-export'
-									? DownloadIcon
-									: BoxIcon
-						"
+						:is="job.kind === 'debug-export' ? DownloadIcon : BoxIcon"
 						class="size-6 text-primary"
 						aria-hidden="true"
 					/>
@@ -155,7 +137,7 @@ const rowLabel = computed(() =>
 						{{ job.title }}
 					</span>
 					<span
-						v-if="job.kind !== 'external-file' && job.taskType && job.taskType !== job.text"
+						v-if="job.taskType && job.taskType !== job.text"
 						class="truncate text-xs font-medium leading-4 text-primary"
 					>
 						{{ job.taskType }}
@@ -170,12 +152,6 @@ const rowLabel = computed(() =>
 								: 'text-primary'
 						"
 					>
-						<template
-							v-if="job.kind === 'external-file' && job.taskType && job.taskType !== job.text"
-						>
-							<span class="min-w-0 truncate text-primary">{{ job.taskType }}</span>
-							<BulletDivider class="shrink-0 text-primary" />
-						</template>
 						<template v-if="complete && job.finishedAt">
 							<time :datetime="job.finishedAt" class="shrink-0">
 								{{ formatRelativeTime(job.finishedAt) }}

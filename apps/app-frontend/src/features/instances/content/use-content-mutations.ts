@@ -41,21 +41,17 @@ type FreezeVariables = {
 export interface ContentMutationsOptions {
 	instance: Ref<GameInstance>
 	operations: ContentOperations
-	canMutateContent: (item: ContentItem) => boolean
 	managedContentModal: Readonly<Ref<InstanceType<typeof ManagedContentModal> | null | undefined>>
 	deleteSyncedItem: (item: ContentItem) => Promise<boolean>
 	refreshContentState: (cacheBehaviour?: CacheBehaviour) => Promise<void>
-	reconcileSharedInstancePublishState: () => Promise<void>
 }
 
 export function useContentMutations({
 	instance,
 	operations,
-	canMutateContent,
 	managedContentModal,
 	deleteSyncedItem,
 	refreshContentState,
-	reconcileSharedInstancePublishState,
 }: ContentMutationsOptions) {
 	const { handleError } = injectNotificationManager()
 	const queryClient = useQueryClient()
@@ -243,7 +239,7 @@ export function useContentMutations({
 
 	function beginTargets(items: ContentItem[], blocksList: boolean) {
 		return items.flatMap((mod) => {
-			if (!mod.file_path || !canMutateContent(mod)) return []
+			if (!mod.file_path) return []
 			const operation = operations.begin(mod, blocksList)
 			return operation
 				? [
@@ -258,7 +254,7 @@ export function useContentMutations({
 		})
 	}
 
-	async function setEnabled(items: ContentItem[], enabled: boolean, reconcile = true) {
+	async function setEnabled(items: ContentItem[], enabled: boolean) {
 		const targets = beginTargets(items, false).map((target) => ({
 			...target,
 			previousEnabled: target.mod.enabled,
@@ -266,7 +262,6 @@ export function useContentMutations({
 		if (targets.length === 0) return
 		try {
 			await setEnabledMutation.mutateAsync({ instanceId: instance.value.id, enabled, targets })
-			if (reconcile) await reconcileSharedInstancePublishState()
 		} catch {
 			return
 		} finally {

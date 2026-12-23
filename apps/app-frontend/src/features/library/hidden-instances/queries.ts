@@ -1,13 +1,10 @@
 import { getHiddenInstanceIds } from '@/platform/app-lib/hidden-instances/commands'
 
-export const hiddenInstanceKeys = {
-	all: ['hidden-instances'] as const,
-	ids: (userId: string | null) => [...hiddenInstanceKeys.all, userId] as const,
-}
+export const hiddenInstanceIdsKey = ['hidden-instances'] as const
 
-export const hiddenInstanceIdsQueryOptions = (userId: string | null) => ({
+export const hiddenInstanceIdsQueryOptions = {
 	networkMode: 'always' as const,
-	queryKey: hiddenInstanceKeys.ids(userId),
+	queryKey: hiddenInstanceIdsKey,
 	queryFn: getHiddenInstanceIds,
 	staleTime: Infinity,
-})
+}

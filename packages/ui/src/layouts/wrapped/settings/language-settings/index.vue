@@ -8,19 +8,6 @@
 			{{ formatMessage(languageSelectorMessages.languageWarning, { platform }) }}
 		</Admonition>
 
-		<p class="m-0 mb-4 text-secondary">
-			<IntlFormatted
-				:message-id="languageSelectorMessages.languagesDescription"
-				:values="{ platform }"
-			>
-				<template #~crowdin-link="{ children }">
-					<AutoLink to="https://translate.modrinth.com" class="text-link hover:underline">
-						<component :is="() => children" />
-					</AutoLink>
-				</template>
-			</IntlFormatted>
-		</p>
-
 		<LanguageSettingsSelector
 			:current-locale="locale"
 			:locales="LOCALES"
@@ -33,9 +20,9 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { Admonition, AutoLink, IntlFormatted } from '#ui/components/base'
+import { Admonition } from '#ui/components/base'
 import { LOCALES, useVIntl } from '#ui/composables'
-import { injectI18n, injectUserPreferences } from '#ui/providers'
+import { injectI18n } from '#ui/providers'
 import { commonSettingsMessages, languageSelectorMessages } from '#ui/utils'
 
 import { languageCoverage } from './language-settings-coverage.generated'
@@ -47,11 +34,9 @@ const props = defineProps<{
 
 const { formatMessage } = useVIntl()
 const { locale, setLocale } = injectI18n()
-const { updatePreferences } = injectUserPreferences()
 const platform = computed(() => formatMessage(languageSelectorMessages.platformApp))
 
 async function onLocaleChange(newLocale: string): Promise<void> {
-	await updatePreferences({ localization: { locale: newLocale } })
 	await setLocale(newLocale, { persist: true })
 	await props.persistLocale?.(newLocale)
 }

@@ -1,7 +1,6 @@
 import { queryOptions } from '@tanstack/vue-query'
 
 import { get_project_v3 } from '@/helpers/cache.js'
-import { install_get_shared_instance_update_preview } from '@/helpers/install'
 import {
 	get as getInstance,
 	get_linked_modpack_content,
@@ -17,7 +16,6 @@ import {
 	getLinkedModpackContentCounts,
 	getRecommendedJavaVersion,
 } from '@/platform/app-lib/instances/commands'
-import { refreshSharedInstanceLock } from '@/platform/app-lib/shared-instances/commands'
 
 type RecommendedJavaInstance = Pick<
 	GameInstance,
@@ -43,14 +41,6 @@ export const instanceKeys = {
 		[...instanceKeys.detail(instanceId), 'installed-project-ids', source] as const,
 	linkedContent: (instanceId: string) => ['linkedModpackContent', instanceId] as const,
 	linkedProject: (projectId: string) => ['project', 'v3', projectId] as const,
-	sharedEligibility: (userId: string | null | undefined) =>
-		['shared-instance-eligibility', userId] as const,
-	sharedUpdatePreviews: (instanceId: string) =>
-		[...instanceKeys.detail(instanceId), 'shared-update-preview'] as const,
-	sharedUpdatePreview: (instanceId: string, userId: string | null | undefined) =>
-		[...instanceKeys.sharedUpdatePreviews(instanceId), userId] as const,
-	sharedLock: (instanceId: string) => ['sharedInstanceLock', instanceId] as const,
-	sharedMembers: (instanceId: string) => ['sharedInstanceUsers', instanceId] as const,
 	recommendedJava: (instance: RecommendedJavaInstance) =>
 		[
 			...instanceKeys.detail(instance.id),
@@ -160,31 +150,6 @@ export function instanceProcessesQueryOptions(instanceId: string) {
 			return Array.isArray(processes) ? processes : []
 		},
 		staleTime: 0,
-	})
-}
-
-export function sharedInstanceUpdatePreviewQueryOptions(
-	instanceId: string,
-	userId: string | null | undefined,
-) {
-	return queryOptions({
-		queryKey: instanceKeys.sharedUpdatePreview(instanceId, userId),
-		queryFn: () => install_get_shared_instance_update_preview(instanceId),
-		retry: false,
-		staleTime: 30_000,
-		refetchOnWindowFocus: 'always',
-		refetchInterval: 60_000,
-	})
-}
-
-export function sharedInstanceLockQueryOptions(instanceId: string) {
-	return queryOptions({
-		queryKey: instanceKeys.sharedLock(instanceId),
-		queryFn: () => refreshSharedInstanceLock(instanceId),
-		retry: false,
-		staleTime: 30_000,
-		refetchOnWindowFocus: 'always',
-		refetchInterval: 60_000,
 	})
 }
 

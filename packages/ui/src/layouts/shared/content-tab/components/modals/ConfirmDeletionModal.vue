@@ -8,7 +8,6 @@
 		"
 		fade="warning"
 		max-width="500px"
-		:on-hide="() => backupCreator?.cancelBackup()"
 	>
 		<div class="flex flex-col gap-6">
 			<Admonition class="shadow-none" type="warning" :header="admonitionHeader">
@@ -16,7 +15,6 @@
 			</Admonition>
 			<InlineBackupCreator
 				ref="backupCreator"
-				:backup-name="props.backupTip ? `Before deletion (${props.backupTip})` : 'Before deletion'"
 				@update:buttons-disabled="buttonsDisabled = $event"
 			/>
 		</div>

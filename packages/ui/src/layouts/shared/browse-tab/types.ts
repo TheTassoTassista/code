@@ -31,8 +31,6 @@ export interface BrowseTarget {
 	name: string
 	iconSrc?: string | null
 	tintBy?: string | null
-	isMedal?: boolean
-	serverId?: string | null
 	gameVersion?: string | null
 	loader?: string | null
 	heading?: string

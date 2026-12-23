@@ -38,7 +38,6 @@ export function useWorldLaunch(isManagedServerWorld: (world: World) => world is 
 	}
 
 	async function joinWorld(world: World) {
-		if (instancePage.instance.value.launch_blocked) return
 		console.info(`Joining world ${getWorldIdentifier(world)}`)
 		startingInstance.value = true
 		worldPlaying.value = world

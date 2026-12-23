@@ -22,7 +22,6 @@
 
 			<!-- Inline backup creator -->
 			<InlineBackupCreator
-				:backup-name="formatMessage(messages.backupName)"
 				hide-shift-click-hint
 				@update:buttons-disabled="backupInProgress = $event"
 			/>

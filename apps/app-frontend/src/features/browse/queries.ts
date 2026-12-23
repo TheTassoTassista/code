@@ -9,6 +9,11 @@ import {
 import { get_categories, get_game_versions, get_loaders } from '@/helpers/tags'
 import { getInstanceWorlds } from '@/platform/app-lib/worlds/commands'
 
+export function readQueryString(value: unknown): string | null {
+	if (Array.isArray(value)) return value[0] ?? null
+	return typeof value === 'string' && value.length > 0 ? value : null
+}
+
 export function browseTagsQueryOptions() {
 	return queryOptions({
 		queryKey: ['browse', 'tags'] as const,

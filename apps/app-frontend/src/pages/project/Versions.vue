@@ -11,31 +11,6 @@
 		>
 			<template #actions="{ version }">
 				<IconButton
-					v-if="serverInstallContext"
-					v-tooltip="
-						serverSelectedVersionId === version.id
-							? formatMessage(commonMessages.selectedLabel)
-							: formatMessage(commonMessages.installButton)
-					"
-					type="quiet"
-					color="green"
-					:label="
-						serverSelectedVersionId === version.id
-							? formatMessage(commonMessages.selectedLabel)
-							: formatMessage(commonMessages.installButton)
-					"
-					:disabled="
-						installing ||
-						serverInstalled ||
-						(!!serverSelectedVersionId && serverSelectedVersionId !== version.id)
-					"
-					@click.stop="() => install(version.id)"
-				>
-					<CheckIcon v-if="serverSelectedVersionId === version.id" />
-					<DownloadIcon v-else />
-				</IconButton>
-				<IconButton
-					v-else
 					v-tooltip="
 						!installed
 							? formatMessage(commonMessages.installButton)
@@ -128,18 +103,6 @@ defineProps({
 		default: null,
 	},
 	installedVersion: {
-		type: String,
-		default: null,
-	},
-	serverInstallContext: {
-		type: Boolean,
-		default: false,
-	},
-	serverInstalled: {
-		type: Boolean,
-		default: false,
-	},
-	serverSelectedVersionId: {
 		type: String,
 		default: null,
 	},

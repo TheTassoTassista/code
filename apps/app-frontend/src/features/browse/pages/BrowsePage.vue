@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { ExternalIcon, GlobeIcon } from '@modrinth/assets'
-import type { ServerSetupModalHandle } from '@modrinth/ui'
 import {
 	BrowseInstallHeader,
 	BrowsePageLayout,
@@ -8,16 +7,11 @@ import {
 	ContextMenu,
 	defineMessages,
 	LegacyBrowseSidebar,
-	ServerInstallSetupModal,
-	ServerInstallVersionModal,
 	useVIntl,
 } from '@modrinth/ui'
-import { ref } from 'vue'
 
 import { useAppSettings } from '@/composables/use-app-settings.ts'
-import InstanceHeaderBadges from '@/features/instances/InstanceHeaderBadges.vue'
 import InstanceMetadataItems from '@/features/instances/InstanceMetadataItems.vue'
-import { get_loader_versions as getLoaderManifest } from '@/helpers/metadata'
 
 import StickyBrowseHeader from '../StickyBrowseHeader.vue'
 import { useAppBrowseManager, useBrowseTags } from '../use-app-browse-manager'
@@ -33,14 +27,12 @@ const messages = defineMessages({
 const { formatMessage } = useVIntl()
 const appSettings = useAppSettings()
 
-const setupModal = ref<ServerSetupModalHandle | null>(null)
 const browseTags = useBrowseTags()
-const targets = useAppBrowseTargets({ setupModal })
-const { active, server, target } = targets
-const { instance } = targets.instanceTarget
-const { serverInstall } = server
+const targets = useAppBrowseTargets()
+const { active } = targets
+const { instance, target } = targets.instanceTarget
 
-await Promise.all([browseTags.ready(), targets.ready()])
+await Promise.all([browseTags.ready(), targets.instanceTarget.ready()])
 
 const { contextMenuRef } = useAppBrowseManager({ tags: browseTags.tags, targets })
 </script>
@@ -50,13 +42,9 @@ const { contextMenuRef } = useAppBrowseManager({ tags: browseTags.tags, targets 
 		<StickyBrowseHeader v-if="target" class="mb-2">
 			<BrowseInstallHeader
 				:target="target"
-				:selection="serverInstall.selection"
 				:skip-leave-prompt="appSettings.skipNonEssentialWarnings"
 			>
-				<template v-if="!server.isServerContext.value && instance" #badges>
-					<InstanceHeaderBadges :instance="instance" />
-				</template>
-				<template v-if="!server.isServerContext.value && instance" #metadata>
+				<template v-if="instance" #metadata>
 					<InstanceMetadataItems
 						:instance="instance"
 						:show-instance-play-time="appSettings.showPlayTime"
@@ -80,16 +68,5 @@ const { contextMenuRef } = useAppBrowseManager({ tags: browseTags.tags, targets 
 				</ContextMenu>
 			</template>
 		</BrowsePageLayout>
-		<ServerInstallSetupModal
-			v-if="server.isServerContext.value"
-			ref="setupModal"
-			:server-install="serverInstall"
-			:get-project-versions="server.getServerProjectVersions"
-			:get-loader-manifest="getLoaderManifest"
-		/>
-		<ServerInstallVersionModal
-			v-if="server.isServerContext.value"
-			:server-install="serverInstall"
-		/>
 	</div>
 </template>

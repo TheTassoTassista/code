@@ -35,10 +35,6 @@ defineProps({
 		default: true,
 	},
 	/** @deprecated No longer used — ads are handled by provideModalBehavior */
-	showAdOnClose: {
-		type: Boolean,
-		default: true,
-	},
 	markdown: {
 		type: Boolean,
 		default: true,

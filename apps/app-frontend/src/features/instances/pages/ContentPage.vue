@@ -17,27 +17,17 @@
 					:header="managedContentModalHeader"
 					:source-name="managed?.card.manager.name"
 					:source-icon-url="managed?.card.manager.iconUrl"
-					:enable-toggle="!isServerInstance && !isSharedMember && !isContentLocked"
+					:enable-toggle="!isServerInstance"
 					:action-disabled="isBlocking || isInstanceBusy"
 					override-files
 					:get-overflow-options="menu"
-					:switch-version="
-						isServerInstance || isSharedMember || isContentLocked ? undefined : switchVersion
-					"
-					@update:enabled="toggleManagedItem"
-					@bulk:enable="(items) => toggleManagedItems(items, true)"
-					@bulk:disable="(items) => toggleManagedItems(items, false)"
-				/>
-				<ConfirmDisableModal
-					ref="managedDisableConfirmModal"
-					:count="pendingManagedDisableItems.length"
-					item-type="project"
-					:warning="policy.disableWarning(pendingManagedDisableItems)"
-					:action-disabled="isInstanceBusy"
-					@disable="confirmManagedDisable"
+					:switch-version="isServerInstance ? undefined : switchVersion"
+					@update:enabled="(item, enabled) => setEnabled([item], enabled)"
+					@bulk:enable="(items) => setEnabled(items, true)"
+					@bulk:disable="(items) => setEnabled(items, false)"
 				/>
 				<ExportModal
-					v-if="installedItems.length > 0 && !instance.quarantined"
+					v-if="installedItems.length > 0"
 					ref="exportModal"
 					:instance="instance"
 				/>
@@ -48,7 +38,6 @@
 
 <script setup lang="ts">
 import {
-	ConfirmDisableModal,
 	ContentPageLayout,
 	ManagedContentModal,
 	provideContentManager,
@@ -68,29 +57,19 @@ const {
 	loading,
 	highlightedItemId,
 	isInstanceBusy,
-	isContentLocked,
-	isSharedMember,
 	isServerInstance,
 	isBlocking,
-	policy,
 	syncedContentModal,
 	managedContentModal,
 	managedState,
+	setEnabled,
 	upload,
 	menu,
 } = useInstanceContentManager()
 
 provideContentManager(context)
 
-const {
-	managedDisableConfirmModal,
-	pendingManagedDisableItems,
-	managed,
-	managedContentModalHeader,
-	toggleManagedItem,
-	toggleManagedItems,
-	confirmManagedDisable,
-} = managedState
+const { managed, managedContentModalHeader } = managedState
 
 const {
 	unknownFileWarningModal,

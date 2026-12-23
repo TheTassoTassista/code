@@ -201,7 +201,6 @@ function worldKey(world: World) {
 					:highlighted="highlightedWorld === getWorldIdentifier(world)"
 					:supports-server-quick-play="supportsServerQuickPlay"
 					:supports-world-quick-play="supportsWorldQuickPlay"
-					:launch-blocked="instance.launch_blocked"
 					:current-protocol="protocolVersion"
 					:playing-instance="instancePage.playing.value"
 					:playing-world="isPlayingWorld(world)"

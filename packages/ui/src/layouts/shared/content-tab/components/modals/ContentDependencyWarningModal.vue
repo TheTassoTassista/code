@@ -4,7 +4,6 @@
 		:header="formatMessage(messages.header)"
 		fade="danger"
 		max-width="560px"
-		:on-hide="() => backupCreator?.cancelBackup()"
 	>
 		<div class="flex flex-col gap-6">
 			<Admonition
@@ -97,7 +96,6 @@
 				</div>
 				<InlineBackupCreator
 					ref="backupCreator"
-					:backup-name="backupName"
 					hide-shift-click-hint
 					@update:buttons-disabled="buttonsDisabled = $event"
 				/>

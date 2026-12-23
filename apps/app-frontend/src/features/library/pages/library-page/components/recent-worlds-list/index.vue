@@ -196,7 +196,6 @@ watch(recentWorldsQuery.error, (error) => {
 })
 
 async function joinWorld(world: WorldWithInstance, instance?: GameInstance) {
-	if (instance?.launch_blocked) return
 	if (world.type === 'server') {
 		await startJoinServer(world.instance_id, world.address).catch(handleError)
 	} else if (world.type === 'singleplayer') {
@@ -205,7 +204,6 @@ async function joinWorld(world: WorldWithInstance, instance?: GameInstance) {
 }
 
 async function playInstance(instance: GameInstance) {
-	if (instance.launch_blocked) return
 	await run(instance.id).catch((err) => handleSevereError(err, { instanceId: instance.id }))
 }
 
@@ -280,7 +278,6 @@ useAppEvent('process', () => {
 							item.world.type === 'singleplayer' &&
 							hasWorldQuickPlaySupport(gameVersions, item.instance.game_version || '')
 						"
-						:launch-blocked="item.instance.launch_blocked"
 						:server-status="
 							item.world.type === 'server' ? serverData[item.world.address]?.status : undefined
 						"

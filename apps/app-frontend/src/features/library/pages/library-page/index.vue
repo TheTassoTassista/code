@@ -5,24 +5,19 @@ import {
 	ContextMenu,
 	defineMessages,
 	groupingMessages,
-	injectAuth,
-	injectModrinthClient,
 	injectNotificationManager,
 	useVIntl,
 } from '@modrinth/ui'
-import { useQuery, useQueryClient } from '@tanstack/vue-query'
+import { useQuery } from '@tanstack/vue-query'
 import { useSessionStorage } from '@vueuse/core'
 import dayjs from 'dayjs'
-import { computed, ref, watch } from 'vue'
+import { computed, ref } from 'vue'
 import { onBeforeRouteLeave } from 'vue-router'
 
 import { useAppSettings } from '@/composables/use-app-settings.ts'
 import { injectInstanceCreation } from '@/features/instances/instance-creation-context'
 import { instanceListQueryOptions } from '@/features/instances/queries'
 import { useHiddenInstances } from '@/features/library/hidden-instances/use-hidden-instances'
-import { prefetchSharedInstanceLibrary } from '@/features/library/shared-instances/queries'
-import { useSharedInstanceLibrarySync } from '@/features/library/shared-instances/use-shared-instance-library-sync'
-import { useUninstalledSharedInstances } from '@/features/library/shared-instances/use-uninstalled-shared-instances'
 import { traceStartupStep } from '@/helpers/startup-debug'
 import { injectOnboardingChecklist } from '@/providers/onboarding-checklist'
 import { useRootBreadcrumb } from '@/shared/breadcrumbs'
@@ -43,9 +38,6 @@ const pageOptions = ref<InstanceType<typeof ContextMenu>>()
 const librarySection = ref<{ openNewGroupModal: (instanceIds?: Iterable<string>) => void }>()
 const appSettings = useAppSettings()
 const { hiddenIds: hiddenInstanceIds } = useHiddenInstances()
-const auth = injectAuth()
-const modrinthClient = injectModrinthClient()
-const queryClient = useQueryClient()
 const scrollTop = useSessionStorage('library-scroll-top', 0)
 
 const getViewport = () => document.querySelector('.app-viewport')
@@ -77,22 +69,8 @@ useRootBreadcrumb({
 	visual: { type: 'icon', component: PlayIcon },
 })
 
-watch(
-	() => (isReady.value && !hasCreatedInstance.value ? auth.user.value?.id : null),
-	(userId) => {
-		if (!userId) return
-		prefetchSharedInstanceLibrary(queryClient, modrinthClient, userId).catch((error) =>
-			console.warn('Failed to prefetch shared instance library:', error),
-		)
-	},
-	{ immediate: true },
-)
-
 const instancesQuery = useQuery(instanceListQueryOptions())
 const instances = computed(() => instancesQuery.data.value ?? [])
-const uninstalledSharedInstances = useUninstalledSharedInstances(instances)
-const { sharedInstances } = uninstalledSharedInstances
-useSharedInstanceLibrarySync(uninstalledSharedInstances)
 
 if (hasCreatedInstance.value) {
 	await traceStartupStep('Load library instances', () => instancesQuery.suspense()).catch(
@@ -100,16 +78,11 @@ if (hasCreatedInstance.value) {
 	)
 }
 
-const showWelcomeScreen = computed(
-	() =>
-		isReady.value &&
-		!hasCreatedInstance.value &&
-		!sharedInstances.value.some((instance) => !hiddenInstanceIds.value.has(instance.id)),
-)
+const showWelcomeScreen = computed(() => isReady.value && !hasCreatedInstance.value)
 
 const recentInstances = computed(() =>
 	instances.value
-		.filter((instance) => !instance.launch_blocked && !hiddenInstanceIds.value.has(instance.id))
+		.filter((instance) => !hiddenInstanceIds.value.has(instance.id))
 		.sort((a, b) => dayjs(b.last_played ?? b.created).diff(dayjs(a.last_played ?? a.created))),
 )
 
@@ -155,7 +128,6 @@ function openPageContextMenu(event: MouseEvent) {
 		<LibrarySection
 			ref="librarySection"
 			:instances="instances"
-			:shared-instances="sharedInstances"
 			@ready="restoreScroll"
 		/>
 		<ContextMenu ref="pageOptions" :label="formatMessage(messages.libraryActionsLabel)" />

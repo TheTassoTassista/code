@@ -1,10 +1,7 @@
 import { useEventListener } from '@vueuse/core'
 import { computed, type MaybeRefOrGetter, ref, toValue, watch, type WatchSource } from 'vue'
 
-import {
-	isUninstalledSharedInstance,
-	type LibraryInstance,
-} from '@/features/library/library-instance'
+import type { GameInstance } from '@/helpers/types'
 
 import { getLibraryInstanceSelectionKey, type LibraryInstanceSelection } from '../types'
 
@@ -13,7 +10,7 @@ export function useLibrarySelection({
 	displayedSelections,
 	resetSources,
 }: {
-	libraryInstances: MaybeRefOrGetter<LibraryInstance[]>
+	libraryInstances: MaybeRefOrGetter<GameInstance[]>
 	displayedSelections: MaybeRefOrGetter<LibraryInstanceSelection[]>
 	resetSources: WatchSource<unknown>[]
 }) {
@@ -26,23 +23,6 @@ export function useLibrarySelection({
 				[...selectedLibraryInstances.value.values()].map((selection) => selection.instanceId),
 			),
 	)
-
-	const uninstalledInstanceIds = computed(
-		() =>
-			new Set(
-				toValue(libraryInstances)
-					.filter(isUninstalledSharedInstance)
-					.map((instance) => instance.id),
-			),
-	)
-	const selectingUninstalledInstances = computed(() => {
-		const firstSelection = selectedLibraryInstances.value.values().next().value
-		return firstSelection ? uninstalledInstanceIds.value.has(firstSelection.instanceId) : null
-	})
-
-	const canSelectLibraryInstance = (instanceId: string) =>
-		selectingUninstalledInstances.value === null ||
-		selectingUninstalledInstances.value === uninstalledInstanceIds.value.has(instanceId)
 
 	const clearLibraryInstanceSelection = () => {
 		selectedLibraryInstances.value = new Map()
@@ -60,10 +40,8 @@ export function useLibrarySelection({
 
 		if (selectedInstances.has(selectionKey)) {
 			selectedInstances.delete(selectionKey)
-		} else if (canSelectLibraryInstance(selection.instanceId)) {
-			selectedInstances.set(selectionKey, selection)
 		} else {
-			return
+			selectedInstances.set(selectionKey, selection)
 		}
 
 		selectedLibraryInstances.value = selectedInstances
@@ -99,7 +77,6 @@ export function useLibrarySelection({
 			}
 		} else {
 			for (const candidate of range) {
-				if (!canSelectLibraryInstance(candidate.instanceId)) continue
 				nextSelectedInstances.set(getLibraryInstanceSelectionKey(candidate), candidate)
 			}
 		}
@@ -149,7 +126,6 @@ export function useLibrarySelection({
 		selectedInstanceIds,
 		anchorInstance,
 		isLibraryInstanceSelectionActive,
-		canSelectLibraryInstance,
 		clearLibraryInstanceSelection,
 		setSelectedLibraryInstances,
 		toggleLibraryInstanceSelection,

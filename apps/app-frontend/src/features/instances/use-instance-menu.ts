@@ -170,13 +170,11 @@ export function useInstanceMenu() {
 		id: 'duplicate',
 		label: formatMessage(messages.duplicateInstance),
 		icon: CopyIcon,
-		disabled: instance.install_stage !== 'installed' || instance.quarantined,
+		disabled: instance.install_stage !== 'installed',
 		action: () => duplicateInstance(instance),
 	})
 
 	const createShortcut = async (instance: GameInstance) => {
-		if (instance.launch_blocked) return
-
 		try {
 			const shortcutPath = await createInstanceShortcut(instance.name, instance.id)
 			if (!shortcutPath) return
@@ -198,7 +196,6 @@ export function useInstanceMenu() {
 		id: 'create-shortcut',
 		label: formatMessage(messages.createShortcut),
 		icon: ExternalIcon,
-		shown: !instance.launch_blocked,
 		action: () => void createShortcut(instance),
 	})
 
@@ -252,7 +249,7 @@ export function useInstanceMenu() {
 						id: 'play',
 						label: formatMessage(messages.play),
 						icon: PlayIcon,
-						shown: !item.playing && !item.instance.launch_blocked,
+						shown: !item.playing,
 						disabled: installing,
 						tone: 'brand',
 						action: () => void item.play(null),
